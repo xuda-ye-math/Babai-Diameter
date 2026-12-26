@@ -1,0 +1,51 @@
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{amsthm,mathtools,enumitem}
+\usepackage{graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage{fancyhdr,needspace,placeins}
+\usepackage{microtype}
+\usepackage{authblk}
+\renewcommand{\Authfont}{\Large}
+\renewcommand{\Affilfont}{\small}
+\setlength{\affilsep}{6pt}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{Ink}{HTML}{192F42}
+\definecolor{Accent}{HTML}{285F64}
+\definecolor{Copper}{HTML}{9F4923}
+\definecolor{Rule}{HTML}{B6C8CB}
+\newcommand{\PaperKeywords}{finite simple groups, Cayley graphs, diameter, displacement, unitary representations}
+\usepackage[colorlinks=true,linkcolor=Accent,citecolor=Accent,urlcolor=Accent,
+  linktoc=all,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={A Quasipolynomial Diameter Bound for Finite Simple Groups},
+  pdfauthor={Xuda Ye},
+  pdfsubject={Undirected diameter for arbitrary generating sets},
+  pdfkeywords={\PaperKeywords},pdfdisplaydoctitle=true}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\numberwithin{equation}{section}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\setlist[enumerate]{leftmargin=1.9em,label=\textup{(\arabic*)},itemsep=3pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\input{layout}

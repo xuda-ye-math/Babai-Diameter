@@ -1,0 +1,56 @@
+\section{Diameter and generating sets}\label{sec:introduction}
+
+Gaussian elimination reduces any invertible $n\times n$ matrix over the field of two elements to the identity in $O(n^2)$ row additions. A swap takes three additions, and at most $n-1$ additions clear a column once the pivot is in place. Each addition amounts to multiplication by an elementary matrix. How long a product is needed for an arbitrary generating set?
+
+For $n\Ge3$ the invertible matrices over this field form the simple group $\mathrm{PSL}_n(2)$. Its order is $\prod_{j=0}^{n-1}(2^n-2^j)$, whose logarithm is asymptotic to $n^2\log 2$. Babai's conjecture would give a polynomial bound in $n$ for every choice of generators.
+
+\subsection{The diameter bound}
+
+Let $S$ generate a finite group $G$. The undirected Cayley diameter $\Delta(G,S)$ is the least integer $m$ such that every element of $G$ is a product of at most $m$ letters from $S\cup S^{-1}$. Write $\Delta(G)$ for the maximum over all generating sets. Babai's conjecture \citep{BabaiSeress} asks whether $\Delta(G)$ is bounded by a fixed power of $\log |G|$ for all nonabelian finite simple groups $G$.
+
+All logarithms are natural unless a base is indicated. We use the following bound for the alternating group $A_n$.
+
+% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::as::alternating
+\begin{assumption}\label{as:alternating}
+There is an absolute constant $c$ such that $\Delta(A_n)\Le n^c$ for $n\Ge5$.
+\end{assumption}
+
+% PP Pseudo-Proofs/6_diameter/5_diameter.md#6_diameter/5_diameter::thm::diameter
+\begin{maintheorem}\label{thm:diameter}
+Under Assumption~\ref{as:alternating}, for any nonabelian finite simple group $G$ and generating set $S$,
+\[
+   \Delta(G,S)\Le X^{O(\log X)},\qquad X=\lceil\log |G|\rceil.
+\]
+The implied constant is independent of $G$ and $S$.
+\end{maintheorem}
+
+For $\mathrm{PSL}_n(2)$ this gives $n^{O(\log n)}$ in place of the conjectured $n^{O(1)}$.
+
+\begin{table}[!htb]
+  \centering
+  \input{figures/comparison}
+  \caption{Diameter bounds and Babai's conjecture for nonabelian finite simple groups with arbitrary generating sets. Here $X=\lceil\log|G|\rceil$. The exponent in the first row depends on the rank bound.}
+  \label{tab:comparison}
+\end{table}
+
+\subsection{Comparison with earlier bounds}
+
+Babai, Kantor and Lubotzky \citep[Theorem 1.1]{BKL} showed that each nonabelian finite simple group $G$ has a set of at most seven generators giving diameter $O(\log |G|)$. Liebeck and Shalev \citep[Theorem 1.1]{LiebeckShalev} obtained a bound of order $\log |G|/\log |S|$ for conjugation-invariant generating sets $S$. In bounded Lie rank, Pyber and Szab\'o \citep[Theorems 2 and 4]{PyberSzabo} used a product theorem to obtain a polynomial bound in $X$ for arbitrary generating sets.
+
+For $A_n$, Helfgott and Seress \citep{HelfgottSeress} proved the bound $\exp(O((\log n)^4\log\log n))$. Eberhard \citep{ThomasEberhard} gives $O(n^{18})$ using a strategy of Thomas. Buci\'c, He and Ku\v{c}er\'ak \citep[Theorem 1]{BHK} give another argument for a polynomial bound. In the note to version~2 they say they have yet to check the new arguments in detail. We need only a fixed exponent, as in Assumption~\ref{as:alternating}.
+
+The entries dated 24 and 26 December in Table~\ref{tab:comparison} come from two revisions of Eberhard's growth bound. Write $B_r$ for the ball of radius $r$ about the identity in the word metric of $S$. For $r\Ge1$ and $2r<R\Le\Delta(G,S)$, the later revision \citep{Eberhard} gives
+\[
+ \log\frac{|B_R|}{|B_r|}\gg \bigl(\log(R/r)\bigr)^{7511/2511}.
+\]
+Taking $r=1$ and $R=\Delta(G,S)>2$ gives $\log\Delta(G,S)\ll X^{2511/7511}$, since $B_R=G$. Theorem~\ref{thm:diameter} concerns the diameter alone and gives no corresponding estimate for arbitrary pairs of radii.
+
+\subsection{Outline of the proof}
+
+If the bound fails, we choose a generating set and an almost invariant unit vector orthogonal to the constants in the regular representation. A displacement ball consists of the elements moving this vector by at most a prescribed distance. Our extremal choice controls the growth of these balls, which may contain elements of large word length.
+
+Eberhard's local approximation argument \citep{Eberhard} uses short commutators and a nearly invariant projection. It draws on the short-series method of Eberhard and Manners and on Gupta's work on growth gaps \citep{Gupta}. We cover a displacement ball by short words in an auxiliary alphabet. A symmetric walk and a spectral projection give an approximately multiplicative map into a unitary group. The logarithmic volume of a larger ball controls the dimension of this local model. We construct models at two radii.
+
+The classification reduces the problem to classical groups of large natural dimension. The support of an element is the codimension of the largest eigenspace of a lift on the natural module over an algebraic closure. If the support is at least a fixed fraction of the dimension, the centralizer has order at most $|G|^{1-\delta}$ for some fixed $\delta>0$. A minimality argument gives short lifts of certain simple sections of the centralizer. The larger model domain rules out such lifts for large sections. The other model bounds the contributions of the soluble radical and small factors. To exclude small support, we count products at the vertices of a cubic graph. Two descending flags recover most edge labels from the vertex products.
+
+On the smaller ball we minimize the largest absolute weighted trace away from the identity over positive semidefinite weights of trace one. The centralizer estimates allow us to compare two even moments of matrix coefficients. One average of translations detects a component of a minimizing vector, and a second detects a component of the remainder. A random commutator nearly fixes both in mean square, contradicting the moment bound. Applying the resulting estimate twice forces the weighted traces below the lower bound imposed by the dimension.

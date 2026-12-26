@@ -1,0 +1,857 @@
+\section{Local unitary models on displacement balls}\label{sec:models}
+
+We seek a low-dimensional subspace that is nearly invariant under a displacement ball and on which the compressed operators distinguish every nonidentity element of the ball from all unit scalars. If no such subspace exists, we use a random walk to construct many distinct elements in a larger ball. Its size will determine the dimension we need.
+
+\subsection{Separating projections}\label{sec:21}
+
+We use short commutators and nearly invariant projections as in the local approximation argument of Eberhard \citep{Eberhard}. For related local actions in growth estimates see Gupta \citep{Gupta}.
+
+Throughout this section $X$ tends to infinity and $u,Q$ satisfy the scale conditions of Section~\ref{sec:11}. We impose the following hypotheses.
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::as::window
+\leavevmode\phantomsection\label{hyp:21-window}%
+Let $P$ be a nonabelian finite simple group with $\log |P|\Le X$, and let $U$ be an orthogonal representation of $P$ on a finite-dimensional real Hilbert space $\mathcal H$. For $v\in\mathcal H$ use the displacement $\ell$ and balls $V_s$ of Definition~\ref{def:12-displacement}. Suppose that $S\subseteq V_1$ is a symmetric generating set containing $1$, and that the parameters $R,D,D_+$ satisfy
+\begin{equation}\label{eq:3-window}
+1\Le R\Le DQ^{-1000},\qquad
+ D\Le D_+,\qquad \log D_+=O(u\log X),\qquad D\Le\norm{v}\Le e^X.
+\end{equation}
+Assume also that for every symmetric generating subset $S'\subseteq S$ containing $1$, every $1\ne x\in P$ and every $\norm{z}\Le\norm{v}/4$, some $a$ of $S'$-length at most $\lceil2X\rceil$ satisfies
+\begin{equation}\label{eq:3-conjugates}
+\norm{(U_{axa^{-1}}-I)(v+z)}\Ge\frac{3D}{4D_+}.
+\end{equation}
+We call these the displacement window hypotheses. Write $[T,L]_{\mathrm{add}}=TL-LT$ for the additive commutator of two operators. Put $\beta_z(g)=(U_g-I)(v+z)$ and $\beta=\beta_0$.
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::def::alphabet
+\begin{definition}\label{def:21-alphabet}
+An auxiliary alphabet is a symmetric set $\mathcal A\subseteq V_R$ containing a symmetric generating subset $S'\subseteq S$ with $1\in S'$, such that
+\[
+|\mathcal A|\Le20X,\qquad V_R\subseteq\mathcal A^{\lceil4X\rceil}.
+\]
+For the word length $|g|_{\mathcal A}$, the cocycle identity
+\begin{equation}\label{eq:3-cocycle}
+\beta_z(gh)=\beta_z(g)+U_g\beta_z(h),
+\end{equation}
+gives $\norm{\beta(g)}\Le R|g|_{\mathcal A}$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::lem::covering
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:21-covering}
+An auxiliary alphabet exists.
+\end{lemma}
+
+\begin{proof}
+Starting with the trivial group, adjoin elements of $S$ that enlarge the generated subgroup. Each enlargement at least doubles its order. Adding inverses and the identity at the end gives a symmetric generating subset $S'$ with $|S'|\Le2\lceil X/\log 2\rceil+1$.
+
+Start with $C=S'$ and $j=1$. If $y\in V_R\setminus C^{2j}$, the sets $C^j$ and $C^j y$ are disjoint by symmetry. Adjoin $y,y^{-1}$ to $C$ and increase $j$ by one. The new power contains both sets.
+
+Before each such step $|C^j|\Ge2^{j-1}$, so the process stops at $j\Le1+X/\log 2$. For large $X$ this gives $2j\Le4X$ and $|C|\Le20X$. Take $\mathcal A=C$.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::def::projections
+\begin{definition}\label{def:21-projections}
+Fix an integer $10^5\Le r\Le X^2$. An admissible projection is a nonzero real orthogonal projection $E$ on $\mathcal H$ satisfying
+\[
+\operatorname{rank}E<r,\qquad
+    \max_{g\in V_R}\norm{[E,U_g]_{\mathrm{add}}}\Le Q^{-6}.
+\]
+Call it separating if on the complexification we have
+\[
+\norm{E(U_x-\lambda I)E}>10^{-4}
+                 \quad (1\ne x\in V_R,\ |\lambda|=1).
+\]
+All norms of real operators are unchanged by complexification.
+\end{definition}
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::as::failure
+\leavevmode\phantomsection\label{hyp:21-failure}%
+Fix an auxiliary alphabet and $r$ as above. Through the end of the radial concentration argument we work under the additional hypothesis that no admissible projection is separating. This includes the case of no admissible projections. We call this hypothesis failure of separation.
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::def::depth
+\leavevmode\phantomsection\label{def:21-depth}%
+Set $I_0=\lceil\sqrt{u\log X}\rceil$. Then $\log X=o(I_0)$ and $I_0=o(u)$, so $4^{I_0}=Q^{o(1)}$.
+
+% PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::lem::witnesses
+\begin{lemma}\label{lem:21-witnesses}
+Under failure of separation there exist nonidentity elements $x_0,\ldots,x_{I_0}$ and elements $h_0,\ldots,h_{I_0-1}$ such that for $0\Le i<I_0$,
+\[
+\begin{gathered}
+  x_{i+1}=[x_i,x_i^{h_i}],\qquad
+  |h_i|_{\mathcal A}\Le\lceil2X\rceil,\qquad
+  |x_i|_{\mathcal A}\Le Q^2,\\
+        \norm{(U_{x_i}-I)E}\Le 2Q^{-1}
+                        \quad\text{for every admissible }E.
+ \end{gathered}
+\]
+The length and projection bounds also hold for $x_{I_0}$.
+\end{lemma}
+
+\begin{proof}
+All lengths in the proof are measured in $\mathcal A$. For each admissible $E$ and $|g|_{\mathcal A}\Le Q^2$, telescoping over the letters gives $\norm{[E,U_g]_{\mathrm{add}}}\Le Q^{-4}$.
+
+Start with no entries. Add an admissible $E_j$ if a word $w_j$ of length at most $Q^2$ satisfies
+\[
+\norm{(U_{w_j}-I)E_k}\Le Q^{-2}\quad(k<j),
+        \qquad \norm{(U_{w_j}-I)E_j}>Q^{-1}.
+\]
+The list has fewer than $\lceil2X\rceil$ entries. Indeed, form all products of the first $\lceil2X\rceil$ witnesses taken or omitted in increasing order. Cancel a common prefix of two different choices. At the first differing index $j$, the displacement on $E_j$ exceeds $Q^{-1}$. The two suffixes together change the comparison by at most $2\lceil2X\rceil Q^{-2}$, using
+\[
+\norm{(U_{ab}-I)E}\Le\norm{(U_a-I)E}+\norm{(U_b-I)E}.
+\]
+All products would differ, contradicting $2^{\lceil2X\rceil}>e^X$. At termination, a word of length at most $Q^2$ moving each listed projection by at most $Q^{-2}$ moves every admissible projection by at most $Q^{-1}$.
+
+By failure of separation, for each listed projection $E$ there is a nonidentity $x\in V_R$ whose compression is within $10^{-4}$ of a unit scalar. Its length is at most $\lceil4X\rceil$. Given any two nonidentity elements, Lemma~\ref{lem:11-normal-generation} applied with $S'$ lets us conjugate the second by a word of length at most $\lceil2X\rceil$ so that their commutator is nonidentity.
+
+Fix an admissible $E$ and put $a(g)=\min_{|\lambda|=1}\norm{(U_g-\lambda I)E}$. For $x,y,g$ of length at most $Q^2$,
+\[
+a(x^g)\Le a(x)+2Q^{-4},\qquad
+ \norm{(U_{[x,y]}-I)E}\Le2a(x)a(y)+O(Q^{-4}).
+\]
+The first inequality moves $E$ past $U_g^*$. For the second write $U_{[x,y]}-I=(U_xU_y-U_yU_x)U_x^*U_y^*$. Move $E$ past the last two factors. Subtract a minimizing scalar from each operator in the additive commutator. In either product, inserting $E$ between the factors costs at most $2Q^{-4}$ since the off-diagonal blocks have norm at most $Q^{-4}$.
+
+For the witness of $E$ we have $a(x)\Le2\cdot10^{-4}$ by the same off-diagonal bound. Repeatedly commute the current element with a short conjugate of itself, keeping the output nonidentity. Set $b_0=2\cdot10^{-4}$ and let $b_j$ be the norm of $(U_y-I)E$ for the output $y$ after $j\Ge1$ steps. Since $a(y)\Le b_j$, induction gives
+\[
+b_{j+1}\Le2b_j^2+C Q^{-4},\qquad
+ b_j\Le (3b_0)^{2^j}/3+2C Q^{-4},
+\]
+for an absolute $C$ and large $X$. Thus $O(\log u)$ steps give displacement at most $Q^{-3}$.
+
+Combine the resulting elements in a balanced binary tree. At each merge take a nonidentity commutator with a short conjugate of the second input. Since $a(g)\Le2$, displacement at most $b$ on either input gives output displacement at most $4b+O(Q^{-4})$ on the same projection.
+
+The depth is at most $\lceil\log_2\lceil2X\rceil\rceil$, so the root $x_0$ has displacement at most $Q^{-2}$ on all listed projections. If there are none, use any nonidentity letter of $S'$.
+
+At each merge or improvement the length is at most four times the previous maximum plus $4\lceil2X\rceil$. Hence the root has length $X^{O(1)}$. By termination of the list construction, $x_0$ moves every admissible projection by at most $Q^{-1}$. Form the stated $I_0$ further commutators, again choosing nonidentity outputs. The quadratic estimate preserves the bound $2Q^{-1}$. The \hyperref[def:21-depth]{choice of $I_0$} bounds all lengths, including those of intermediate products, by $4^{I_0}X^{O(1)}<Q^2$. This justifies the length restriction in the commutator estimates.
+\end{proof}
+
+\subsection{Two consecutive commutators}\label{sec:22}
+
+Fix a sequence from Lemma~\ref{lem:21-witnesses}. We choose two consecutive terms and a ball of possible translations of $v$. We need a minimum that changes little when we increase the allowed probability densities and decrease the radius of the ball.
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::def::geometric
+\leavevmode\phantomsection\label{def:22-geometric}%
+Write $\sigma$ for the uniform probability on $\mathcal A$. For $a>1$, define
+\begin{equation}\label{eq:3-geometric}
+\nu_a=\sum_{j\Ge0}a^{-1}(1-a^{-1})^j\sigma^{*j},
+ \qquad n=Q^{200},\qquad \nu=\nu_{2n}.
+\end{equation}
+Here $\delta_g$ denotes the point mass at $g$, $\sigma^{*0}=\delta_1$, and $\rho*\tau$ is the law of $gh$ for independent $g\sim\rho$ and $h\sim\tau$. The walk with endpoint law $\nu_a$ takes a geometric number of steps of mean $a-1$, independent of its letters. Each $\nu_a$ is symmetric and has full support.
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::walk_bounds
+\begin{lemma}\label{lem:22-walk-bounds}
+For $1<b<a$ one has $\nu_b*\nu_a\Le(1-b/a)^{-1}\nu_a$.
+If $|h|_{\mathcal A}\Le\lceil2X\rceil$, then $\nu(h)\Ge e^{-X^2}$ and $\nu*\delta_h\Le e^{X^2}\nu$.
+\end{lemma}
+
+\begin{proof}
+In the convolution, the coefficient of $\sigma^{*j}$ divided by its coefficient in $\nu_a$ is
+\[
+\frac1b\sum_{k=0}^j\Bigl(\frac{1-1/b}{1-1/a}\Bigr)^k
+        \Le\frac{a-1}{a-b}.
+\]
+For a single letter $s$, the recursion $\nu=\delta_1/(2n)+(1-1/(2n))\nu*\sigma$ bounds $\nu*\delta_s$ by $|\mathcal A|(1-1/(2n))^{-1}\nu$. A prescribed word of length $j\Le\lceil2X\rceil$ has walk probability at least $(2n)^{-1}(1-1/(2n))^j|\mathcal A|^{-j}$.
+The negative logarithm is $O(u+X\log X)=o(X^2)$. The translation bound follows by iteration of the single-letter bound.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::def::energies
+\leavevmode\phantomsection\label{def:22-energies}%
+To compare the displacements of the $x_j$ under conjugation, allow a choice of density and a translation of the vector. For
+\[
+X^3\Le b\Le X^8,\qquad 1/12\Le c\Le1/4,\qquad
+ Q^{-1/100}\Le\lambda\Le1,
+\]
+let $\mathcal P_b$ consist of the probability measures bounded pointwise by $e^b\nu$. For $0\Le j\Le I_0$ set
+\begin{equation}\label{eq:3-energies}
+\begin{gathered}
+ A_j(b,z)=\max_{\rho\in\mathcal P_b}
+      \mathbb E_{g\sim\rho}\norm{\beta_z(x_j^g)}^2,\qquad
+ F_j(b,c)=\min_{\norm{z}\Le c\norm{v}} A_j(b,z),\\
+ G_i(b,c,\lambda)=\min_{\norm{z}\Le c\norm{v}}
+      \big(A_i(b,z)+\lambda A_{i-1}(b,z)\big)\qquad(1\Le i\Le I_0).
+\end{gathered}
+\end{equation}
+These extrema exist by compactness. Indeed $A_j(b,z)$ is the maximum of finitely many convex quadratic functions of $z$, one for each vertex of $\mathcal P_b$.
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::range
+\begin{lemma}\label{lem:22-range}
+The energies satisfy
+\[
+\begin{gathered}
+    (D/(2D_+))^2\Le F_j(b,c)\Le (RQ^{205})^2,\qquad
+    F_i(b,c)\Le G_i(b,c,\lambda)\Le (RQ^{205})^2,\\
+    G_i(b,c,\lambda)\Le17F_{i-1}(b+X^2,c)
+                                \quad(b+X^2\Le X^8).
+ \end{gathered}
+\]
+The logarithms of the minima lie in an interval of length $O(u\log X)$.
+\end{lemma}
+
+\begin{proof}
+For each allowed $z$, condition~\eqref{eq:3-conjugates} gives a conjugator of $\mathcal A$-length at most $\lceil2X\rceil$ witnessing displacement at least $3D/(4D_+)$. Its point mass belongs to $\mathcal P_b$ by Lemma~\ref{lem:22-walk-bounds}.
+
+Test the minima at $z=0$. Under the geometric path measure for $\nu$, a step count $J>nX^{12}$ has probability at most $e^{-X^{12}/2}$. A law $\rho\in\mathcal P_b$ is realized by multiplying path probabilities by $\rho(g)/\nu(g)$ at the endpoint $g$. The event then has probability at most $e^{-X^{10}}$. Off this event, $\norm{\beta(x_j^g)}\Le R(2nX^{12}+Q^2)$.
+On the exception the bound $2\norm{v}$ suffices since $\norm{v}\Le e^X$. The two energy terms together are at most $(RQ^{205})^2$.
+
+For the last comparison use $x_i^g=[x_{i-1}^g,x_{i-1}^{gh_{i-1}}]$ and
+\[
+\norm{\beta_z([p,q])}\Le2(\norm{\beta_z(p)}+\norm{\beta_z(q)}).
+\]
+If $g$ has law $\rho\in\mathcal P_b$, then the law of $gh_{i-1}$ belongs to $\mathcal P_{b+X^2}$ by Lemma~\ref{lem:22-walk-bounds}. Squaring and integrating bounds $A_i(b,z)$ by $16A_{i-1}(b+X^2,z)$. Adding the term with coefficient $\lambda\Le1$ and minimizing gives the last inequality. The logarithmic range follows from \eqref{eq:3-window}.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::def::parameters
+\leavevmode\phantomsection\label{def:22-parameters}%
+We now restrict the parameter ranges to $1\Le i\Le I_0$, $2X^3\Le b\Le X^8/2$, $1/8\Le c\Le1/5$ and $Q^{-1/100}\Le\lambda\Le1$. For the minima in \eqref{eq:3-energies} put
+\[
+b'=b+X^3,\qquad \delta=X^{-6},\qquad
+ G=G_i(b,c,\lambda),\qquad G'=G_i(b',c-\delta,\lambda).
+\]
+We seek parameters for which
+\begin{equation}\label{eq:3-selection}
+G'=(1+o(1))G,\qquad
+      \lambda A_{i-1}(b',z')=o(G'),
+\end{equation}
+uniformly over the minimizers $z'$ defining $G'$. The second estimate makes the contribution of the preceding commutator negligible.
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::selection
+\begin{lemma}\label{lem:22-selection}
+There is a choice of parameters satisfying \eqref{eq:3-selection}.
+\end{lemma}
+
+\begin{proof}
+Use a grid of $N=\lfloor X^5/4\rfloor$ steps,
+\[
+b_j=(j+2)X^3,\qquad c_j=1/5-jX^{-6}
+                       \qquad(0\Le j\Le N+1).
+\]
+Choose $i$ uniformly from $1,\ldots,I_0$, $j$ uniformly from $0,\ldots,N-1$ and $\lambda$ uniformly from the first $\lfloor u/100\rfloor$ terms of $1,1/2,1/4,\ldots$, independently. Put $b=b_j$ and $c=c_j$. The grid stays in the required ranges even at $j=N+1$, and $\lambda/2\Ge 2^{-\lfloor u/100\rfloor}\Ge Q^{-1/100}$. Passing to $b',c-\delta$ advances one grid step. Increasing $b$ enlarges the family of laws and decreasing $c$ shrinks the feasible ball, so neither change can decrease the minimum. By telescoping and Lemma~\ref{lem:22-range},
+\[
+0\Le\mathbb E\log(G'/G)\ll u\log X/N=o(1).
+\]
+At any minimizer $z'$ for $G'$, halving $\lambda$ decreases the objective by $\lambda A_{i-1}(b',z')/2$. Minimizing again can only decrease it further. Thus for $G''=G_i(b',c-\delta,\lambda/2)$,
+\[
+\frac{\lambda A_{i-1}(b',z')}{2G'}\Le1-G''/G'\Le\log(G'/G'').
+\]
+At fixed $i,j$ the last logarithm telescopes in $\lambda$. By Lemma~\ref{lem:22-range}, its average is at most
+\[
+\frac{\log 17+\log F_{i-1}(b_{j+2},c_{j+2})-\log F_i(b_{j+1},c_{j+1})}
+      {\lfloor u/100\rfloor}.
+\]
+Indeed the upper endpoint is bounded using $b_{j+2}\Ge b'+X^2$ and $c_{j+2}\Le c-\delta$, and the lower endpoint is at least $F_i(b_{j+1},c_{j+1})$. In the first logarithm involving $F$, replacing $j+2$ by $j+1$ costs $O(u\log X/N)$ on averaging over $j$ by telescoping. Telescoping in $i$ gives
+\[
+\mathbb E\log(G'/G'')\ll 1/u+(\log X)/N+(\log X)/I_0=o(1).
+\]
+Take a triple for which the sum of the two nonnegative logarithms is at most its mean. The bounds then hold simultaneously for all minimizers.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::uniform_laws
+\begin{lemma}\label{lem:22-uniform-laws}
+For the parameters just chosen there are $\rho_+,\rho_-\in\mathcal P_b$ such that for every $\norm{z}\Le c\norm{v}$,
+\[
+\mathbb E_{\rho_+}\norm{\beta_z(x_i^g)}^2
+       +\lambda\mathbb E_{\rho_-}\norm{\beta_z(x_{i-1}^g)}^2\Ge G.
+\]
+\end{lemma}
+
+\begin{proof}
+Index the vertices of $\mathcal P_b\times\mathcal P_b$ by $j$ and let $f_j(z)$ be the displayed left side at vertex $j$. We have $\min_z\max_j f_j(z)=G$. The set of all vectors $(f_j(z))_j$ for feasible $z$, enlarged by the nonnegative orthant, is convex by componentwise convexity. It is closed by compactness of the feasible ball. It is disjoint from the open convex box where all coordinates are less than $G$.
+
+Orient a separating hyperplane toward the enlarged set. Its normal has nonnegative entries since the set is closed under addition of the nonnegative orthant. Normalize its entries to sum to one. The supremum on the open box is $G$, so this convex combination of the vertex functions is at least $G$ throughout the ball. Combine the corresponding vertex laws with the same coefficients.
+\end{proof}
+
+\subsection{A symmetric walk with small drift}\label{sec:23}
+
+Fix the parameters from Lemma~\ref{lem:22-selection}, a pair of laws from Lemma~\ref{lem:22-uniform-laws} and a minimizer $z'$ for $G'$. We construct a single step law and center for all walk lengths. The two inputs of $x_i^g=[x_{i-1}^g,x_{i-1}^{gh_{i-1}}]$ require control of two endpoint laws and of the paths leading to them.
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::def::paths
+\leavevmode\phantomsection\label{def:23-paths}%
+Set $x=x_{i-1}$ and $\tau_\pm=\nu_n*\rho_\pm$. Let $\mathcal L$ list the laws $\tau_+$ and $\tau_+*\delta_{h_{i-1}}$, counting both even if equal. For each $\tau$ in this list start with the geometric walk \eqref{eq:3-geometric} for $\nu=\nu_{2n}$, of length $J$ with independent letters $s_j$ of law $\sigma$. Use left increments $g_0=1$ and $g_{j+1}=s_{j+1}g_j$.
+Write $\mathbb P_{\mathrm{old}}$ for the original path law. Multiplying each path probability by $\tau(g_J)/\nu(g_J)$ gives a law $\mathbb P_\tau$ with endpoint law $\tau$. Put
+\begin{equation}\label{eq:3-occupation}
+\omega_\tau=\frac1{nX^{12}}\mathbb E_\tau\sum_{j=0}^J\delta_{g_j}
+             +\Bigl(1-\frac{\mathbb E_\tau(J+1)}{nX^{12}}\Bigr)\nu.
+\end{equation}
+Here $\mathbb E_\tau$ on path variables denotes expectation under $\mathbb P_\tau$. The first term records visits along the path. The next lemma shows that the second term supplies the remaining mass.
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::occupation
+\begin{lemma}\label{lem:23-occupation}
+The path density is at most $2e^{b+X^2}$, and
+\[
+D_{\mathrm{KL}}(\mathbb P_\tau\Vert\mathbb P_{\mathrm{old}})\Le b+2X^2,\qquad
+ \mathbb E_\tau(J+1)\Le nX^{12}.
+\]
+The measure $\omega_\tau$ is a probability bounded by $5e^{b+X^2}\nu$. Here the relative entropy of $p$ with respect to $q$ is $\sum p\log(p/q)$ on the support of $p$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:22-walk-bounds}, $\tau_\pm\Le2 e^b\nu$ and right translation by $h_{i-1}$ costs at most $e^{X^2}$. This proves the density and entropy estimates. Under the original measure $\Pr(J\Ge j)\Le e^{-j/(2n)}$. Sum the tails under the changed measure up to $\lceil n X^{10}\rceil$ using one, and thereafter using $2e^{b+X^2-j/(2n)}$. This gives the stated mean bound since $b\Le X^8/2$.
+
+Under the original measure, the expected occupation measure is
+\[
+\sum_{j\Ge0}(1-1/(2n))^j\sigma^{*j}=2n\nu.
+\]
+Apply the path density bound and add the remaining mass to obtain the claim for $\omega_\tau$.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::def::step_law
+\leavevmode\phantomsection\label{def:23-step-law}%
+For a law $\rho$ write $L_j(\rho)$ for the law of $x_j^g$ or its inverse, chosen with equal probability after sampling $g\sim\rho$. We include the two endpoint laws and their smoothed occupation measures with smaller weights. Define
+\begin{equation}\label{eq:3-steps}
+\begin{aligned}
+ \alpha&=Q^{-1/20},\qquad Z=1+\lambda+4\alpha,\\
+ Z\mu&=L_i(\tau_+)+\lambda L_{i-1}(\tau_-)
+      +\alpha\sum_{\tau\in\mathcal L}
+          \big(L_{i-1}(\tau)+L_{i-1}(\nu_n*\omega_\tau)\big),\\
+ A(z)&=\mathbb E_{y\sim\mu}\norm{\beta_z(y)}^2.
+ \end{aligned}
+\end{equation}
+We call $L_i(\tau_+)$ the principal term and the other terms secondary. In expectations under $\mu$ each coefficient is divided by $Z$.
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::domination
+\begin{lemma}\label{lem:23-domination}
+Each law of a conjugating parameter in $\mu$ is bounded by $10e^{b+X^2}\nu$ and hence belongs to $\mathcal P_{b'}$. For $1<a<n$, independent $d\sim\nu_a$ and $y\sim\mu$ satisfy
+\[
+\operatorname{Law}(dyd^{-1})\Le(1-a/n)^{-1}\mu.
+\]
+\end{lemma}
+
+\begin{proof}
+The path bounds of Lemma~\ref{lem:23-occupation} and the inequality $\nu_n*\nu\Le2\nu$ give the density assertion, since $b'-b=X^3$. Each parameter law has the form $\nu_n*\rho$ for a probability $\rho$, including the right translate $\tau_+*\delta_{h_{i-1}}$. Conjugating by $d$ inserts an extra left factor $\nu_a$, which is absorbed using $\nu_a*\nu_n\Le(1-a/n)^{-1}\nu_n$ from Lemma~\ref{lem:22-walk-bounds}. Inversion commutes with conjugation.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::translated_minimum
+\begin{lemma}\label{lem:23-translated-minimum}
+Put $c_0=c-\delta/2$. Then
+\[
+(1-o(1))G\Le Z\min_{\norm{z}\Le c_0\norm{v}}A(z)
+                   \Le ZA(z')\Le(1+o(1))G.
+\]
+\end{lemma}
+
+\begin{proof}
+At $z'$ the first two terms of \eqref{eq:3-steps} together contribute at most $G'$ to $ZA(z')$ by Lemma~\ref{lem:23-domination}. Each of the four remaining contributions is at most $\alpha G'/\lambda$. Since $\alpha/\lambda\Le Q^{-0.04}$, the upper bound follows from \eqref{eq:3-selection}.
+
+For the lower bound keep only the first two terms. Use the same $d\sim\nu_n$ for their left convolution. Conditional on $d$, orthogonality reduces the two energies at $v+z$ to the energies for $\rho_+,\rho_-$ at $U_d^*(v+z)$. Inverting a group element does not change its displacement norm. If the walk producing $d$ has at most $nX^{12}$ steps, then
+\[
+\norm{U_d^*(v+z)-v}\Le\norm{z}+\norm{\beta(d)}
+         \Le c_0\norm{v}+RnX^{12}\Le c\norm{v}.
+\]
+Indeed $RnX^{12}/\norm{v}\Le Q^{-800}X^{12}<\delta/2$. Thus Lemma~\ref{lem:22-uniform-laws} gives the bound $G$ conditionally on each such $d$. The excluded paths have probability $o(1)$, and all energies are nonnegative.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::def::center
+\leavevmode\phantomsection\label{def:23-center}%
+Fix a minimizer $z$ of $A$ on $\norm{z}\Le c_0\norm{v}$ and put
+\begin{equation}\label{eq:3-center}
+w=v+z,\qquad b_y=(U_y-I)w,\qquad
+  F=A(z),\qquad B=\mathbb E_\mu(U_y-I)^*(U_y-I).
+\end{equation}
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::drift
+\begin{lemma}\label{lem:23-drift}
+There is a number $t\Ge0$ satisfying
+\[
+\begin{gathered}
+      Bw=-tz,\qquad t\norm{v}^2\Le X^{12} F,\qquad G/3\Le F\Le2G,\\
+      \norm{\mathbb E_\mu b_y}\Le Q^{-700}\sqrt F,\qquad
+      \mathbb E_\mu\norm{(U_y-I)(z'-z)}^2=o(F).
+ \end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:23-translated-minimum} and $1\Le Z\Le2+o(1)$ compare $F$ and $G$. By \eqref{eq:3-center} the gradient at $z$ is $2Bw$. At an interior minimum it vanishes. At a boundary minimum its negative is an outward normal or zero. Thus $Bw=-tz$ with $t\Ge0$. Since both values of $A$ agree up to $o(F)$, expanding gives
+\[
+o(F)=A(z')-A(z)=2t\langle z,z-z'\rangle+
+                  \mathbb E_\mu\norm{(U_y-I)(z'-z)}^2.
+\]
+If $t>0$, then $\norm{z}=c_0\norm{v}$ and $\norm{z'}\Le(c_0-\delta/2)\norm{v}$, so the first term is at least $tc_0\delta\norm{v}^2$. Both terms are nonnegative. This gives the bound on $t$ since $\delta=X^{-6}$, and proves the mean square comparison. By symmetry $B=2(I-\mathbb E_\mu U_y)$, whence $\mathbb E_\mu b_y=tz/2$. By Lemma~\ref{lem:22-range} and \eqref{eq:3-window},
+\[
+\frac{\norm{\mathbb E_\mu b_y}}{\sqrt F}
+\ll\frac{X^{12}\sqrt F}{\norm{v}}
+\ll X^{12} RQ^{205}/D\Le Q^{-700}.\qedhere
+\]
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::tails
+\begin{lemma}\label{lem:23-tails}
+The secondary terms contribute $o(F)$ to the energy at $z$. Moreover,
+\[
+\mathbb E_\mu\norm{b_y}^2\mathbf1_{\{\norm{b_y}>10\sqrt F\}}
+                           =o(F).
+\]
+Under the principal term any events of probability $o(1)$ contribute $o(F)$ to its energy.
+\end{lemma}
+
+\begin{proof}
+At $z'$ the secondary terms together contribute at most
+\[
+Z^{-1}\big(o(G')+4\alpha G'/\lambda\big)=o(F),
+\]
+by \eqref{eq:3-selection} and Lemma~\ref{lem:23-domination}. Changing the center costs $o(F)$ in mean square by Lemma~\ref{lem:23-drift}. The triangle inequality in $L^2$ proves the first assertion.
+
+Let $\mathcal E=\{g:\norm{\beta_{z'}(x_i^g)}^2>2G'\}$. Since $\tau_+\Le2e^b\nu$, if $\tau_+(\mathcal E)\Ge2e^{b-b'}$ then $\tau_+$ conditioned on $\mathcal E$ would belong to $\mathcal P_{b'}$, contradicting $A_i(b',z')\Le G'$. Thus $\tau_+(\mathcal E)\Le2e^{-X^3}$. On $\mathcal E$ the displacement at $z'$ is at most $2\norm{v+z'}\Le3\norm{v}$, so the energy there is at most $18\norm{v}^2e^{-X^3}=o(F)$. Indeed $\log(1/F)\ll u\log X$ by Lemmas~\ref{lem:22-range} and~\ref{lem:23-drift}, while $\norm{v}\Le e^X$.
+
+The principal displacement at $z'$ outside this exception is at most $\sqrt{2G'}\Le3\sqrt F$, also for the inverse. Its energy on any event of vanishing probability is $o(F)$. The same holds at $z$ by the mean square comparison. A displacement larger than $10\sqrt F$ at $z$ outside the exception requires a change larger than $7\sqrt F$, an event of probability $o(1)$ by Markov's inequality. Adding the secondary energy gives the claimed tail bound.
+\end{proof}
+
+\subsection{Two averages of the second moment}\label{sec:24}
+
+The second moment of the displacements need not be nearly invariant under the auxiliary alphabet. We average it first along the walk with law $\mu$, then along the walk with law $\sigma$. A quadratic minimization shows that the two averages are close in Hilbert--Schmidt norm.
+
+% PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::def::averages
+\leavevmode\phantomsection\label{def:24-averages}%
+On the real Hilbert space of operators on $\mathcal H$ use the inner product $\operatorname{tr}(A^*B)$. Write $\norm{A}_1$ for the sum of the singular values. With $b_y$ from \eqref{eq:3-center}, for $Q^{20}\Le l\Le Q^{30}$ put
+\begin{equation}\label{eq:3-averages}
+\begin{aligned}
+ C&=\mathbb E_\mu b_y b_y^*,\qquad
+ \mathcal T_g(A)=U_g A U_g^*,\qquad
+ \Phi=\mathbb E_\mu\mathcal T_y,\qquad \Phi_\sigma=\mathbb E_\sigma\mathcal T_s,\\
+ V^{(0)}&=(I+(l-1)(I-\Phi))^{-1} C,\qquad
+ a=Q^{196},\qquad V^{(1)}=\mathbb E_{d\sim\nu_a}\mathcal T_d V^{(0)}.
+ \end{aligned}
+\end{equation}
+By symmetry $\Phi$ and $\Phi_\sigma$ are self-adjoint contractions. Geometric series give
+\begin{equation}\label{eq:3-resolvents}
+V^{(0)}=\frac1l\sum_{j\Ge0}(1-1/l)^j\Phi^j(C),\qquad
+ V^{(1)}=(I+(a-1)(I-\Phi_\sigma))^{-1} V^{(0)}.
+\end{equation}
+Both $V^{(0)}$ and $V^{(1)}$ are positive semidefinite of trace $F$, since they are averages of orthogonal conjugates of $C$. All estimates below are uniform in $l$ in the indicated range.
+
+% PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::lem::rotated_moment
+\begin{lemma}\label{lem:24-rotated-moment}
+For $d\sim\nu_a$, $\norm{\mathbb E_d\mathcal T_d C-C}_1\ll Q^{-2}F$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:23-domination}, symmetry of $\nu_a$ and $a/n=Q^{-4}$,
+\[
+\mathbb E_d\langle U_dw,B U_dw\rangle
+         =\mathbb E_{d,y}\norm{(U_{d^{-1}yd}-I)w}^2
+         \Le(1-a/n)^{-1} F.
+\]
+Write $q_d=U_dw-w$. Expand the left side using $Bw=-tz$ from Lemma~\ref{lem:23-drift} to obtain
+\[
+\mathbb E_d\langle q_d,Bq_d\rangle
+            \Le O(Q^{-4})F+2t\mathbb E_d\langle z,q_d\rangle.
+\]
+Use $\norm{z+q_d}=\norm{U_dw-v}\Le\norm{z}+\norm{\beta(d)}$ and expand squares. This gives
+\[
+2\langle z,q_d\rangle
+           \Le 2\norm{z}\norm{\beta(d)}+\norm{\beta(d)}^2.
+\]
+The geometric length has second moment $(a-1)(2a-1)\Le2a^2$, and each letter moves $v$ by at most $R$. Thus the last term in the energy bound is at most
+\[
+O(X^{12}F)\Bigl(\frac{aR}{\norm{v}}
+                   +\frac{a^2R^2}{\norm{v}^2}\Bigr)=o(Q^{-4})F.
+\]
+Now $U_db_y-b_{dyd^{-1}}=U_d(U_y-I)(w-U_d^*w)$. Its mean squared norm over independent $d,y$ equals $\mathbb E_d\langle q_d,Bq_d\rangle$ by symmetry of $\nu_a$, hence is $O(Q^{-4})F$. Since
+\[
+\norm{pp^*-qq^*}_1\Le(\norm{p}+\norm{q})\norm{p-q},
+\]
+Cauchy--Schwarz shows that $C'=\mathbb E_{d,y}b_{dyd^{-1}}b_{dyd^{-1}}^*$ is within $O(Q^{-2})F$ in trace norm of $\mathbb E_d\mathcal T_d C$. Thus $\operatorname{tr}C'=F+O(Q^{-2})F$. By Lemma~\ref{lem:23-domination} $(1-a/n)^{-1}C-C'$ is positive semidefinite, so its trace norm equals its trace, which is $O(Q^{-2})F$. As $a/n=Q^{-4}$, the triangle inequality gives the claim.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::lem::smoothing
+\begin{lemma}\label{lem:24-smoothing}
+The two averages satisfy
+\[
+ \norm{V^{(1)}-V^{(0)}}_2\ll Q^{-1}F,\qquad
+ \mathbb E_{\sigma}\norm{[U_s,V^{(1)}]_{\mathrm{add}}}_2^2\ll F^2/a,\qquad
+ \mathbb E_\mu\norm{[U_y,V^{(1)}]_{\mathrm{add}}}_2^2\ll F^2/l.
+\]
+\end{lemma}
+
+\begin{proof}
+For any operator $T$, expanding the square gives $\mathbb E_\mu\norm{[U_y,T]_{\mathrm{add}}}_2^2=2\langle T,(I-\Phi)T\rangle$. Consider the quadratic functional
+\[
+\mathcal J(T)=\norm{T}_2^2+
+          \frac{l-1}{2}\mathbb E_\mu\norm{[U_y,T]_{\mathrm{add}}}_2^2
+                         -2\langle C,T\rangle.
+\]
+It attains its minimum at $V^{(0)}$ by \eqref{eq:3-averages}. Subtracting the minimum gives the sum of the first two terms evaluated at $T-V^{(0)}$. In particular this difference is at least $\norm{T-V^{(0)}}_2^2$. Pairing the defining equation with $V^{(0)}$ and using $\norm{C}_2,\norm{V^{(0)}}_2\Le F$ gives
+\[
+\mathbb E_\mu\norm{[U_y,V^{(0)}]_{\mathrm{add}}}_2^2
+                          \Le 2F^2/(l-1).
+\]
+Evaluate $\mathcal J$ on $\mathcal T_d V^{(0)}$ and average under $\nu_a$. The first term is unchanged. Conjugating the commutator back replaces $y$ by $d^{-1}yd$. By Lemma~\ref{lem:23-domination} and the preceding bound, the increase in the second term, including its factor $(l-1)/2$, is at most $O(a/n)F^2$. In the linear term, symmetry transfers the rotation to $C$. By Lemma~\ref{lem:24-rotated-moment} the absolute change is at most $O(Q^{-2})F^2$. Consequently
+\[
+\mathbb E_d\norm{\mathcal T_d V^{(0)}-V^{(0)}}_2^2\ll Q^{-2}F^2.
+\]
+Jensen's inequality gives the first claim. Pair the second equation of \eqref{eq:3-resolvents} with $V^{(1)}$ to obtain the second claim as above. For the third, use Jensen's inequality in \eqref{eq:3-averages} and the same domination of the conjugated law. This bounds the mean square commutator of $V^{(1)}$ under $\mu$ by $(1-a/n)^{-1}$ times that of $V^{(0)}$.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::def::spectral_cut
+\leavevmode\phantomsection\label{def:24-spectral-cut}%
+We cut the spectra of both averages at the same threshold. Choose $t_0\in[2F/r,3F/r]$ at distance at least $FX^{-6}$ from the spectrum of $V^{(1)}$. Each eigenvalue within $FX^{-6}$ of that interval is at least $F/r$, so at most $r$ eigenvalues matter. The forbidden intervals have total length at most $2rFX^{-6}<F/r$ since $r\Le X^2$. Set
+\begin{equation}\label{eq:3-cut}
+E=\mathbf1_{(t_0,\infty)}(V^{(1)}),\qquad
+ E_0=\mathbf1_{(t_0,\infty)}(V^{(0)}),\qquad
+ e=X^{10}Q^{-98}.
+\end{equation}
+
+% PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::lem::projection_bounds
+\begin{lemma}\label{lem:24-projection-bounds}
+The cut satisfies
+\[
+\begin{gathered}
+       \operatorname{rank}E_0=\operatorname{rank}E<r,\qquad
+       \norm{E_0-E}_2\ll X^6Q^{-1},\\
+       \max_{s\in\mathcal A}\norm{[U_s,E]_{\mathrm{add}}}_2\Le e,\qquad
+       \mathbb E_\mu\norm{[U_y,E]_{\mathrm{add}}}_2^2\ll X^{12}/l.
+ \end{gathered}
+\]
+If $E$ is nonzero it is admissible.
+\end{lemma}
+
+\begin{proof}
+The trace bound gives $\operatorname{rank}E\Le r/2$. In an eigenbasis of $V^{(1)}$, a nonzero entry of $[U,E]_{\mathrm{add}}$ connects eigenvalues on opposite sides of $t_0$. Its absolute value is at most $X^6/F$ times that of the corresponding entry of $[U,V^{(1)}]_{\mathrm{add}}$. Apply Lemma~\ref{lem:24-smoothing} and sum the squares over at most $20X$ equally likely letters. The maximum is at most $O(X^{13/2}Q^{-98})\Le e$. The same comparison for $\mu$ gives the mean square estimate. Since each point of $V_R$ has length at most $\lceil4X\rceil$ in the alphabet, telescoping gives an operator commutator norm at most $\lceil4X\rceil e<Q^{-6}$.
+
+By Lemma~\ref{lem:24-smoothing} the operator norm of $V^{(1)}-V^{(0)}$ is at most $O(Q^{-1})F<FX^{-6}/2$. The ordered eigenvalues differ by at most that amount, by the variational characterization of eigenvalues. Thus the ranks agree and the spectrum of $V^{(0)}$ stays at least $FX^{-6}/2$ from $t_0$.
+
+Take orthonormal eigenbases $(p_i)$ of $V^{(0)}$ and $(q_j)$ of $V^{(1)}$. The entry $\langle p_i,(V^{(0)}-V^{(1)})q_j\rangle$ is the eigenvalue difference times $\langle p_i,q_j\rangle$. For $E_0-E$ the entry is zero on the same side of $t_0$ and has modulus $|\langle p_i,q_j\rangle|$ across the cut. Dividing by the gap and summing squares yields $\norm{E_0-E}_2\Le 2X^6\norm{V^{(0)}-V^{(1)}}_2/F$, as required.
+\end{proof}
+
+\subsection{Projections along random paths}\label{sec:25}
+
+Fix $l$ and the projections in \eqref{eq:3-cut}. To estimate the energy of the principal commutator on $E$, we follow its two inputs along the reweighted paths. We control the change of a trace by using the entropy of the paths in both directions.
+
+% PP Pseudo-Proofs/2_models/5_transfer.md#2_models/5_transfer::def::angle
+\leavevmode\phantomsection\label{def:25-angle}%
+For $x=x_{i-1}$ and $g\in P$ put
+\begin{equation}\label{eq:3-angle}
+E_g=U_g^* E U_g,\qquad
+ b(g)=\norm{[E_g,U_x]_{\mathrm{add}}}_2,\qquad
+ f(g)=\operatorname{tr}(E_gU_x).
+\end{equation}
+Here $b(g)$ is a scalar, distinct from the vector $b_y$ and the density parameter $b$. The trace $f(g)$ is real.
+
+% PP Pseudo-Proofs/2_models/5_transfer.md#2_models/5_transfer::lem::path_angle
+\begin{lemma}\label{lem:25-path-angle}
+For either law $\tau$ in $\mathcal L$, $\mathbb E_{\omega_\tau} b(g)^2\Le Q^{-7}$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:3-steps}, $L_{i-1}(\nu_n*\omega_\tau)$ has weight $\alpha/Z$ in $\mu$. Inverting an orthogonal map preserves its commutator norm with $E$. Conjugating $[E_g,U_x]_{\mathrm{add}}$ by $U_g$ gives $[E,U_{x^g}]_{\mathrm{add}}$. By Lemma~\ref{lem:24-projection-bounds}, $\mathbb E_{\nu_n*\omega_\tau} b(g)^2\ll X^{12}/(\alpha l)$.
+Set $a_1=Q^{188}$. Comparing each geometric coefficient gives $\nu_{a_1}\Le(n/a_1)\nu_n=Q^{12}\nu_n$.
+
+For fixed $g$ and independent $d\sim\nu_{a_1}$,
+\[
+\mathbb E_d\norm{E_{dg}-E_g}_2^2=\mathbb E_d\norm{E_d-E}_2^2
+            \Le a_1\mathbb E_\sigma\norm{E_s-E}_2^2\Le a_1 e^2.
+\]
+The equality follows by conjugating back by $U_g$. Conditional on length $j$, the expectation of $\norm{E_d-E}_2^2$ is $2\langle E,(I-\Phi_\sigma^j)E\rangle$. Apply $1-t^j\Le j(1-t)$ on $[-1,1]$ and average over the length. Since $|b(dg)-b(g)|\Le2\norm{E_{dg}-E_g}_2$, the comparison of geometric coefficients gives
+\[
+\mathbb E_{\omega_\tau} b(g)^2
+          \ll Q^{12} X^{12}/(\alpha l)+a_1 e^2
+          \ll X^{12}Q^{-7.95}+X^{20}Q^{-8}=o(Q^{-7}).\qedhere
+\]
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/5_transfer.md#2_models/5_transfer::lem::trace_change
+\begin{lemma}\label{lem:25-trace-change}
+For $s\in\mathcal A$,
+\[
+|\Delta_s f(g)|\Le2e b(g)+2e^2,\qquad
+        \Delta_s f(g)=f(sg)-f(g).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $L=E_{sg}-E_g$. By \eqref{eq:3-angle} and Lemma~\ref{lem:24-projection-bounds}, $\norm{L}_2=\norm{E_s-E}_2\Le e$. Relative to the range and kernel of $E_g$, the first diagonal block of $L$ is negative semidefinite and the second positive semidefinite. Their trace norms sum to
+\[
+\operatorname{tr}E_g+\operatorname{tr}E_{sg}
+                     -2\operatorname{tr}(E_gE_{sg})=\norm{L}_2^2.
+\]
+Each off-diagonal block of $L$ has Hilbert--Schmidt norm at most $e$. The corresponding off-diagonal blocks of $U_x$ have Hilbert--Schmidt norms at most $b(g)$. Apply Cauchy--Schwarz to the two cross terms of $\operatorname{tr}(L U_x)$ and the operator norm bound on its diagonal terms.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/5_transfer.md#2_models/5_transfer::lem::endpoint
+\begin{lemma}\label{lem:25-endpoint}
+For either $\tau$ in $\mathcal L$, $|\mathbb E_\tau f(g_J)-f(1)|\Le Q^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Fix $k$ with $\mathbb P_\tau(J=k)>0$ and condition on $J=k$. Let $D_k$ be the relative entropy of the conditional path with respect to $k$ independent steps of law $\sigma$. Write $p_j$ for the law of $g_j$ and $q_j$ for the joint law of $(g_j,s_{j+1})$ at this fixed length. Put $q_j^\leftarrow(g,s)=q_j(sg,s^{-1})$. Its first marginal is $p_{j+1}$.
+
+By the chain rule, $D_k$ is the sum of the expected relative entropies of the successive letters given their full past, relative to $\sigma$. Conditioning instead on $g_j$ can only decrease each term, by convexity of $x\log x$. Hence
+\[
+\sum_{j<k}D_{\mathrm{KL}}(q_j\Vert p_j\otimes\sigma)\Le D_k.
+\]
+Write $H(p)=-\sum_g p(g)\log p(g)$. The bijection $(g,s)\mapsto(sg,s^{-1})$ preserves the edge entropy and, by symmetry, the expected value of $\log\sigma(s)$. Thus the reverse relative entropy at step $j$ differs from the forward one by $H(p_{j+1})-H(p_j)$. Summing gives
+\[
+ \sum_{j<k}D_{\mathrm{KL}}(q_j^\leftarrow\Vert p_{j+1}\otimes\sigma)
+ \Le D_k+H(p_k)-H(p_0)\Le D_k+X.
+\]
+Averaging over the length gives $\mathbb E_\tau D_J\Le b+2X^2$ by Lemma~\ref{lem:23-occupation}, since conditioning omits only the nonnegative relative entropy of the length.
+
+Write $\Delta f(g,s)=\Delta_s f(g)$ and pair functions with measures by summation. Reversal changes the sign of $\Delta f$. Subtract the forward and reverse product laws and telescope their difference to obtain
+\begin{equation}\label{eq:3-reversal}
+\begin{aligned}
+ 2(\mathbb E_{p_k}f-f(1))
+   &=\sum_{j<k}\langle q_j-q_j^\leftarrow,\Delta f\rangle\\
+   &=\sum_{j<k}\langle q_j-p_j\otimes\sigma,\Delta f\rangle
+      -\sum_{j<k}\langle q_j^\leftarrow-p_{j+1}\otimes\sigma,\Delta f\rangle
+      +\langle(p_0-p_k)\otimes\sigma,\Delta f\rangle.
+ \end{aligned}
+\end{equation}
+The endpoint term is $O(e\sqrt r+e^2)$ by Lemma~\ref{lem:25-trace-change} and $b(g)\Le2\sqrt r$.
+
+For laws $p,q$ on a finite set with $\operatorname{supp}p\subseteq\operatorname{supp}q$ and a real function $T$, Cauchy--Schwarz gives
+\[
+|\langle p-q,T\rangle|\Le
+        \sqrt{2D_{\mathrm{KL}}(p\Vert q)}
+         \sqrt{\mathbb E_p T^2+\mathbb E_q T^2}.
+\]
+Indeed, split $p-q=(\sqrt p-\sqrt q)(\sqrt p+\sqrt q)$ pointwise. The sum of squared differences of square roots is at most the relative entropy, by $-\log x\Ge 2(1-\sqrt x)$ applied to $x=q/p$ where $p>0$.
+
+Apply this inequality to both sums in \eqref{eq:3-reversal}. By Lemma~\ref{lem:25-trace-change}, each squared increment is bounded by $8e^2(b(g)^2+e^2)$ at its starting point. The two orientations and the corresponding product laws use only the marginals at times $0,\ldots,k$, each at most four times. Averaging over the length, \eqref{eq:3-occupation} bounds the sum of these second moments by $O(e^2nX^{12})(\mathbb E_{\omega_\tau}b(g)^2+e^2)$. Cauchy--Schwarz over steps and lengths now gives
+\[
+\begin{aligned}
+ |\mathbb E_\tau f(g_J)-f(1)|
+   &\ll e\sqrt r+e^2+
+       \sqrt{(b+2X^2+X)n X^{12}}\,e
+                      \sqrt{\mathbb E_{\omega_\tau} b(g)^2+e^2}\\
+   &\ll e\sqrt r+e^2+X^{20}Q^{-3/2}\Le Q^{-1},
+ \end{aligned}
+\]
+using Lemma~\ref{lem:25-path-angle} and $\sqrt n\,e=X^{10}Q^2$.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/5_transfer.md#2_models/5_transfer::lem::spectral_mass
+\begin{lemma}\label{lem:25-spectral-mass}
+For each $Q^{20}\Le l\Le Q^{30}$,
+\[
+\operatorname{tr}(E_0 V^{(0)})=o(F),\qquad
+             \norm{(I-E_0)V^{(0)}(I-E_0)}\Le 3F/r.
+\]
+\end{lemma}
+
+\begin{proof}
+The projection $E$ is either zero or admissible by Lemma~\ref{lem:24-projection-bounds}. By Lemma~\ref{lem:21-witnesses}, $\norm{(U_x-I)E}\Le 2Q^{-1}$, so $2(\operatorname{rank}E-f(1))=\norm{(U_x-I)E}_2^2\Le4rQ^{-2}$. Thus for either endpoint law,
+\[
+\mathbb E_{g\sim\tau}\norm{(U_{x^g}-I)E}_2^2
+       =2(\operatorname{rank}E-\mathbb E_{g\sim\tau} f(g))
+       \Le4rQ^{-2}+2Q^{-1}\Le3Q^{-1},
+\]
+by Lemma~\ref{lem:25-endpoint}. Take $g\sim\tau_+$ and put $p=x^g$, $q=x^{gh_{i-1}}$. The two conjugators have precisely the laws in $\mathcal L$. By Markov's inequality, except on an event of probability $O(Q^{-1/2})$, both $\norm{(U_p-I)E}$ and $\norm{(U_q-I)E}$ are at most $Q^{-1/4}$.
+
+The principal commutator is $x_i^g=[p,q]$. Expanding \eqref{eq:3-cocycle} and using $b_{p^{-1}}=-U_p^*b_p$ gives
+\[
+b_{[p,q]}=(I-U_{pqp^{-1}})b_p+
+                              (U_p-U_{[p,q]})b_q.
+\]
+On this event of large probability each coefficient after left multiplication by $E$ has norm at most $10Q^{-1/4}$. Indeed, take adjoints and telescope the displacement of $E$ along at most five factors. For $[p,q]^{-1}=[q,p]$ the same estimate holds. The two input energies together average at most $ZF/\alpha$ because \eqref{eq:3-steps} includes both input terms with coefficient $\alpha/Z$ in $\mu$, and inversion preserves displacement norms. Hence the projected energy on the event is $O(Q^{-1/2}F/\alpha)=o(F)$.
+
+By Lemma~\ref{lem:23-tails} the discarded events and the secondary terms contribute $o(F)$. Hence $\operatorname{tr}(EC)=o(F)$. By Lemma~\ref{lem:24-projection-bounds}, $\norm{E_0-E}=o(1)$. Since $\operatorname{tr}C=F$, also $\operatorname{tr}(E_0C)=o(F)$.
+
+Among projections of its rank, $E_0$ maximizes the trace against $V^{(0)}$. In an eigenbasis of $V^{(0)}$ any such trace is a weighted sum of eigenvalues with weights in $[0,1]$ summing to $\operatorname{rank}E_0$. Consequently $\operatorname{tr}(E_0\Phi(V^{(0)}))\Le\operatorname{tr}(E_0V^{(0)})$. The resolvent equation in \eqref{eq:3-averages} gives
+\[
+\operatorname{tr}(E_0C)
+   =\operatorname{tr}(E_0V^{(0)})
+      +(l-1)\operatorname{tr}\big(E_0(V^{(0)}-\Phi(V^{(0)}))\big)
+\Ge\operatorname{tr}(E_0V^{(0)}).
+\]
+The complementary operator norm is at most the cut $t_0\Le3F/r$.
+\end{proof}
+
+\subsection{Radial concentration}\label{sec:26}
+
+The preceding estimate leaves most of the energy below the spectral cut. We turn this energy into a lower bound for the size of a displacement ball. The following martingale estimate allows the principal directions of the increments to rotate at each step.
+
+% PP Pseudo-Proofs/2_models/6_radial.md#2_models/6_radial::lem::radial
+\begin{lemma}\label{lem:26-radial}
+Let $Y_j$, $0\Le j\Le M$, be a martingale in a finite-dimensional real Hilbert space with increments $\xi_j$. Here $\mathbb E_{j-1}$ conditions on the past. Suppose $p\Ge128$, $B_0\Ge1$, and almost surely
+\[
+\norm{\xi_j}\Le B_0,\qquad \mathbb E_{j-1}\norm{\xi_j}^2=1,\qquad
+               \norm{\mathbb E_{j-1}\xi_j\xi_j^*}\Le 1/p.
+\]
+For $a=p/256$ and $s_0\Ge2^{16}p^2 B_0^2$, every fixed vector $q$ and radius $R_0\Ge0$ satisfy
+\[
+\Pr(\norm{Y_M-q}\Le R_0)
+     \Le \Bigl(\frac{s_0}{s_0+M}\Bigr)^a
+              (1+R_0^2/s_0)^{2a}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $F_s(y)=s^a(s+\norm{y}^2)^{-2a}$ for $s\Ge s_0$. At one step set $y=Y_{j-1}-q$ and write
+\[
+D_s=s+\norm{y}^2,\qquad
+       z=\frac{2\langle y,\xi_j\rangle+\norm{\xi_j}^2}{D_s}.
+\]
+Then $|z|\Le B_0/\sqrt s+B_0^2/s\Le1/(128p)$ by $2\sqrt s\norm{y}\Le D_s$. On this interval
+\[
+(1+z)^{-2a}\Le 1-2az+8a^2z^2,
+\]
+since half the absolute second derivative is at most $a(2a+1)(1-1/(128p))^{-2a-2}\Le8a^2$. The conditional mean of $z$ is $1/D_s$, and
+\[
+\mathbb E_{j-1}z^2
+  \Le \frac{8\norm{y}^2/p+2B_0^2}{D_s^2}
+  \Le \frac{2}{ps}+\frac{2B_0^2}{s^2}.
+\]
+Here $\mathbb E_{j-1}\norm{\xi_j}^4\Le B_0^2$ and $D_s^2\Ge4s\norm{y}^2$. Consequently
+\[
+\frac{\mathbb E_{j-1}F_s(y+\xi_j)}{F_s(y)}
+  \Le 1-\frac{2a}{D_s}+\frac as\Bigl(\frac{16a}p+\frac{16aB_0^2}s\Bigr)
+  \Le 1-\frac{2a}{D_s}+\frac{a}{2s}.
+\]
+On the other hand,
+\[
+\log\frac{F_{s+1}(y)}{F_s(y)}
+    =a\log(1+1/s)-2a\log(1+1/D_s)
+    \Ge \frac{a}{2s}-\frac{2a}{D_s}.
+\]
+Since $e^x\Ge1+x$, this proves $\mathbb E_{j-1}F_s(Y_j-q)\Le F_{s+1}(Y_{j-1}-q)$. Start with $s_0$ at the last step and increase $s$ by one for each preceding step. Iterating gives
+\[
+ \mathbb E F_{s_0}(Y_M-q)\Le\mathbb E F_{s_0+M}(Y_0-q)\Le(s_0+M)^{-a}.
+\]
+On the target ball $F_{s_0}$ is at least $s_0^{-a}(1+R_0^2/s_0)^{-2a}$. Division proves the bound.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/6_radial.md#2_models/6_radial::def::segment
+\leavevmode\phantomsection\label{def:26-segment}%
+Under failure of separation, keep $\mu,z$ fixed for $Q^{20}\Le l\Le Q^{30}$. For $y\sim\mu$ put
+\[
+b'_y=b_y\mathbf1_{\{\norm{b_y}\Le10\sqrt F\}},\qquad
+                         c_y=b'_y-\mathbb E_\mu b'_y.
+\]
+Take independent steps $y_j$ of law $\mu$. This time use right increments, so $Y_0=1$ and $Y_j=y_1\cdots y_j$. A segment consists of $N=\lfloor l\rfloor$ steps. With $E_0$ from \eqref{eq:3-cut}, put
+\begin{equation}\label{eq:3-segment}
+\begin{gathered}
+ W=\sum_{j=1}^N U_{Y_{j-1}}c_{y_j},\qquad
+ W'=(I-E_0)W\mathbf1_{\{\norm{W}\Le X\sqrt{l F}\}},\\
+ W''=W'-\mathbb E W',\qquad s^2=\mathbb E\norm{W''}^2.
+\end{gathered}
+\end{equation}
+
+% PP Pseudo-Proofs/2_models/6_radial.md#2_models/6_radial::lem::moments
+\begin{lemma}\label{lem:26-moments}
+The segment satisfies
+\[
+\mathbb E\norm{W''-W}^2=o(lF),\qquad
+ (1-o(1))lF\Le s^2\Le lF,\qquad
+ \norm{\mathbb E W''(W'')^*}\Le 9lF/r.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:23-tails} and~\ref{lem:23-drift}, truncation removes $o(F)$ in mean square and $\norm{\mathbb E_\mu b'_y}=o(\sqrt F)$. Subtracting the mean decreases the second moment operator in positive semidefinite order. Thus
+\begin{equation}\label{eq:3-step-moments}
+ \norm{c_y}\Le20\sqrt F,\qquad
+ \mathbb E\norm{c_y}^2=(1-o(1))F,\qquad
+ \mathbb E c_yc_y^*\preceq C,\qquad
+ \mathbb E\norm{(b_y-\mathbb E b_y)-c_y}^2=o(F).
+\end{equation}
+The summands of $W$ are martingale differences, so $\mathbb E\norm{W}^2=N\mathbb E\norm{c_y}^2=(1-o(1))lF\Le lF$. The cross terms also vanish in the second moment operator. Independence gives $\mathbb E\mathcal T_{Y_j}=\Phi^j$, whence
+\[
+\mathbb E WW^*\preceq\sum_{j=0}^{N-1}\Phi^j(C)\preceq3lV^{(0)}.
+\]
+Indeed $(1-1/l)^j\Ge e^{-1}$ for $j\Le l-1$ in the geometric expansion \eqref{eq:3-resolvents}.
+
+For the fourth moment let $p$ be the sum before step $j$ and $q$ the next increment. In the expansion of $\norm{p+q}^4$ the linear term has conditional mean zero. The remaining terms besides $\norm{p}^4$ are bounded in absolute value by a constant times $\norm{p}^2\norm{q}^2+\norm{q}^4$. As $\mathbb E\norm{p}^2\Le(j-1)F$ and $\norm{q}\Le20\sqrt F$, summing gives $\mathbb E\norm{W}^4\ll l^2F^2$.
+
+The tail above $X\sqrt{lF}$ costs at most $\mathbb E\norm{W}^4/(X^2lF)=O(lF/X^2)$ in mean square. The projection costs at most $3l\operatorname{tr}(E_0V^{(0)})=o(lF)$ by Lemma~\ref{lem:25-spectral-mass}. Centering decreases the error since $\mathbb E W=0$. Thus $\mathbb E\norm{W''-W}^2=o(lF)$. The $L^2$ triangle inequality gives the lower bound on $s^2$, and the upper bound follows because each operation in \eqref{eq:3-segment} decreases the mean square norm. Truncation before projection and centering after it give
+\[
+\mathbb E W''(W'')^*\preceq 3l(I-E_0)V^{(0)}(I-E_0).
+\]
+Use the complementary bound in Lemma~\ref{lem:25-spectral-mass}.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/6_radial.md#2_models/6_radial::lem::separated
+\begin{lemma}\label{lem:26-separated}
+Put $M=X^{10}$ and $R_l=\sqrt{M l F}$. For each $Q^{20}\Le l\Le Q^{30}$ there is a set $\mathcal D_l$ of at least $e^{r/2000}$ group elements satisfying
+\[
+\begin{gathered}
+   |g|_{\mathcal A}\Le M l Q^{205},\qquad
+\norm{\beta_z(g)}\Le100R_l\qquad(g\in\mathcal D_l),\\
+\norm{\beta_z(g)-\beta_z(h)}\Ge10^{-3}R_l
+                      \qquad(g,h\in\mathcal D_l,\ g\ne h).
+ \end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+Take $M$ independent copies of the segment in \eqref{eq:3-segment}. Let $H_0=1$, let $H_j$ be the product of the first $j$ segment endpoints, and form
+\[
+Z_l=\sum_{j=1}^M U_{H_{j-1}} W_j''.
+\]
+Conditional on the preceding segments, $U_{H_{j-1}}$ is fixed and $W_j''$ has its original centered law. After division by $s$ the summands are martingale differences with conditional second moment one. Their norms are at most $2X\sqrt{lF}/s\Le4X$, and the norms of their conditional second moment operators are at most $9lF/(rs^2)\Le16/r$ by Lemma~\ref{lem:26-moments}. Apply Lemma~\ref{lem:26-radial} with $p=r/16$, $B_0=4X$, $s_0=M/16$ and $R_0=0.01R_l/s$. The hypotheses hold since $10^5\Le r\Le X^2$ and $p^2B_0^2=O(X^6)$. We have $R_0^2/s_0\Le0.0032$, so for every fixed $q$,
+\begin{equation}\label{eq:3-target}
+\Pr(\norm{Z_l-q}\Le0.01R_l)
+\Le\exp\big(-r(\log17-2\log(1.0032))/4096\big)\Le e^{-r/1600}.
+\end{equation}
+Replacing $W_j''$ by $W_j$ introduces centered errors independent of the preceding segments before rotation. Their rotations are martingale differences, so the total mean square error is $M\cdot o(lF)=o(R_l^2)$ by Lemma~\ref{lem:26-moments}. At the level of individual steps, replacing $c_y$ by $b_y-\mathbb E b_y$ likewise costs $MN\cdot o(F)$ in mean square by \eqref{eq:3-step-moments}. Finally the drift contributes at most $M l Q^{-700}\sqrt F=o(R_l)$ in norm by Lemma~\ref{lem:23-drift}. By \eqref{eq:3-cocycle} the resulting sum is $\beta_z(H_M)$.
+
+Every conjugating law is dominated by $10e^{b+X^2}\nu$ by Lemma~\ref{lem:23-domination}. By the tail bound for the \hyperref[def:22-geometric]{geometric} walk and $b\Le X^8/2$, with probability $1-o(1)$ every conjugator can be written with at most $nX^{12}$ letters. Indeed the union bound costs only $M l$ times $10\exp(b+X^2-X^{12}/2)$. Hence each step has length at most $2nX^{12}+Q^2\Le Q^{205}$ by Lemma~\ref{lem:21-witnesses}.
+
+Since $\mathbb E\norm{Z_l}^2=Ms^2\Le R_l^2$, Markov's inequality and the error estimates give probability at least $1/2$ for the joint event
+\[
+\begin{gathered}
+    |H_M|_{\mathcal A}\Le M l Q^{205},\qquad
+    \norm{\beta_z(H_M)}\Le100R_l,\qquad
+    \norm{\beta_z(H_M)-Z_l}\Le10^{-3}R_l.
+ \end{gathered}
+\]
+Take a maximal $10^{-3}R_l$-separated subset of the displacement vectors attained on this event, with one group representative from the event for each point. These centers are fixed before applying the probability bound. By maximality, every sample on the event has $Z_l$ within $2\cdot10^{-3}R_l$ of a selected point. The union bound and \eqref{eq:3-target} give at least $e^{r/1600}/2\Ge e^{r/2000}$ representatives.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/6_radial.md#2_models/6_radial::lem::volume
+\begin{lemma}\label{lem:26-volume}
+Under failure of separation at rank $r$, $\log|V_{RQ^{250}}|\Ge 10^{-5}r u$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:26-separated} at every $l=10^{16j}Q^{20}$ with integer $j\Ge0$ and $l\Le Q^{30}$. There are $\lfloor10u/(16\log10)\rfloor+1$ scales. The center and energy are fixed, so successive $R_l$ have ratio $10^8$.
+
+Multiply one representative per scale in decreasing order of $l$. If two choices first differ at scale $l$, cancel the common prefix. The displacement vectors at this scale differ by at least $10^{-3}R_l$. Appending the two suffixes changes the comparison by at most
+\[
+200R_l\sum_{j\Ge1}10^{-8j}
+                  =200R_l/(10^8-1)<10^{-3}R_l,
+\]
+by \eqref{eq:3-cocycle}. Thus the products are distinct. Each has alphabet length $O(uX^{10}Q^{235})<Q^{250}$, hence lies in $V_{RQ^{250}}$. Each scale contributes at least $r/2000$ to the log count, proving the bound.
+\end{proof}
+
+\subsection{Compression to a unitary model}\label{sec:27}
+
+We now drop the hypothesis of failure of separation. A separating projection gives the required approximate action after compression. The volume bound will ensure that such a projection exists at a suitable rank.
+
+% PP Pseudo-Proofs/2_models/7_compression.md#2_models/7_compression::lem::compression
+\begin{lemma}\label{lem:27-compression}
+A separating admissible projection $E$ of rank $d$ gives a local unitary model $\pi$ of dimension $d$ and error at most $4Q^{-12}$ on $V_R$. For $1\ne x\in V_R$ and $|\lambda|=1$ it satisfies
+\[
+\norm{\pi(x)-\lambda I}\Ge 10^{-4}-Q^{-12}.
+\]
+\end{lemma}
+
+\begin{proof}
+Work on the complexification of the range of $E$. Write $T_x=EU_x E$ restricted to this space. The two off-diagonal blocks of $U_x$ have norms at most $Q^{-6}$ by admissibility. Thus
+\[
+\begin{aligned}
+  I-T_x^*T_x&=EU_x^*(I-E)U_xE,\qquad 0\preceq I-T_x^*T_x\preceq Q^{-12}I,\\
+  T_{xy}-T_xT_y&=EU_x(I-E)U_yE,\qquad
+        \norm{T_{xy}-T_xT_y}\Le Q^{-12}\qquad(x,y,xy\in V_R).
+ \end{aligned}
+\]
+Every $T_x$ is invertible with singular values in $[\sqrt{1-Q^{-12}},1]$. Its unitary polar factor $\pi(x)=T_x(T_x^*T_x)^{-1/2}$ therefore differs from $T_x$ by at most $Q^{-12}$. Since $T_1=I$ and $T_{x^{-1}}=T_x^*$, uniqueness of the polar factor gives $\pi(1)=I$ and $\pi(x^{-1})=\pi(x)^*$. Replacing the three contractions by their polar factors adds at most $3Q^{-12}$ to the product error. Separation follows by the triangle inequality applied to $T_x-\lambda I$.
+\end{proof}
+
+% PP Pseudo-Proofs/2_models/7_compression.md#2_models/7_compression::thm::local_model
+\begin{proposition}\label{prop:27-local-model}
+Under the \hyperref[hyp:21-window]{displacement window hypotheses}, for all sufficiently large $X$ there is a local unitary model $\pi:V_R\to\mathrm U(d)$ of error at most $Q^{-9}$ such that
+\[
+d\ll 10^5+u^{-1}\log|V_{RQ^{250}}|,\qquad
+\min_{|\lambda|=1}\norm{\pi(x)-\lambda I}
+                \Ge5\cdot10^{-5}\qquad(1\ne x\in V_R).
+\]
+The implied constant is absolute.
+\end{proposition}
+
+\begin{proof}
+Choose an auxiliary alphabet by Lemma~\ref{lem:21-covering}. Set
+\[
+r=\max\Bigl\{10^5,\Bigl\lceil
+                    2\cdot10^5 u^{-1}\log|V_{RQ^{250}}|
+                         \Bigr\rceil\Bigr\}.
+\]
+Since $\log|V_{RQ^{250}}|\Le X$, we have $r\Le X^2$ for large $X$. Failure of separation would imply $\log|V_{RQ^{250}}|\Ge10^{-5}ru$ by Lemma~\ref{lem:26-volume}, whereas our choice gives $\log|V_{RQ^{250}}|\Le 10^{-5}ru/2$. Hence there is a separating projection of positive rank $d<r$. Apply Lemma~\ref{lem:27-compression} and use $4Q^{-12}\Le Q^{-9}$.
+\end{proof}

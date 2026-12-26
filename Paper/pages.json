@@ -1,0 +1,1132 @@
+{
+  "offset": 0,
+  "entries": {
+    "1_foundations/1_notation.md": [
+      {
+        "label": "Section 2.1",
+        "page": 4
+      }
+    ],
+    "1_foundations/2_displacement.md": [
+      {
+        "label": "Section 2.2",
+        "page": 5
+      }
+    ],
+    "1_foundations/3_classical.md": [
+      {
+        "label": "Section 2.3",
+        "page": 7
+      }
+    ],
+    "2_models/1_window.md": [
+      {
+        "label": "Section 3.1",
+        "page": 8
+      }
+    ],
+    "2_models/2_selection.md": [
+      {
+        "label": "Section 3.2",
+        "page": 10
+      }
+    ],
+    "2_models/3_walk.md": [
+      {
+        "label": "Section 3.3",
+        "page": 13
+      }
+    ],
+    "2_models/4_smoothing.md": [
+      {
+        "label": "Section 3.4",
+        "page": 15
+      }
+    ],
+    "2_models/5_transfer.md": [
+      {
+        "label": "Section 3.5",
+        "page": 17
+      }
+    ],
+    "2_models/6_radial.md": [
+      {
+        "label": "Section 3.6",
+        "page": 19
+      }
+    ],
+    "2_models/7_compression.md": [
+      {
+        "label": "Section 3.7",
+        "page": 22
+      }
+    ],
+    "3_support/1_subspaces.md": [
+      {
+        "label": "Section 4.1",
+        "page": 23
+      }
+    ],
+    "3_support/2_counting.md": [
+      {
+        "label": "Section 4.2",
+        "page": 24
+      }
+    ],
+    "3_support/3_movement.md": [
+      {
+        "label": "Section 4.3",
+        "page": 27
+      }
+    ],
+    "4_sections/1_setup.md": [
+      {
+        "label": "Section 5.1",
+        "page": 29
+      }
+    ],
+    "4_sections/2_blocks.md": [
+      {
+        "label": "Section 5.2",
+        "page": 31
+      }
+    ],
+    "4_sections/3_columns.md": [
+      {
+        "label": "Section 5.3",
+        "page": 34
+      }
+    ],
+    "4_sections/4_soluble.md": [
+      {
+        "label": "Section 5.4",
+        "page": 36
+      }
+    ],
+    "4_sections/5_lifting.md": [
+      {
+        "label": "Section 5.5",
+        "page": 38
+      }
+    ],
+    "4_sections/6_simple.md": [
+      {
+        "label": "Section 5.6",
+        "page": 40
+      }
+    ],
+    "4_sections/7_dimensions.md": [
+      {
+        "label": "Section 5.7",
+        "page": 41
+      }
+    ],
+    "4_sections/8_products.md": [
+      {
+        "label": "Section 5.8",
+        "page": 44
+      }
+    ],
+    "5_caps/1_moments.md": [
+      {
+        "label": "Section 6.1",
+        "page": 45
+      }
+    ],
+    "5_caps/2_conjugacy.md": [
+      {
+        "label": "Section 6.2",
+        "page": 48
+      }
+    ],
+    "5_caps/3_posteriors.md": [
+      {
+        "label": "Section 6.3",
+        "page": 49
+      }
+    ],
+    "5_caps/4_averaging.md": [
+      {
+        "label": "Section 6.4",
+        "page": 51
+      }
+    ],
+    "5_caps/5_obstruction.md": [
+      {
+        "label": "Section 6.5",
+        "page": 54
+      }
+    ],
+    "6_diameter/1_record.md": [
+      {
+        "label": "Section 7.1",
+        "page": 56
+      }
+    ],
+    "6_diameter/2_extremum.md": [
+      {
+        "label": "Section 7.2",
+        "page": 57
+      }
+    ],
+    "6_diameter/3_socle.md": [
+      {
+        "label": "Section 7.3",
+        "page": 59
+      }
+    ],
+    "6_diameter/4_centralizers.md": [
+      {
+        "label": "Section 7.4",
+        "page": 61
+      }
+    ],
+    "6_diameter/5_diameter.md": [
+      {
+        "label": "Section 7.5",
+        "page": 62
+      }
+    ],
+    "references::ref::Wilson": [
+      {
+        "label": "Reference 19",
+        "page": 64
+      }
+    ],
+    "references::ref::NikolovSegal": [
+      {
+        "label": "Reference 17",
+        "page": 64
+      }
+    ],
+    "references::ref::Kohl": [
+      {
+        "label": "Reference 13",
+        "page": 64
+      }
+    ],
+    "references::ref::NikolovPyber": [
+      {
+        "label": "Reference 16",
+        "page": 64
+      }
+    ],
+    "references::ref::GuralnickMarotiPyber": [
+      {
+        "label": "Reference 11",
+        "page": 64
+      }
+    ],
+    "references::ref::DixonMortimer": [
+      {
+        "label": "Reference 5",
+        "page": 64
+      }
+    ],
+    "references::ref::LiebeckShalev": [
+      {
+        "label": "Reference 15",
+        "page": 64
+      }
+    ],
+    "references::ref::PyberSzabo": [
+      {
+        "label": "Reference 18",
+        "page": 64
+      }
+    ],
+    "references::ref::EMST": [
+      {
+        "label": "Reference 9",
+        "page": 64
+      }
+    ],
+    "references::ref::BHK": [
+      {
+        "label": "Reference 3",
+        "page": 64
+      }
+    ],
+    "references::ref::ThomasEberhard": [
+      {
+        "label": "Reference 8",
+        "page": 64
+      }
+    ],
+    "references::ref::LarsenTiep": [
+      {
+        "label": "Reference 14",
+        "page": 64
+      }
+    ],
+    "references::ref::Burness": [
+      {
+        "label": "Reference 4",
+        "page": 64
+      }
+    ],
+    "references::ref::Eberhard": [
+      {
+        "label": "Reference 7",
+        "page": 64
+      }
+    ],
+    "references::ref::Gupta": [
+      {
+        "label": "Reference 10",
+        "page": 64
+      }
+    ],
+    "references.md": [
+      {
+        "page": 64
+      }
+    ],
+    "6_diameter/1_record::as::alternating": [
+      {
+        "label": "Assumption 1",
+        "page": 2
+      }
+    ],
+    "6_diameter/5_diameter::thm::diameter": [
+      {
+        "label": "Theorem 1",
+        "page": 2
+      },
+      {
+        "label": "Proof",
+        "page": 63
+      }
+    ],
+    "1_foundations/1_notation::def::diameter": [
+      {
+        "label": "Section 2.1",
+        "page": 4
+      }
+    ],
+    "1_foundations/1_notation::def::scale": [
+      {
+        "label": "Section 2.1",
+        "page": 4
+      }
+    ],
+    "1_foundations/1_notation::def::balls": [
+      {
+        "label": "Section 2.1",
+        "page": 4
+      }
+    ],
+    "1_foundations/1_notation::def::norms": [
+      {
+        "label": "Section 2.1",
+        "page": 4
+      }
+    ],
+    "1_foundations/1_notation::def::model": [
+      {
+        "label": "Definition 2.1",
+        "page": 4
+      }
+    ],
+    "1_foundations/1_notation::def::coefficient": [
+      {
+        "label": "Definition 2.2",
+        "page": 5
+      }
+    ],
+    "1_foundations/1_notation::lem::normal_generation": [
+      {
+        "label": "Lemma 2.3",
+        "page": 5
+      }
+    ],
+    "1_foundations/2_displacement::def::displacement": [
+      {
+        "label": "Definition 2.4",
+        "page": 5
+      }
+    ],
+    "1_foundations/2_displacement::def::inverse_gap": [
+      {
+        "label": "Definition 2.5",
+        "page": 5
+      }
+    ],
+    "1_foundations/2_displacement::lem::comparison": [
+      {
+        "label": "Lemma 2.6",
+        "page": 5
+      }
+    ],
+    "1_foundations/2_displacement::def::extremum": [
+      {
+        "label": "Section 2.2",
+        "page": 6
+      }
+    ],
+    "1_foundations/2_displacement::lem::growth": [
+      {
+        "label": "Lemma 2.7",
+        "page": 6
+      }
+    ],
+    "1_foundations/2_displacement::lem::movement": [
+      {
+        "label": "Lemma 2.8",
+        "page": 6
+      }
+    ],
+    "1_foundations/3_classical::def::support": [
+      {
+        "label": "Definition 2.9",
+        "page": 7
+      }
+    ],
+    "1_foundations/3_classical::lem::centralizer": [
+      {
+        "label": "Lemma 2.10",
+        "page": 7
+      }
+    ],
+    "1_foundations/3_classical::lem::degree": [
+      {
+        "label": "Lemma 2.11",
+        "page": 7
+      }
+    ],
+    "1_foundations/3_classical::lem::simultaneous": [
+      {
+        "label": "Lemma 2.12",
+        "page": 7
+      }
+    ],
+    "2_models/1_window::as::window": [
+      {
+        "label": "Section 3.1",
+        "page": 8
+      }
+    ],
+    "2_models/1_window::def::alphabet": [
+      {
+        "label": "Definition 3.1",
+        "page": 8
+      }
+    ],
+    "2_models/1_window::lem::covering": [
+      {
+        "label": "Lemma 3.2",
+        "page": 9
+      }
+    ],
+    "2_models/1_window::def::projections": [
+      {
+        "label": "Definition 3.3",
+        "page": 9
+      }
+    ],
+    "2_models/1_window::as::failure": [
+      {
+        "label": "Section 3.1",
+        "page": 9
+      }
+    ],
+    "2_models/1_window::def::depth": [
+      {
+        "label": "Section 3.1",
+        "page": 9
+      }
+    ],
+    "2_models/1_window::lem::witnesses": [
+      {
+        "label": "Lemma 3.4",
+        "page": 9
+      }
+    ],
+    "2_models/2_selection::def::geometric": [
+      {
+        "label": "Section 3.2",
+        "page": 10
+      }
+    ],
+    "2_models/2_selection::lem::walk_bounds": [
+      {
+        "label": "Lemma 3.5",
+        "page": 10
+      }
+    ],
+    "2_models/2_selection::def::energies": [
+      {
+        "label": "Section 3.2",
+        "page": 11
+      }
+    ],
+    "2_models/2_selection::lem::range": [
+      {
+        "label": "Lemma 3.6",
+        "page": 11
+      }
+    ],
+    "2_models/2_selection::def::parameters": [
+      {
+        "label": "Section 3.2",
+        "page": 11
+      }
+    ],
+    "2_models/2_selection::lem::selection": [
+      {
+        "label": "Lemma 3.7",
+        "page": 12
+      }
+    ],
+    "2_models/2_selection::lem::uniform_laws": [
+      {
+        "label": "Lemma 3.8",
+        "page": 12
+      }
+    ],
+    "2_models/3_walk::def::paths": [
+      {
+        "label": "Section 3.3",
+        "page": 13
+      }
+    ],
+    "2_models/3_walk::lem::occupation": [
+      {
+        "label": "Lemma 3.9",
+        "page": 13
+      }
+    ],
+    "2_models/3_walk::def::step_law": [
+      {
+        "label": "Section 3.3",
+        "page": 13
+      }
+    ],
+    "2_models/3_walk::lem::domination": [
+      {
+        "label": "Lemma 3.10",
+        "page": 13
+      }
+    ],
+    "2_models/3_walk::lem::translated_minimum": [
+      {
+        "label": "Lemma 3.11",
+        "page": 14
+      }
+    ],
+    "2_models/3_walk::def::center": [
+      {
+        "label": "Section 3.3",
+        "page": 14
+      }
+    ],
+    "2_models/3_walk::lem::drift": [
+      {
+        "label": "Lemma 3.12",
+        "page": 14
+      }
+    ],
+    "2_models/3_walk::lem::tails": [
+      {
+        "label": "Lemma 3.13",
+        "page": 14
+      }
+    ],
+    "2_models/4_smoothing::def::averages": [
+      {
+        "label": "Section 3.4",
+        "page": 15
+      }
+    ],
+    "2_models/4_smoothing::lem::rotated_moment": [
+      {
+        "label": "Lemma 3.14",
+        "page": 15
+      }
+    ],
+    "2_models/4_smoothing::lem::smoothing": [
+      {
+        "label": "Lemma 3.15",
+        "page": 16
+      }
+    ],
+    "2_models/4_smoothing::def::spectral_cut": [
+      {
+        "label": "Section 3.4",
+        "page": 16
+      }
+    ],
+    "2_models/4_smoothing::lem::projection_bounds": [
+      {
+        "label": "Lemma 3.16",
+        "page": 17
+      }
+    ],
+    "2_models/5_transfer::def::angle": [
+      {
+        "label": "Section 3.5",
+        "page": 17
+      }
+    ],
+    "2_models/5_transfer::lem::path_angle": [
+      {
+        "label": "Lemma 3.17",
+        "page": 17
+      }
+    ],
+    "2_models/5_transfer::lem::trace_change": [
+      {
+        "label": "Lemma 3.18",
+        "page": 17
+      }
+    ],
+    "2_models/5_transfer::lem::endpoint": [
+      {
+        "label": "Lemma 3.19",
+        "page": 18
+      }
+    ],
+    "2_models/5_transfer::lem::spectral_mass": [
+      {
+        "label": "Lemma 3.20",
+        "page": 19
+      }
+    ],
+    "2_models/6_radial::lem::radial": [
+      {
+        "label": "Lemma 3.21",
+        "page": 19
+      }
+    ],
+    "2_models/6_radial::def::segment": [
+      {
+        "label": "Section 3.6",
+        "page": 20
+      }
+    ],
+    "2_models/6_radial::lem::moments": [
+      {
+        "label": "Lemma 3.22",
+        "page": 20
+      }
+    ],
+    "2_models/6_radial::lem::separated": [
+      {
+        "label": "Lemma 3.23",
+        "page": 21
+      }
+    ],
+    "2_models/6_radial::lem::volume": [
+      {
+        "label": "Lemma 3.24",
+        "page": 22
+      }
+    ],
+    "2_models/7_compression::lem::compression": [
+      {
+        "label": "Lemma 3.25",
+        "page": 22
+      }
+    ],
+    "2_models/7_compression::thm::local_model": [
+      {
+        "label": "Proposition 3.26",
+        "page": 23
+      }
+    ],
+    "3_support/1_subspaces::as::natural": [
+      {
+        "label": "Section 4.1",
+        "page": 23
+      }
+    ],
+    "3_support/1_subspaces::lem::walk": [
+      {
+        "label": "Lemma 4.1",
+        "page": 23
+      }
+    ],
+    "3_support/1_subspaces::lem::amplify": [
+      {
+        "label": "Lemma 4.2",
+        "page": 24
+      }
+    ],
+    "3_support/2_counting::def::observations": [
+      {
+        "label": "Section 4.2",
+        "page": 24
+      }
+    ],
+    "3_support/2_counting::def::flags": [
+      {
+        "label": "Section 4.2",
+        "page": 25
+      }
+    ],
+    "3_support/2_counting::lem::recovery": [
+      {
+        "label": "Lemma 4.3",
+        "page": 25
+      }
+    ],
+    "3_support/2_counting::lem::decay": [
+      {
+        "label": "Lemma 4.4",
+        "page": 26
+      }
+    ],
+    "3_support/2_counting::thm::count": [
+      {
+        "label": "Proposition 4.5",
+        "page": 26
+      }
+    ],
+    "3_support/2_counting::cor::low_support": [
+      {
+        "label": "Corollary 4.6",
+        "page": 27
+      }
+    ],
+    "3_support/3_movement::as::local": [
+      {
+        "label": "Section 4.3",
+        "page": 27
+      }
+    ],
+    "3_support/3_movement::lem::cut": [
+      {
+        "label": "Lemma 4.7",
+        "page": 27
+      }
+    ],
+    "3_support/3_movement::lem::shrink": [
+      {
+        "label": "Lemma 4.8",
+        "page": 28
+      }
+    ],
+    "3_support/3_movement::thm::movement": [
+      {
+        "label": "Proposition 4.9",
+        "page": 29
+      }
+    ],
+    "4_sections/1_setup::as::local_data": [
+      {
+        "label": "Section 5.1",
+        "page": 29
+      }
+    ],
+    "4_sections/1_setup::def::section": [
+      {
+        "label": "Definition 5.1",
+        "page": 30
+      }
+    ],
+    "4_sections/1_setup::lem::derived_words": [
+      {
+        "label": "Lemma 5.2",
+        "page": 30
+      }
+    ],
+    "4_sections/1_setup::lem::central_layers": [
+      {
+        "label": "Lemma 5.3",
+        "page": 30
+      }
+    ],
+    "4_sections/1_setup::lem::coordinate_kernels": [
+      {
+        "label": "Lemma 5.4",
+        "page": 31
+      }
+    ],
+    "4_sections/2_blocks::lem::diagonal_approximation": [
+      {
+        "label": "Lemma 5.5",
+        "page": 31
+      }
+    ],
+    "4_sections/2_blocks::def::block_data": [
+      {
+        "label": "Section 5.2",
+        "page": 31
+      }
+    ],
+    "4_sections/2_blocks::lem::block_action": [
+      {
+        "label": "Lemma 5.6",
+        "page": 32
+      }
+    ],
+    "4_sections/2_blocks::def::phase": [
+      {
+        "label": "Section 5.2",
+        "page": 33
+      }
+    ],
+    "4_sections/2_blocks::lem::phase_rules": [
+      {
+        "label": "Lemma 5.7",
+        "page": 33
+      }
+    ],
+    "4_sections/2_blocks::lem::column_bound": [
+      {
+        "label": "Lemma 5.8",
+        "page": 33
+      }
+    ],
+    "4_sections/3_columns::def::test_domain": [
+      {
+        "label": "Section 5.3",
+        "page": 34
+      }
+    ],
+    "4_sections/3_columns::lem::column_action": [
+      {
+        "label": "Lemma 5.9",
+        "page": 34
+      }
+    ],
+    "4_sections/3_columns::lem::phase_witness": [
+      {
+        "label": "Lemma 5.10",
+        "page": 35
+      }
+    ],
+    "4_sections/3_columns::lem::few_column_tests": [
+      {
+        "label": "Lemma 5.11",
+        "page": 35
+      }
+    ],
+    "4_sections/4_soluble::as::small_coefficient": [
+      {
+        "label": "Section 5.4",
+        "page": 36
+      }
+    ],
+    "4_sections/4_soluble::lem::abelian_count": [
+      {
+        "label": "Lemma 5.12",
+        "page": 36
+      }
+    ],
+    "4_sections/4_soluble::lem::soluble_permutations": [
+      {
+        "label": "Lemma 5.13",
+        "page": 36
+      }
+    ],
+    "4_sections/4_soluble::lem::two_records": [
+      {
+        "label": "Lemma 5.14",
+        "page": 36
+      }
+    ],
+    "4_sections/4_soluble::thm::soluble_count": [
+      {
+        "label": "Proposition 5.15",
+        "page": 37
+      }
+    ],
+    "4_sections/5_lifting::lem::local_quotient": [
+      {
+        "label": "Lemma 5.16",
+        "page": 38
+      }
+    ],
+    "4_sections/5_lifting::lem::unitary_correction": [
+      {
+        "label": "Lemma 5.17",
+        "page": 39
+      }
+    ],
+    "4_sections/5_lifting::lem::central_cover": [
+      {
+        "label": "Lemma 5.18",
+        "page": 39
+      }
+    ],
+    "4_sections/5_lifting::lem::three_actions": [
+      {
+        "label": "Lemma 5.19",
+        "page": 39
+      }
+    ],
+    "4_sections/6_simple::lem::permutation_quotient": [
+      {
+        "label": "Lemma 5.20",
+        "page": 40
+      }
+    ],
+    "4_sections/6_simple::thm::simple_section": [
+      {
+        "label": "Proposition 5.21",
+        "page": 41
+      }
+    ],
+    "4_sections/7_dimensions::as::displacement": [
+      {
+        "label": "Section 5.7",
+        "page": 41
+      }
+    ],
+    "4_sections/7_dimensions::def::weights": [
+      {
+        "label": "Definition 5.22",
+        "page": 41
+      }
+    ],
+    "4_sections/7_dimensions::lem::permutation_weights": [
+      {
+        "label": "Lemma 5.23",
+        "page": 41
+      }
+    ],
+    "4_sections/7_dimensions::lem::column_weights": [
+      {
+        "label": "Lemma 5.24",
+        "page": 43
+      }
+    ],
+    "4_sections/7_dimensions::lem::central_weights": [
+      {
+        "label": "Lemma 5.25",
+        "page": 43
+      }
+    ],
+    "4_sections/8_products::thm::product_count": [
+      {
+        "label": "Proposition 5.26",
+        "page": 44
+      }
+    ],
+    "5_caps/1_moments::def::slot_projection": [
+      {
+        "label": "Section 6.1",
+        "page": 45
+      }
+    ],
+    "5_caps/1_moments::lem::symmetric_tensor": [
+      {
+        "label": "Lemma 6.1",
+        "page": 45
+      },
+      {
+        "label": "(6.2)",
+        "page": 46
+      }
+    ],
+    "5_caps/1_moments::lem::two_moments": [
+      {
+        "label": "Lemma 6.2",
+        "page": 47
+      }
+    ],
+    "5_caps/2_conjugacy::def::kernel": [
+      {
+        "label": "Section 6.2",
+        "page": 48
+      }
+    ],
+    "5_caps/2_conjugacy::lem::three_sets": [
+      {
+        "label": "Lemma 6.3",
+        "page": 48
+      }
+    ],
+    "5_caps/2_conjugacy::as::volume": [
+      {
+        "label": "Section 6.2",
+        "page": 49
+      }
+    ],
+    "5_caps/2_conjugacy::def::test_sets": [
+      {
+        "label": "Section 6.2",
+        "page": 49
+      }
+    ],
+    "5_caps/2_conjugacy::lem::test_bounds": [
+      {
+        "label": "Lemma 6.4",
+        "page": 49
+      }
+    ],
+    "5_caps/3_posteriors::as::local_model": [
+      {
+        "label": "Section 6.3",
+        "page": 49
+      }
+    ],
+    "5_caps/3_posteriors::def::states": [
+      {
+        "label": "Section 6.3",
+        "page": 49
+      }
+    ],
+    "5_caps/3_posteriors::lem::conditional_moment": [
+      {
+        "label": "Lemma 6.5",
+        "page": 50
+      }
+    ],
+    "5_caps/3_posteriors::lem::translated_moment": [
+      {
+        "label": "Lemma 6.6",
+        "page": 50
+      }
+    ],
+    "5_caps/3_posteriors::lem::test_floor": [
+      {
+        "label": "Lemma 6.7",
+        "page": 51
+      }
+    ],
+    "5_caps/4_averaging::def::witness": [
+      {
+        "label": "Definition 6.8",
+        "page": 52
+      }
+    ],
+    "5_caps/4_averaging::lem::large_cap": [
+      {
+        "label": "Lemma 6.9",
+        "page": 52
+      }
+    ],
+    "5_caps/4_averaging::lem::common_average": [
+      {
+        "label": "Lemma 6.10",
+        "page": 52
+      }
+    ],
+    "5_caps/5_obstruction::thm::local_obstruction": [
+      {
+        "label": "Proposition 6.11",
+        "page": 54
+      },
+      {
+        "label": "(6.13)",
+        "page": 55
+      }
+    ],
+    "6_diameter/1_record::def::large": [
+      {
+        "label": "Definition 7.1",
+        "page": 56
+      }
+    ],
+    "6_diameter/1_record::as::record": [
+      {
+        "label": "Section 7.1",
+        "page": 56
+      }
+    ],
+    "6_diameter/1_record::lem::small": [
+      {
+        "label": "Lemma 7.2",
+        "page": 57
+      }
+    ],
+    "6_diameter/2_extremum::def::budget": [
+      {
+        "label": "Section 7.2",
+        "page": 57
+      }
+    ],
+    "6_diameter/2_extremum::lem::choice": [
+      {
+        "label": "Lemma 7.3",
+        "page": 58
+      }
+    ],
+    "6_diameter/2_extremum::as::extremal": [
+      {
+        "label": "Section 7.2",
+        "page": 58
+      }
+    ],
+    "6_diameter/2_extremum::lem::models": [
+      {
+        "label": "Lemma 7.4",
+        "page": 58
+      }
+    ],
+    "6_diameter/3_socle::def::socle": [
+      {
+        "label": "Section 7.3",
+        "page": 59
+      }
+    ],
+    "6_diameter/3_socle::lem::schreier": [
+      {
+        "label": "Lemma 7.5",
+        "page": 59
+      }
+    ],
+    "6_diameter/3_socle::lem::base": [
+      {
+        "label": "Lemma 7.6",
+        "page": 59
+      }
+    ],
+    "6_diameter/3_socle::def::coordinates": [
+      {
+        "label": "Section 7.3",
+        "page": 60
+      }
+    ],
+    "6_diameter/3_socle::lem::visible": [
+      {
+        "label": "Lemma 7.7",
+        "page": 60
+      }
+    ],
+    "6_diameter/3_socle::lem::records": [
+      {
+        "label": "Lemma 7.8",
+        "page": 60
+      }
+    ],
+    "6_diameter/3_socle::lem::isolate": [
+      {
+        "label": "Lemma 7.9",
+        "page": 60
+      }
+    ],
+    "6_diameter/4_centralizers::lem::transfer": [
+      {
+        "label": "Lemma 7.10",
+        "page": 61
+      }
+    ],
+    "6_diameter/4_centralizers::lem::first": [
+      {
+        "label": "Lemma 7.11",
+        "page": 62
+      }
+    ],
+    "6_diameter/4_centralizers::lem::second": [
+      {
+        "label": "Lemma 7.12",
+        "page": 62
+      }
+    ],
+    "6_diameter/5_diameter::lem::improve": [
+      {
+        "label": "Lemma 7.13",
+        "page": 62
+      }
+    ],
+    "6_diameter/5_diameter::lem::floor": [
+      {
+        "label": "Lemma 7.14",
+        "page": 63
+      }
+    ]
+  }
+}

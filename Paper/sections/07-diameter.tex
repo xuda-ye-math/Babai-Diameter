@@ -1,0 +1,369 @@
+\section{The diameter bound}\label{sec:diameter}
+
+Assume the polynomial bound for alternating groups in Assumption~\ref{as:alternating}. Suppose, for a contradiction, that Theorem~\ref{thm:diameter} fails.
+
+\subsection{Reduction to classical groups}\label{sec:61}
+
+% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::def::large
+\begin{definition}\label{def:61-large}
+Fix a dimension cutoff large enough for the estimates of Section~\ref{sec:support}. At scale $X$, a nonabelian simple group $T$ is \emph{large} if it is a nonalternating classical group above this cutoff and
+\[
+\log|T|>C_* (\log X)^2.
+\]
+Here $C_*$ is the constant in Lemma~\ref{lem:13-degree}. All other nonabelian simple groups are called small.
+\end{definition}
+
+% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::as::record
+\leavevmode\phantomsection\label{hyp:61-record}%
+For integers $X\Ge5$ put
+\begin{equation}\label{eq:records}
+ M_X=\max_{\log|T|\Le X}\frac{\log\Delta(T)}{(\log\lceil\log|T|\rceil)^2},
+\end{equation}
+where $T$ ranges over nonabelian finite simple groups. The failure of Theorem~\ref{thm:diameter} makes $M_X$ unbounded. Call $X\Ge6$ a record if $M_X>M_{X-1}$, and restrict to such $X$. There are only finitely many isomorphism classes up to each order, so the maximum is attained, and every maximizer satisfies $\lceil\log|T|\rceil=X$. Put
+\begin{equation}\label{eq:record-scale}
+ u=(\log X)\min\{(\log X)^2,M_X^{3/4}\},\qquad Q=e^u.
+\end{equation}
+Then \eqref{eq:scales} holds and $u\log X=o(M_X(\log X)^2)$. At each record keep $X,u,Q$ fixed for all groups.
+
+% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::lem::small
+\begin{lemma}\label{lem:61-small}
+At the scale \eqref{eq:record-scale} the diameter is at most $Q^{o(1)}$ for every generating set in either of the following families.
+\begin{enumerate}
+\item Direct products of small factors of total logarithmic order at most $X$.
+\item Transitive permutation groups of degree at most $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} For each fixed $C$ and each nonabelian simple $T$ with $b=\log|T|\Le C(\log X)^2$ we claim
+\begin{equation}\label{eq:small-diameter}
+ \frac{\log\Delta(T)}{\sqrt b}=o(u/\log X).
+\end{equation}
+The trivial bound $\log\Delta(T)\Le b$ gives $O(\log X)$ for this ratio. Since $b\Le X$ for large $X$, we may use the trivial bound once and \eqref{eq:records} twice to obtain
+\[
+ \Bigl(\frac{\log\Delta(T)}{\sqrt b}\Bigr)^3
+ \Le M_X^2\frac{(\log\lceil b\rceil)^4}{\sqrt b}\ll M_X^2.
+\]
+Thus the ratio is $O(\min\{\log X,M_X^{2/3}\})$, which proves \eqref{eq:small-diameter} by \eqref{eq:record-scale}.
+
+Every small factor with $b\Le X$ now has log diameter $o(u)$. For $b>C_*(\log X)^2$ the classification \citep[Chapters 1 and 3]{Wilson} leaves alternating groups, groups of bounded Lie rank and finitely many exceptions. Apply Assumption~\ref{as:alternating} and the fixed-rank diameter bound \citep[Theorem~2]{PyberSzabo}. The degree of an alternating group of order at most $e^X$ is $O(X)$. For a product of $j$ factors of maximum rank $r$, the direct product theorem \citep[Theorem~5.5]{EMST} bounds the diameter by $O(j^3r)$ times the largest factor diameter. Both $j$ and $r$ are $O(X)$. This costs $Q^{o(1)}$, proving the first assertion.
+
+\noindent\textup{(2)} For a transitive group of degree $2\Le n\Le X$, Eberhard, Maini, Sabatini and Tracey \citep[Lemma~7.2 and proof of Corollary~1.5]{EMST} give the bound $n^{O(1+\theta)}$. Here $\theta$ is the maximum of $1$ and the ratios
+\[
+\frac{\log\Delta(T)}{\log\mu(T)},
+\]
+over nonabelian composition factors, where $\mu(T)$ is the smallest faithful permutation degree. Each $\mu(T)\Le n$ by the same reference. For $T=A_m$, $\mu(T)=m$ by the order bound $m!/2>(m-1)!$, so the ratio is bounded.
+
+For a nonalternating factor put $b=\log|T|$. Its permutation representation and Lemma~\ref{lem:13-degree} give $b\ll\log^2\mu(T)\ll (\log X)^2$. Since $\log\mu(T)\gg\sqrt b$, \eqref{eq:small-diameter} gives a ratio $o(u/\log X)$. Hence $(1+\theta)\log n=o(u)$. The group of degree one is trivial.
+\end{proof}
+
+\subsection{An extremal group and two local models}\label{sec:62}
+
+% PP Pseudo-Proofs/6_diameter/2_extremum.md#6_diameter/2_extremum::def::budget
+\leavevmode\phantomsection\label{def:62-budget}%
+In \eqref{eq:cost} we let the first term decrease when the group order drops. The second allows for a drop in the relative size of the generating set. For each large $T$ with $B_T=\log|T|\Le X$ and symmetric generating set $A$ containing $1$, put
+\begin{equation}\label{eq:budget}
+ F(T,A)=10^{18}u(1+\log B_T)
+              +\frac{10^5u}{\log\log X}\log\frac{B_T}{\log|A|}.
+\end{equation}
+Thus $10^{18}u\Le F(T,A)\ll u\log X$ uniformly in both arguments.
+
+% PP Pseudo-Proofs/6_diameter/2_extremum.md#6_diameter/2_extremum::lem::choice
+\begin{lemma}\label{lem:62-choice}
+For all sufficiently large record values of $X$, there exists a large group $P$ with $\log|P|\Le X$ and $D_0(A)>e^{F(P,A)}$ for some $A$. Choose $P$ of least order. Let $S$ and $V_s$ be the extremal generating set and displacement balls of Section~\ref{sec:12} for $F(P,\cdot)$. With
+\[
+B=\log|P|,\qquad h=\log|S|,\qquad D=\lfloor e^{F(P,S)}\rfloor,
+\]
+we have
+\begin{equation}\label{eq:extremal-growth}
+ S=V_1,\qquad \log|V_s|\Le h s^{\log\log X/(10^5u)}\quad(s\Ge1).
+\end{equation}
+For every large $T$ and every $A$ as above, suppose
+\begin{equation}\label{eq:smaller}
+ B_T\Le(1-\delta/4)B,\qquad \frac{\log|A|}{B_T}\Ge\frac{h}{(\log X)^6B}.
+\end{equation}
+Then $\Delta(T,A)\Le DQ^{-2000}$. Here $\delta=2^{-32}$ is the threshold of Definition~\ref{def:13-support}.
+\end{lemma}
+
+\begin{proof}
+A maximizer $T$ in \eqref{eq:records} has log diameter $M_X (\log X)^2$, with $u\log X=o(M_X (\log X)^2)$. It is large by Lemma~\ref{lem:61-small}. For a generating set realizing that diameter, Lemma~\ref{lem:12-comparison} gives
+\[
+ \log D_0(A)\Ge M_X(\log X)^2-\log(200X)>F(T,A).
+\]
+This proves existence. For the minimizing group $P$, Lemma~\ref{lem:12-growth} gives \eqref{eq:extremal-growth}.
+
+Now suppose \eqref{eq:smaller} holds. Since $|T|<|P|$, minimality gives $D_0(A)\Le e^{F(T,A)}$. In \eqref{eq:budget} the final logarithm increases by at most $6\log\log X$ in passing from $(P,S)$ to $(T,A)$. Consequently
+\[
+\begin{aligned}
+ \log\Delta(T,A)&\Le F(T,A)+O(\log X)\\
+ &\Le F(P,S)-10^{18}u\log(1/(1-\delta/4))+6\cdot10^5u+O(\log X).
+ \end{aligned}
+\]
+Since $10^{18}\log(1/(1-\delta/4))\Ge10^{18}\delta/4>10^7$ and $\log X=o(u)$, the saving exceeds $2001u$. This absorbs the rounding in $D$.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/2_extremum.md#6_diameter/2_extremum::as::extremal
+\leavevmode\phantomsection\label{hyp:62-extremal}%
+Throughout the remaining argument take $P,S,B,h,D,V_s$ as in Lemma~\ref{lem:62-choice}. The record group may have larger order than $P$.
+
+% PP Pseudo-Proofs/6_diameter/2_extremum.md#6_diameter/2_extremum::lem::models
+\begin{lemma}\label{lem:62-models}
+There are local unitary models on $V_{Q^{40}}$ and on $V_{D Q^{-1000}}$, each of dimension at most $X^3$ and error at most $Q^{-9}$. Every nonidentity element of the corresponding domain has image at operator norm distance at least $5\cdot10^{-5}$ from every unit scalar. Write $\pi,d$ for the first model and its dimension. Then
+\begin{equation}\label{eq:model-size}
+ d\ll h(\log X)^{1/100}/u,\qquad h\gg u^2(\log X)^{-1/50},\qquad (\log X)\log\log X=o(h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In both applications of Proposition~\ref{prop:27-local-model}, the radius is at most $D Q^{-1000}$. By \eqref{eq:budget} we have $\log D_+=O(u\log X)$ and the extremal vector has norm $D_0(S)\in[D,e^X]$ by Lemma~\ref{lem:12-comparison}. The remaining window condition follows from Lemma~\ref{lem:12-movement}. The dimension in either case is $O(10^5+X/u)$. For the first, \eqref{eq:extremal-growth} gives
+\[
+d\ll 10^5+u^{-1}\log|V_{Q^{290}}|
+              \Le 10^5+h(\log X)^{290/10^5}/u.
+\]
+Since $\Delta(P,S)\Ge\sqrt 2 D_0(S)>Q$, the initial segment of a geodesic supplies at least $\lfloor Q\rfloor+1$ distinct points in $V_Q$. For distinct $x,y\in V_Q$ the element $x^{-1}y$ lies in $V_{2Q}$, so
+\[
+ \|\pi(x)-\pi(y)\|\Ge \|\pi(x^{-1}y)-I\|-Q^{-9}\Ge 10^{-5}.
+\] Packing the operator norm unit ball of real dimension $2d^2$ yields
+\[
+d^2\gg\log |V_Q|\Ge\max\{u,h\}.
+\]
+As $d\to\infty$, we may absorb the additive constant in the upper bound. Hence $\sqrt h\ll d\ll h(\log X)^{1/100}/u$, giving the lower bound on $h$. Since $u/\log X\to\infty$, the last assertion follows.
+\end{proof}
+
+\subsection{Short words in the socle}\label{sec:63}
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::def::socle
+\leavevmode\phantomsection\label{def:63-socle}%
+We need to control the image of a short word in several simple factors at once. Let $\Gamma$ be a group with $\log|\Gamma|\Le X$ and let $Y$ be a symmetric generating set containing $1$. Length in this subsection means $Y$-length. For the largest soluble normal subgroup $\mathcal R$ write
+\[
+q:\Gamma\to Z=\Gamma/\mathcal R,\qquad
+             A=\operatorname{Soc}(Z)=\prod_{i=1}^l T_i.
+\]
+The socle is generated by the minimal nontrivial normal subgroups. These are products of isomorphic simple groups since they are finite and characteristically simple. They are nonabelian here, and distinct ones commute and intersect trivially. Thus the factors $T_i$ are nonabelian simple, $l\Le X$, and conjugation by $Z$ permutes them. We have $C_Z(A)=1$ since otherwise it would contain a minimal normal subgroup, impossible as $A$ is centerless. An empty product is allowed.
+
+For $z\in A$ we use \emph{support} in the direct product sense, the set of indices of its nonidentity coordinates. Call an index small or large according to its factor.
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::lem::schreier
+\begin{lemma}\label{lem:63-schreier}
+If a quotient has diameter $m$ with respect to the image of a generating set, then the kernel has generators of length at most $2m+1$ in the original letters.
+\end{lemma}
+
+\begin{proof}
+Choose representatives of length at most $m$, using $1$ for the identity coset. For each representative $r$ and letter $y$ take $ryr'^{-1}$, with $r'$ representing the coset of $ry$. Along any kernel word, the representatives of successive prefixes cancel and leave the given word.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::lem::base
+\begin{lemma}\label{lem:63-base}
+There is a symmetric $\mathcal C\subseteq q^{-1}(A)$ containing $1$, of $Y$-length at most $Q^{1/10}$ per element, such that $q(\mathcal C)$ generates $A$.
+\end{lemma}
+
+\begin{proof}
+If $A=1$ take $\mathcal C=\{1\}$. Otherwise take the kernel of the action of $\Gamma$ on each orbit of factors. Each kernel has image containing $A$. The permutation group is transitive of degree at most $X$, so by Lemmas~\ref{lem:61-small} and~\ref{lem:63-schreier} the kernel has generators of length $Q^{o(1)}$.
+
+Combine the kernels in a balanced binary tree by replacing two normal subgroups $N_1,N_2$ with $[N_1,N_2]$. This is contained in their intersection and its image still contains $[A,A]=A$. It is the normal closure in $\Gamma$ of the pairwise commutators of the two generating sets, since the two subgroups commute after killing these commutators. By Lemma~\ref{lem:11-normal-generation} each level changes the length bound $t$ to at most $4t+2\lceil2X\rceil$. There are at most $\lceil\log_2 X\rceil$ levels.
+
+The root image contains $A$ and fixes each factor setwise. Modulo $A$ it embeds in $\prod_i\operatorname{Out}(T_i)$ since $C_Z(A)=1$. The outer groups have derived length at most three \citep[Proposition~1.18]{NikolovSegal}. Since $A$ is perfect, the third derived group of the root image is exactly $A$. Take three derived groups of the root subgroup using the same commutator construction. The total length remains $Q^{o(1)}$ since the additional multiplier and additive cost are polynomial in $X$.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::def::coordinates
+\leavevmode\phantomsection\label{def:63-coordinates}%
+Use $\mathcal C$ from Lemma~\ref{lem:63-base}. Let $\Gamma_i$ be the subgroup of elements of $\Gamma$ acting on $T_i$ by an inner automorphism. The acting element of $T_i$ is unique, giving a homomorphism $\chi_i:\Gamma_i\to T_i$. On $q^{-1}(A)$ this is just coordinate $i$ of $q$. Put
+\[
+\mathcal A_i=\{g\in\Gamma_i:|g|_Y\Le Q\},\qquad
+ S_i=\chi_i(\mathcal A_i),\qquad h_i=\log|S_i|.
+\]
+Each $\mathcal A_i$ contains $\mathcal C$, so $S_i$ generates $T_i$. If $i$ is large then $h_i\Ge \log X$. Indeed $S_i$ contains the ball of radius $\lfloor Q^{1/2}\rfloor$ in the image of $\mathcal C$. This ball either covers $T_i$ or contains a geodesic of that length.
+
+Let $M$ be the union of the $\Gamma$-orbits meeting the support of some $q(g)\in A$ with $|g|_Y\Le Q^{1/4}$ and only small indices in its support.
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::lem::visible
+\begin{lemma}\label{lem:63-visible}
+Every element of $\prod_{i\in M}T_i$ has a lift of length at most $Q$ in its preimage under $q$.
+\end{lemma}
+
+\begin{proof}
+The images of the words defining $M$ normally generate that product in $Z$. Indeed the normal closure stays inside it, and commutators with individual factors give a nontrivial intersection with each factor in the original supports. Those intersections are normal, and conjugation gives the rest of each orbit. By Lemma~\ref{lem:11-normal-generation} generators of the product lift with length at most $Q^{1/4}+2\lceil2X\rceil$. Apply the direct product part of Lemma~\ref{lem:61-small}.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::lem::records
+\begin{lemma}\label{lem:63-records}
+Let $I$ be any set of large indices. Either
+\[
+\log|Y|\ll \log|\mathcal R\cap B_2(\Gamma,Y)|
+       +\log(|M|!)+\sum_{j\in M}\log|T_j|+\sum_{i\in I}h_i,
+\]
+or some $x$ of length at most $Q^{1/4}$ has $q(x)\in A$, trivial on $I$ and nontrivial at some large index.
+\end{lemma}
+
+\begin{proof}
+For each $y\in Y$ and $i\in I$ record the destination of $T_i$ and the induced isomorphism modulo inner automorphisms. There are at most $X$ destinations and, by Kohl's bound on outer automorphisms \citep[Theorem~1]{Kohl}, at most $O(X)$ isomorphisms modulo inner automorphisms for each destination. In each common class choose $y_0$ and record $\chi_i(y_0^{-1}y)\in S_i$. This determines the full isomorphism from each such $T_i$ at total logarithmic cost $O(\sum_{i\in I}h_i)$.
+
+On the invariant set $M$ record the permutation and full isomorphisms. The logarithm of the number of possibilities is at most $\log(|M|!)+O(\sum_{j\in M}\log |T_j|)$, again by the outer automorphism bound. Each fiber of $q$ in $Y$ has size at most $|\mathcal R\cap B_2(\Gamma,Y)|$ by translation.
+
+If the first alternative fails, two elements with the same records have distinct images under $q$. Their quotient $z$ centralizes the factors in $I\cup M$ under conjugation and $q(z)\ne1$. Since $C_Z(A)=1$, some $c\in\mathcal C$ has $q([z,c])\ne1$. This commutator lies over $A$, has length at most $4+2Q^{1/10}\Le Q^{1/4}$ and vanishes on $I\cup M$ in the quotient. If it had only small support indices they would lie in $M$ by definition. This gives the second alternative.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/3_socle.md#6_diameter/3_socle::lem::isolate
+\begin{lemma}\label{lem:63-isolate}
+Suppose $|x|_Y\Le Q^{1/4}$, $q(x)\in A$ has nonempty support $J$, and $i\in J$. Every element of $T_i$ has a lift in $q^{-1}(T_i)$ of length at most
+\[
+Q^2 m,\qquad m=\max_{j\in J}\Delta(T_j,S_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $j\in J\setminus\{i\}$. The kernel of $\chi_j$ on $\langle\mathcal A_j\rangle$ maps under $q$ onto a subgroup containing $T_i$, since $q(\mathcal C)$ generates $A$. By Lemma~\ref{lem:63-schreier} that kernel has generators of $Y$-length at most $Q(2m+1)$. Some generator $k$ fails to centralize $T_i$ in the quotient. This includes the possibility that $k$ moves $T_i$ to another factor.
+
+Some $c\in\mathcal C$ gives a commutator $w_j=[k,c]$ whose image in $A$ is nontrivial at $i$. Indeed the two homomorphisms on $A$ given by
+\[
+a\mapsto\operatorname{pr}_i(q(k)a q(k)^{-1}),
+                   \qquad a\mapsto\operatorname{pr}_i(a),
+\]
+differ on $T_i$ and thus on some element of $q(\mathcal C)$. At $j$ the commutator has trivial coordinate because $k\in\ker\chi_j$. Its length is at most $8Qm$.
+
+Combine $x$ and all the $w_j$ by a balanced binary tree. For two inputs $v,w$ with nontrivial coordinate $i$, use $[v,gwg^{-1}]$ where $g$ has $\mathcal C$-length at most $\lceil2X\rceil$ and preserves nontriviality at $i$ by Lemma~\ref{lem:11-normal-generation} applied in $T_i$. Conjugation by $g$ fixes all coordinates setwise. Hence the support of each output lies in the intersection of the input supports.
+
+There are at most $X$ leaves. Each level replaces a length bound $t$ by at most $4t+4Q^{1/10}\lceil2X\rceil$, so the root has length $O(QmX^3)$ and projects to a nonidentity element of $T_i$ alone. Every conjugate in $T_i$ has a lift of the same length order, since the required inner action uses at most $m$ letters from $\mathcal A_i$. Those letters normalize $T_i$ in the quotient. The class, its inverse and the identity cover $T_i$ in $O(X)$ products by \citep[Theorem~1.1]{LiebeckShalev}. Since $X^4=o(Q)$ the claimed bound follows.
+\end{proof}
+
+\subsection{Centralizers in displacement balls}\label{sec:64}
+
+Call the model on $V_{Q^{40}}$ in Lemma~\ref{lem:62-models} the short model, and the one on $V_{DQ^{-1000}}$ the long model. We use the long model to rule out lifts of a large simple factor and the short model to count the remaining elements. We need no agreement on the common domain. The symbols $\pi,d$ and $T$ for matrix coefficients refer to the short model.
+
+% PP Pseudo-Proofs/6_diameter/4_centralizers.md#6_diameter/4_centralizers::lem::transfer
+\begin{lemma}\label{lem:64-transfer}
+Let $x\in P$ have large support and $1\Le r\Le Q^{30}$. Put $Y=C_P(x)\cap V_r$ and apply the socle notation to $\Gamma=\langle Y\rangle$. Then
+\[
+\log|Y|\ll h/(\log X)^6 +\log|\mathcal R\cap V_{2r}|
+                    +\log(|M|!)+\sum_{j\in M}\log |T_j|.
+\]
+Also $q$ maps the preimage of $\prod_{j\in M}T_j$ in $\Gamma$ onto this product, with soluble kernel and lifts in $V_{rQ}$.
+\end{lemma}
+
+\begin{proof}
+The lifting assertion is Lemma~\ref{lem:63-visible} since a word of $Y$-length $m$ lies in $V_{mr}$ for $m\Ge1$. In Lemma~\ref{lem:63-records} use
+\[
+I=\Bigl\{i\text{ large}:\frac{h_i}{\log|T_i|}
+                                  <\frac{h}{(\log X)^6 B}\Bigr\}.
+\]
+Since $\sum_i\log|T_i|\Le B$, the first alternative gives the claimed inequality.
+
+Otherwise take the element given by the second alternative. Its support $J$ contains a large index $i$ and misses $I$. For all $j\in J$,
+\[
+\log|T_j|\Le\log|\Gamma|\Le\log|C_P(x)|\Le(1-\delta/4)B,
+\]
+by Lemma~\ref{lem:13-centralizer}. If $j$ is large then $j\notin I$, so both conditions of \eqref{eq:smaller} hold for $(T_j,S_j)$. Thus Lemma~\ref{lem:62-choice} gives $\Delta(T_j,S_j)\Le D Q^{-2000}$. If $j$ is small this follows from Lemma~\ref{lem:61-small} and $D\Ge Q^{10^{18}}/2$.
+
+Thus Lemma~\ref{lem:63-isolate} gives lifts of the entire $T_i$ under $q$ in
+\[
+V_{r Q^2 DQ^{-2000}}\subseteq V_{D Q^{-1500}}.
+\]
+The kernel is $\mathcal R$. Apply Proposition~\ref{prop:46-simple-section} to the long model, with $s=D Q^{-1500}$ and $R=D Q^{-1000}$. Here $R/s=Q^{500}\Ge X^{300}$ and $Q^{-9}\Le X^{-1000}$ eventually. This forces the nonalternating $T_i$ to satisfy $\log|T_i|\Le C_*(\log X)^2$, contradicting its being large.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/4_centralizers.md#6_diameter/4_centralizers::lem::first
+\begin{lemma}\label{lem:64-first}
+There is an absolute $c>0$ such that $T(V_{Q^{32}})\Le1-c$. Every nonidentity element in $V_{Q^{20}}$ has large support, and
+\[
+\max_{1\ne x\in V_{Q^{20}}}
+       \log|C_P(x)\cap V_{Q^{30}}|=o(h/\log\log X).
+\]
+\end{lemma}
+
+\begin{proof}
+Use $V_{Q^{32}}$ as the generating set of $P$. Its word ball of radius $X^{10k}$ is in $V_{Q^{33}}$ for the fixed $k$ of Proposition~\ref{prop:33-movement}. The short model applies there since $Q^{-9}\Le X^{-1000}$ for large $X$. This gives the state bound and
+\[
+\|\pi(y)-I\|_2^2\gg\sqrt h\qquad(1\ne y\in V_{Q^{32}}),
+\]
+since the new generating set contains $S$. By \eqref{eq:model-size}, $d\ll h$ and $h\to\infty$, so the lower bound exceeds $\log^5(2d)$ for large $X$.
+
+First take any $x\in P$ of large support. Apply Lemma~\ref{lem:64-transfer} with $r=Q^{30}$. For the short model use $s=Q^{31}$ and $R=Q^{40}$, so $R\Ge sX^{300}$ and $V_{sX^{200}}\subseteq V_{Q^{32}}$. The set $\mathcal R\cap V_{2r}$ generates a soluble subgroup. Apply Proposition~\ref{prop:44-soluble-count} to this set and part~(1) of Proposition~\ref{prop:48-product-count} to the product on $M$. The contribution of these terms is $O(d)$ in total, including when $M$ is empty. By \eqref{eq:model-size},
+\[
+\log|C_P(x)\cap V_{Q^{30}}|\ll h/(\log X)^6+d=o(h/\log\log X).
+\]
+Now take the word balls for the generating set $V_{Q^{20}}$. Their log sizes at radii $1$ and $X^{10}$ are respectively at least $h$ and at most
+\[
+\log |V_{Q^{21}}|\Le h (\log X)^{21/10^5}\Le h\log X,
+\]
+by \eqref{eq:extremal-growth}. If this generating set contained a nonidentity element of small support, Corollary~\ref{cor:32-low-support} would give an element of large support with log centralizer size at least $h/8$ inside $V_{Q^{21}}$. This contradicts the preceding count.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/4_centralizers.md#6_diameter/4_centralizers::lem::second
+\begin{lemma}\label{lem:64-second}
+If $T(V_{Q^{10}})\Le (\log X)^{-12}$, then
+\[
+\max_{1\ne x\in V_{Q^8}}\log|C_P(x)\cap V_{Q^8}|
+          \ll h/(\log X)^6 + (\log X)^6(1+d (\log X)^{-24}).
+\]
+\end{lemma}
+
+\begin{proof}
+All these $x$ have large support by Lemma~\ref{lem:64-first}. Apply Lemma~\ref{lem:64-transfer} with $r=Q^8$. This time $s=Q^9$ gives $V_{sX^{200}}\subseteq V_{Q^{10}}$. The minimizing state on $V_{Q^{10}}$ supplies the small coefficient bound with $\tau=(\log X)^{-12}$. Proposition~\ref{prop:44-soluble-count} bounds the radical term by $O((\log X)^3(1+d\tau^2))$. Part~(2) of Proposition~\ref{prop:48-product-count} bounds the product terms by $O((\log X)^6(1+d\tau^2))$.
+\end{proof}
+
+\subsection{Proof of the diameter bound}\label{sec:65}
+
+We apply Proposition~\ref{prop:55-local-obstruction} twice. The first application only needs a saving of order $\log\log X$ in the centralizer bound. It gives the hypothesis of Lemma~\ref{lem:64-second}. The resulting stronger centralizer estimate permits the second application with $W$ of order $\log X$.
+
+% PP Pseudo-Proofs/6_diameter/5_diameter.md#6_diameter/5_diameter::lem::improve
+\begin{lemma}\label{lem:65-improve}
+For the short model of Lemma~\ref{lem:62-models},
+\[
+T(V_{Q^{10}})\Le (\log X)^{-12}.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider radii $b_i=Q^{10}(\log X)^{6i}$ up to $Q^{11}$. There are $\lfloor u/(6\log\log X)\rfloor$ successive intervals. By \eqref{eq:extremal-growth} the ratio of the last log volume to the first is at most $(\log X)^{11/10^5}$. Some interval with left endpoint $b$ therefore satisfies
+\[
+H=\log|V_b|\Ge h,\qquad
+       \log |V_{(\log X)^6 b}|\Le H\exp\big(O((\log\log X)^2/u)\big)=H+o(H).
+\]
+Use the balls $V_{bs}$ in Proposition~\ref{prop:55-local-obstruction} with $W=1+12\log\log X$. We have $W\log X=o(H)$ by \eqref{eq:model-size}. On $V_{(\log X)^6 b}$ the error is at most $Q^{-9}\Le X^{-600}$ and the log centralizer sizes are $o(h/\log\log X)=o(H/W)$ by Lemma~\ref{lem:64-first}. That lemma also gives $T(V_{2b})\Le1-c$ for an absolute $c>0$. The obstruction forces
+\[
+T(V_{Q^{10}})\Le T(V_{2b})<e^{1-W}=(\log X)^{-12}.
+\]
+The first inequality is monotonicity of the minimum of the maxima.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/5_diameter.md#6_diameter/5_diameter::lem::floor
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:65-floor}
+Suppose a local model of dimension $d$ and error $\epsilon$ is defined on $A\cup A^{-1}A$ and its inverses, for a nonempty finite set $A$. Then
+\[
+d^{-2}\Le |A|^{-1}+(T(A^{-1}A)+\epsilon)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Take a minimizing state $\rho$. The matrices $\pi(x)\sqrt\rho$, $x\in A$, are unit vectors in complex dimension $d^2$. The average of their rank-one projections has trace one, so the trace of its square is at least $1/d^2$. This is the average squared absolute inner product of two independent uniform samples. Identical indices contribute $1/|A|$. Otherwise local multiplication bounds the absolute inner product by $T(A^{-1}A)+\epsilon$.
+\end{proof}
+
+% PP Pseudo-Proofs/6_diameter/5_diameter.md#6_diameter/5_diameter::thm::diameter
+\Needspace{5\baselineskip}
+\phantomsection\label{proof:diameter}%
+\begin{proof}[Proof of Theorem~\ref{thm:diameter}]
+Keep the minimal group $P$ of Lemma~\ref{lem:62-choice} along the unbounded sequence of records \eqref{eq:records}. We obtain incompatible bounds on $T(V_2)$ in the short model.
+
+Apply Lemma~\ref{lem:65-floor} with $A=V_1$, using Lemma~\ref{lem:65-improve} and $V_1^{-1}V_1\subseteq V_2$. This gives
+\[
+d^{-2}\Le e^{-h}+((\log X)^{-12}+Q^{-9})^2,\qquad
+                        h\gg d\gg (\log X)^{12}.
+\]
+Indeed, \eqref{eq:model-size} gives $d\ll h$ and $e^{-h}=o(X^{-A})$ for every fixed $A$. In particular the additive $(\log X)^6$ in Lemma~\ref{lem:64-second} is $O(h/(\log X)^6)$. Since $(\log X)^6\Le Q^8$, we get
+\[
+\max_{1\ne x\in V_{(\log X)^6}}\log|C_P(x)\cap V_{(\log X)^6}|
+                  \ll h/(\log X)^6 + (\log X)^6(1+d (\log X)^{-24})\ll h/(\log X)^6.
+\]
+Apply Proposition~\ref{prop:55-local-obstruction} again, this time to $V_s$ itself with $W=1+4\log X$. We have $W\log X=o(h)$, the last centralizer estimate is $o(h/W)$, and \eqref{eq:extremal-growth} gives
+\[
+\log |V_{(\log X)^6}|\Le h\exp\big(6(\log\log X)^2/(10^5u)\big)
+                                    =h+o(h).
+\]
+The error $Q^{-9}$ is at most $X^{-600}$, and $T(V_2)\Le1-c$ by Lemma~\ref{lem:64-first}. The obstruction would force $T(V_2)<X^{-4}$. But Lemma~\ref{lem:65-floor} also gives
+\[
+T(V_2)\Ge\sqrt{d^{-2}-e^{-h}}-Q^{-9}
+                         \Ge \frac{1}{2d}> X^{-4},
+\]
+for large $X$, since $d\Le X^3$. This contradiction bounds the records, completing the proof.
+\end{proof}
