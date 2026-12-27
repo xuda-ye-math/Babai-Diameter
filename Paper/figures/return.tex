@@ -1,0 +1,20 @@
+% The arrows in the lower row run from the last level back to the parent.
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=Ink,
+  level/.style={align=center,minimum height=39pt,text width=111pt,inner xsep=5pt,
+    inner ysep=3pt,fill=Accent!7,draw=Accent!48,line width=.5pt},
+  back/.style={level,fill=Copper!5,draw=Copper!45},
+  link/.style={-{Stealth[length=5pt,width=5pt]},line width=.85pt}]
+  \node[level] (p) at (0,0) {Original group\\natural module};
+  \node[level] (m) at (159,0) {Selected factors\\reduced rank bound};
+  \node[level] (t) at (318,0) {Final level\\commutator};
+  \node[back] (z) at (0,-84) {Nonidentity word\\in the original group};
+  \node[back] (v) at (159,-84) {Word lifted through\\the invariant flags};
+  \node[back] (u) at (318,-84) {Nonidentity image\\modulo the radical};
+  \draw[link,Accent] (p) -- (m);
+  \draw[link,Accent] (m) -- (t);
+  \draw[link,Copper] (t) -- (u);
+  \draw[link,Copper] (u) -- (v);
+  \draw[link,Copper] (v) -- (z);
+  \node[anchor=west,text=Accent,font=\small\itshape] at (-62,-35) {Forward \quad Control length and volume.};
+  \node[anchor=west,text=Copper,font=\small\itshape] at (-62,-50) {Return \quad Control support and preserve nontriviality.};
+\end{tikzpicture}

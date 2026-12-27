@@ -1,0 +1,551 @@
+\chapter{Simultaneous corrections on rectangles}\label{ch:rectangles}
+\ifoutline\else
+Let several abelian permutation groups act on the same set of points. We want to change a given permutation on selected points while leaving it unchanged on one part of a partition. The available generators come from differences of entries in a single coordinate of a product of tables. Even if we can prescribe the action at one point, there may be relations among the actions at several points.
+
+We choose a product law on a rectangle of entries. A measurement of the associated matrix product almost determines the image of a random point. An entropy inequality then controls how much information the values already prescribed can give about the next point. We exclude the points where this information is too large. On the remaining points Fourier inversion gives a short correction in the original generators.
+\fi
+
+\section{Measurements and spectral truncation}\label{sec:pp-20-1}
+\ifoutline\else
+We work with finite probability spaces and finite-dimensional complex Hilbert spaces. For a vector $v$, the operator $vv^*$ sends $w$ to $v\langle v,w\rangle$. We use the \hyperref[def:11-norms]{unnormalized matrix norms}.
+
+% PP Pseudo-Proofs/20_rectangles/1_spectral.md#20_rectangles/1_spectral::def::information
+\begin{definition}\label{def:20-1-information}
+For finite random variables $Z,D$, with $p_z=\Pr(Z=z)$, write
+\begin{equation}\label{eq:entropy-information}
+ \mathsf H(Z)=-\sum_z p_z\log p_z,\qquad
+ \mathsf I(Z;D)=\mathsf H(D)-\mathsf H(D\mid Z).
+\end{equation}
+Here $0\log0=0$ and $\mathsf H(D\mid Z)$ is the average entropy of the conditional laws of $D$ given $Z$. Write $h_2(p)$ for the entropy of $(p,1-p)$. A state $A$ is positive semidefinite of trace one. Set
+\[
+ S(A)=-\operatorname{tr}(A\log A),\qquad
+ \norm{T}_1=\operatorname{tr}\sqrt{T^*T}.
+\]
+For a family of orthogonal projections $Q_i$ summing to the identity, measuring $A$ gives probabilities $\operatorname{tr}(Q_i A)$. If $A=\mathbb E vv^*$ for random unit vectors $v$, the probabilities are the averages of $\norm{Q_i v}^2$. For two laws $p,q$ on a common finite set put $\operatorname{TV}(p,q)=\tfrac12\sum_i|p_i-q_i|$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_rectangles/1_spectral.md#20_rectangles/1_spectral::lem::measurement
+\begin{lemma}\label{lem:20-1-measurement}
+Let $A_z$ be states on a space of dimension $n$, $B=\mathbb E_Z A_Z$, and let $D$ be obtained by measuring $A_Z$ with one fixed family of projections. Then
+\begin{equation}\label{eq:measurement-information}
+ 0\Le\mathsf I(Z;D)\Le S(B)-\mathbb E_Z S(A_Z)\Le\log n.
+\end{equation}
+The total variation distance between the measurements of any two states $A,B$ is at most $\tfrac12\norm{A-B}_1$.
+\end{lemma}
+\begin{proof}
+First take positive definite $A,B$ and delete zero projections. Write $a_i=\operatorname{tr}(Q_i A)$, $b_i=\operatorname{tr}(Q_i B)$. On the Hilbert space of matrices let $\mathcal T(M)=BMA^{-1}$. Left and right multiplication commute, so $\mathcal T$ is positive definite. The map $V e_i=Q_i A^{1/2}/\sqrt{a_i}$ on the coordinate basis is an isometry, and cyclicity of trace gives
+\[
+ V^*\mathcal T V=\operatorname{diag}(b_i/a_i),
+ \qquad V(\sqrt{a_i})_i=A^{1/2}.
+\]
+For $t\Ge0$ the upper left block of $(\mathcal T+tI)^{-1}$ in the decomposition by the image of $V$ is the inverse of a Schur complement. The complement subtracts a positive semidefinite term from the upper left block of $\mathcal T+tI$. Hence
+\[
+ (V^*\mathcal T V+tI)^{-1}\Le V^*(\mathcal T+tI)^{-1}V.
+\]
+Subtract $(1+t)^{-1}I$ from both sides and integrate from zero to infinity. By spectral decomposition this gives $-\log(V^*\mathcal T V)\Le V^*(-\log\mathcal T)V$. Evaluation on $(\sqrt{a_i})_i$, using $(\log\mathcal T)M=(\log B)M-M\log A$, yields
+\[
+ \sum_i a_i\log(a_i/b_i)\Le\operatorname{tr}A(\log A-\log B).
+\]
+Apply this with $A=A_z$ and average over $z$. By \eqref{eq:entropy-information} the two sides become $\mathsf I(Z;D)$ and the entropy difference. The lower bound follows from convexity of $s\log s$ applied to the ratios $a_i/b_i$ with weights $b_i$. For singular states first mix each $A_z$ with the same positive proportion of $I/n$, then let the proportion decrease to zero. Entropies are continuous on finite arrays of probabilities and on states. The entropy of a state is the entropy of its spectrum, between zero and $\log n$.
+
+The trace norm is dual to the operator norm by singular value decomposition. Choose signs so that $F=\sum_i\pm Q_i$ gives $\operatorname{tr}F(A-B)=\sum_i|\operatorname{tr}Q_i(A-B)|$. Since $\norm{F}\Le1$, this proves the variation estimate. In particular, for vectors of norm at most one,
+\[
+ \norm{uu^*-vv^*}_1\Le \norm{(u-v)u^*}_1+\norm{v(u-v)^*}_1
+        \Le 2\norm{u-v}.\qedhere
+\]
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/1_spectral.md#20_rectangles/1_spectral::lem::square_roots
+\begin{lemma}\label{lem:20-1-square-roots}
+If $A,B$ are states and $M=(A+B)/2$, then
+\[
+ \norm{\sqrt A-\sqrt B}_2^2\Le 4\bigl(S(M)-(S(A)+S(B))/2\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $u_j,w_k$ be orthonormal eigenbases of $A,M$ with eigenvalues $b_j,c_k$. Since $\ker M\subseteq\ker A$, summands with $c_k=0$ can be omitted. The scalar inequality $-\log x\Ge 2(1-\sqrt x)$ gives
+\[
+ \operatorname{tr}A(\log A-\log M)
+ =\sum_{b_j c_k>0} b_j|\langle u_j,w_k\rangle|^2\log(b_j/c_k)
+ \Ge 2-2\operatorname{tr}(\sqrt A\sqrt M)
+ =\norm{\sqrt A-\sqrt M}_2^2.
+\]
+Add the bound with $B$ in place of $A$ and apply the squared triangle inequality through $\sqrt M$.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/1_spectral.md#20_rectangles/1_spectral::def::truncation
+\begin{definition}\label{def:20-1-truncation}
+For $0<a\Le\theta/4$, set
+\begin{equation}\label{eq:spectral-truncation}
+ \phi(x)=\int_a^\theta \frac{x}{x+s}\,\D s,\qquad
+ \Phi(A)=\operatorname{tr}\phi(A),\qquad
+ \mathcal D(A,B)=\operatorname{tr}\bigl(\phi(B)+\phi'(B)(A-B)-\phi(A)\bigr),
+\end{equation}
+for $x\Ge0$ and states $A,B$. The interval of integration is kept fixed when comparing different states.
+\end{definition}
+
+% PP Pseudo-Proofs/20_rectangles/1_spectral.md#20_rectangles/1_spectral::lem::truncation
+\begin{lemma}\label{lem:20-1-truncation}
+One has $0\Le\Phi(A)\Le\log(\theta/a)$ and $\mathcal D(A,B)\Ge0$. If $B=\mathbb E_Z A_Z$, then
+\begin{equation}\label{eq:mean-remainder}
+ \mathbb E_Z\mathcal D(A_Z,B)=\Phi(B)-\mathbb E_Z\Phi(A_Z).
+\end{equation}
+For $P=\mathbf1_{(\theta/2,\infty)}(B)$ and every $F$ with $\norm{F}\Le1$ and $a\norm{F}_2^2\Le1$,
+\begin{equation}\label{eq:spectral-remainder}
+ \big|\operatorname{tr}F\bigl(A-B-P(A-B)P\bigr)\big|\Le2\sqrt{54\mathcal D(A,B)}.
+\end{equation}
+If the dimension is at most $1/a$, the same bound holds for $\norm{A-B-P(A-B)P}_1$.
+\end{lemma}
+\begin{proof}
+The integrand defining $\phi(x)$ is between $0$ and $x/s$, giving the stated range. Averaging cancels the linear term in $\mathcal D$. Write $b_j,c_k$ for the eigenvalues in orthonormal eigenbases $u_j,w_k$ of $A,B$. The scalar difference of the tangent at $c$ and the value at $b$ of $x/(x+s)$ equals $s(b-c)^2/((b+s)(c+s)^2)$. Expanding the trace in the two bases therefore gives
+\[
+ \mathcal D(A,B)=\sum_{j,k}|\langle u_j,w_k\rangle|^2(b_j-c_k)^2
+                   \int_a^\theta \frac{s}{(b_j+s)(c_k+s)^2}\,\D s\Ge0.
+\]
+For $c_k\Le\theta/2$ the integration includes $[r,2r]$ with $r=\max(a,c_k)$. There $s\Ge r$, $b_j+s\Le 2(b_j+c_k+a)$ and $c_k+s\Le3r$. Thus the integral is at least $1/(18(b_j+c_k+a))$. Put $Q=I-P$, $T=A-B$. Using $\langle w_k,T u_j\rangle=(b_j-c_k)\langle w_k,u_j\rangle$ and Cauchy--Schwarz gives
+\[
+ |\operatorname{tr}FQT|^2
+   \Le18\mathcal D(A,B)\sum_{j,k}(b_j+c_k+a)|\langle u_j,Fw_k\rangle|^2
+   \Le54\mathcal D(A,B).
+\]
+The two eigenvalue sums contribute at most one each by contractivity. The constant term contributes at most $a\norm{F}_2^2\Le1$. As $T-PTP=QT+PTQ$, the other term follows by taking adjoints and using the same estimate with $PF^*$. In dimension at most $1/a$ every contraction is allowed, so duality gives the trace norm bound.
+\end{proof}
+\fi
+
+\section{Matrix tests and stable subtables}\label{sec:pp-20-2}
+\ifoutline\else
+Put $K=\log X$ and let $X$ tend to infinity. We use the \hyperref[def:11-norms]{Hilbert--Schmidt norm}. For matrices write $[Z,x]_{\mathrm{add}}=Zx-xZ$ to distinguish this difference from a group commutator. A table is a nonempty finite set, with labels retained if different labels give the same matrix.
+
+% PP Pseudo-Proofs/20_rectangles/2_stability.md#20_rectangles/2_stability::lem::matrix_chain
+\begin{lemma}\label{lem:20-2-matrix-chain}
+Consider a sequence of tables $X_i$ of unitary $d\times d$ matrices and contractions $Z_i$, with $d\Le X^3$. Suppose $\log|X_i|\Ge h\to\infty$, and for fixed $c>0$ and $\epsilon K^2=o(1)$,
+\[
+ \begin{aligned}
+ \norm{[Z_i,x]_{\mathrm{add}}}_2&\Le\epsilon\sqrt d &&(x\in X_j,\ j<i),\\
+ \norm{[Z_i,x'x^*]_{\mathrm{add}}}_2^2&\Ge cd &&(x,x'\in X_i\text{ at distinct labels}).
+ \end{aligned}
+\]
+Suppose all ordered prefix products $x_1\cdots x_i$ with $i\Le\lceil K^2\rceil$ are within $o(\sqrt d)$ of a fixed complex matrix subspace $\mathcal U$ of dimension $r$. All errors are uniform. The sequence has length $O_c(1+\log(2+r/h))$.
+\end{lemma}
+\begin{proof}
+Work through the first $\lceil K^2\rceil$ available steps. Choose independent uniform labels. Just before step $i$ let $M$ be the prefix product, initially $I$. Regard matrices as Hilbert space vectors and write $\widehat x=x/\sqrt d$. Put
+\[
+ \rho=\mathbb E_M\widehat M\widehat M^*,\qquad
+ A_x=\mathbb E_M\widehat{Mx}\widehat{Mx}^*,\qquad
+ B=\mathbb E_{x\in X_i} A_x,
+\]
+where the products of vectors with their adjoints denote outer products. Right multiplication by $x$ is unitary, so $A_x$ has the spectrum of $\rho$. The contraction $D_x:T\mapsto[Z_i,Tx^*]_{\mathrm{add}}/2$ gives a positive contraction $F_x=D_x^*D_x$. Telescoping through the prefix gives $\norm{[Z_i,M]_{\mathrm{add}}}_2\Le \lceil K^2\rceil\epsilon\sqrt d$. Thus
+\[
+ \operatorname{tr}(F_x A_x)=o(1),\qquad
+ \operatorname{tr}(F_x A_{x'})\Ge c/4-o(1)\quad(x'\ne x).
+\]
+Replacing $F_x$ by $F'_x=P_{\mathcal U}F_xP_{\mathcal U}$ changes both traces by $o(1)$ since each normalized vector changes by $o(1)$ on projection. This contraction has rank at most $r$.
+
+Choose a small fixed $\zeta>0$ depending on $c$, then a sufficiently large $C_1=C_1(c,\zeta)$. In the \hyperref[def:20-1-truncation]{truncated functional} take $\theta=C_1/h$, $a=\min(\theta/4,1/r)$, with $r\Ge1$ whenever there is a step. Put
+\[
+ P=\mathbf1_{(\theta/2,\infty)}(B),\qquad
+ D=\mathbb E_x\mathcal D(A_x,B)=\Phi(B)-\Phi(\rho).
+\]
+The last equality follows from \eqref{eq:mean-remainder} since every $A_x$ has the spectrum of $\rho$. By nonnegativity in Lemma~\ref{lem:20-1-truncation}, at least half the labels have $\mathcal D(A_x,B)\Le2D$. With $L_M$ denoting left multiplication, set $J=\mathbb E_M L_M^*P L_M$ and $P'=\mathbf1_{(\zeta^2,\infty)}(J)$. Since $\operatorname{tr}J=\operatorname{rank}P\Le2/\theta$, the rank of $P'$ is at most $2/(\theta\zeta^2)$. Its unit ball has a $\zeta$-net of size at most
+\[
+ (1+2/\zeta)^{4/(\theta\zeta^2)}<e^{h/2},
+\]
+by comparing the disjoint balls of radius $\zeta/2$ about a maximal separated set with the ball of radius $1+\zeta/2$. Two different retained labels $x,x'$ have $P'\widehat x,P'\widehat{x'}$ in the same net ball. Using $J\Le P'+\zeta^2 I$ gives
+\[
+ \mathbb E_M\norm{P(\widehat{Mx}-\widehat{Mx'})}_2^2\Le8\zeta^2,
+ \qquad \norm{P(A_x-A_{x'})P}_1\Le2\sqrt8\zeta.
+\]
+The second estimate follows by the rank one bound in Lemma~\ref{lem:20-1-measurement} and Cauchy--Schwarz.
+
+Apply \eqref{eq:spectral-remainder} to $A_x,B$ and $A_{x'},B$ with the same test $F'_x$, allowed since $a\norm{F'_x}_2^2\Le ar\Le1$. After subtraction,
+\[
+ c/4-o(1)\Le 4\sqrt{108D}+2\sqrt8\zeta.
+\]
+Thus $D\gg_c1$ by the choice of $\zeta$. Each $B$ is the next $\rho$, and the whole range of $\Phi$ is at most $\log(\theta/a)\ll_c1+\log(2+r/h)$ by Lemma~\ref{lem:20-1-truncation}. Since $r\Le d^2$, this is $O_c(K)$, so the steps cannot reach the cutoff. Summing gives the result.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/2_stability.md#20_rectangles/2_stability::def::stable
+\begin{definition}\label{def:20-2-stable}
+For a table $U$ in a group $T$ put $D(U)=U^{-1}U$, $h(U)=\log|U|$. Say $U$ is stable at cost $\xi$ on $V_a$ if every nonempty $U'\subseteq U$ with $h(U')\Ge h(U)-\xi$ satisfies
+\[
+ C_T(D(U'))\cap V_a=C_T(D(U))\cap V_a.
+\]
+Equivalently, whenever $z\in V_a$ fails to centralize $D(U)$, each left coset of $C_T(z)$ contains less than the fraction $e^{-\xi}$ of $U$. Indeed all left differences of a table lie in a subgroup exactly when the table lies in one of its left cosets.
+\end{definition}
+
+% PP Pseudo-Proofs/20_rectangles/2_stability.md#20_rectangles/2_stability::lem::stable_subtable
+\begin{lemma}\label{lem:20-2-stable-subtable}
+Let $\log|T|\Le X$, $a\Ge1$ and $Y\subseteq V_a$ be a table. Assume a local unitary model $\pi$ on $V_{aX^{400}}$ of dimension $d\Le X^3$, error at most $X^{-1000}$ and fixed trace gap $0<\gamma\Le1$.
+
+Suppose all products of at most $\lceil K^2\rceil$ letters of $\pi(D(Y))$ lie within $o(\sqrt d)$ in Hilbert--Schmidt norm of one $r$-dimensional complex matrix subspace. For any $\xi\gg K^3$ there is $U\subseteq Y$ stable at cost $\xi$ on $V_a$ with
+\[
+ h(Y)-h(U)\ll_\gamma \xi\bigl(1+\log(2+r/\xi)\bigr).
+\]
+For pairwise commuting $Y$ one may always take $r=d$.
+\end{lemma}
+\begin{proof}
+\emph{Coset restrictions.} Start with $Y_1=Y$. If $Y_i$ fails stability choose a witnessing $z_i\in V_a$ and let $Y_{i+1}$ be a largest intersection with a left coset of $C_T(z_i)$. This gives $0<h_i=h(Y_i)-h(Y_{i+1})\Le\xi$, and $z_i$ centralizes $D(Y_j)$ for every $j>i$. The process stops since cardinalities decrease.
+
+A difference in $D(Y_i)$ failing to commute with $z_i$ belongs to $V_{2a}$ and commutes with all earlier tests. Thus there are $O_\gamma(K)$ steps by Lemma~\ref{lem:73-short-chain}, with $u=a$, $v=2a$, gap $\gamma/2$ and the stated model radius. The steps with $h_i\Le\xi/K^2$ cost $O_\gamma(\xi/K)$ altogether.
+
+\emph{Larger restrictions.} At a step take $u_0\in Y_i$ and representatives $u\in Y_i$ of all occupied cosets. There are at least $e^{h_i}$ representatives. Label the matrices $x=\pi(u^{-1}u_0)$ by these representatives and take $Z_i=\pi(z_i)$. Read any subsequence of steps in reverse order. The earlier tables in this order commute with the current test in the group, so the additive commutator upper bound of Lemma~\ref{lem:20-2-matrix-chain} holds with $\epsilon=2X^{-1000}$.
+
+For distinct representatives, $x'x^*$ differs from $\pi((u')^{-1}u)$ by at most $X^{-1000}$ in operator norm. The commutator of $z_i$ and $(u')^{-1}u$ is nonidentity and all prefixes of this commutator lie in $V_{6a}$. By the trace gap its matrix differs from $I$ by at least $\sqrt{2\gamma d}$ in Hilbert--Schmidt norm. Comparing the four factors and multiplying by inverse unitaries gives
+\[
+ \norm{[Z_i,x'x^*]_{\mathrm{add}}}_2\Ge(\sqrt{2\gamma}-5X^{-1000})\sqrt d.
+\]
+Apply Lemma~\ref{lem:20-2-matrix-chain} separately for $2^{-j-1}\xi<h_i\Le2^{-j}\xi$ with $h_i>\xi/K^2$, using $c=\gamma$ and $h=2^{-j-1}\xi\gg K$. The subspace hypothesis applies in every order. The total cost of these steps is at most a constant depending on $\gamma$ times
+\[
+ \sum_{j\Ge0}2^{-j}\xi\bigl(1+\log(2+2^{j+1}r/\xi)\bigr)
+                   \ll\xi\bigl(1+\log(2+r/\xi)\bigr),
+\]
+by summability of $(j+1)2^{-j}$.
+
+\emph{Commuting case.} For commuting $Y$, apply Lemma~\ref{lem:42-diagonal-approximation} to $D(Y)$ with base radius $a$. As checked in Lemma~\ref{lem:81-trace-blocks}, its proof needs only the dimension and multiplicative error bounds. The products are within $\lceil K^2\rceil X^{-340}\sqrt d$ of the space of diagonal matrices in the resulting basis by telescoping, which proves the last assertion.
+\end{proof}
+\fi
+
+\section{An entropy functional on rectangles}\label{sec:pp-20-3}
+\ifoutline\else
+A rectangle consists of several independently restricted copies of a table. We use two spaces for its products. The full matrix space allows arbitrary changes of basis for measurements. The diagonal space gives a smaller spectral range. All vector norms on these spaces are \hyperref[def:11-norms]{Hilbert--Schmidt norms}.
+
+% PP Pseudo-Proofs/20_rectangles/3_potential.md#20_rectangles/3_potential::as::matrix_data
+\leavevmode\phantomsection\label{hyp:20-3-matrix-data}%
+Let $X$ tend to infinity and fix $0<t\Le10^{-6}$. Take $K=\log X$, $W_+=K^{1/2-496.5t}$ and $q=\lceil\exp(10W_+)\rceil$. The table $B$ has $b=h(B)=\log|B|$, and the dimension $d$ and parameter $f$ satisfy
+\[
+ 1\Le d\Le X^3,\quad W_+=o(\log f),\quad \log f=O(K),\quad
+ \log^+(d/f)=o(W_+),\qquad f/K^3\ll b\ll f,
+\]
+where $\log^+ u=\max(0,\log u)$. Fix diagonal unitaries $\Delta(x)$ for $x\in B$ in one orthonormal basis, and unitaries $U(\mathbf x)$ for $\mathbf x=(x_1,\ldots,x_q)\in B^q$ satisfying
+\[
+ \Bigl\lVert U(\mathbf x)-\prod_{i=1}^q \Delta(x_i)\Bigr\rVert \Le2qX^{-340}.
+\]
+In the group application $U(\mathbf x)$ models the ordered product of the letters.
+
+% PP Pseudo-Proofs/20_rectangles/3_potential.md#20_rectangles/3_potential::def::rectangle
+\begin{definition}\label{def:20-3-rectangle}
+A rectangle $\mathbf V=(V_1,\ldots,V_q)$ has nonempty $V_i\subseteq B$. Containment means coordinatewise containment. For independent random variables $X_i$ supported in $V_i$ write $\mathbf X=(X_i)_i$ and define unit vectors and associated states by
+\[
+ \begin{aligned}
+ v_i&=d^{-1/2}\Delta(X_i),\qquad
+ v=d^{-1/2}\prod_i\Delta(X_i),\qquad
+ v^\circ=d^{-1/2}U(\mathbf X),\\
+ \rho&=\mathbb E vv^*,\qquad \rho^\circ=\mathbb E v^\circ(v^\circ)^*.
+ \end{aligned}
+\]
+The outer products act on the diagonal space of dimension $d$ for $\rho$ and on the full space of dimension $d^2$ for $\rho^\circ$. For all subrectangles keep the same parameters
+\begin{equation}\label{eq:rectangle-scales}
+ \begin{aligned}
+ L&=f e^{-200W_+},\qquad A=f e^{-20W_+},\qquad
+ \lambda=f/K^{10},\qquad \theta=1/L,\qquad a=\min(\theta/4,1/d),\\
+ \Lambda_{\mathrm{m}}&=\frac{b}{W_+K^{20t}},\qquad
+ \xi_{\mathrm{m}}=\frac{b}{W_+K^{50t}}.
+ \end{aligned}
+\end{equation}
+Use the interval $[a,\theta]$ in \eqref{eq:spectral-truncation} and define
+\begin{equation}\label{eq:rectangle-potential}
+ \mathcal F(\mathbf V)=\max_{\mathbf X}
+ \biggl(\frac1q\sum_i\mathsf H(X_i)-2\lambda S(\rho^\circ)
+          -\Lambda_{\mathrm{m}}\Phi(\rho)
+          +\frac A q\sum_i(\norm{\mathbb E v_i}_2^2-1)\biggr).
+\end{equation}
+The maximum is over product laws. Entries may have probability zero. We call any maximizing product law an optimal law. For a group table also put $D(\mathbf V)=\bigcup_i V_i^{-1}V_i$. Each difference uses a single coordinate.
+\end{definition}
+
+% PP Pseudo-Proofs/20_rectangles/3_potential.md#20_rectangles/3_potential::lem::range
+\begin{lemma}\label{lem:20-3-range}
+The maximum exists, and $\mathcal F$ is increasing under containment. With $\overline h=q^{-1}\sum_i\log|V_i|$,
+\[
+ 0\Le\overline h-\mathcal F(\mathbf V)
+     \Le4\lambda\log d+\Lambda_{\mathrm{m}}\log(\theta/a)+A=o(b).
+\]
+In particular the full rectangle has value at least $(1-o(1))b$. A rectangle with positive value has a nonsingleton coordinate.
+\end{lemma}
+\begin{proof}
+Existence follows by continuity on the product of finite probability simplices. Containment enlarges the set of admissible laws. All terms in \eqref{eq:rectangle-potential} after the first are nonpositive by Lemma~\ref{lem:20-1-truncation} and the unit norms. Uniform independent laws, the same spectral bound and $S(\rho^\circ)\Le2\log d$ give the other inequality. Here $\lambda\log d=O(f/K^9)=o(b)$, $A=o(b)$ and
+\[
+ \log(\theta/a)=\log\max(4,d/L)\Le\log4+200W_++\log^+(d/f)=O(W_+).
+\]
+Multiplication by $\Lambda_{\mathrm{m}}$ gives $O(b K^{-20t})=o(b)$.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/3_potential.md#20_rectangles/3_potential::def::labels
+\leavevmode\phantomsection\label{def:20-3-labels}%
+Fix one optimal law on $\mathbf V$. A choice of labels $Z_i=Z_i(X_i)$ gives $\mathbf Z=(Z_i)_i$ and cost $c(\mathbf Z)=q^{-1}\sum_i\mathsf H(Z_i)$. For $\Pr(\mathbf Z=z)>0$, write $\mathbf V_z$ for the rectangle obtained by taking the full fibers of these labels, and $\rho_z,\rho_z^\circ$ for the two states of the conditional law. Write
+\[
+ \chi=S(\rho^\circ)-\mathbb E_z S(\rho_z^\circ),\quad
+ \chi_*=\Phi(\rho)-\mathbb E_z\Phi(\rho_z),\quad
+ B_i=\mathbb E\norm{\mathbb E(v_i\mid Z_i)-\mathbb E v_i}_2^2.
+\]
+
+% PP Pseudo-Proofs/20_rectangles/3_potential.md#20_rectangles/3_potential::lem::partition
+\begin{lemma}\label{lem:20-3-partition}
+The quantities $\chi,\chi_*$ and each $B_i$ are nonnegative. Moreover
+\begin{equation}\label{eq:rectangle-restriction}
+ \mathcal F(\mathbf V)\Ge\max_{z:\Pr(\mathbf Z=z)>0}\mathcal F(\mathbf V_z)
+ \Ge\mathcal F(\mathbf V)-c(\mathbf Z)+
+       2\lambda\chi+\Lambda_{\mathrm{m}}\chi_*+\frac A q\sum_i B_i.
+\end{equation}
+For the outcome $D$ of any fixed projective measurement on $v^\circ$ we have $2\lambda\mathsf I(\mathbf Z;D)\Le c(\mathbf Z)$.
+\end{lemma}
+\begin{proof}
+Conditioning on the coordinate labels preserves independence. Evaluate the objective on these conditional laws and take the weighted average. As the labels are deterministic functions, the entropy chain rule gives the loss $c(\mathbf Z)$. The change of each mean square is $B_i$ by orthogonal projection onto functions of $Z_i$. The changes of the spectral terms are the displayed differences since conditional states average to the original states. Bound the average from above by the largest conditional maximum and use Lemma~\ref{lem:20-3-range}. Nonnegativity and the measurement bound follow from \eqref{eq:measurement-information} and Lemma~\ref{lem:20-1-truncation}.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/3_potential.md#20_rectangles/3_potential::lem::trace_distance
+\begin{lemma}\label{lem:20-3-trace-distance}
+For the same optimal law and every choice of labels,
+\begin{equation}\label{eq:conditional-trace}
+ \mathbb E_z\norm{\rho_z-\rho}_1^2
+    \Le 432\, c(\mathbf Z)/\Lambda_{\mathrm{m}}+256e\, qL/A.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{One coordinate.} Use Lemma~\ref{lem:20-3-partition} with a binary label in coordinate $i$ and constant labels elsewhere. For a unit vector $u$ let the event be $\operatorname{Re}\langle u,v_i-\mathbb E v_i\rangle\Ge s$, where $s>0$. If it has probability $p>0$, its conditional mean gives $B_i\Ge p s^2$. Consequently
+\[
+ A p s^2\Le h_2(p)\Le p\log(e/p).
+\]
+Thus $p\Le e\exp(-A s^2)$. Apply this to the positive and negative real and imaginary parts. Integration of $2s e\exp(-A s^2)$ over $s>0$ for each tail gives $\mathbb E|\langle u,v_i-\mathbb E v_i\rangle|^2\Le 4e/A$.
+
+\emph{Products.} For $Y=\langle u,v\rangle$ on the product probability space,
+\[
+ \operatorname{Var}Y\Le\sum_i \mathbb E\operatorname{Var}(Y\mid (X_j)_{j\ne i})
+     \Le 4e q/A.
+\]
+For the first inequality decompose each coordinate space of square integrable functions orthogonally into constants and functions of mean zero. Each tensor component with at least one mean zero factor is counted once on the left and with multiplicity equal to the number of such factors in the sum. The second inequality holds because upon fixing the other coordinates, $v$ is a unitary image of $v_i$.
+
+\emph{High eigenvalues.} Put $P=\mathbf1_{(\theta/2,\infty)}(\rho)$ and $m=P\mathbb E v$. The rank is at most $2L$ by the trace bound. Summing the variance estimate on an orthonormal basis of its image gives $\mathbb E\norm{Pv-m}_2^2\Le8e qL/A$. The rank one comparison in Lemma~\ref{lem:20-1-measurement} and conditional Jensen give
+\[
+ \begin{aligned}
+  \mathbb E_z\norm{P\rho_zP-mm^*}_1^2&\Le4\mathbb E\norm{Pv-m}_2^2,\\
+  \mathbb E_z\norm{P(\rho_z-\rho)P}_1^2&\Le16\mathbb E\norm{Pv-m}_2^2
+                                              \Le128e qL/A.
+ \end{aligned}
+\]
+For the second bound use the same comparison with $\rho$ and the squared triangle inequality.
+
+\emph{Remaining entries.} The space has dimension $d\Le1/a$. Apply Lemma~\ref{lem:20-1-truncation} with $A$ there equal to $\rho_z$ and $B$ there equal to $\rho$. The expected square trace norm outside $P(\rho_z-\rho)P$ is at most $216\chi_*\Le216c(\mathbf Z)/\Lambda_{\mathrm{m}}$ by Lemma~\ref{lem:20-3-partition}. Adding the two contributions with the squared triangle inequality proves the assertion.
+\end{proof}
+\fi
+
+\section{Permutations observed from a rectangle}\label{sec:pp-20-4}
+\ifoutline\else
+Keep the \hyperref[hyp:20-3-matrix-data]{product matrices} fixed while restricting \hyperref[def:20-3-rectangle]{rectangles}. A measurement may use an orthogonal decomposition unrelated to the fixed diagonal basis. The input probability of a summand is proportional to its dimension.
+
+% PP Pseudo-Proofs/20_rectangles/4_axes.md#20_rectangles/4_axes::def::axis
+\begin{definition}\label{def:20-4-axis}
+Fix an orthogonal decomposition $\mathbb C^d=\bigoplus_{y\in\Omega}E_y$ into nonzero spaces and put $\nu(y)=\dim E_y/d$. A permutation is allowed if it preserves these weights. An axis on $\mathbf V$ is given by allowed permutations $t_{i,x}$ for $x\in V_i$, with some $t_{i,x}=1$ in each coordinate, generating an abelian group $A_\ell$. Its table and its product are
+\[
+ S_\ell=\bigcup_i\{t_{i,x}^{-1}t_{i,x'}:x,x'\in V_i\},\qquad
+ T_\ell(\mathbf x)=\prod_i t_{i,x_i}.
+\]
+In particular $A_\ell=\langle S_\ell\rangle$. It is measurable if there are fixed unitaries $D_1,D_2$ and, for each $\mathbf x\in\mathbf V$, a unitary $U_{\mathbf x}$ with
+\begin{equation}\label{eq:measurable-axis}
+ \norm{D_1 U(\mathbf x)D_2-U_{\mathbf x}}\Le X^{-50},\qquad
+ U_{\mathbf x} E_y=E_{T_\ell(\mathbf x)y}.
+\end{equation}
+The index $\ell$ distinguishes different axes. When conditioning on labels we take $T_\ell=T_\ell(\mathbf X)$ with $\mathbf X$ distributed by the optimal law.
+\end{definition}
+
+% PP Pseudo-Proofs/20_rectangles/4_axes.md#20_rectangles/4_axes::lem::axes_restrict
+\begin{lemma}\label{lem:20-4-axes-restrict}
+On any subrectangle $\mathbf V'$ an axis can be restricted by choosing $a_i\in V'_i$ and replacing $t_{i,x}$ by $t_{i,a_i}^{-1}t_{i,x}$ there. Its group decreases by inclusion and its table is independent of the choices. Measurability is preserved under this operation and under simultaneous conjugation of the axis by an allowed permutation.
+\end{lemma}
+\begin{proof}
+Each difference of new entries is the corresponding old difference, and all new entries belong to the old group. By commutativity the product permutation changes by a fixed left factor. Every allowed permutation is realized by a unitary permuting the summands since matched dimensions agree. For a left factor multiply $D_1$ and all $U_{\mathbf x}$ on the left by such a unitary. For conjugation multiply $D_1$ on the left and $D_2$ on the right by mutually inverse such unitaries and conjugate every $U_{\mathbf x}$.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/4_axes.md#20_rectangles/4_axes::lem::readout
+\begin{lemma}\label{lem:20-4-readout}
+Fix a measurable axis, an optimal law and coordinate labels $\mathbf Z$. For each $y$ let $R_y$ be a deterministic function of $T_\ell y$, with the function allowed to depend on $y$. The labels must be fixed before taking the mean over $y$. Then
+\begin{equation}\label{eq:axis-information}
+ \begin{aligned}
+  \mathbb E_{y\sim\nu}\mathsf I(\mathbf Z;R_y)
+    &\Le c(\mathbf Z)/(2\lambda)+O(X^{-90}),\\
+  \mathbb E_{y\sim\nu}\mathbb E_z
+  \operatorname{TV}\bigl(\mathcal L(R_y\mid\mathbf Z=z),\mathcal L(R_y)\bigr)
+    &\Le\sqrt{108c(\mathbf Z)/\Lambda_{\mathrm{m}}+64e\,qL/A}
+                  +2X^{-50}+4qX^{-340}.
+ \end{aligned}
+\end{equation}
+Here $\mathcal L$ denotes probability law. The second bound is $O(K^{-15t})$ if $c(\mathbf Z)\Le\xi_{\mathrm{m}}$.
+\end{lemma}
+\begin{proof}
+In matrix space first apply $M\mapsto D_1 M D_2$, then measure the pair of input and output indices by the projections $M\mapsto P_{y'}MP_y$ where $P_y$ projects onto $E_y$. This is a projective measurement in a rotated basis. On $v^\circ$ the input index $Y$ has law $\nu$ independently of $\mathbf X$ by unitarity. Given $\mathbf X$ and $Y=y$, the probability of $Y'\ne T_\ell y$ is at most $X^{-100}$, since \eqref{eq:measurable-axis} gives
+\[
+ \norm{(I-P_{T_\ell y})D_1U(\mathbf X)D_2 P_y}_2^2
+       \Le X^{-100}\dim E_y.
+\]
+Outside that error event $T_\ell Y$ is determined by $Y,Y'$. Record whether an error occurred and, in that case, one of at most $d$ values. This gives
+\[
+ \mathsf H(T_\ell Y\mid Y,Y')\Le h_2(X^{-100})+X^{-100}\log d.
+\]
+The chain rule and Lemma~\ref{lem:20-3-partition} give
+\[
+ \mathbb E_y\mathsf I(\mathbf Z;R_y)
+ \Le\mathsf I(\mathbf Z;Y,T_\ell Y)
+ \Le\mathsf I(\mathbf Z;Y,Y')+\mathsf H(T_\ell Y\mid Y,Y')
+ \Le c(\mathbf Z)/(2\lambda)+O(X^{-90}).
+\]
+Measuring $d^{-1/2}U_{\mathbf X}$ directly by the block projections gives the exact pair $(Y,T_\ell Y)$. The rotated vector $D_1vD_2$ is within $X^{-50}+2qX^{-340}$ of it. By Lemma~\ref{lem:20-1-measurement} this bounds the variation error for the pair, conditionally on each input and hence also conditionally on any label and unconditionally. The exact conditional and unconditional laws have the same first marginal $\nu$. Their variation is therefore the mean of the variations of their second coordinates given $Y$. Passing to the function $R_y$ cannot increase that distance.
+
+Apply the measurement bound to $\rho_z,\rho$, extending both by zero to the full matrix space. Averaging over $z$, the required distance is at most
+\[
+ \tfrac12\mathbb E_z\norm{\rho_z-\rho}_1+2X^{-50}+4qX^{-340}.
+\]
+Cauchy--Schwarz and \eqref{eq:conditional-trace} prove the second inequality. The last assertion follows from \eqref{eq:rectangle-scales} since $\xi_{\mathrm{m}}/\Lambda_{\mathrm{m}}=K^{-30t}$ and $qL/A\Le2 e^{-170W_+}$.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/4_axes.md#20_rectangles/4_axes::def::pair_condition
+\begin{definition}\label{def:20-4-pair-condition}
+Let $\Omega$ be partitioned into sets $O$ preserved individually by a permutation group $A_\ell$. Write $(A_\ell)_O$ for its image on $O$ and $\nu(O)=\sum_{y\in O}\nu(y)$. For each $O$ consider the maps
+\[
+ A_\ell\longrightarrow (A_\ell)_O\times (A_\ell)_Q.
+\]
+The pair condition with exception $\eta$ requires that for every $O$ the maps be onto except for a collection of $Q$ of total mass at most $\eta$. We use the same definition for a group generated by several axes.
+\end{definition}
+
+% PP Pseudo-Proofs/20_rectangles/4_axes.md#20_rectangles/4_axes::lem::restrict_axes
+\begin{lemma}\label{lem:20-4-restrict-axes}
+Take $l$ axes on one rectangle $\mathbf V_0$ with one partition into sets of size at most $R\Ge2$, invariant under each axis. Fix $0<\kappa<1$. There is a subrectangle $\mathbf V$ with
+\[
+ \mathcal F(\mathbf V_0)-\mathcal F(\mathbf V)
+   \ll_\kappa l\bigl(R^7\log^2(2R)
+           + d\log(2d)\log(2qd)/q\bigr),
+\]
+such that the restricted axes all satisfy the pair condition with exception $\kappa R^{-5}/100$. For one common optimal law on $\mathbf V$, each nontrivial character $\chi$ of any restricted $A_\ell$ has
+\begin{equation}\label{eq:axis-character}
+ \max_z\Pr\bigl(\chi(T_\ell)=z\bigr)\Le\sqrt{0.95}.
+\end{equation}
+Both conclusions persist for all conjugates by allowed permutations permuting the partition.
+\end{lemma}
+\begin{proof}
+At each stage take an optimal law, and restrict axes by Lemma~\ref{lem:20-4-axes-restrict}. If the pair condition fails at $O$ for one axis, label each coordinate by $t_{i,X_i}|_O$. By \eqref{eq:rectangle-restriction} a rectangle class loses at most $\log(\lfloor R\rfloor!)\Le R\log R$. The new group of this axis is contained in the kernel of the old action on $O$. At each offending $Q$ this kernel has proper image in the old image on $Q$. Otherwise the joint image contains $1\times(A_\ell)_Q$ and projects onto $(A_\ell)_O$, giving the full product.
+
+Hence $\sum_Q\nu(Q)\log|(A_\ell)_Q|$ drops by at least $\kappa R^{-5}(\log2)/100$. Initially it is at most $R\log R$, and no restriction ever increases it. This bounds the cost of such steps per axis by $O_\kappa(R^7\log^2(2R))$.
+
+If for a nontrivial prime order character the collision probability of $\chi(T_\ell)$ exceeds $0.95$, record the separate values $\chi(t_{i,X_i})$. To bound the cost, let $u_i$ be the probability that two independent copies of this coordinate value differ. Convolving with a probability averages translates and cannot increase the Euclidean norm. Collision probability is its square, so every subproduct has collision probability exceeding $0.95$. In particular each $u_i<0.05$.
+
+If $\sum_i u_i\Ge0.2$, choose a subfamily with sum in $[0.2,0.25]$. The probability of exactly one unequal coordinate in it is at least $0.2(1-0.25)>0.05$ by independence. Such an outcome has unequal products, a contradiction. Thus $\sum_i u_i<0.2$. Each coordinate has a most probable value of mass at least $1-u_i$, since collision probability is bounded by the largest mass. The prime order of $\chi$ divides $|A_\ell|$, hence divides $|\Omega|!$ and is at most $d$. Encoding whether the value differs from this mode and then recording it in that event gives, by concavity of binary entropy,
+\[
+ c(\mathbf Z)\Le h_2(0.2/q)+(0.2/q)\log d\ll\log(2qd)/q.
+\]
+Use Lemma~\ref{lem:20-3-partition} to take a rectangle class at that cost. Its group lies in the proper kernel of $\chi$. There are at most $\log_2(|\Omega|!)$ such strict decreases per axis.
+
+Perform either kind of available restriction until neither applies. Every step strictly decreases at least one group and enlarges none, so this stops. The two costs sum to the asserted bound. For the final law, collision probability at most $0.95$ bounds each atom by $\sqrt{0.95}$. Every nontrivial character has a nontrivial power of prime order, and taking a power can only combine atoms. A change of base points merely translates the product law. Conjugating the axes transports both the pairs and the characters, with unchanged masses.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/4_axes.md#20_rectangles/4_axes::lem::union_pairs
+\begin{lemma}\label{lem:20-4-union-pairs}
+Suppose each of any number of axes preserves a common partition into sets of size at most $R\Ge2$ and satisfies the pair condition with exception $\kappa R^{-5}/100$. The group $P$ they generate satisfies the pair condition with exception $\kappa/100$.
+\end{lemma}
+\begin{proof}
+For fixed $O$ select axes generating $P_O$ by repeatedly adding one increasing the image. It takes at most $\log_2|P_O|\Le R\log_2 R\Le R^5$ axes. Outside the union of their exceptional sets each of these axes gives its full $O$-image times the identity on $Q$. Thus the joint image of $P$ contains $P_O\times1$ and projects onto $P_Q$, giving the assertion.
+\end{proof}
+\fi
+
+\section{Short corrections at several points}\label{sec:pp-20-5}
+\ifoutline\else
+We work with the \hyperref[def:20-3-rectangle]{rectangle potential} and \hyperref[def:20-4-axis]{measurable axes}. A correction will be a word in the actual table of an axis. It can keep one prescribed permutation unchanged while fixing points chosen successively. We use a common optimal law, without requiring every table entry to have positive probability.
+
+% PP Pseudo-Proofs/20_rectangles/5_corrections.md#20_rectangles/5_corrections::def::correctable_axis
+\leavevmode\phantomsection\label{def:20-5-correctable-axis}%
+Set $R=\lceil\exp(3W_+)\rceil$, $W'=\log R$, $\vartheta=1-\sqrt{0.95}$. Use a partition of $\Omega$ into sets of size at most $R$ preserved individually by the axes considered. For a measurable axis with group $A_\ell$ write
+\[
+ L_y=A_\ell/\operatorname{Stab}_{A_\ell}(y).
+\]
+This abelian group has size at most $R$. The natural image in $L_y$ is determined by the image of $y$. Assume that for the chosen optimal law, every nontrivial character $\chi$ of $A_\ell$ satisfies $\max_z\Pr(\chi(T_\ell)=z)\Le1-\vartheta$.
+
+Fix an anchor set $O$ of the partition. For a list of points $y_j$ with chosen quotients $G_j$ of $L_{y_j}$, write $p_j:A_\ell\to G_j$ for the composite quotient map. The records for a prefix of length $m$ are the coordinate labels
+\begin{equation}\label{eq:prefix-records}
+ Z_i=\bigl(t_{i,X_i}|_O,\, (p_j(t_{i,X_i}))_{1\Le j\Le m}\bigr).
+\end{equation}
+For each $y$ put $R_y$ equal to the image of $T_\ell$ in $L_y$. Call $y$ admissible after this prefix if
+\begin{equation}\label{eq:admissible-point}
+ \mathbb E_z\operatorname{TV}
+    \bigl(\mathcal L(R_y\mid\mathbf Z=z),\mathcal L(R_y)\bigr)
+                    \Le\vartheta/8.
+\end{equation}
+This criterion is independent of the next quotient. It holds also for the image in every quotient of $L_y$, by contraction of variation.
+
+% PP Pseudo-Proofs/20_rectangles/5_corrections.md#20_rectangles/5_corrections::lem::excluded
+\begin{lemma}\label{lem:20-5-excluded}
+Put $a_m=R\log R+\sum_{j\Le m}\log|G_j|$. The mass excluded by the admissibility test is
+\begin{equation}\label{eq:excluded-points}
+ O_\vartheta(a_m/\lambda+X^{-90}),
+\end{equation}
+and it is also $O_\vartheta(K^{-15t})$ whenever $a_m\Le\xi_{\mathrm{m}}$.
+\end{lemma}
+\begin{proof}
+Each record has at most $\exp(a_m)$ possible values. Apply \eqref{eq:axis-information} with this bound on the label cost. Its second estimate and Markov's inequality give the assertion for $a_m\Le\xi_{\mathrm{m}}$. For the first estimate use
+\[
+ \operatorname{TV}(p,q)^2\Le
+ \sum_j(\sqrt{p_j}-\sqrt{q_j})^2\Le\sum_j p_j\log(p_j/q_j).
+\]
+The first inequality is Cauchy--Schwarz after factoring $p_j-q_j$ and the second follows from $-\log s\Ge2(1-\sqrt s)$, with positive numerator over zero giving infinity. The mean of the last sum for conditional and unconditional laws is mutual information. Jensen and the first estimate of Lemma~\ref{lem:20-4-readout} therefore bound the mean square of the test statistic by $a_m/(2\lambda)+O(X^{-90})$.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/5_corrections.md#20_rectangles/5_corrections::lem::exact_word
+\begin{lemma}\label{lem:20-5-exact-word}
+Suppose each point of a list of length $n$ is admissible after its preceding prefix. Define
+\begin{equation}\label{eq:prescription-length}
+ J_0=\bigl\lceil 10\vartheta^{-1}R^2
+        \bigl(W'+\log(20(n+1))\bigr)\bigr\rceil.
+\end{equation}
+For arbitrary $g_j\in G_j$ there is a word $u$ of length at most $qJ_0$ in $S_\ell$ such that $u|_O=1$ and $p_j(u)=g_j$ at every index.
+\end{lemma}
+\begin{proof}
+Use additive notation in the quotient groups. At step $j$ let $Z=p_j(T_\ell)$, and let $\mathbf D$ be the records in \eqref{eq:prefix-records} before this step. Write $\mu_{\mathbf D}$ for the law of $Z$ conditional on $\mathbf D$. By \eqref{eq:admissible-point} and Markov's inequality, at least $3/4$ of the record mass gives conditional variation at most $\vartheta/2$ from the unconditional law. For every nontrivial character $\chi$ of $G_j$ its pullback is nontrivial on $A_\ell$. Thus in these conditional laws the largest atom of $\chi(Z)$ is at most $1-\vartheta/2$.
+
+The probability of two independent such values differing is at least $\vartheta/2$. Their quotient, when nonidentity, has real part at most $1-8/R^2$, using $1-\cos(2\pi/r)=2\sin^2(\pi/r)\Ge8/r^2$ for $2\Le r\Le R$. For $\widehat\mu(\chi)=\mathbb E_\mu\chi$ we obtain
+\[
+ |\widehat\mu_{\mathbf D}(\chi)|^2\Le1-4\vartheta/R^2
+ \quad\text{on these records},\qquad
+ \mathbb E_{\mathbf D}|\widehat\mu_{\mathbf D}(\chi)|
+                      \Le1-\vartheta/R^2.
+\]
+Take $J_0$ independent copies of the entire product sample. Let $Z_j^*$ be the sum of the corresponding $p_j(T_\ell)$, and let $\sigma_j$ be the uniform law on $G_j$. Given the preceding records of all copies, the conditional law is a convolution. On a finite abelian group the characters form an orthonormal basis for uniform measure, by the cyclic decomposition and the geometric sum on each cyclic group. Expanding the density relative to $\sigma_j$ and subtracting its constant term gives
+\[
+ \begin{aligned}
+  &\mathbb E\operatorname{TV}\bigl(\mathcal L(Z_j^*\mid
+               \mathbf D^{(1)},\ldots,\mathbf D^{(J_0)}),\sigma_j\bigr)\\
+  &\qquad\Le\tfrac12\sum_{\chi\ne1}
+                 \bigl(\mathbb E_{\mathbf D}|\widehat\mu_{\mathbf D}(\chi)|\bigr)^{J_0}
+       \Le\tfrac R2 \exp(-J_0\vartheta/R^2)
+       \Le\frac1{20(n+1)}.
+ \end{aligned}
+\]
+The estimate includes trivial quotients, whose character sum is empty. Keep as conditioning data only the complete vector $O_*$ of anchor records from all copies and the earlier sums $Z_1^*,\ldots,Z_{j-1}^*$. These are functions of the preceding records, so convexity of variation preserves the upper bound in expectation.
+
+Replacing one conditional law at a time by its uniform law, the triangle inequality now gives
+\[
+ \operatorname{TV}\bigl(\mathcal L(O_*,Z_1^*,\ldots,Z_n^*),
+         \mathcal L(O_*)\otimes\bigotimes_{j=1}^n\sigma_j\bigr)\Le1/20.
+\]
+Indeed at each prefix the comparison with its previous marginal times the new uniform law costs exactly the expected conditional variation, and adjoining that uniform law preserves earlier distances. Some anchor record of positive probability therefore has conditional support containing more than half the quotient product. This support meets each of its translates. Choose two realizations with that anchor record whose sums differ by the prescribed vector.
+
+Pair corresponding copies and coordinates of the two realizations. Their differences $t_{i,x}^{-1}t_{i,x'}$ belong to $S_\ell$ and are identity on $O$. The product of these differences has all prescribed images.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/5_corrections.md#20_rectangles/5_corrections::lem::single_correction
+\begin{lemma}\label{lem:20-5-single-correction}
+Fix a point $y_*$, a constant $\gamma>0$ and a budget $\Lambda$ with $R\log R+\Lambda\Le\xi_{\mathrm{m}}$. At each step one may exclude mass at most $\gamma/1000$ depending on the anchor and the previous point and quotient choices. Any remaining point $y$ and any nontrivial quotient of $L_y$ may be appended at cost the logarithm of its order, up to total cost $\Lambda$. Every such list admits a word of length $R^{O(1)}$ in $S_\ell$ realizing arbitrary simultaneous prescriptions in $L_{y_*}$ and in the listed quotients.
+\end{lemma}
+\begin{proof}
+Use the set containing $y_*$ as $O$ and exclude precisely the inadmissible points of Lemma~\ref{lem:20-5-excluded}. Their mass is $o(1)$ uniformly in all prefixes. The table generates $L_{y_*}$, so an element with the prescribed anchor value is represented by a word of length at most $|L_{y_*}|-1\Le R$ by a shortest path. Use Lemma~\ref{lem:20-5-exact-word} to supply all remaining discrepancies, leaving the entire action on $O$ unchanged. The length bound follows since $q=R^{O(1)}$, $n\Le\xi_{\mathrm{m}}/\log2$, $\log(2+\xi_{\mathrm{m}})=O(K)$ and $\log K=o(W')$.
+\end{proof}
+
+% PP Pseudo-Proofs/20_rectangles/5_corrections.md#20_rectangles/5_corrections::lem::joint_correction
+\begin{lemma}\label{lem:20-5-joint-correction}
+Take $O((1+W')^2)$ measurable axes on the same partition, each satisfying \eqref{eq:axis-character} for the same optimal law. Fix a set $O$ of the partition and $0<\kappa<1$. Take $N=\lfloor f/K^{15}\rfloor$. After each list of fewer than $N$ points obtained by the following rule, one can exclude a set of mass at most $\kappa/4$ depending only on $O$ and the list so far. Append any point outside this set.
+
+For each resulting list of at most $N$ points, every axis $\ell$ and every $s\in S_\ell$ admit a word of length $R^{O(1)}$ in $S_\ell$ agreeing with $s$ on all of $O$ and fixing every listed point.
+\end{lemma}
+\begin{proof}
+Use the full quotients $L_y$ of the individual axes. Before each new choice exclude the union of their inadmissible sets. By \eqref{eq:excluded-points} their union has mass at most a constant times
+\[
+ (1+W')^2\biggl(\frac{R\log R+N W'}{\lambda}+X^{-90}\biggr)=o(1),
+\]
+since $W_+=o(\log f)$, $\lambda=f/K^{10}$ and $W'=O(\sqrt K)$. For each axis and letter apply Lemma~\ref{lem:20-5-exact-word} with the inverse of its image at every selected point. Multiply $s$ by that correction. The resulting permutation agrees on $O$ and fixes all selected points. As $\log(2+N)=O(K)$, \eqref{eq:prescription-length} gives $1+qJ_0=R^{O(1)}$. The excluded sets were chosen before the letters and suffice for all of them.
+\end{proof}
+\fi

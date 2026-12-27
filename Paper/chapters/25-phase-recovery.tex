@@ -1,0 +1,916 @@
+\chapter{Joint recovery of phases and columns}\label{ch:phase-recovery}
+\ifoutline\else
+The phases of the central elements distinguish two sets of coordinates. We need a measurement of the columns in the very same basis. Restricting the labels after choosing a spectral cut can change the phases, while choosing the phases last can change the blocks on which the measurement was made.
+
+We first fix the phases and their threshold. We then sample a sequence of label differences. At each position we record a finite approximation to a conditional mean and observe certain blocks with independent Gaussian noise. If every position had only a small list of possible labels, reading the product from the last position back to the first would give more information than these observations can contain. The resulting large list supplies the restriction we need. We then estimate the number of columns that can occur after an arbitrary choice of blocks.
+\fi
+
+\section{Preparing the independent phase samples}\label{sec:pp-22-14}
+\ifoutline\else
+We work with the \hyperref[def:22-1-detection-data]{detection data} and \hyperref[def:22-1-windows]{nested windows}. Keep $a=\Gamma/E$, $h(A)=\log|A|$, $\partial A=A^{-1}A$, and take the short model $\pi$ with $d\Ge f$ as in Lemma~\ref{lem:22-1-comparisons}. All restrictions below count the labels, including labels with equal group values.
+
+% PP Pseudo-Proofs/22_caps/14_phase_samples.md#22_caps/14_phase_samples::def::input
+\begin{definition}\label{def:22-14-input}
+Take a local alphabet $\mathcal A$ with $b_{\mathcal A}=h(\mathcal A)\Ge(1-O(\eta))\Gamma$, and a finite nonempty label set $\Psi$ with values $\psi(x)$ central in $\langle\mathcal A\rangle$, of $\mathcal A$-length $e^{O(W)}$. In a single orthonormal basis take a partition into coordinate spaces, with the following data.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item For $y\in\mathcal A$ there is a unitary $D_y$ preserving each space, with $\norm{D_y-\pi(y)}\Le P^{-100}$.
+\item There are unitaries $Z_x=\operatorname{diag}(\chi_i(x))$ scalar on each space with $\norm{Z_x-\pi(\psi(x))}\Le P^{-100}$. On the uniform law on $\Psi$ the phases satisfy the matching bound with constant $e^{O(W)}$.
+\end{itemize}
+For a threshold $\delta_1$ use the parameters in \eqref{eq:ratio-scales} and the graph of phase ratios in \eqref{eq:phase-graph}. The first blocks $P_a$ are the spaces of active rows, and the second blocks $Q_b$ are the spaces used by columns in the graph. Take $(a,b)\in\mathcal R$ exactly when $P_a\times Q_b$ contains an edge.
+
+Such rectangles consist entirely of edges, by scalarity. The degree and rank requirements of Definition~\ref{def:22-11-geometry} hold for a fixed $C_b$ by Lemma~\ref{lem:22-9-degree}. Indeed every active row has a loop, and from any edge one sees the full size of each endpoint space in the opposite degree.
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/14_phase_samples.md#22_caps/14_phase_samples::def::parameters
+\begin{definition}\label{def:22-14-parameters}
+Take fixed $C_s,C_m,C_D\Ge100$. The number of differences in a product will be at most $\exp(C_s W)$. The required accuracy on the low spectral subspace is $\exp(-C_m W)$. Set
+\begin{equation}\label{eq:recovery-parameters}
+ C_u=10(C_s+C_m+C_D+1),\quad C_t=20 C_u,\quad
+ C_{\mathrm{del}}=30(C_t+C_D),\qquad
+ n=\lceil 100 E\rceil.
+\end{equation}
+Use the sampling scales \eqref{eq:sampling-scales} and the minimizer of Definition~\ref{def:22-11-optimum}, with $C_h$ chosen sufficiently large in terms of these constants and the input bounds. The choice of $C_\alpha$ may follow these choices. In estimates used to choose $C_\alpha$ we indicate explicitly when constants are independent of it.
+
+For $\mathcal A$ use its given unitary approximants, and for $\Psi$ use $Z_x$. A label difference means the unitary $D_{y_0}^*D_y$ or $Z_{x_0}^*Z_x$, respectively. Its group value is $y_0^{-1}y$ or $\psi(x_0)^{-1}\psi(x)$.
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/14_phase_samples.md#22_caps/14_phase_samples::lem::prepare
+\begin{lemma}\label{lem:22-14-prepare}
+For any sufficiently large fixed $C'$ depending only on the input and the constants through $C_{\mathrm{del}}$, one may choose $C_h$ so that there are restrictions $\mathcal A_1\subseteq\mathcal A$ and $\Psi_1\subseteq\Psi$ with log losses at most $de^{-C'W}$. They satisfy the following.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item All their label differences $U$ preserve each $P_a,Q_b$ and satisfy
+\begin{equation}\label{eq:prepared-differences}
+ \norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2
+        \Le d e^{-\mathcal L_{1.71}},\qquad
+ \norm{[V,U]_{\mathrm{add}}}_2\Le \sqrt d\,e^{-\mathcal L_{1.68}}.
+\end{equation}
+\item One can omit some first blocks, of total rank at most $d e^{-C_{\mathrm{del}}W}$, writing $\Pi'$ for the sum of the others and $V'=V\Pi'$. A random diagonal unitary $\xi$ independent of all other choices is obtained as a product of $e^{O(W)}$ differences from $\Psi_1$. It has a group value of length $e^{O(W)}$ in $\mathcal A$, with model error at most $P^{-90}$.
+
+For a contraction $Z$ we have $\norm{\operatorname{Cov}(\xi^*Z\xi)}\Le e^{O(W)}$. Write $\mathcal P_{\mathcal R}'$ for the coordinate projection onto the union of rectangles on the remaining rows. For every $T_0\Ge0$ on matrix vectors supported in these rows, with $T_{ii}$ its diagonal row compressions,
+\[
+ \norm{\mathbb E_\xi\widehat\xi^* T_0\widehat\xi}_2^2
+  \Le e^{-30K}\norm{T_0}_2^2+
+   e^{O(W)}\Bigl(\norm{\mathcal P_{\mathcal R}'T_0\mathcal P_{\mathcal R}'}_2^2+
+                              \sum_i\norm{T_{ii}}_2^2\Bigr).
+\]
+\item For $U$ any label difference from $\mathcal A_1$, or any realization of $\xi$,
+\[
+ \norm{[U,V']_{\mathrm{add}}}_2\Le e^{-\mathcal L_{1.67}}\sqrt d.
+\]
+\end{itemize}
+The constants in $O(W)$ here are independent of $C_\alpha$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:22-12-derivative-average} separately to the two label sets. Their values lie in $V_\rho$ by Definitions~\ref{def:22-2-alphabet} and~\ref{def:22-10-sampling-scale}. The approximating unitary differences have error at most $3P^{-100}$. By Lemma~\ref{lem:22-11-stopping}, $j\Le2e^{8C_tW}$. Take $C_h>C'+8C_t+10$ to keep each loss below $de^{-(C'+1)W}$, using $f\Le d$ and $e^{O(W)}=d^{o(1)}$.
+
+On the retained phase labels apply Lemma~\ref{lem:22-8-restrict} with $c=C'+2$. This keeps the claimed total cost and gives a matching bound $e^{O(W)}$ on $\Psi_1$. The commutator estimates follow from the restriction and Lemma~\ref{lem:22-12-midpoint}, since $e^{-\mathcal L_{1.69}/2}\Le e^{-\mathcal L_{1.68}}$.
+
+Apply Lemma~\ref{lem:22-9-robust} directly from $\Psi$ to $\Psi_1$. The number of exceptional rows is at most $e^{O(W)}de^{-C'W}$, with the coefficient using the matching constant on $\Psi$ and the original threshold.
+
+Omitting whole first blocks that meet these rows costs another factor $e^{C_bW}$. Thus $C'$ can be chosen before $C_h$ to give the stated rank bound. This omission affects the matrices used for sampling. The objective and its derivatives remain the original ones.
+
+Fix a label of $\Psi_1$ and use it as the anchor in Lemma~\ref{lem:22-9-dephase}. The product there, of length $e^{O(W)}$, provides $\xi$ and the estimate on $T_0$. Its covariance bound follows from Lemma~\ref{lem:22-8-phase-covariance} applied with the new matching constant.
+
+Telescoping on the actual differences gives the model error since the products are in $V_{r_*}\subseteq J_{\mathrm{loc}}$. All factors preserve $\Pi'$, so commutation with $V'$ costs at most the sum of the bounds for $V$. All these exponents can be fixed independently of $C_\alpha$.
+\end{proof}
+\fi
+
+\section{One step of the matrix product}\label{sec:pp-22-15}
+\ifoutline\else
+Keep the parameters, restrictions and omitted blocks of Definition~\ref{def:22-14-parameters} and Lemma~\ref{lem:22-14-prepare}. At a single position we estimate the second moment after transporting a positive semidefinite operator on the matrix space. We allow an arbitrary such operator so that the estimate still applies after the preceding records have been fixed.
+
+% PP Pseudo-Proofs/22_caps/15_noise.md#22_caps/15_noise::def::step
+\begin{definition}\label{def:22-15-step}
+Let $D$ be any unitary label difference from $\mathcal A_1$, and let $\xi$ be the independent phase product. Take $G$ as in Lemma~\ref{lem:22-10-sampling} for the final law. Let $Z$ have independent centered circular complex Gaussian entries of variance $\sigma_n^2=e^{4W}$ within each remaining square block $P_a\times P_a$ and be zero elsewhere. The real and imaginary parts have variance $\sigma_n^2/2$ each. Take $G,\xi,Z$ mutually independent. Define
+\begin{equation}\label{eq:independent-matrices}
+ \begin{aligned}
+   A&=G D\xi G^*,\qquad M_G=G V'(V')^*G^*/B_*,\\
+   H_1&=G V'D\xi(V')^* G^*/B_*,
+       \qquad N_1=G V'Z(V')^*G^*/B_*.
+ \end{aligned}
+\end{equation}
+The matrix $H_1$ is a contraction and $M_G$ is a positive contraction. The noisy observation consists of the retained diagonal blocks of $D\xi+Z$. Together with $G$ it determines $H_1+N_1$.
+
+For any fixed matrix $L$ of norm at most $\tau^{-1}$ use the linear maps on $\mathscr H$
+\[
+ \mathscr D(Y)=H_1^* L Y A,\qquad
+                  \mathscr N(Y)=N_1^* L Y A.
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/15_noise.md#22_caps/15_noise::lem::means
+\begin{lemma}\label{lem:22-15-means}
+We have
+\[
+ \norm{H_1^*-A^*M_G}_2+\norm{[A,M_G]_{\mathrm{add}}}_2
+                         \Le e^{-\mathcal L_{1.65}}\sqrt d.
+\]
+For $Q_M=\mathbb E M_G$ the decomposition of $M_G-Q_M$ from Lemma~\ref{lem:22-11-stopping} holds with the enlarged remainder bound. For any fixed contraction $J$ the conditional covariance of $H_1^* J A$ for fixed $G,D$ has norm at most $e^{O(W)}$, uniformly in $J$, independently of $C_\alpha$.
+\end{lemma}
+\begin{proof}
+The first inequality follows by moving $D,\xi$ and their inverses across $V'$ and $(V')^*$, using Lemma~\ref{lem:22-14-prepare} and $\norm{V'}\Le D_*$. The cost of omission there is at most $\tau^8 d$ in rank, so Lemma~\ref{lem:22-11-stopping} applies. For the covariance write
+\[
+ H_1^* J A
+     =B_*^{-1}G V'\xi^*
+        \bigl(D^*(V')^*G^*JGD\bigr)\xi G^*.
+\]
+The two factors with $V'$ can each be divided by $D_*$ to give contractions. Apply the covariance bound from Lemma~\ref{lem:22-14-prepare} to the middle conjugation and use that multiplication on either side by contractions contracts Hilbert--Schmidt norm.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/15_noise.md#22_caps/15_noise::lem::rearrange
+\begin{lemma}\label{lem:22-15-rearrange}
+Let $T_0=\sum_j|Y_j\rangle\langle Y_j|\Ge0$ on $\mathscr H$. Define
+\[
+ \Phi_{T_0}(Z_0)=\sum_jY_j^* Z_0Y_j.
+\]
+Then $T_0$ determines $\Phi_{T_0}$, and with $\mathfrak b$ as in \eqref{eq:partial-trace-norm} we have
+\[
+ \norm{\Phi_{T_0}}_2=\norm{T_0}_2,\qquad
+ \norm{\Phi_{T_0}}\Le\mathfrak b(T_0).
+\]
+Replacing $Y_j$ by $LY_j$ gives $\widetilde T_0$ with
+\[
+ \norm{\widetilde T_0}_2\Le\norm{L}^2\norm{T_0}_2,\qquad
+     \mathfrak b(\widetilde T_0)\Le\norm{L}^2\mathfrak b(T_0).
+\]
+The same bounds hold for multiplication on the right.
+\end{lemma}
+\begin{proof}
+The entry of $\Phi_{T_0}$ from $(i,l)$ to $(u,v)$ is $\sum_j\overline{(Y_j)_{iu}}(Y_j)_{lv}$, the $(lv,iu)$ entry of $T_0$. This gives the Hilbert--Schmidt equality. The two partial traces are $\sum_jY_jY_j^*$ and the conjugate of $\sum_jY_j^*Y_j$. By Cauchy--Schwarz,
+\[
+ |\operatorname{tr}(X^*\Phi_{T_0}(Z_0))|
+            \Le\Bigl(\sum_j\norm{Y_j X}_2^2\Bigr)^{1/2}
+                   \Bigl(\sum_j\norm{Z_0 Y_j}_2^2\Bigr)^{1/2}
+            \Le\mathfrak b(T_0)\norm{X}_2\norm{Z_0}_2.
+\]
+The last estimates follow from the same partial trace formulas and conjugation of $T_0$ by $L\otimes I$ or $I\otimes\bar L^*$.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/15_noise.md#22_caps/15_noise::lem::propagation
+\begin{lemma}\label{lem:22-15-propagation}
+For any fixed $C_1>0$ one may take $C_\theta$ sufficiently large, then $C_\alpha$ sufficiently large, so that for every fixed $T_0\Ge0$ and $L,D$ as in one step,
+\[
+ \mathbb E_G\bigl\lVert \mathbb E_{\xi,Z}
+        (\mathscr D T_0\mathscr D^*+\mathscr N T_0\mathscr N^*)\bigr\rVert _2^2
+ \Le e^{-C_1 W}\norm{T_0}_2^2+
+                   e^{O(W)} m_* \mathfrak b(T_0)^2 ,
+       \qquad m_*=d e^{-C_\alpha\mathcal H/2}.
+\]
+The constant in the last $O(W)$ is independent of $C_\theta,C_\alpha$.
+\end{lemma}
+\begin{proof}
+Write $T_0=\sum_j|Y_j\rangle\langle Y_j|$ and use $\widetilde T_0$ of Lemma~\ref{lem:22-15-rearrange}. Put $\theta=e^{-C_\theta W}$. For either $\mathcal B=\mathcal E,\mathcal J$ let $R_G=\widehat G\,\mathcal B(V')\,\widehat G^*$. For any fixed linear map $L_1$ on $\mathscr H$ we have
+\[
+ \mathbb E_G\operatorname{Tr}(L_1^*L_1 R_G)
+    \Le2\theta\norm{L_1}_2^2+e^{O(W)}m_*\norm{L_1}^2,
+\]
+by Lemma~\ref{lem:22-11-tail}, also after the omission of blocks. All factors implicit in $e^{O(W)}$ below are independent of $C_\theta,C_\alpha$.
+
+\noindent\textup{(1)} Hold $G,\xi$ fixed. After averaging in $Z$ the rearranged map associated with $\mathscr N T_0\mathscr N^*$ is
+\[
+ Z_0\longmapsto \frac{\sigma_n^2}{B_*^2}
+         A^*\Phi_{\widetilde T_0}\bigl(
+                  \widehat G\,\mathcal E(V')\,\widehat G^*(Z_0)\bigr) A.
+\]
+Indeed for any matrix $X_0$ the expectation of $Z X_0 Z^*$ is $\sigma_n^2\sum_a\operatorname{tr}(P_a X_0)P_a$ on retained blocks by independence of entries. Inserting $V'$ on the two sides gives precisely the displayed operator.
+
+For $\mathcal B=\mathcal E$ its squared Hilbert--Schmidt norm is
+\[
+ (\sigma_n^4/B_*^4)\operatorname{Tr}(\Phi_{\widetilde T_0}^*\Phi_{\widetilde T_0}R_G^2).
+\]
+We have $R_G^2\Le e^{O(W)} R_G$ by Lemma~\ref{lem:22-11-convex}. Jensen's inequality in $\xi$, the preceding trace bound and Lemma~\ref{lem:22-15-rearrange} now give
+\[
+ \mathbb E_G\norm{\mathbb E_{\xi,Z}\mathscr N T_0\mathscr N^*}_2^2
+       \Le e^{O(W)}\bigl(\theta\norm{T_0}_2^2+m_*\mathfrak b(T_0)^2\bigr).
+\]
+\noindent\textup{(2)} Set
+\[
+ Y'_j=D^*(V')^*G^*L Y_j GD,\qquad
+    T'=\sum_j|Y'_j\rangle\langle Y'_j|=U\widetilde T_0 U^*,\qquad
+    U=(D^*(V')^*G^*)\otimes\overline{D^*G^*}.
+\]
+Then $\mathscr D(Y_j)=B_*^{-1} G V'\xi^*Y'_j\xi G^*$. As $D$ preserves all the blocks, $T'$ is supported in the retained active rows. Average first in $\xi$ using Lemma~\ref{lem:22-14-prepare}. The outer multiplications including $B_*^{-1}$ are contractions. It follows that the squared norm after averaging is bounded by
+\[
+ e^{-30K+O(W)}\norm{T_0}_2^2+
+        e^{O(W)}\Bigl(\norm{\mathcal P_{\mathcal R}' T'}_2^2+
+                                  \sum_i\norm{T'_{ii}}_2^2\Bigr).
+\]
+We used Lemma~\ref{lem:22-15-rearrange} and $\norm{L}\Le\tau^{-1}$ for the first term. Since $D$ preserves each of the two families,
+\[
+ U^*\mathcal P_{\mathcal R}'U
+        =\widehat G\,\mathcal J(V')\,\widehat G^*.
+\]
+Thus the rectangle term is at most $\norm{U}^2\operatorname{Tr}(\widetilde T_0^2 R_G)$ with $\mathcal B=\mathcal J$. Apply the trace bound with $L_1=\widetilde T_0$.
+
+For a row $i$ in $P_a$ the compression $T'_{ii}$ has the same norm and Hilbert--Schmidt norm as
+\[
+ \Phi_{\widetilde T_0}
+       (G V'D e_i e_i^*D^*(V')^*G^*),
+\]
+by conjugation and transposition. The argument is positive and bounded by $G D_a(V')G^*$. The map $\Phi_{\widetilde T_0}$ preserves positive matrices and Hilbert--Schmidt norm is nondecreasing in positive order. Therefore
+\[
+ \sum_i\norm{T'_{ii}}_2^2\Le
+       r_b\operatorname{Tr}(\Phi_{\widetilde T_0}^*
+              \Phi_{\widetilde T_0}R_G)
+                  \qquad(\mathcal B=\mathcal E).
+\]
+This uses the identity between a sum of squares over the blocks and the trace against their outer products. Apply the trace bound again. Averaging over $G$ and adding the previous estimates costs a further factor two in squared norms. Now choose $C_\theta$ to absorb all multiples of $\theta$ and then $C_\alpha$ to give Lemma~\ref{lem:22-11-tail}. Since $W=o(K)$, the term with $e^{-30K}$ is also absorbed.
+\end{proof}
+\fi
+
+\section{Conditional means of prefixes}\label{sec:pp-22-16}
+\ifoutline\else
+We repeat the \hyperref[def:22-15-step]{independent step} with the parameters of Definition~\ref{def:22-14-parameters}. The law of each label may depend on the laws at earlier positions. We choose all these laws before drawing any labels. When we form a discrete record at a position, however, we use the realized values at that position together with the previous record. We keep the Gaussian observations separate.
+
+% PP Pseudo-Proofs/22_caps/16_covariance.md#22_caps/16_covariance::lem::classify
+\begin{lemma}\label{lem:22-16-classify}
+For a random matrix $J$ of finite support with $\norm{J}_2\Le\sqrt d$ and $\ell\Ge1$ there is a deterministic record of entropy $\Le C(d/\ell)\log(2+d)$ such that in each positive probability class the covariance as a matrix vector has operator norm at most $\ell$.
+\end{lemma}
+\begin{proof}
+If the covariance norm in a current class exceeds $\ell$, project onto a top eigenvector and split by squares of side $\sqrt\ell/4$ in the complex plane. The conditional variance along this vector was greater than $\ell$ and in each new class it is at most $\ell/8$ by the diameter of a square. The other orthogonal coordinates cannot increase their variance on average, by the least squares property of conditional means.
+
+The mean drop in total variance within the class is at least $\ell/2$. There are $O((1+\sqrt{d/\ell})^2)$ occupied squares. Each split is proper, so this recursion terminates. Weighting the drops by the probabilities of reaching each class, their sum is at most $d$. The entropy chain rule of Lemma~\ref{lem:93-calculus} therefore gives the claim.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/16_covariance.md#22_caps/16_covariance::def::prefixes
+\begin{definition}\label{def:22-16-prefixes}
+At position $i=1,\ldots,n$ take a fresh independent label difference $D_i$ with a prescribed law, together with independent samples $G_i,\xi_i,Z_i^{\mathrm{noise}}$ as in one step. Write $A_i,H_i,N_i,M_i$ for the four matrices $A,H_1,N_1,M_G$ in \eqref{eq:independent-matrices}. The labels are chosen from $\mathcal A_1$ relative to a fixed anchor at each position, which may vary with $i$. Start with trivial record $\mathcal C_0$. Put
+\begin{equation}\label{eq:prefix-products}
+ B_i=A_1\cdots A_{i-1},\qquad
+ U_i=\prod_{h<i} L_h^*(H_h+N_h),\qquad
+ W_i=U_i^* B_i,\qquad Z_i=\mathbb E[W_i\mid\mathcal C_{i-1}].
+\end{equation}
+The products are in increasing order, with empty products equal to $I$. Take $L_i$ to be the inverse of $Z_i$ on singular values at least $\tau$, zero on the omitted singular directions. Thus $L_i Z_i=I-J_i$ where $J_i$ projects onto the omitted right singular directions, $\norm{L_i}\Le\tau^{-1}$ and $\norm{Z_i J_i}_2\Le\tau\sqrt d$.
+
+With $Y_i=H_i^*(I-J_i)A_i$, set
+\[
+ \bar Y_i=\mathbb E_{\xi_i}Y_i,
+\]
+for fixed $\mathcal C_{i-1},G_i,D_i$. Given the previous record, apply Lemma~\ref{lem:22-16-classify} to $\bar Y_i$ with $\ell=e^{C_{\mathrm{rec}}W}$. Append the resulting record to form $\mathcal C_i$. The conditional entropy cost is at most $h_0=C d e^{-C_{\mathrm{rec}}W}\log(2+d)$. The constant $C_{\mathrm{rec}}$ is taken sufficiently large in terms of $C_h,C_t$ and the exponential moment constant of Lemma~\ref{lem:22-11-stopping}, independently of $C_\theta,C_\alpha$.
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/16_covariance.md#22_caps/16_covariance::lem::deficit
+\begin{lemma}\label{lem:22-16-deficit}
+For every $i\Le n$ we have
+\[
+ Z_{i+1}=\mathbb E[Y_i\mid\mathcal C_i],\quad
+ \norm{Z_i}\Le1,\quad
+ \mathbb E\operatorname{tr}(M_i J_i)
+    =\mathbb E\operatorname{tr}(Q_M J_i)
+                 \ll i\tau d,\qquad Q_M=\mathbb E M_i.
+\]
+\end{lemma}
+\begin{proof}
+The record at the new step depends only on the previous record and $G_i,D_i$. Given $\mathcal C_i,G_i,D_i$, the past still has its original conditional law given $\mathcal C_{i-1}$, and the fresh phase and noise have their original independent laws. Expand
+\begin{equation}\label{eq:prefix-error}
+ W_{i+1}
+    =Y_i+N_i^*(I-J_i)A_i
+            +(H_i^*+N_i^*)L_i(W_i-Z_i)A_i.
+\end{equation}
+The last two terms have mean zero conditional on $\mathcal C_i$, by centering first the past in the last term. The formula for $Z_{i+1}$ and the contraction bound follow since $Z_1=I$ and $Y_i$ is a contraction.
+
+Write $\bar M_i=\mathbb E[M_i\mid\mathcal C_i]$. Then
+\[
+ \mathbb E\norm{\bar M_i-Q_M}_2\ll\tau^4\sqrt d.
+\]
+To see this, apply Lemmas~\ref{lem:22-15-means} and~\ref{lem:22-11-stopping} to the fresh $M_i$, independent of the old record. For a new record of conditional probability $p_1$ the conditional mean of the subgaussian term has norm at most $\sqrt{2v_1\log(1/p_1)}$, with $v_1=e^{O(W)}$ its parameter.
+
+Indeed apply Jensen to the exponential on this event, test in the direction of its conditional mean and optimize the length. Average to get $\sqrt{2v_1 h_0}$, at most $\tau^4\sqrt d$ by the choice of $C_{\mathrm{rec}}$. The conditional mean of the remainder contributes at most $8\tau^4\sqrt d$ in expectation by its mean square estimate.
+
+Now fix $\mathcal C_i$ and write $a_1=\operatorname{tr}(\bar M_i J_{i+1})$, $b_1=\operatorname{tr}(\bar M_i J_i)$, $\varepsilon=e^{-\mathcal L_{1.65}}$. Replace $H_i^*$ by $A_i^*M_i$ in the conditional mean of $Y_i$ using Lemma~\ref{lem:22-15-means}. Taking the trace against $J_{i+1}$ costs $O(\varepsilon d)$ for this replacement and for replacing $A_i^*M_i A_i$ by $M_i$. The resulting cross term is the conditional mean of the inner product of
+\[
+ M_i^{1/2}A_i J_{i+1}\quad\text{and}\quad
+ M_i^{1/2}J_i A_i.
+\]
+By Cauchy--Schwarz and the bound on $\norm{Z_{i+1}J_{i+1}}_2$,
+\[
+ a_1\Le \tau d+O(\varepsilon d)+
+                \sqrt{a_1+O(\varepsilon d)}\sqrt{b_1}.
+\]
+Bounding the product by half the sum of the squares gives $a_1\Le b_1+O(\tau d)$. Replacing $\bar M_i$ by $Q_M$ in both traces costs $O(\tau^4d)$ in expectation. Sum the resulting inequalities from $J_1=0$ and use independence of $M_i$ from $J_i$.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/16_covariance.md#22_caps/16_covariance::def::covariance
+\begin{definition}\label{def:22-16-covariance}
+Take $T_i=\operatorname{Cov}(W_i\mid\mathcal C_{i-1})$ as an operator on $\mathscr H$, the conditional expectation of the outer product of $W_i-Z_i$ with itself. Use the maps $\mathscr D_i,\mathscr N_i$ from Definition~\ref{def:22-15-step} with $L=L_i$. Put $T_1^{(0)}=T_1^{(1)}=0$ and
+\[
+ \begin{aligned}
+      T_{i+1}^{(0)}&=\operatorname{Cov}(Y_i\mid\mathcal C_i)+
+         \operatorname{Cov}(N_i^*(I-J_i)A_i\mid\mathcal C_i),\\
+      T_{i+1}^{(1)}&=\mathbb E[
+         \mathscr D_i T_i\mathscr D_i^*+
+                \mathscr N_i T_i\mathscr N_i^*\mid\mathcal C_i].
+ \end{aligned}
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/16_covariance.md#22_caps/16_covariance::lem::estimates
+\begin{lemma}\label{lem:22-16-estimates}
+We have $T_i=T_i^{(0)}+T_i^{(1)}$ and, for all records of positive probability,
+\[
+ \mathfrak b(T_i^{(0)})\Le e^{C_0W},\qquad
+          \mathfrak b(T_i)\Le e^{C_3\mathcal H},
+\]
+with fixed $C_0,C_3$ independent of $C_\theta,C_\alpha$. Given any fixed $C_{\mathrm{old}}>0$, one may choose $C_\theta$ and then $C_\alpha$ sufficiently large that for all $i$,
+\[
+ \mathbb E\norm{T_i^{(1)}}_2^2
+                \Le d e^{-C_{\mathrm{old}}W}.
+\]
+All these estimates are uniform in the choices of label laws. In addition $\mathbb E\norm{U_i}_2^2\Le d e^{O(\mathcal H)}$.
+\end{lemma}
+\begin{proof}
+\textup{(1)} Use the expansion \eqref{eq:prefix-error}. The conditional law of the past there gives zero cross terms between the term involving $W_i-Z_i$ and the first two terms. The two terms inside that last summand have zero cross moment by centering the noise. This also eliminates the cross term between $Y_i$ and $N_i^*(I-J_i)A_i$. The stated decomposition follows.
+
+For $Y_i$, the covariance norm given $\mathcal C_i,G_i,D_i$ is bounded by $e^{O(W)}$ by Lemma~\ref{lem:22-15-means}. Its conditional mean $\bar Y_i$ has conditional covariance norm at most $\ell$ given $\mathcal C_i$ by construction. Adding by the law of total covariance gives the bound for the operator norm. The partial traces of the centered covariance are at most those of the second moment, bounded by $I$ since $Y_i$ is a contraction.
+
+The vector covariance of $(Z_i^{\mathrm{noise}})^*$ has norm at most $\sigma_n^2$ and both partial traces have norm at most $r_b\sigma_n^2$. The transformation to $N_i^*(I-J_i)A_i$ uses left and right contractions for fixed $G_i,D_i,\xi_i$. Apply Lemma~\ref{lem:22-15-rearrange} and then conditionally average. This proves the first bound.
+
+\noindent\textup{(2)} For the transported term the deterministic part has $\mathfrak b$ at most $\tau^{-2}\mathfrak b(T_i)$ by Lemma~\ref{lem:22-15-rearrange}. In the other part, for fixed $G_i,D_i,\xi_i$ we have
+\[
+ \mathbb E N_i^*N_i\Le r_b\sigma_n^2 I,\qquad
+             \mathbb E N_iN_i^*\Le r_b\sigma_n^2 I.
+\]
+For the operator norm, dominate $T_i$ by $\mathfrak b(T_i)I$ before applying the transport. The resulting bound is $\tau^{-2}r_b\sigma_n^2\mathfrak b(T_i)$ by the first inequality. For the marginals write $T_i=\sum_q|X_q\rangle\langle X_q|$.
+
+The two sums of products of $N_i^* L_i X_q A_i$ and their adjoints are bounded in mean by the same expression, using the first inequality after summing $X_q X_q^*$ in the first marginal, and the second inequality before summing $X_q^*L_i^*L_iX_q$ in the other.
+
+Hence $\mathfrak b(T_{i+1}^{(1)})\Le e^{C_2W}\mathfrak b(T_i)$. Iterate for at most $n=\lceil100E\rceil$ steps, using $EW=\mathcal H$. These bounds prove the claimed independence of $C_0,C_3$. Since $\operatorname{Tr}T_i\Le d\mathfrak b(T_i)$, $\norm{Z_i}\Le1$ and $B_i$ is unitary, the bound on $U_i$ follows from $\norm{U_i}_2=\norm{W_i}_2$.
+
+\noindent\textup{(3)} For the mean square estimate condition first on $\mathcal C_i,G_i,D_i$ and average the fresh phase and noise. They retain their unconditional laws, since the record does not use them. Then average over $G_i,D_i$ given $\mathcal C_i$, bounding the squared norm by Jensen. Finally average the records. Given $\mathcal C_{i-1}$ the input $T_i,L_i$ is fixed and $G_i,D_i$ are fresh independent draws. Thus Lemma~\ref{lem:22-15-propagation} gives
+\[
+ \mathbb E\norm{T_{i+1}^{(1)}}_2^2
+   \Le e^{-C_1W}\mathbb E\norm{T_i}_2^2+
+        d\exp\bigl(O(W)-C_\alpha\mathcal H/2+2C_3\mathcal H\bigr).
+\]
+The other term satisfies
+\[
+ \norm{T_i^{(0)}}_2^2\Le\norm{T_i^{(0)}}\operatorname{Tr}T_i^{(0)}\Le d e^{2C_0W}.
+\]
+Choose $C_1>2C_0+C_{\mathrm{old}}+5$, choose $C_\theta$ as in that lemma, and then $C_\alpha$ large enough for it and larger than $5C_3+10$. The mean square estimate now follows by induction from
+\[
+ \norm{T_i}_2^2\Le2\norm{T_i^{(0)}}_2^2+2\norm{T_i^{(1)}}_2^2.
+\]
+\end{proof}
+\fi
+
+\section{Decoding labels from a single product}\label{sec:pp-22-17}
+\ifoutline\else
+For the \hyperref[def:22-14-input]{given labels} and \hyperref[def:22-14-parameters]{parameters}, we now choose the laws used to form the \hyperref[def:22-16-prefixes]{prefix records}. Write $x_i$ for the label at position $i$ and $D_i$ for the corresponding unitary difference. Put $\mathcal L'(Y)=\sum_{a:\,P_a\Le\Pi'}P_a Y P_a$. As an operator on matrix vectors it is an orthogonal projection of rank at most $r_b d$.
+
+% PP Pseudo-Proofs/22_caps/17_decoding.md#22_caps/17_decoding::def::procedure
+\leavevmode\phantomsection\label{def:22-17-procedure}%
+Fix $C_{\mathrm{old}}>100(C_t+C_D+C_u+C_b+1)$ and take $C_\theta,C_\alpha$ as in Lemma~\ref{lem:22-16-estimates}. At position $i$ take
+\[
+ R_i^0=\mathbb E\bigl[(L_i\otimes I)
+             T_i^{(0)}(L_i\otimes I)^*\bigr].
+\]
+This is determined by previous laws alone. The bound $\mathfrak b(R_i^0)\Le\tau^{-2} e^{C_0W}$ follows from Lemmas~\ref{lem:22-15-rearrange} and~\ref{lem:22-16-estimates}. By Lemma~\ref{lem:22-13-complete} take a positive contraction $\mathcal T_i^0$ with both partial traces $I$ and $R_i^0\Le 4\tau^{-2} e^{C_0W}\mathcal T_i^0$. Take its average $\mathcal T_i$ and the cuts $R_i,Q_i,E_{h,i},F_i$ of \eqref{eq:measurement-cuts} with thresholds given by Lemma~\ref{lem:22-13-cuts}.
+
+Use Lemma~\ref{lem:22-13-shifts} on $\mathcal A_1$ to obtain $\mathcal A_{1,i}$, with the cut estimates valid for all label differences since their model errors are at most $3P^{-100}$. Fix $x_{*,i}\in\mathcal A_{1,i}$ and take $x_i$ uniform there, with
+\[
+ D_i=D_{x_{*,i}}^*D_{x_i}.
+\]
+Hence $h(\mathcal A_{1,i})\Ge b_{\mathcal A}-o(\eta b_{\mathcal A})$ by Lemmas~\ref{lem:22-14-prepare},~\ref{lem:22-1-comparisons} and $b_{\mathcal A}\Ge(1-O(\eta))\Gamma$. These deterministic choices of laws are made before drawing the independent positions.
+
+At each position use
+\begin{equation}\label{eq:recovery-signals}
+ \begin{aligned}
+   H_i'&=\mathcal L'\bigl((V')^*F_i(I-G_i^*J_iG_i)V'\bigr),\\
+   H_i^0&=\mathcal L'\bigl((V')^*F_iV'\bigr).
+ \end{aligned}
+\end{equation}
+Only $H_i'$ depends on the realized draws. Write $s_0=e^{-C_u W}$.
+
+% PP Pseudo-Proofs/22_caps/17_decoding.md#22_caps/17_decoding::lem::recover
+\begin{lemma}\label{lem:22-17-recover}
+Make the following observations.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item Reveal all choices of $G_i,\xi_i$, including the sampled labels defining their group words.
+\item Give the model matrix of the actual group product corresponding to $A_1\cdots A_n$, using the prescribed group value for each factor.
+\item Give the discrete records $\mathcal C_n$ and the noisy blocks from Definition~\ref{def:22-15-step} at all positions.
+\end{itemize}
+Given these observations and the actual suffix labels $x_{i+1},\ldots,x_n$, one can estimate $H_i' D_i$ to within $s_0^3\sqrt d$ in Hilbert--Schmidt norm with failure probability $o(\eta)$ under the original law. Moreover $H_i'$ is known under the same observations, and
+\begin{equation}\label{eq:inverse-deficit}
+ \Pr(\norm{H_i'-H_i^0}_2>s_0^2\sqrt d)=o(\eta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:recovery-signals} we know $H_i'$ since $G_i$ is given and the records determine $J_i$. The same records give $L_i$ and the noisy observations give $U_i$ via \eqref{eq:prefix-products}. Supposing first the exact unitary product were known, use the estimate
+\[
+ \mathcal L'\bigl((V')^*F_i G_i^* L_i U_i^*
+                           B_i A_i G_i\xi_i^* V'\bigr).
+\]
+The prefix $B_i A_i$ is obtained by removing the known suffix. Since $A_i G_i\xi_i^*V'=G_iD_iV'$, the expression equals
+\[
+ \mathcal L'\bigl((V')^*F_iG_i^* L_i W_i G_i D_i V'\bigr).
+\]
+We bound its error in three parts.
+
+\noindent\textup{(1)}\enspace\emph{Conditional mean.} Replacing $W_i$ by $Z_i$ gives $L_i Z_i=I-J_i$. Moving $D_i$ across $V'$ then gives $H_i'D_i$, since $D_i$ preserves all retained blocks. The change in this move is at most $D_*e^{-\mathcal L_{1.67}}\sqrt d$ by Lemma~\ref{lem:22-14-prepare}. The deterministic comparison is
+\[
+ \norm{H_i'-H_i^0}_2^2
+    \Le D_*^2\norm{J_iG_i V'}_2^2
+    =D_*^4\operatorname{tr}(M_i J_i).
+\]
+By Lemma~\ref{lem:22-16-deficit} its expectation is $O(D_*^4 n\tau d)$. Markov's inequality gives the probability assertion, since $D_*^4 n\tau s_0^{-4}=o(\eta)$.
+
+\noindent\textup{(2)}\enspace\emph{Centered fluctuation.} Conditional on $\mathcal C_{i-1},G_i,D_i$ the input $W_i-Z_i$ has covariance $T_i$. For a linear measurement $\mathcal M$ its expected squared output is $\operatorname{Tr}(\mathcal M^*\mathcal M T_i)$.
+
+Thus the two positive contributions from Lemma~\ref{lem:22-16-estimates} can be bounded separately. On $T_i^{(1)}$ use rank $\Le r_b d$ and operator norm $\Le D_*^2/\tau$ of the displayed measurement. Cauchy--Schwarz on the operators gives a contribution, after expectation, of at most
+\[
+ \sqrt{r_b d}\,(D_*^4/\tau^2)
+                 \sqrt{\mathbb E\norm{T_i^{(1)}}_2^2}
+        \Le d\sqrt{r_b}\,D_*^4\tau^{-2} e^{-C_{\mathrm{old}} W/2}.
+\]
+On $T_i^{(0)}$ move $D_i$ across $V'$ before estimating. For a second moment with $\mathfrak b\Le e^{C_0W}$, right multiplication by a matrix $C$ gives total squared mass at most $e^{C_0W}\norm{C}_2^2$ by the second marginal. Thus this move costs squared mass at most
+\[
+ D_*^2\tau^{-2}e^{C_0W-2\mathcal L_{1.67}}d.
+\]
+Remove the rightmost $D_i$ by unitary invariance. The map now applies $L_i$ on the left, conjugates by $G_i^*$, then applies the fixed measurement $Y\mapsto\mathcal L'((V')^*F_i YV')$. Before the fixed measurement the averaged second moment is
+\[
+ \mathbb E_{G_i}\widehat G_i^*R_i^0\widehat G_i
+                \Le 4\tau^{-2}e^{C_0W}\mathcal T_i,
+\]
+by independence. Use $\mathcal T_i\Le\Lambda^{-1}I+R_i$ from Lemma~\ref{lem:22-13-cuts}. The identity term uses the rank $r_bd$ and norm bound $D_*^2$. The term $R_i$ first meets the projection $F_i\otimes I$, with trace after compression $\operatorname{tr}(F_i Q_i)\Le2d/\Lambda$. The two terms give at most
+\[
+ e^{O(W)}(r_b+2)d/\Lambda.
+\]
+This bounds the main term after the move. A factor two in combining it with the move error is harmless.
+
+\noindent\textup{(3)}\enspace\emph{Replacing the product.} For $G_i$ the group value is in $V_{2Nr}$ by Lemma~\ref{lem:22-10-local-law}. The other factors in $A_i$ have values in $V_{r_*}$ by Lemma~\ref{lem:22-14-prepare} and the length bounds in Definition~\ref{def:22-14-input}. Hence the group product is in $V_{R_l}$, since $n(4Nr+2r_*)\Le R_l$.
+
+Its model differs from $A_1\cdots A_n$ in operator norm by at most $O(nNP^{-C}+nP^{-90})\Le P^{-80}$ by multiplication along prefixes. Removing the exact suffix preserves this error. The further squared error in the estimate has expectation bounded by $P^{-160}D_*^4\tau^{-2}\mathbb E\norm{U_i}_2^2\Le P^{-150}d$, by Lemma~\ref{lem:22-16-estimates} and $\mathcal H=o(\log P)$.
+
+All squared errors above for estimating $H_i'D_i$ sum to $o(\eta s_0^6 d)$ by the choice of $C_{\mathrm{old}}$ and Lemma~\ref{lem:22-1-comparisons}. The triangle inequality in mean square and Markov's inequality prove the result.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/17_decoding.md#22_caps/17_decoding::lem::list
+\begin{lemma}\label{lem:22-17-list}
+There is a position $i$, a realization $H'$ of $H_i'$ with $\norm{H'-H_i^0}_2\Le s_0^2\sqrt d$, and $\mathcal A_0\subseteq\mathcal A_{1,i}$ such that
+\[
+ h(\mathcal A_0)\Ge(1-\eta)b_{\mathcal A},
+\]
+and all the signals $H'D_{x_{*,i}}^*D_x$, $x\in\mathcal A_0$, lie in a common Hilbert--Schmidt ball of radius $s_0^3\sqrt d$.
+\end{lemma}
+\begin{proof}
+Write $\mathbf x=(x_1,\ldots,x_n)$ and let $\mathcal O$ consist of the observations in Lemma~\ref{lem:22-17-recover}. The choices of the shifts and the phase products are independent of $\mathbf x$. The group product takes at most $|V_{R_l}|$ values, of log size at most $3f$. The discrete records have entropy at most $nh_0$ by the chain rule.
+
+Conditional on those choices, the product, the labels and the records, the Gaussian noises retain their original independent laws, since none of these data uses the noises. In each noisy block observation the signal, aggregated over that position, has squared norm at most $d$, by unitarity. The Gaussian estimate of Lemma~\ref{lem:93-Gaussian} applied to the concatenated real and imaginary entries with variance $\sigma_n^2/2$ gives
+\begin{equation}\label{eq:observation-information}
+ \mathsf I(\mathbf x;\mathcal O)
+      \Le 3 f+n h_0+n d/\sigma_n^2
+      =3 f+o(f).
+\end{equation}
+Here $C_{\mathrm{rec}}$ was taken large and $\log(d/f)=o(W)$.
+
+If the conclusion fails then for the realized suffix and observations at position $i$ the estimate of Lemma~\ref{lem:22-17-recover} supplies a list of candidate labels of size less than $\exp((1-\eta)b_{\mathcal A})$.
+
+Use the empty list on the exceptional event of \eqref{eq:inverse-deficit}, and otherwise take every candidate in the indicated ball about the estimate. The realized label lies in this list except with probability $o(\eta)$, uniformly in $i$. Giving the indicator of failure and applying Lemma~\ref{lem:93-calculus} yields
+\[
+ \mathsf H(x_i\mid\mathcal O,x_{i+1},\ldots,x_n)
+            \Le\log2+(1-\eta)b_{\mathcal A}+o(\eta)b_{\mathcal A}.
+\]
+Each independent label has entropy at least $b_{\mathcal A}-o(\eta b_{\mathcal A})$. The chain rule in reverse order would therefore give $\mathsf I(\mathbf x;\mathcal O)\Ge(1-o(1))n\eta b_{\mathcal A}$. But
+\[
+ n\eta b_{\mathcal A}\Ge(1-o(1))(100/3)\,f K^{.6t},
+\]
+since \eqref{eq:recovery-parameters} gives $n\Ge100E$, and $E\eta=WK^{-.1t}$ and $b_{\mathcal A}\Ge(1-O(\eta))\Gamma$ by Definition~\ref{def:22-14-input}, with $\Gamma\Ge fK^{.7t}/(3W)$ by \eqref{eq:inner-interval}. This contradicts \eqref{eq:observation-information}.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/17_decoding.md#22_caps/17_decoding::prop::concentration
+\begin{proposition}\label{prop:22-17-concentration}
+There are a measurement with its cuts $R,Q,E_h,F$ as above and $\mathcal A_0\subseteq\mathcal A_1$ of log size at least $(1-\eta)b_{\mathcal A}$ such that every $u\in(\partial\mathcal A_0)^{\lceil e^{C_s W}\rceil}$ satisfies
+\begin{equation}\label{eq:low-subspace}
+ \begin{aligned}
+     \norm{[R,\widehat{\pi(u)}]_{\mathrm{add}}}_2+
+        \norm{[E_h,\pi(u)]_{\mathrm{add}}}_2
+                          &\Le e^{-\mathcal L_{1.62}}\sqrt d,\\
+               \norm{F V(\pi(u)-I)}_2 &\Le e^{-C_m W}\sqrt d.
+ \end{aligned}
+\end{equation}
+These cuts also have the arbitrary restriction and distribution assertions of Lemma~\ref{lem:22-13-shifts}.
+\end{proposition}
+\begin{proof}
+Take the position and set from Lemma~\ref{lem:22-17-list} and use its cuts. For $x\in\mathcal A_0$ put $D(x)=D_{x_{*,i}}^*D_x$, and choose $D_0=D(x_0)$ with $x_0\in\mathcal A_0$. Set
+\[
+ T_0=\mathbf1_{[s_0,\infty)}(|H'|),\qquad
+                T'=D_0^*T_0D_0.
+\]
+The common ball gives $\norm{T_0(D(x)-D_0)}_2\Le2s_0^2\sqrt d$ by the definition of the spectral projection. Hence $\norm{T'(D_0^*D(x)-I)}_2\Le2s_0^2\sqrt d$. For unitaries $A,B$ and a fixed operator $J$,
+\[
+ \norm{J(AB-I)}_2\Le\norm{J(A-I)}_2+\norm{J(B-I)}_2,\qquad
+ \norm{J(A^*-I)}_2=\norm{J(A-I)}_2.
+\]
+Apply this to the differences via the common anchor, then to products. All model replacements cost $O(e^{C_sW}P^{-100})\sqrt d$ in total. Thus
+\[
+ \norm{T'(\pi(u)-I)}_2
+            \Le 6e^{C_sW}s_0^2\sqrt d.
+\]
+Each unitary label difference in $\mathcal A_{1,i}$, including $D_0$, has the commutator estimates of Lemma~\ref{lem:22-13-cuts}. Telescoping and the same model replacements give the first inequality of the proposition, using $\norm{R}_2\Le\sqrt{\beta d}$, $\beta=3\Lambda^2$. By Lemma~\ref{lem:22-14-prepare}, $D_0$ nearly commutes with $V'$ as well. Since it preserves every block, $\mathcal L'$ commutes with conjugation by $D_0$ and is a contraction in Hilbert--Schmidt norm. We obtain
+\[
+ \norm{[H_i^0,D_0]_{\mathrm{add}}}_2\Le e^{-\mathcal L_{1.62}}\sqrt d,
+\]
+by expanding the product with $(V')^*,F,V'$.
+
+The projection $T'$ is block diagonal and vanishes outside the retained blocks, since $H'$ has these properties. With $V'=V'\Pi'$ we get
+\[
+ \begin{aligned}
+         \norm{F V'(I-T')}_2^2
+              &=\operatorname{tr}(H_i^0(I-T'))\\
+              &\Le\sqrt d\,\norm{H_i^0(I-T_0)}_2+e^{-\mathcal L_{1.62}}d
+                 \Le 2s_0d.
+ \end{aligned}
+\]
+Indeed $H_i^0$ differs from $H'$ by at most $s_0^2\sqrt d$ in Hilbert--Schmidt norm, and $\norm{H'(I-T_0)}\Le s_0$. Split the input through $T'$ and $I-T'$, and restore the deleted blocks of total rank $\Le de^{-C_{\mathrm{del}}W}$. This bounds the second norm of the proposition by
+\[
+ \bigl(6D_* e^{C_s W}s_0^2+2\sqrt{2s_0}
+                         +2D_* e^{-C_{\mathrm{del}}W/2}\bigr)\sqrt d
+            \Le e^{-C_m W}\sqrt d.
+\]
+The distribution and further restrictions use the same fixed measurement by Lemma~\ref{lem:22-13-shifts}.
+\end{proof}
+\fi
+
+\section{Nets for columns of operators on matrix space}\label{sec:pp-22-18}
+\ifoutline\else
+We need to cover families of vectors obtained by evaluating an operator on a tensor with one free factor. We use the matrix inner product on $\mathscr H=H\otimes\bar H$ with $H=\mathbb C^d$ and the partial traces of Definition~\ref{def:22-11-geometry}. Gaussian vectors are standard on the underlying real Euclidean spaces. Thus their real and imaginary coordinates in a complex orthonormal basis are independent standard real Gaussians.
+
+% PP Pseudo-Proofs/22_caps/18_nets.md#22_caps/18_nets::lem::Gaussian_series
+\begin{lemma}\label{lem:22-18-Gaussian-series}
+For independent standard real Gaussians $g_i$ and self-adjoint matrices $A_i$ of size $m$ with $\sum_i A_i^2\Le cI$,
+\[
+ \mathbb E\Bigl\lVert \sum_i g_iA_i\Bigr\rVert
+                   \ll\sqrt{c\log(2m)}.
+\]
+For points $v_1,\ldots,v_n$ in a real Euclidean space at pairwise distances at least $\epsilon>0$, and a standard Gaussian $g$,
+\[
+ \mathbb E\max_i\langle g,v_i\rangle
+                \gg\epsilon\sqrt{\log n}.
+\]
+\end{lemma}
+\begin{proof}
+For $Z=\sum_i g_iA_i$ and $p\Ge1$ integral, integration by parts against the Gaussian density gives
+\[
+ \mathbb E\operatorname{tr} Z^{2p}
+   =\sum_i\sum_{j=0}^{2p-2}
+         \mathbb E\operatorname{tr}(A_i Z^j A_i Z^{2p-2-j})
+     \Le (2p-1)c\mathbb E\operatorname{tr} Z^{2p-2}.
+\]
+For the inequality expand in an eigenbasis of $Z$. For $p>1$ use the weighted arithmetic-geometric mean bound on $|\lambda_u|^j|\lambda_v|^{2p-2-j}$ with weights $j/(2p-2)$ and $1-j/(2p-2)$ applied to the two absolute powers of degree $2p-2$.
+
+The squared entries $|(A_i)_{uv}|^2$ are symmetric in the two indices, so summation gives the stated bound by $\sum_iA_i^2\Le cI$. For $p=1$ use this inequality directly. Hence $\mathbb E\norm{Z}\Le m^{1/(2p)}\sqrt{2pc}$ and one can take $p=\lceil\log(2m)\rceil$.
+
+For the second bound let $X_i=\langle g,v_i\rangle$ and let $Y_i$ be independent centered Gaussians of variance $\epsilon^2/2$, independent of $X$. For $t>0$ put $F_t(x)=t^{-1}\log\sum_i e^{tx_i}$ and $p_i=e^{tx_i}/\sum_j e^{tx_j}$. The Hessian is $t(\operatorname{diag}(p)-pp^*)$. Differentiate $\mathbb E F_t(\sqrt u X+\sqrt{1-u}Y)$ for $0<u<1$. Integration by parts in each underlying Gaussian, using the displayed Hessian, gives the derivative
+\[
+ \frac t4\sum_{i,j}\mathbb E(p_i p_j)
+       \bigl(\mathbb E(X_i-X_j)^2-\mathbb E(Y_i-Y_j)^2\bigr)\Ge0.
+\]
+The differentiation is valid on every compact subinterval by bounded first and second derivatives of $F_t$. By continuity at the endpoints and $0\Le F_t(x)-\max_i x_i\Le t^{-1}\log n$, it follows that $\mathbb E\max_i X_i\Ge \mathbb E\max_i Y_i$. A standard normal exceeds $x\Ge1$ with probability $\gg e^{-x^2/2}/x$, by integration over $[x,x+1/x]$.
+
+At $x=\sqrt{\log n}$ the maximum of $n$ independent standard normals therefore exceeds $x$ with probability tending to one. Its negative part has mean bounded by the mean absolute value of one variable. This gives the claim for large $n$, and for the remaining $n\Ge2$ use the maximum of two.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/18_nets.md#22_caps/18_nets::lem::column_net
+\begin{lemma}\label{lem:22-18-column-net}
+Let $A\Ge0$ on $\mathscr H$ with $\mathfrak b(A^2)\Le b$. Use the linear map $\mathcal L:x\mapsto L_x$ taking $H$ into the Hilbert space of operators from $\bar H$ to $\mathscr H$, where
+\[
+ L_x u=A(x\otimes u).
+\]
+For a self-adjoint operator $B$ on $H$, $l\Ge1$, $s>0$ and $\epsilon>0$, consider the set
+\[
+ \{B\mathcal L^*D:\operatorname{rank}D\Le l,\ \norm{D}_2\Le s\}.
+\]
+It has an $\epsilon$-net of log size at most $C l s^2 b\norm{B}^2\epsilon^{-2}\log(2d)$ with points in that set.
+\end{lemma}
+\begin{proof}
+For any orthonormal basis $(e_i)_i$ of $H$ we have
+\[
+ \mathcal L^*\mathcal L=\operatorname{Tr}_2 A^2,\qquad
+ \sum_i L_{e_i}L_{e_i}^*=A^2,\qquad
+ \sum_i L_{e_i}^*L_{e_i}=\operatorname{Tr}_1 A^2,
+\]
+by expanding the tensor coordinates. For $g$ standard Gaussian on $H$ in the real convention, choose the eigenbasis of $B$ and use the self-adjoint dilation
+\[
+ \begin{pmatrix}0&L_{Bg}\\L_{Bg}^*&0\end{pmatrix}.
+\]
+Its Gaussian coefficients use $L_{e_i}$ and $iL_{e_i}$ multiplied by the eigenvalues. The sum of their squares is bounded by $2b\norm{B}^2I$ by the last formulas. By Lemma~\ref{lem:22-18-Gaussian-series} and the trace norm estimate $\norm{D}_1\Le\sqrt l\,s$,
+\[
+ \mathbb E\sup_D\operatorname{Re}\langle g,B\mathcal L^*D\rangle
+           \Le\sqrt l\,s\,\mathbb E\norm{L_{Bg}}
+           \ll\sqrt{l b}\,s\norm{B}\sqrt{\log(2d)}.
+\]
+Take a maximal $\epsilon$-separated subset, finite by compactness, and use the second bound of Lemma~\ref{lem:22-18-Gaussian-series} to bound its log size.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/18_nets.md#22_caps/18_nets::cor::vectors
+\begin{corollary}\label{cor:22-18-vectors}
+Suppose $A$ satisfies the hypotheses of Lemma~\ref{lem:22-18-column-net}. The vectors $(Az)v$ for $\norm{z}_2,\norm{v}\Le1$ have an $\epsilon$-net of log size at most $Cb\epsilon^{-2}\log(2d)$.
+
+For a projection $A=R$ with $\mathfrak b(R)\Le b$, put $Q=\operatorname{Tr}_2R$, $E_h=\mathbf1_{[\sigma,\infty)}(Q)$ with $\sigma>0$, and for $l\Ge1$ let $a_l(v)$ be the Hilbert--Schmidt distance from $L_v$ to maps of rank at most $l$. There is a net $\mathcal N\subseteq E_hH$ with
+\[
+ \begin{aligned}
+     \log|\mathcal N|&\Le C l b^2\sigma^{-2}\epsilon^{-2}\log(2d),\\
+     \operatorname{dist}(v,\mathcal N)
+           &\Le \norm{(I-E_h)v}+\sqrt b\,a_l(v)/\sigma+\epsilon
+                                     \qquad(\norm{v}\Le1).
+ \end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+If $b=0$ then $A=0$, so the singleton $\{0\}$ works for both assertions. Suppose $b>0$. For the first assertion take $D=z\bar v^*$ of rank at most one and $B=I$. Testing against $x$ gives $\mathcal L^*D=(Az)v$. For the second use $B=Q^+$, the inverse of $Q$ on $E_h H$ extended by zero. Since $Q=\mathcal L^*\mathcal L$, $Q^+\mathcal L^*L_v=E_h v$.
+
+Use a best rank-$l$ truncation $D$ of $L_v$, with $\norm{D}_2\Le\norm{L_v}_2\Le\sqrt b$ by the singular value decomposition. Then $\norm{Q^+\mathcal L^*(D-L_v)}\Le\sqrt b\,a_l(v)/\sigma$. Apply Lemma~\ref{lem:22-18-column-net} with $s=\sqrt b$ and $\norm{Q^+}\Le1/\sigma$.
+\end{proof}
+\fi
+
+\section{Truncating derivatives and recording blocks}\label{sec:pp-22-19}
+\ifoutline\else
+We factor the derivatives of Definition~\ref{def:22-12-gradients} and truncate one factor. The two operations have to preserve the commutator estimates of Lemma~\ref{lem:22-14-prepare}. We keep the parameters of Definition~\ref{def:22-10-sampling-scale}. Throughout, a uniform cost $h_*$ means a nonnegative bound which is $o(f/K^c)$ for every fixed $c>0$. It may be increased by a fixed polynomial in $K$ while retaining this property.
+
+% PP Pseudo-Proofs/22_caps/19_width.md#22_caps/19_width::def::factors
+\begin{definition}\label{def:22-19-factors}
+For $\nu=(i,\mathcal B)$ write $A=A_\nu$ in the following definitions. Define $M_\nu:H\otimes\mathscr H\to H$ on pure tensors by
+\[
+ M_\nu(v\otimes z)=(Az)v.
+\]
+Use $N_\nu$ obtained by replacing every singular value $s$ of $M_\nu$ by $\min(s,\lambda)$, where $\lambda=e^{\mathcal L_{1.47}}$. Define $J_\nu:H\to H\otimes\mathscr H$ by
+\[
+ \begin{aligned}
+       J_\nu x&=\sum_a VP_a x\otimes A D_a
+                                      &&(\mathcal B=\mathcal E),\\
+       J_\nu x&=\sum_{a,b\sim a,h}e_{bh}\otimes A(VP_a x\otimes\bar e_{bh})
+                                      &&(\mathcal B=\mathcal J).
+ \end{aligned}
+\]
+Here $(e_{bh})_h$ is an orthonormal basis of $Q_bH$. The second expression is independent of these bases by the pairing of $e_{bh}$ and $\bar e_{bh}$. Put
+\[
+ B'=\sum_\nu N_\nu J_\nu,\qquad B'_a=B'P_a,\qquad
+                                  Z=\Pi-V-B'.
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/19_width.md#22_caps/19_width::lem::truncate
+\begin{lemma}\label{lem:22-19-truncate}
+We have $M_\nu J_\nu=\sum_a B_{\nu a}$, $\norm{J_\nu}\Le e^{O(W)}$ and
+\[
+ \begin{gathered}
+        \norm{B'}+\norm{Z}\Le e^{\mathcal L_{1.49}},\qquad
+        \norm{Z}_1\Le d/D_*+d e^{-\mathcal L_{1.46}},\\
+    \norm{U N_\nu-N_\nu(U\otimes\widehat U)}_2
+                           \Le\norm{[\widehat U,A_\nu]_{\mathrm{add}}}_2
+               \qquad(U\text{ unitary}).
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+The product formula for $\mathcal E$ follows by applying $A_\nu$ twice. In the rectangle formula the value at $x$ is the sum of $A_\nu^2(VP_a x\otimes\bar e_{bh})$ contracted on the second factor with $\bar e_{bh}$. This is the partial trace in Definition~\ref{def:22-12-gradients}.
+
+For $\mathcal E$, factor $V\otimes I$ out of $J_\nu$ and use orthogonality of the $P_a$ and $\norm{A_\nu D_a}_2^2\Le r_b$ from Lemma~\ref{lem:22-12-stationarity}. For $\mathcal J$, use Cauchy--Schwarz on the at most $r_b$ neighbors contributing at each $e_{bh}$. Then
+\[
+ \norm{J_\nu x}^2\Le r_b\sum_a q_{\nu a}\norm{P_a x}^2
+                       \Le r_b^2\norm{x}^2,
+\]
+where $q_{\nu a}$ is the squared norm sum of that lemma.
+
+We have $\norm{M_\nu}_2=\norm{A_\nu}_2$ by rearranging entries, and for every unitary $U$,
+\[
+ \norm{U M_\nu-M_\nu(U\otimes\widehat U)}_2
+                        =\norm{[\widehat U,A_\nu]_{\mathrm{add}}}_2.
+\]
+Indeed, on $v\otimes z$ the difference is $((\widehat U A_\nu-A_\nu\widehat U)z)Uv$, so sum over orthonormal bases of $v$ and $z$. Truncation contracts the distance between $M_\nu$ and $U M_\nu(U\otimes\widehat U)^*$ in Hilbert--Schmidt norm. Apply the function $s\mapsto\max(-\lambda,\min(s,\lambda))$ to the self-adjoint dilations with the rectangular matrices in their upper right corners.
+
+This gives the dilations of the truncated matrices by singular value decomposition. For any two self-adjoint matrices, summing the squared differences of their eigenvalues against the squared overlaps of their two eigenbases gives the squared Hilbert--Schmidt distance. A scalar function of Lipschitz constant one can only decrease that sum. This proves the commutator estimate.
+
+The bound on $\norm{B'}$ follows from the bound for $J_\nu$, the inequality $\norm{N_\nu}\Le\lambda$ and the number of terms from Lemma~\ref{lem:22-11-stopping}. Thus $Z=\Pi-V-B'$ has the stated operator bound as well. Also
+\[
+ \norm{M_\nu-N_\nu}_1\Le\lambda^{-1}\norm{M_\nu}_2^2
+                             \Le d e^{O(W)}/\lambda.
+\]
+Since $Z=L_0 V+\sum_\nu(M_\nu-N_\nu)J_\nu$ by \eqref{eq:trace-stationarity}, the trace norm estimate follows.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/19_width.md#22_caps/19_width::lem::commute
+\begin{lemma}\label{lem:22-19-commute}
+If the unitary $U$ preserves every $P_a,Q_b$ and satisfies the last bound in Lemma~\ref{lem:22-12-derivative-average}, then
+\[
+ \norm{[U,V]_{\mathrm{add}}}_2+\norm{[U,B']_{\mathrm{add}}}_2+\norm{[U,Z]_{\mathrm{add}}}_2
+                             \Le e^{-\mathcal L_{1.63}}\sqrt d.
+\]
+In particular this holds for the restricted label differences by \eqref{eq:prepared-differences}. For any prescribed product of $e^{O(W)}$ such differences, with the product replaced by the model of its group value, the bound holds with $1.63$ replaced by $1.62$.
+\end{lemma}
+\begin{proof}
+Write $V^\sharp=UVU^*$, and $J_\nu^\sharp$ for $J_\nu$ at $V^\sharp$ keeping $A_\nu$ fixed. We compare $J_\nu^\sharp U$ to $(U\otimes\widehat U)J_\nu$. For $\mathcal E$ the discrepancy consists of terms
+\[
+ UVP_a x\otimes(A_\nu\widehat U-\widehat U A_\nu)D_a.
+\]
+On squaring the Hilbert--Schmidt norm the inputs for distinct $a$ are orthogonal. The result is bounded by
+\[
+ r_b D_*^2\norm{\mathcal E(V)}\,
+                        \norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2.
+\]
+For $\mathcal J$ use bases $Ue_{bh}$ in the expression for $J_\nu^\sharp$. Within each fixed input block the first tensor factors are orthonormal. Summing on basis vectors of $P_aH$ gives the bound $\norm{\mathcal J(V)}\,\norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2$, since the sum of the outer products of $Ve\otimes\bar e_{bh}$ over the indicated bases and neighbors is $\mathcal J(V)$.
+
+Next compare $J_\nu^\sharp$ to $J_\nu$. In the rectangle case the squared difference is given by the corresponding sum in Lemma~\ref{lem:22-12-midpoint}. In the other case split first at $V^\sharp P_a x\otimes A_\nu D_a$ to get the squared norm bound
+\[
+ 2r_b D_*^2\sum_a\norm{A_\nu(D_a(V^\sharp)-D_a)}_2^2
+                            +2r_b\norm{V^\sharp-V}_2^2.
+\]
+Use Lemmas~\ref{lem:22-12-midpoint},~\ref{lem:22-11-convex} and~\ref{lem:22-1-comparisons} in these bounds. We obtain
+\[
+ \norm{J_\nu U-(U\otimes\widehat U)J_\nu}_2^2
+                               \Le d e^{-\mathcal L_{1.68}}.
+\]
+Multiply this error by $\lambda$ in norm, and use the commutator estimate of Lemma~\ref{lem:22-19-truncate} with the bound for $\norm{J_\nu}$ on its right. Summation over $\nu$ yields the assertion for $B'$. The bounds on $V$ and $Z$ follow from Lemma~\ref{lem:22-12-midpoint} and $Z=\Pi-V-B'$.
+
+For the product use telescoping and the operator norm model error $O(e^{O(W)}P^{-100})$. This error times the operator bounds of Lemma~\ref{lem:22-19-truncate} remains negligible since $\mathcal L_{1.63}=o(\log P)$.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/19_width.md#22_caps/19_width::prop::width
+\begin{proposition}\label{prop:22-19-width}
+One may mark a collection of first blocks of total rank at most $d e^{-\mathcal L_{1.60}}$ as exceptional. For any set $I$ of the other first blocks, and any nonempty finite family of labels with values in $V_\rho$, some nonempty subfamily has log loss at most
+\begin{equation}\label{eq:column-restriction}
+ h_*+|I|e^{O(\mathcal H)},
+\end{equation}
+and every pair $x,y$ of retained values satisfies
+\[
+ \sum_{a\in I}\norm{(\pi(x)-\pi(y))B'_a}_2^2
+                           \Le e^{-2\mathcal L_{1.55}} |I|.
+\]
+The bounds are uniform in $I$ and in the family.
+\end{proposition}
+\begin{proof}
+\textup{(1)} For $\nu=(i,\mathcal B)$ and $U=\pi(g)^*\pi(h)$ with $g,h$ independent of law $\mu_i$, write
+\[
+ U N_\nu J_\nu=N_\nu(U\otimes\widehat U)J_\nu+Y_\nu.
+\]
+By Lemmas~\ref{lem:22-19-truncate} and~\ref{lem:22-12-derivative-average},
+\[
+ \mathbb E\norm{Y_\nu}_2^2\Le d e^{-\mathcal L_{1.71}}.
+\]
+Fix $g=g_0$ keeping this estimate for the mean over $h$. Mark all indices $a$ with $\mathbb E_h\norm{Y_\nu P_a}_2^2>e^{-\mathcal L_{1.68}}$. By orthogonality and $r_b\Le e^{O(W)}$, the total rank marked over all $\nu$ is at most $d e^{-\mathcal L_{1.60}}$. For a given $I$ avoiding them, at least half the $\mu_i$ mass has
+\[
+ \sum_{a\in I}\norm{Y_\nu P_a}_2^2
+                 \Le 2 |I| e^{-\mathcal L_{1.68}}.
+\]
+By Lemmas~\ref{lem:22-10-translate} and~\ref{lem:22-10-local-law} we can restrict the given labels with log loss $O(f e^{-C_hW}+1)$ and take $h=z_0 x$ in that event with a common $z_0$. The matrices $U$ are then within $P^{-C}$ of $\pi(g_0)^*\pi(z_0)\pi(x)$.
+
+\noindent\textup{(2)} To record the main term consider the set
+\[
+ \{N_\nu(v\otimes z):\norm{v}\Le1,\ \norm{z}_2\Le1\}.
+\]
+It has an $e^{-\mathcal L_{1.56}}$-net of log size $e^{O(\mathcal H)}$. Indeed, $N_\nu=C_\nu M_\nu$ with a contraction $C_\nu$ on $H$ by the singular value truncation. Use Corollary~\ref{cor:22-18-vectors} and $\mathfrak b(A_\nu^2)\Le e^{O(\mathcal H)}$ from Lemma~\ref{lem:22-12-stationarity}, then apply $C_\nu$ to the net. The factor $\log(2d)$ and the reciprocal squared precision are absorbed since $\log K=o(\mathcal H)$ and $\mathcal L_{1.56}=o(\mathcal H)$.
+
+On a basis vector of $P_aH$, the formula for $J_\nu$ gives at most $e^{O(W)}$ pure tensors, each with product of norms $\Le e^{O(W)}$ by the weights in Lemma~\ref{lem:22-12-stationarity}. The unitary $U\otimes\widehat U$ preserves that form and those bounds. Thus fixed multiples of the last net, scaled to the respective upper bounds, suffice to record the resulting vectors after $N_\nu$.
+
+\noindent\textup{(3)} Use one such record per summand and column on $I$ and keep a largest common class. Its additional log cost is $\Le |I| e^{O(\mathcal H)}$. The aggregate Hilbert--Schmidt diameter over $I$ for the main term is at most $\sqrt{|I|}\,e^{O(W)-\mathcal L_{1.56}}$. The errors from $Y_\nu$ and from replacing $U$ by the common left translate are bounded in this same norm by
+\[
+ O(\sqrt{|I|})\Bigl(e^{-\mathcal L_{1.68}/2}
+                     +P^{-C}\sqrt{r_b}\lambda e^{O(W)}\Bigr),
+\]
+on the retained labels, using $\norm{N_\nu J_\nu}\Le\lambda e^{O(W)}$. Removing the common unitary multiplier preserves the diameter.
+
+Perform these restrictions in succession for each $\nu$, with its own $g_0,z_0$. By Lemma~\ref{lem:22-11-stopping} and the choice of $C_h$, the total translation cost is $O(e^{8C_tW}(f e^{-C_hW}+1))=o(f/K^c)$ for every fixed $c>0$. Summing the diameter bounds in norm over at most $4e^{8C_t W}$ terms gives the claimed bound after squaring.
+\end{proof}
+\fi
+
+\section{Combining the central tests in one basis}\label{sec:pp-22-20}
+\ifoutline\else
+We now choose the phases, the measurement and the column decomposition together. The initial alphabet will be restricted several times. At each step we keep the commuting sets obtained at earlier steps central in the new group. All model estimates in this section refer to $\pi$.
+
+% PP Pseudo-Proofs/22_caps/20_phases.md#22_caps/20_phases::def::output
+\begin{definition}\label{def:22-20-output}
+Joint phase and column data consist of the following objects. Take a commuting set $B$, symmetric sets $Y_0,\mathcal D$ and a family $\mathscr Y$ as in Definition~\ref{def:22-7-activity}, with centralizer activity \eqref{eq:centralizer-activity} at level $a$ relative to an initial local alphabet. Their elements belong to a common soluble subgroup, lie in $V_{r_*}$, and satisfy
+\[
+ h(B)\Ge a/3,\qquad
+ h(Y_0)\Ge(1-O(\eta))\Gamma.
+\]
+There is a set $\mathcal Z\subseteq\mathcal D$ of at most $e^{O(W)}$ elements commuting with $\mathcal D$. In one orthonormal basis the following hold.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item The model on $B\cup\mathcal Z$ has diagonal unitary approximants $D_b$ of operator error at most $P^{-60}$. There are mutually orthogonal coordinate projections $P_a$ of ranks at most $e^{O(W)}$ with sum $\Pi$. Outside a set of at most $e^{-35W}d$ exceptional coordinates, every pair of coordinates belonging to $\Pi$ and $I-\Pi$ respectively has diagonal phases differing by at least $e^{-50W}$ in some $D_b$, $b\in\mathcal Z$.
+\item A measurement has cuts $R,Q,E_h,F$ satisfying the bounds in Lemma~\ref{lem:22-13-cuts} and a distribution for testing the high subspace. There is a decomposition
+\begin{equation}\label{eq:phase-decomposition}
+ \begin{gathered}
+    \Pi=V+B'+Z,\qquad V=V\Pi,\quad B'=\sum_a B'_a,\quad B'_a=B'P_a,\\
+    \norm{V}\Le e^{100 W},\qquad \norm{B'}+\norm{Z}\Le e^{\mathcal L_{1.49}},
+               \qquad \norm{Z}_1\Le d e^{-90W}.
+ \end{gathered}
+\end{equation}
+The restriction of Proposition~\ref{prop:22-19-width}, at the cost in \eqref{eq:column-restriction}, holds for $B'_a$ on these blocks.
+\item For every $u\in\mathcal D$ we have
+\begin{equation}\label{eq:phase-commutators}
+ \norm{[R,\widehat{\pi(u)}]_{\mathrm{add}}}_2+
+     \sum_{T_1\in\{V,B',Z,E_h\}}\norm{[T_1,\pi(u)]_{\mathrm{add}}}_2
+                          \Le e^{-\mathcal L_{1.59}}\sqrt d.
+\end{equation}
+For every $p_0\in\partial B$ we have
+\begin{equation}\label{eq:phase-errors}
+ \norm{(\pi(p_0)-I)(I-\Pi)}_2\Le\sqrt{\gamma d}/100,\qquad
+      \norm{FV(\pi(p_0)-I)}_2\Le e^{-100W}\sqrt d.
+\end{equation}
+\end{itemize}
+\end{definition}
+
+% PP Pseudo-Proofs/22_caps/20_phases.md#22_caps/20_phases::lem::separate
+\begin{lemma}\label{lem:22-20-separate}
+At the input of Definition~\ref{def:22-14-input}, write $v_i=1-|\mathbb E_\Psi\chi_i|^2$ with uniform labels. One can choose a threshold $\theta\in[1/100,2/100]$ as follows. Set
+\[
+ \delta_1=\sqrt{2-2\sqrt{1-\theta}}.
+\]
+Then $\Pi$ is the projection onto the coordinates with $v_i\Ge\theta$. With $C'$ sufficiently large in Lemma~\ref{lem:22-14-prepare}, take the measurement selected in Proposition~\ref{prop:22-17-concentration}.
+
+One may choose a set $\mathcal Z$ of at most $e^{O(W)}$ group differences of the central labels, separating the two parts as in Definition~\ref{def:22-20-output}, with scalar approximants on each of the original spaces. On $\mathcal Z$ and its inverses the commutator estimates of that definition hold.
+\end{lemma}
+\begin{proof}
+Averaging over $\theta$ gives a choice with
+\[
+ \#\{i:|v_i-\theta|\Le e^{-40W}\}\Le200 d e^{-40W}.
+\]
+The equivalence with $d_\mu(\chi_i,1)\Ge\delta_1$ follows by taking square roots. Choose this threshold before the optimization.
+
+After selecting the measurement use Lemma~\ref{lem:22-13-shifts} on $\Psi_1$ to obtain $\Psi_2$ of further log loss $O(f e^{-C_h W}+1)$. Its differences have the cut estimates of Lemma~\ref{lem:22-13-cuts}, and those of Lemma~\ref{lem:22-19-commute} since the derivatives were restricted on $\Psi_1$. Passing to the model of group differences costs only $O(P^{-100})$ times the Hilbert--Schmidt norms of the operators, negligible by Lemmas~\ref{lem:22-1-comparisons} and~\ref{lem:22-19-truncate}.
+
+The total log loss from $\Psi$ to $\Psi_2$ is at most $d e^{-(C'-1)W}$. By Lemma~\ref{lem:22-8-moments},
+\[
+ \sum_i|\mathbb E_{\Psi_2}\chi_i-\mathbb E_\Psi\chi_i|^2
+                      \Le4L_0 d e^{-(C'-1)W},
+\]
+using the original matching constant $L_0=e^{O(W)}$. Thus, choosing $C'$ sufficiently large, outside at most $de^{-40W}$ indices the means differ by at most $e^{-41W}$. Together with the indices near the threshold this gives at most $de^{-35W}$ exceptions. For nonexceptional indices on opposite sides the squared moduli of the new means differ by at least $e^{-40W}$.
+
+Fix $y\in\Psi_2$ and write $\chi_i'=\bar\chi_i(y)\chi_i$. For every indicated pair $i,j$, we have $\mathbb E_{\Psi_2}|\chi_i'-\chi_j'|\Ge e^{-40W}/2$ by comparing the moduli of the means. A uniform draw gives a difference at least $e^{-50W}$ with probability at least $e^{-40W}/8$. Take $\lceil e^{41W}\rceil$ independent draws. The sum of the failure probabilities over at most $d^2$ pairs is $o(1)$ since $\log d=O(K)$ and $\log K=o(W)$.
+
+Fix a successful choice of differences with group values $\psi(y)^{-1}\psi(x)$ and diagonal approximants $Z_y^*Z_x$. If a value occurs more than once one may keep a representative, using the same argument with threshold $2e^{-50W}$ since any two approximants of the same value differ by $O(P^{-100})$. All phases are constant within the original spaces, so the separation holds in every choice of basis inside them.
+\end{proof}
+
+% PP Pseudo-Proofs/22_caps/20_phases.md#22_caps/20_phases::prop::joint
+\begin{proposition}\label{prop:22-20-joint}
+Every system of nested windows admits joint phase and column data, with all group elements in $\langle Y_{\mathrm{in}}\rangle$.
+\end{proposition}
+\begin{proof}
+Put $\kappa=\sqrt\gamma/100$, $\epsilon_*=\kappa^2/100$, $J_*=\lceil4/\epsilon_*\rceil$. We give a construction with fewer than $J_*$ repetitions. Start with the alphabet satisfying \eqref{eq:soluble-alphabet} in Lemma~\ref{lem:22-2-prepare}.
+
+Maintain a local alphabet $\mathcal A$ with $h(\mathcal A)\Ge(1-O(\eta))\Gamma$ and earlier commuting families $B_1,\ldots,B_j\subseteq\mathcal A$ central in $\langle\mathcal A\rangle$. Each was restricted on admission to have the matching bound for an approximating diagonal family. Initially there are none. Take the independent uniform product
+\[
+ \Psi=\prod_{h=1}^j B_h,\qquad
+ \psi(x_1,\ldots,x_j)=x_1\cdots x_j.
+\]
+The empty product is a single label of value one.
+
+\noindent\textup{(1)}\enspace\emph{The common basis.} Use Lemma~\ref{lem:22-2-local-blocks} in the alphabet $\mathcal A$, at $Z=P^{100}$ and base radius one, with the central subgroup generated by the earlier families. Its hypotheses hold by our choice of $C$ in Lemma~\ref{lem:22-6-refine}. Every letter preserves each space up to unitary operator error $\Le P^{-8000}$ and every earlier family has unitary scalar approximants on these spaces with error $\Le P^{-7500}$.
+
+Take the label phases to be the products of the individual phases. Their error is at most $P^{-7000}$, since $J_*$ is fixed. Under changes to this new basis, the earlier matching bounds remain valid up to an absolute factor by Lemma~\ref{lem:22-8-transport}, using $d^{3/2}P^{-7000}=o(1)$. The independent product then has matching constant $e^{O(W)}$ by that same lemma. This gives the input of Definition~\ref{def:22-14-input} with the threshold chosen by Lemma~\ref{lem:22-20-separate}.
+
+\noindent\textup{(2)}\enspace\emph{The next central family.} Use Definition~\ref{def:22-14-parameters} with $C_D=C_m=100$. Choose $C_s$ sufficiently large to include all the word lengths in Proposition~\ref{prop:22-7-active} and the differences of the resulting families. This can be done before the optimization.
+
+Indeed the length bounds there use only the fixed trace gap and derived length constant, the bounded number of enlargements and fixed starting lengths in Lemma~\ref{lem:22-7-probe} and Definition~\ref{def:22-4-ranges}. A fixed number of repetitions still uses $\exp(O(W))$ words in the initial alphabet. In particular local alphabets remain in $V_{r_*}$ with their new fixed constants, since $\log r_*/W\to\infty$.
+
+Use Proposition~\ref{prop:22-17-concentration} to obtain $\mathcal A_0$ and the measurement. Then $S=\partial\mathcal A_0$ satisfies
+\[
+ h(S)\Ge(1-\eta)h(\mathcal A),\qquad S\subseteq\mathcal A^2.
+\]
+It is a local alphabet with the inherited derived length bound. Apply Proposition~\ref{prop:22-7-active} to it. Write $B_{\mathrm{new}}$ for the resulting commuting family, and use the corresponding $\mathcal D,\mathscr Y,Y_0$. By \eqref{eq:active-alphabet},
+\[
+ h(B_{\mathrm{new}})\Ge a/2,\qquad
+ h(Y_0)\Ge(1-\eta)h(\mathcal A)-O_\gamma(a W_g).
+\]
+All these group values centralize the previous families, since they are words of $\mathcal A$. The new alphabet $\mathcal A^+$ consists of $\mathcal D$ together with the previous families and their inverses. It contains $Y_0$, $1$ and $B_{\mathrm{new}}$, and it centralizes all the previous families and $B_{\mathrm{new}}$.
+
+By Lemma~\ref{lem:22-1-comparisons}, $aW_g=o(\eta\Gamma)$, so the log size condition is maintained through the prescribed fixed number of steps. The derived length bound is inherited since $\langle\mathcal A^+\rangle\Le\langle\mathcal A\rangle$.
+
+Take the same central subgroup construction for $\mathcal A^+$ now including $B_{\mathrm{new}}$. Use Lemma~\ref{lem:22-8-restrict} on its phases on $B_{\mathrm{new}}$ with $c=10$ to choose $B_{j+1}$, of log loss $\Le d e^{-10W}=o(a)$. The group tests remain valid at their original level, keeping $\mathscr Y$ and $\mathcal D$ unchanged as permitted by Definition~\ref{def:22-7-activity}.
+
+\noindent\textup{(3)}\enspace\emph{Stopping by the variance.} In the basis for $\mathcal A$ put
+\[
+ M_0=\mathbb E_{\Psi}\pi(\psi(x)),\qquad
+ M_1=\mathbb E_{b\in B_{j+1}}\pi(b),\qquad
+              q=\operatorname{tr}((I-\Pi)(I-M_1M_1^*)).
+\]
+Both means are contractions. If $q>\epsilon_* d$ replace the alphabet by $\mathcal A^+$, keeping $B_{j+1}$ as an additional central family with its new uniform law. In fact the potential $d-\norm{M_0}_2^2$ increases by at least $\epsilon_*d/2$. To prove this, the definition of $\Pi$ and the diagonal approximations give
+\[
+ M_0^*M_0\Ge (1-\theta)(I-\Pi)-3P^{-7000} I.
+\]
+The mean of the augmented independent product is within $P^{-C}$ of $M_0M_1$ in operator norm. Thus the increase is
+\[
+ \operatorname{tr}(M_0^*M_0(I-M_1M_1^*))+O(dP^{-C})
+                    \Ge(1-\theta)q-O(dP^{-7000}).
+\]
+This argument uses the original independent law of $\Psi$ each time. Restrictions of that product for taking measurements are discarded before the next repetition. Since the potential is between zero and $d$, we reach $q\Le\epsilon_*d$ in the asserted number of repetitions.
+
+At this stage $q=\mathbb E_b\norm{(I-\Pi)(\pi(b)-M_1)}_2^2$. Retain as $B$ at least half of $B_{j+1}$ on which the norm is at most $\sqrt{2\epsilon_*d}$. Thus $h(B)\Ge a/3$. Each $\pi(b)$ has a unitary approximation of error at most $P^{-7000}$ preserving every old space by writing it in the old alphabet. Hence for $p_0=b^{-1}c$ with $b,c\in B$,
+\[
+ \norm{(\pi(p_0)-I)(I-\Pi)}_2
+       \Le(2\sqrt{2\epsilon_*}+o(1))\sqrt d
+       \Le\kappa\sqrt d.
+\]
+Here local multiplication and the approximations move $I-\Pi$ from the left to the right in $\pi(c)-\pi(b)$.
+
+\noindent\textup{(4)}\enspace\emph{Final tests and operators.} Take $\mathcal Z$ from Lemma~\ref{lem:22-20-separate}, adjoining it and its inverses to $\mathcal D$. Its elements centralize everything in $\mathcal D$ by their construction in the earlier center, and $\partial B$ and the family of tests retain the centralizer activity. All words here can be measured in the initial local alphabet, including the additional tests. Take $V,B',Z$ as in Definition~\ref{def:22-19-factors}.
+
+Their bounds and the restriction for selected blocks follow from Lemma~\ref{lem:22-19-truncate} and Proposition~\ref{prop:22-19-width}. On the original $\mathcal D$ the commutators with $V,B',Z$ are bounded by Lemma~\ref{lem:22-19-commute} since the letters are products of differences in $\mathcal A_0$.
+
+The assertions for $R,E_h$ and $FV(\pi(p_0)-I)$ follow from \eqref{eq:low-subspace} on those products. On the added tests use Lemma~\ref{lem:22-20-separate}. All stipulated bounds follow with the relaxed exponent $1.59$.
+
+It remains to diagonalize $B$ inside the old spaces. The preserving approximants just used have pairwise additive commutators of operator norm at most $2P^{-1000}$ by exact commutation in $T$ and the model bounds. Apply the splitting argument of Lemma~\ref{lem:42-diagonal-approximation} separately within each old space at parameter $P$. That argument requires only this additive commutator bound and dimension at most $P^3$.
+
+The resulting diagonal approximants on $B$ have error at most $2P^{-340}$. It suffices to use the existing approximants on $\mathcal Z$, which are scalar on the old spaces, also on any overlap with $B$. All the block projections are preserved, and the separation still holds by Lemma~\ref{lem:22-20-separate}. This proves the proposition.
+\end{proof}
+\fi

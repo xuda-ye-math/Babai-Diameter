@@ -11,7 +11,16 @@ Alternating & $X^{O(1)}$ & Assumption~\ref{as:alternating} \citep{ThomasEberhard
 \midrule
 All & $\exp(O(X^{3781/11281}))$ & Eberhard, 24 December 2026 \citep{Dec24}\\
 All & $\exp(O(X^{2511/7511}))$ & Eberhard, 26 December 2026 \citep{Eberhard}\\
-All & $X^{O(\log X/\log\log X)}$ & Theorem~\ref{thm:diameter} under Assumption~\ref{as:alternating}\\
+All & $X^{O(\log X)}$ &
+  \ifnum\StopAfterPart>1
+    Proposition~\ref{prop:preliminary}, \hyperref[proof:preliminary]{proof in Section~\ref*{sec:65}}%
+  \else Preliminary bound\fi\\
+All & $X^{O(\log X/\log\log X)}$ &
+  Proposition~\ref{thm:diameter}%
+  \ifnum\StopAfterPart>4, \hyperref[proof:diameter]{proof in Section~\ref*{sec:163}}\fi\\
+All & $X^{(\log X)^{1/2+o(1)}}$ &
+  Theorem~\ref{thm:uniform}%
+  \ifnum\StopAfterPart>12, \hyperref[proof:uniform]{proof in Section~\ref*{sec:pp-34-4}}\fi\\
 All & $X^{O(1)}$ & Babai's conjecture\\
 \bottomrule
 \end{tabular*}

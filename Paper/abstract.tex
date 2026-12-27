@@ -1,1 +1,17 @@
-Assume that the undirected Cayley diameter of the alternating group $A_n$ is bounded by a fixed power of $n$ for $n\Ge5$, uniformly over generating sets. For every nonabelian finite simple group $G$ and every generating set we obtain the bound $X^{O(\log X/\log\log X)}$, where $X=\lceil\log |G|\rceil$. We use local unitary models to count short words in centralizers and follow the ranks of their actions as we pass to smaller simple sections.
+Assume that the undirected Cayley diameter of $A_n$ is bounded by a fixed power of $n$ for $n\Ge5$, uniformly over generating sets.
+\ifnum\StopAfterPart<13
+  For a nonabelian finite simple group $G$, put $X=\lceil\log|G|\rceil$.
+  \ifnum\StopAfterPart=1
+    We construct local unitary models on displacement balls for use in the diameter problem.
+  \else\ifnum\StopAfterPart<5
+    We use local unitary models and centralizer estimates to bound the diameter by $X^{O(\log X)}$.
+  \else
+    We obtain $X^{O(\log X/\log\log X)}$ by tracking ranks on simple sections.
+  \fi\fi
+\else
+  We prove that for every nonabelian finite simple group $G$ and every generating set $S$, the undirected Cayley diameter satisfies
+  \begin{equation*}
+    \Delta(G,S)\Le X^{(\log X)^{1/2+o(1)}},\qquad X=\lceil\log|G|\rceil.
+  \end{equation*}
+  In a putative counterexample we use rank estimates on successive sections to produce a short nonidentity element whose support contradicts a lower bound from a local unitary model.
+\fi

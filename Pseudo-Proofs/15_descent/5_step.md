@@ -38,7 +38,7 @@ $$
 
 where $C_U$ is a fixed integer greater than $20+2C_*'$ for the compression corollary. We require the additional upper bound $U=X^{o(1)}$ on the chosen radius.
 
-All the following operations are subject to the volume requirements<sup>[range](1_data.md#15_descent/1_data::def::range)</sup> and $Y\subseteq V_X$ at the current and any intermediate pair. This includes all letters lifted in a restriction. In the smaller range we also require the batch bounds on letters and volume<sup>[batch](3_balls.md#15_descent/3_balls::def::batch)</sup>. These are prefix conditions. The length and volume costs of each operation will permit their verification up to and including any prospective first failure.
+All the following operations are subject to the volume requirements<sup>[range](1_data.md#15_descent/1_data::def::range)</sup> and $Y\subseteq V_X$ at the current and any intermediate pair. Before each operation require $Y^U\subseteq V_X$, covering all letters lifted in a restriction. In the smaller range we also require the batch bounds on letters and volume<sup>[batch](3_balls.md#15_descent/3_balls::def::batch)</sup>. These are prefix conditions. The length and volume costs of each operation will permit their verification up to and including any prospective first failure.
 
 ---
 

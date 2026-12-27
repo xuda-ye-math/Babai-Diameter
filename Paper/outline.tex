@@ -1,0 +1,53 @@
+% Compact table of contents. The regular manuscript uses the report class
+% headings instead. The chapter files are identical in both layouts.
+\hypersetup{linkcolor=Ink,urlcolor=Accent,pdfsubject={Manuscript outline}}
+
+\newcommand{\OutlineHeading}[2]{%
+  \noindent{\color{Accent}\large\scshape #1}\hfill
+  \hyperlink{contents.-1}{\small\scshape Contents}\par
+  \vspace{8pt}
+  \noindent{\color{Ink}\huge\bfseries #2\strut\par}
+  \vspace{9pt}\hrule\vspace{3pt}}
+\renewcommand{\part}[1]{%
+  \clearpage
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{Part \thepart}#1}%
+  \OutlineHeading{Part \thepart}{#1}}
+
+\renewcommand{\chapter}[1]{%
+  \par\addvspace{12pt}
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+  \noindent{\Large\bfseries\color{Ink}%
+    \makebox[.45in][l]{\thechapter}#1\par}
+  \nobreak\vskip 6pt}
+\renewcommand{\section}[1]{%
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \noindent\hspace*{.45in}%
+  {\normalsize\makebox[3.5em][l]{\color{Accent}\thesection}#1\strut\par}%
+  \vskip 1pt}
+\newcommand{\OutlineEndMatter}[1]{%
+  \par\addvspace{11pt}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \noindent{\large\bfseries\color{Ink}#1\par}}
+
+\newcommand{\OutlineContentsBreak}{%
+  \vfill
+  \noindent{\large\bfseries\color{Ink}Reading paths}\par
+  \vspace{6pt}\hrule\vspace{9pt}
+  \begingroup
+    \noindent\textbf{\color{Accent}Preliminary bound.}\quad
+    Parts \hyperref[part:models]{I} and \hyperref[part:preliminary]{II} give $X^{O(\log X)}$.\par\medskip
+    \noindent\textbf{\color{Accent}Intermediate bound.}\quad
+    Continue through \hyperref[part:intermediate]{Part V} for $X^{O(\log X/\log\log X)}$.\par\medskip
+    \noindent\textbf{\color{Accent}Uniform bound.}\quad
+    Use the polynomial cost lemma in \hyperref[sec:polynomial-sections]{Section 7.6} and the estimates in
+    Parts \hyperref[part:commuting]{III} and \hyperref[part:ranks]{IV}.
+    Continue with Parts \hyperref[part:short-words]{VI} through \hyperref[part:iteration]{XIII} for
+    $X^{(\log X)^{1/2+o(1)}}$. \hyperref[app:exponent]{Appendix A} records the exponents.\par
+  \endgroup
+  \vspace*{14pt}
+  \newpage\noindent{\color{Ink}\Huge\bfseries\contentsname\par}
+  \vspace{7pt}\hrule\vspace{4pt}}

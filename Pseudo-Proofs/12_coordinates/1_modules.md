@@ -48,7 +48,7 @@ These are the natural module and, where needed, its dual. In even characteristic
 <a id="12_coordinates/1_modules::lem::scalar_kernel"></a>`lem::scalar_kernel` << [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large)
 
 **Lemma (A perfect group above a product).**
-Let $J$ be a finite perfect group with soluble normal subgroup $R$ and $J/R$ a direct product of large factors at scale $X$. On each simple $J$-module of dimension at most $X$, the action of $R$ is scalar. Each such module is a tensor product of simple modules for commuting perfect central extensions of the factors that act nontrivially.
+Let $J$ be a finite perfect group with soluble normal subgroup $R$ and $J/R$ a direct product of large factors at scale $X$. Work over an algebraic closure of a finite field. On each simple $J$-module of dimension at most $X$, the action of $R$ is scalar. Each such module is a tensor product of simple modules for commuting perfect central extensions of the factors that act nontrivially.
 
 **Proof.**
 Any action of $J$ on at most $X^2$ points is trivial. Indeed, a nontrivial image is perfect, and after quotienting by the image of $R$ it is still nontrivial. It then surjects onto one large factor, by the normal subgroup structure of a direct product of nonabelian simple groups. By [permutation_quotient](../4_sections/6_simple.md#4_sections/6_simple::lem::permutation_quotient) the factor would have a nontrivial permutation action of degree at most $X^2$, hence a complex representation of this degree, contrary to [degree](../1_foundations/3_classical.md#1_foundations/3_classical::lem::degree).

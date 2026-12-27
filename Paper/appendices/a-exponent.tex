@@ -1,0 +1,78 @@
+\chapter{The exponent and the length estimates}\label{app:exponent}
+\ifoutline\else
+We separate two choices in the proof of Theorem~\ref{thm:uniform}. The first is the power of $K$ used in the weight for the group order. The second is the number of times we decrease the rank. The former determines the exponent in the diameter bound. The latter is independent of the order of the group.
+\fi
+
+\section{The group order and the scale of the models}\label{sec:two-scales}
+\ifoutline\else
+Fix $0<t\Le10^{-6}$ and take the constants of Definition~\ref{def:25-1-weight}. Here $Z_b$ is an upper bound for the log order, $K_b=\log Z_b$ and $K$ is the logarithm of the larger parameter $X_{\mathrm{int}}$ in \eqref{eq:internal-scale}, with $Z_b$ in place of $X$. Thus $K_b=o(K)$.
+
+\begin{proposition}\label{prop:sufficient}
+Under Assumption~\ref{as:alternating}, as $Z_b$ tends to infinity through the integers,
+\[
+ \max_{\log|T|\Le Z_b}\log\Delta(T)
+      \Le (100R+o_t(1))K^{3/2+500t},
+\]
+where the maximum is over nonabelian finite simple groups.
+\end{proposition}
+\begin{proof}
+For the small groups at scale $X_{\mathrm{int}}$, Lemma~\ref{lem:141-polynomial-sections} gives $O(K)$. For the large groups, Proposition~\ref{prop:34-3-impossible} gives $\log D_0(J)\Le\Phi(T,\log|J|)$ for every symmetric generating set $J$ containing $1$, once $Z_b$ is sufficiently large. Otherwise we could make the extremal choices in Section~\ref{sec:pp-25-1} along a sequence of such $Z_b$.
+
+Write $b=\log|T|$, $u=\log|J|$. In \eqref{eq:uniform-weight} we have $0\Le\log u\Le\log b\Le K_b$. The three terms therefore satisfy
+\begin{equation}\label{eq:three-terms}
+ \begin{aligned}
+  100R(K/w)(K+\log b)&\Le100R(1+K_b/K)K^{3/2+500t},\\
+  2^{40}RK\min(\log n_T,10w)&\Le 10\cdot 2^{40}RK^{3/2-500t},\\
+  (K/L)(K-\log u)&\Le K^{3/2+498t}.
+ \end{aligned}
+\end{equation}
+The second and third bounds are smaller than the first by factors of order $K^{1000t}$ and $K^{2t}$, respectively. Lemma~\ref{lem:12-comparison} adds at most $K+\log 200$ on passing to log diameter. Symmetrizing and adjoining $1$ give the same conclusion for every generating set.
+\end{proof}
+
+For $w=K^\delta$ the first two powers in \eqref{eq:three-terms} are $2-\delta$ and $1+\delta$. Their maximum is smallest at $\delta=1/2$. The choice $\delta=1/2-500t$ also has to allow the changes of generators below. Both $J_*$ and $R$ depend on $t$, so one cannot set $t=0$ in Proposition~\ref{prop:sufficient}. In \eqref{eq:uniform-exponent} we first fix $t$ in terms of $\varepsilon$ and only then let the order tend to infinity.
+\fi
+
+\ifoutline\else\clearpage\fi
+\section{Forward lengths and the support contradiction}\label{sec:reverse-cost}
+\ifoutline\else
+In this section $X$ again denotes the internal parameter, as in \eqref{eq:ambient-scales}. The starting log size of labels is $h$, with $k=\log h$. At each stage $G$ in Definition~\ref{def:34-2-procedure} counts the gains in the logarithm of the log size. By \eqref{eq:total-rank-cost} the losses from restrictions are
+\[
+ O_t\bigl((1+K^{\delta+.4t})\log K\bigr)=o(L_-).
+\]
+Thus \eqref{eq:growth-balance} gives $G\Le FL+o(L_-)$ up to and including any first crossing of $K^{\delta+4t}$. This excludes a crossing, since $F$ is fixed and $L=K^{\delta+2t}$.
+
+The following bounds on log length include the next test. In \eqref{eq:first-test-cost} the power of $K$ is $\delta+4t+.5+450t=1-46t$. In \eqref{eq:second-test-cost} the two summands come from the last attempt and from the increase already recorded in $G$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Operation} & \textbf{Range of $k$} & \textbf{Bound on log length}\\
+\midrule
+First tests, steps and searches & All & $O_t(K_b+K^{1-46t})$\\
+Second test & $K^{.5+100t}<k\Le K^{.75+400t}$ & $O_t(K^{\eta_m}+K^{1-21t})$\\
+Second test & $K^{.75+400t}<k<K^{1-250t}$ & $O_t(K^{\eta+2t}+K^{1-96t})$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Here $\eta_m=.75+410t$ and $\eta+2t<1-248t$ by Definition~\ref{def:33-1-choices}. Every entry in the last column is $o(K)$, including the term $K_b$ from starting a search. Thus all the forward changes together cost $X^{o(1)}$ in length.
+
+\begin{lemma}\label{lem:reverse-cost}
+Let $J_*=\lceil24/t\rceil$, let $C\Ge1$ be fixed and suppose
+\[
+ 0\Le r_{J_*}\Le nK^{-tJ_*/10},\qquad
+ 0\Le r_j\Le C(r_{j+1}+nK^{-10})\quad(0\Le j<J_*).
+\]
+For any fixed $0\Le a<1.39$, we have $K^a r_0=o(nK^{-1.01})$.
+\end{lemma}
+\begin{proof}
+Iteration gives
+\[
+ r_0\Le C^{J_*}nK^{-tJ_*/10}+nK^{-10}\sum_{i=1}^{J_*}C^i.
+\]
+Since $tJ_*/10\Ge2.4$ and $2.4-a>1.01$, both terms have the required bound.
+\end{proof}
+
+In \eqref{eq:reverse-rank} we use $a=0$. The same word has length at most $DX^{-9R}$ by \eqref{eq:reverse-length}, since $C_0+61+30000J_*+o(1)<R$. The support lower bound holds throughout the larger ball of radius $DX^{-7R}$. Neither comparison requires a bound on $C^{J_*}$ independent of $t$.
+\fi

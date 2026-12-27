@@ -1,0 +1,34 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{Formal verification}
+\chapter*{Formal verification}\label{verification}
+\markboth{Formal verification}{}
+
+The Lean 4.36.0 development establishes the conclusion of Proposition~\ref{prop:preliminary}. Its sole external mathematical hypothesis is the classification of finite simple groups. The formal statement takes the classification as an explicit argument.
+
+For one constant $C>0$, for every nonabelian finite simple group $G$ and every generating set $S$, the formal diameter bound is
+\[
+  \Delta(G,S)\Le\exp\big(C(\log X)^2\big),\qquad X=\lceil\log|G|\rceil.
+\]
+The equivalent word statement quantifies over every element of $G$ and supplies a word of at most this length in the generators and their inverses. Adjoining the identity or closing the generating set under inverses leaves the undirected word distance unchanged.
+
+\medskip
+\noindent\textbf{\color{Ink}Alternating groups.}
+The formal proof derives Assumption~\ref{as:alternating} from the polynomial bound for alternating groups \citep{ThomasEberhard}. The multiplicative constant in that bound can be absorbed by increasing the exponent uniformly for $n\Ge5$.
+
+\medskip
+\noindent\textbf{\color{Ink}Scope.}
+The table gives the bounds on the logarithm of the diameter. The Lean result concerns the first row. The two stronger bounds are proved here under Assumption~\ref{as:alternating} and have not been formalized in this development.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{.98\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Result} & \textbf{Bound on $\log\Delta(G,S)$} & \textbf{Status}\\
+\midrule
+Proposition~\ref{prop:preliminary} & $O((\log X)^2)$ & Formalized under the classification\\
+Proposition~\ref{thm:diameter} & $O((\log X)^2/\log\log X)$ & Proof in Part~\ref{part:intermediate}\\
+Theorem~\ref{thm:uniform} & $O_\varepsilon((\log X)^{3/2+\varepsilon})$ & Proof completed in Chapter~\ref{ch:diameter}\\
+\bottomrule
+\end{tabularx}
+\end{center}

@@ -1,38 +1,120 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[oneside,openany]{report}
+
+% The reading copy and overview.tex use the same chapters.
+% Set StopAfterPart to an integer from 1 through 13 for a prefix without the supplements.
+\newif\ifoutline
+\newif\ifpartialcopy
+\ifdefined\ShowOutline\outlinetrue\fi
+\ifdefined\StopAfterPart
+  \ifnum\StopAfterPart<1 \errmessage{Choose Part 1 to 13}\fi
+  \ifnum\StopAfterPart>13 \errmessage{Choose Part 1 to 13}\fi
+  \partialcopytrue
+\else
+  \def\StopAfterPart{13}
+\fi
+\ifoutline\partialcopyfalse\def\StopAfterPart{13}\fi
+\newcommand{\ReadingRange}{%
+  \ifnum\StopAfterPart=1 Part I\else
+    Parts I--\ifcase\StopAfterPart\or I\or II\or III\or IV\or V\or VI\or VII\or VIII\or IX\or X\or XI\or XII\or XIII\fi
+  \fi}
+
 \input{preamble}
 \title{A Quasipolynomial Diameter Bound\\for Finite Simple Groups}
-\author{Xuda Ye}
-\affil{Department of Mathematics, Purdue University}
-\date{Draft for review \enspace $\cdot$ \enspace 27 December 2026}
+\author{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
+\affil{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\date{27 December 2026}
 
 \begin{document}
-\linespread{1.065}\selectfont
-\thispagestyle{empty}
+\hypersetup{pageanchor=false}
 \maketitle
-\pagestyle{fancy}
-
-\input{sections/01-introduction}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\ifoutline\else
+  \pagestyle{fancy}
+  \begingroup
+    \linespread{1.065}\selectfont
+    \input{preface}
+    \clearpage
+  \endgroup
+  \pagestyle{plain}
+  \setcounter{tocdepth}{1}
+\fi
+\begingroup
+  \hypersetup{linkcolor=black}
+  \pdfbookmark[-1]{Contents}{contents}
+  \tableofcontents
+\endgroup
 \clearpage
-\input{sections/02-preliminaries}
-\input{sections/03-models}
-\input{sections/04-support}
-\input{sections/05-sections}
-\input{sections/06-moments}
-\input{sections/07-diameter}
-\input{sections/08-traces}
-\input{sections/09-soluble}
-\input{sections/10-commuting}
-\input{sections/11-rank}
-\input{sections/12-small-support}
-\input{sections/13-coordinates}
-\input{sections/14-tests}
-\input{sections/15-extremum}
-\input{sections/16-descent}
-\input{sections/17-order}
+\pagenumbering{arabic}
+\ifoutline\else\linespread{1.065}\selectfont\fi
 
+\part{Word length and local models}\label{part:models}
+\input{chapters/01-introduction}
+\input{chapters/02-preliminaries}
+\input{chapters/03-models}
+\input{chapters/04-support}
+
+\ifnum\StopAfterPart>1
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Short lifts and the preliminary bound}\label{part:preliminary}
+\input{chapters/05-sections}
+\input{chapters/06-moments}
+\input{chapters/07-diameter}
+\fi
+
+\ifnum\StopAfterPart>2
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Centralizers and commuting sets}\label{part:commuting}
+\input{chapters/08-traces}
+\input{chapters/09-soluble}
+\input{chapters/10-commuting}
+\fi
+
+\ifnum\StopAfterPart>3
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Ranks, coordinates and moments}\label{part:ranks}
+\input{chapters/11-rank}
+\input{chapters/12-small-support}
+\input{chapters/13-coordinates}
+\input{chapters/14-tests}
+\fi
+
+\ifnum\StopAfterPart>4
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{The intermediate diameter bound}\label{part:intermediate}
+\input{chapters/15-extremum}
+\input{chapters/16-descent}
+\input{chapters/17-order}
+\fi
+
+% Parts VI--XIII use the preliminary bound and the estimates of Parts III--IV.
+\ifnum\StopAfterPart>5
+  \input{extensions}
+\fi
+
+\ifpartialcopy\else
+  \clearpage
+  \appendix
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \phantomsection
+  \addcontentsline{toc}{part}{Appendices and end matter}
+  \ifoutline\OutlineHeading{Supplement}{Appendices and end matter}\fi
+  \input{appendices/a-exponent}
+  \input{appendices/b-inputs}
+\fi
+
+\ifoutline
+  \addtocontents{toc}{\protect\addvspace{6pt}}
+  \OutlineEndMatter{Formal verification}
+  \OutlineEndMatter{References}
+  \OutlineEndMatter{Index of notation}
+  \OutlineEndMatter{Index of estimates}
+  \OutlineEndMatter{Subject index}
+\else
+\ifpartialcopy\else\input{verification}\fi
 \clearpage
 \phantomsection
-\addcontentsline{toc}{section}{References}
+\addcontentsline{toc}{part}{References}
 \begingroup
 \small
 \urlstyle{rm}
@@ -40,4 +122,11 @@
 \bibliographystyle{plainnat}
 \bibliography{references}
 \endgroup
+\ifpartialcopy\else
+  \input{indexes/layout}
+  \input{indexes/notation}
+  \input{indexes/estimates}
+  \input{indexes/subject}
+\fi
+\fi
 \end{document}

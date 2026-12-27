@@ -1,0 +1,969 @@
+\chapter{Soluble subsets at two radii}\label{ch:soluble-subsets}
+\ifoutline\else
+Consider a nonabelian simple normal subgroup with word balls induced by an ambient group. We compare the size of a soluble sample in a smaller ball with the volume of a larger ball. The model is defined only on the simple subgroup. The last conjugation in the proof may be by an element of the ambient group.
+
+Suppose that the sample is large. The selection argument gives a nonidentity difference $p_0$ in a commuting family. We find columns on which a small displacement forces commutation with $p_0$. As we delete the columns we enlarge the acting group, keeping a nonidentity element in the center of the normal closure of $p_0$. A final enlargement to the ambient group would give a nonidentity central element of the simple subgroup.
+\fi
+
+\section{Local volume and the choice of scales}\label{sec:pp-30-1}
+\ifoutline\else
+We distinguish the hypotheses on the model from those on the sample. The first set of hypotheses involves the volume of one ball in the simple group. The second allows a bound on the derived length of the sample group in place of a bound on the order of the simple group. Write $h(S)=\log|S|$ and $\partial S=S^{-1}S$ for a nonempty finite set.
+
+% PP Pseudo-Proofs/30_exclusion/1_data.md#30_exclusion/1_data::as::environment
+\leavevmode\phantomsection\label{hyp:30-1-environment}%
+Assume the bound of Assumption~\ref{as:alternating}. Fix $0<t\Le10^{-6}$, $0<\gamma\Le1/10$, a constant $C_0\Ge10^4$ as in Lemma~\ref{lem:141-polynomial-sections}, and an integer
+\begin{equation}\label{eq:soluble-accuracy}
+ D\Ge\max(3000\beta_0,5C_0+2000),
+ \qquad \beta_0=20^{\lceil 16/\xi^2\rceil},\qquad
+ \xi=\sqrt\gamma/10000.
+\end{equation}
+Take integers $P\to\infty$ and put $k=\log P$. Let $L_{\mathrm{ext}}$ be finite with increasing balls $(W_r)$, symmetric generating set $1\in\Omega\subseteq W_1$ and a nonabelian simple normal subgroup $T$. Put $C_r=W_r\cap T$. On $C_{P^{D+2}}$ require
+\begin{equation}\label{eq:soluble-local-volume}
+ h(C_{P^{D+2}})\Le P,
+\end{equation}
+and a local unitary model $\pi$ of dimension $d\Le P^3$, error at most $P^{-D}$ and trace gap $\gamma$. Constants in the estimates may depend on the fixed parameters.
+
+% PP Pseudo-Proofs/30_exclusion/1_data.md#30_exclusion/1_data::as::window
+\leavevmode\phantomsection\label{hyp:30-1-window}%
+In this setting fix real exponents $A,u,v$ with
+\begin{equation}\label{eq:soluble-radii}
+ 0<A\Le .7,\qquad A+44t\Le u,\qquad
+       \max(A+51t,u+2t)\Le v<1.
+\end{equation}
+Choose parameters $f>1$, $W>0$ and $J\Ge1$ satisfying
+\begin{equation}\label{eq:soluble-window}
+ \log f\gg k^{A+80t},\qquad
+ \log k+\log(2+d/f)=o(W),\qquad
+ JW\Le k^{A+7t},\qquad
+ h(C_{\lfloor\exp(k^v)\rfloor})\Le3f.
+\end{equation}
+Let $Y_{\mathrm{in}}$ be symmetric, contain the identity and generate a soluble group. Require
+\begin{equation}\label{eq:excluded-sample}
+ Y_{\mathrm{in}}\subseteq C_{\lfloor\exp(k^u)\rfloor},
+ \qquad h(Y_{\mathrm{in}})\Ge f/J,
+\end{equation}
+and either $\log|T|\Le P$ or $\operatorname{dl}\langle Y_{\mathrm{in}}\rangle=o(k)$.
+
+% PP Pseudo-Proofs/30_exclusion/1_data.md#30_exclusion/1_data::def::scales
+\begin{definition}\label{def:30-1-scales}
+Under \eqref{eq:soluble-radii}--\eqref{eq:excluded-sample} and the alternative above put $b=h(Y_{\mathrm{in}})$ and
+\begin{equation}\label{eq:exclusion-scales}
+ \begin{aligned}
+  \log\Lambda &= k^{A+10t}, &
+  \log\rho &= k^{A+12t}, &
+  E &= k^{A+47t}, &
+  \log R_* &= k^{A+49t},\\
+  v_0 &=\lceil k^{120}\rceil, &
+  R_b&=\lceil e^{4W}\rceil, &
+  m&= f/k^{A+16t}, &
+  \ell &=\lceil\exp(k^{A+14t})\rceil,\\
+  N&=\lceil\exp(k^{A+20t})\rceil, &
+  L_1&=\lceil\exp(k^{A+24t})\rceil, &
+  \theta&=L_1^{-4}, &
+  s&=\sqrt d\exp(-k^{A+25t}),\\
+  \zeta&=\exp(-k^{A+32t}), &
+  \tau&=\exp(-k^{A+38t}), &
+  \varepsilon&=\exp(-k^{A+43t}), &
+  \beta&=3\Lambda^2.
+ \end{aligned}
+\end{equation}
+Call a choice of $a_0\Ge1$ and \hyperref[def:29-1-selected]{selected data} admissible if the selection parameters are those just given with $C_*=3$, $C_J=1$, the balls are
+\begin{equation}\label{eq:exclusion-balls}
+ V_r=C_{a_0r},\qquad \mathcal V_r=W_{a_0r},
+\end{equation}
+in $T$ and $L_{\mathrm{ext}}$ respectively, and
+\begin{equation}\label{eq:exclusion-rescaling}
+ \begin{gathered}
+  a_0\Le P,\qquad h(V_{2v_0})-h(V_1)=o(m),\qquad h(V_{R_*})\Le3f,\\
+  B\cup\mathcal D\cup\bigcup_{U\in\mathscr Y}U\subseteq V_{1/100}.
+ \end{gathered}
+\end{equation}
+Selection uses the balls in $T$. We retain the notation of Definition~\ref{def:29-1-selected}, including the level $a$, projection $R$ on $\mathcal H\otimes\overline{\mathcal H}$, spectral projection $E_{\mathrm{hi}}$ and $\mathcal C$. We may use $\varepsilon$ as an upper bound for $e^{-E/100}$.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/1_data.md#30_exclusion/1_data::lem::choose
+\begin{lemma}\label{lem:30-1-choose}
+There is an admissible choice.
+\end{lemma}
+\begin{proof}
+Consider $n=\lceil k^{A+28t}\rceil$ consecutive intervals of ratio $2v_0$ starting at $\exp(k^{u+t})$. For each left endpoint $r$,
+\[
+ \log(rR_*^2)
+     \Le k^{u+t}+O(k^{A+28t}\log k)+2k^{A+49t}=o(k^v).
+\]
+Choose the endpoint $a_0$ at which $h(C_{2v_0r})-h(C_r)$ is least. By \eqref{eq:soluble-window} the total increment is at most $3f$, so the minimum is at most $3f/n=o(m)$. We have $a_0\Le P$ and the required volume bound through $R_*$. Also $V_{P^D}\subseteq C_{P^{D+2}}$.
+
+Together with \eqref{eq:soluble-local-volume} this verifies \eqref{eq:selection-volumes} with $C_*=3$. To check \eqref{eq:selection-scales} of Definition~\ref{def:29-1-selection-data}, observe that $J\Le k$, $\log k=o(W)$, $W=o(\log f)$, and
+\[
+ JW=o(\log\Lambda),\qquad
+ \log\Lambda=o(\log\rho),\qquad
+ \log\rho=o(E),\qquad E=o(\log R_*),\qquad\log R_*=o(k).
+\]
+Also $Y_{\mathrm{in}}\subseteq V_1$. Use Proposition~\ref{prop:29-10-selection} to obtain the selected data. Words on $Y_{\mathrm{in}}$ of length $\exp(O(W))$ are in $V_{1/100}$ since $k^u+O(W)=o(\log a_0)$. This verifies the last inclusion in \eqref{eq:exclusion-rescaling}.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/1_data.md#30_exclusion/1_data::lem::sizes
+\begin{lemma}\label{lem:30-1-sizes}
+For any admissible choice,
+\[
+ \begin{gathered}
+      a\gg f/(JW),\qquad m=o(a),\qquad
+      \log m\gg k^{A+80t},\qquad \log d\gg k^{A+80t},\\
+      k^8+(d/R_b) k^2+\log(R_b!)=o(m),\qquad
+      2\sqrt{R_b}=o(s),\qquad
+      f/\log L_1=o(m),\qquad
+      m\log N/(f\log k)\longrightarrow\infty.
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+The first bound follows from $a\gg b/W$. The next two follow by the hypotheses on $JW$ and $\log f$. For the dimension, any two different $x,y\in B$ satisfy
+\[
+ \norm{\pi(x)-\pi(y)}
+    \Ge\norm{\pi(x^{-1}y)-I}-P^{-D}
+    \Ge\sqrt{2\gamma}-P^{-D},
+\]
+by the trace gap. Approximate these matrices by the common diagonal unitaries to error $P^{-30}$. Partition the unit circle into a fixed number depending on $\gamma$ of arcs of diameter less than $\sqrt{2\gamma}/2$. The arcs at all coordinates together determine the label, so $d\gg_\gamma h(B)\Ge a$. Taking logs proves the dimension estimate.
+
+Since $\log(2+d/f)+\log k=o(W)$, we have $d/R_b=o(f/k^C)$ for each fixed $C$. The factorial bound follows from $\log(R_b!)\Le R_b\log R_b$ and $W=o(\log m)$. We have $W+\log(\sqrt d/s)=o(\log d)$, giving the comparison with $s$. The last two assertions follow by substitution of the exponents $A+16t$, $A+24t$ and $A+20t$.
+\end{proof}
+\fi
+
+\section{Spectral columns and commuting tests}\label{sec:pp-30-2}
+\ifoutline\else
+Fix admissible data with the scales \eqref{eq:exclusion-scales}. For the \hyperref[def:29-1-selected]{selected commuting set} we partition a common diagonal basis before changing the basis within each part. This preserves a separation test between different parts and permits a rank estimate in the new basis. We use the unnormalized \hyperref[def:11-norms]{Hilbert--Schmidt norm}.
+
+% PP Pseudo-Proofs/30_exclusion/2_columns.md#30_exclusion/2_columns::def::columns
+\begin{definition}\label{def:30-2-columns}
+Set $L_w z=R(w\otimes z)$ for $w\in\mathcal H$, $z\in\overline{\mathcal H}$. Write $\alpha(w)$ for the Hilbert--Schmidt distance of $L_w$ to the matrices of rank at most $\ell$. In any orthonormal basis $(e_i)$ of $\mathcal H$ set
+\[
+ \begin{aligned}
+       L_i&=L_{e_i}, & T_i&=L_i^*L_i, &
+       S_i&=L_i(T_i+\zeta^2 I)^{-1/2},\\
+       g_i&=\norm{S_i}_2^2, &
+       \mathcal J&=\{i:g_i>\ell/2\}, &
+       q&=1/R_b.
+ \end{aligned}
+\]
+For an orthogonal projection $J'$ in $\mathcal H$ write $r_{J'}(x)=\norm{(\pi(x)-I)J'}_2$ on the model domain.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/2_columns.md#30_exclusion/2_columns::lem::marks
+\begin{lemma}\label{lem:30-2-marks}
+For $i\notin\mathcal J$ one has $\alpha(e_i)^2\Le\ell\zeta^2$. There is a subset $M$ of at most $4qd$ coordinates such that every diagonal unitary $U=\operatorname{diag}(u_i)$ with $|u_i-1|\Le\tau$ on $M$ satisfies
+\[
+ \sum_{i\in\mathcal J}|u_i-1|^2
+      \ll \tau^2d+\frac{\norm{[R,U\otimes\overline U]_{\mathrm{add}}}_2^2}
+                             {\ell q^3\zeta^2}.
+\]
+\end{lemma}
+\begin{proof}
+For eigenvalues $t'$ of $T_i$ counted with multiplicity we have $g_i=\sum_{t'} t'/(t'+\zeta^2)$. When $g_i\Le\ell/2$, at most $\ell$ of them are at least $\zeta^2$. All the smaller eigenvalues sum to at most $2\zeta^2 g_i$, proving the rank estimate by singular value truncation.
+
+Put
+\[
+ w_{ijlh}=|\langle e_l\otimes\overline e_h,S_i\overline e_j\rangle|^2.
+\]
+At fixed $i$ the weights sum to $g_i$. Their marginal at each $j$ is at most one since $S_i$ is a contraction. Each marginal at $l$ or $h$ is at most $\beta$ by $S_i S_i^*\Le R$ and the partial trace bounds.
+
+For any diagonal unitary $U=\operatorname{diag}(u_i)$,
+\[
+ \sum_{i,j,l,h} w_{ijlh}|u_i\bar u_j-u_l\bar u_h|^2
+       \Le\zeta^{-2}\norm{[R,U\otimes\overline U]_{\mathrm{add}}}_2^2.
+\]
+Indeed apply $L\mapsto L(L^*L+\zeta^2 I)^{-1/2}$ to $L_i$ and $\bar u_i(U\otimes\overline U)L_i\overline U^*$. This map is $\zeta^{-1}$-Lipschitz in Hilbert--Schmidt norm. On the Hermitian dilation with off-diagonal blocks $L,L^*$ the map comes from $\phi(x)=x/\sqrt{x^2+\zeta^2}$ by functional calculus, as seen in singular vector bases. Since $|\phi'|\Le\zeta^{-1}$, for Hermitian matrices $D_1,D_2$ with orthonormal eigenbases $(v_i),(w_j)$ and eigenvalues $a_i,b_j$, respectively, we get
+\[
+ \begin{aligned}
+ \norm{\phi(D_1)-\phi(D_2)}_2^2
+   &=\sum_{i,j}|\phi(a_i)-\phi(b_j)|^2|\langle v_i,w_j\rangle|^2\\
+   &\Le \zeta^{-2}\sum_{i,j}|a_i-b_j|^2|\langle v_i,w_j\rangle|^2
+      =\zeta^{-2}\norm{D_1-D_2}_2^2.
+ \end{aligned}
+\]
+Both squared norms include a common factor of two when passing from the off-diagonal matrices to the dilation. Before applying the map the sum over $i$ of squared differences is the squared commutator norm, by evaluating on $e_i\otimes\overline e_j$. After applying it the sum is the left hand side.
+
+Take three independent subsets by including each coordinate independently with probability $q$. Retain triples $(j,l,h)$ for which the three coordinates lie in the respective subsets. For each $i$ the retained weight $G_i$ has expectation $q^3 g_i$ and variance at most $3\beta g_i$. In fact two retention indicators are independent unless the triples agree in at least one position. For each position the sum of the products of the corresponding weights over pairs agreeing there is the sum of the squared marginals, at most $\beta g_i$.
+
+Add to the three subsets' union the indices $i\in\mathcal J$ with $G_i<q^3g_i/2$. By Chebyshev's inequality the expected number added is at most $24\beta d/(\ell q^6)=o(qd)$, since $\log\beta+W=o(\log\ell)$. Fix a realization with total size at most $4qd$ and take this union for $M$.
+
+For $i\in\mathcal J\setminus M$, retained triples have total weight at least $q^3\ell/4$. On each,
+\[
+ |u_i-1|\Le |u_i\bar u_j-u_l\bar u_h|+3\tau.
+\]
+Square, average with these weights for each $i$, and use the commutator bound after summing in $i$. The indices in $M$ contribute at most $\tau^2d$, giving the result.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/2_columns.md#30_exclusion/2_columns::def::partition
+\begin{definition}\label{def:30-2-partition}
+Choose a simultaneous diagonal approximation $Z_x$ to $\pi(x)$ for $x\in B$, in the basis supplied by the selected data. A partition of this basis gives coordinate blocks, denoted by their orthogonal projections $C$. A choice of tests $b_1,\ldots,b_j\in B$ and partition is suitable if
+\[
+ j\Le J_* = 4\tau^{-2}\log(2d),
+\]
+if outside a common set of $O(J_*\tau^9d)$ basis indices any two indices in distinct blocks have entries differing by at least $\tau^{10}/2$ in some $Z_{b_l}$, and if for each $x\in B$
+\[
+ \biggl\lVert Z_x-\sum_C
+        \frac{\operatorname{tr}(C Z_x)}{\operatorname{rank}C}C
+        \biggr\rVert _2\Le\tau\sqrt d.
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/2_columns.md#30_exclusion/2_columns::lem::partition
+\begin{lemma}\label{lem:30-2-partition}
+A suitable partition exists. For such a partition, every contraction $T_0$ on $\mathcal H$ satisfies
+\[
+ \Bigl\lVert T_0-\sum_C CT_0C\Bigr\rVert _2^2
+   \ll J_*\tau^9d+
+        \tau^{-20}\sum_{l=1}^j\norm{[T_0,Z_{b_l}]_{\mathrm{add}}}_2^2.
+\]
+\end{lemma}
+\begin{proof}
+Start with one block. Whenever the last condition of Definition~\ref{def:30-2-partition} fails, use the corresponding label as the next test. Divide the unit circle into equal arcs of length between $\tau/4$ and $\tau/2$ and refine each block by the arc of the test entry. A uniform random rotation gives expected $O(\tau^9 d)$ indices within angular distance $\tau^{10}$ of an endpoint. Choose a rotation attaining this bound.
+
+Choose a uniform index and then another uniformly and independently conditional on the same current block. The mean squared difference of the two test entries exceeds $2\tau^2$, twice the squared error per coordinate. The squared difference is at most $\tau^2/4$ within an arc and always at most four. Hence the probability of separation in the refinement is at least $\tau^2/4$.
+
+The entropy of the block containing a uniform index increases by at least this probability. In a block with new proportions $p_l$ the conditional entropy is at least $1-\sum_l p_l^2$, by $-\log x\Ge1-x$. The entropy never exceeds $\log d$, so at most $J_*$ tests suffice. Outside the union of the endpoint exceptions two indices in different blocks were separated by some test with both entries at least $\tau^{10}$ from its endpoints. Their chordal distance exceeds $\tau^{10}/2$, as required.
+
+To bound the off-diagonal entries of $T_0$, first sum the squares in all exceptional rows or columns using the contraction bound. On every other entry between distinct blocks use a separating test and divide the commutator entry by the difference of the two test entries. This gives the asserted inequality.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/2_columns.md#30_exclusion/2_columns::def::retained
+\begin{definition}\label{def:30-2-retained}
+For a suitable partition put
+\[
+ E_0=\mathbf 1_{[1/2,\infty)}
+                   \Bigl(\sum_C CE_{\mathrm{hi}}C\Bigr).
+\]
+Use a basis $(e_i)$ diagonalizing $E_0$ inside each block, and determine $\mathcal J$ in this basis by Definition~\ref{def:30-2-columns}. Use all the nonzero $CE_0$ for blocks $C$ of rank at most $R_b$ that contain no index of $\mathcal J$. Denote them by $P_1,\ldots,P_n$ in any order, with total projection $J_0$ and basis index set $\mathcal I$ in the new basis. A sum of any subset of these projections is denoted by $J'$.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/2_columns.md#30_exclusion/2_columns::lem::retained
+\begin{lemma}\label{lem:30-2-retained}
+There is $1\ne p_0\in\partial B$ with
+\begin{equation}\label{eq:soluble-initial}
+ \begin{gathered}
+   \norm{(\pi(p_0)-I)(I-J_0)}_2\Le(\kappa+o(1))\sqrt d,\qquad
+   [p_0,x]=1\quad(x\in V_2,\ r_{J_0}(x)\Le s).
+ \end{gathered}
+\end{equation}
+Moreover, uniformly for all the indicated sums $J'$,
+\[
+ \begin{aligned}
+    \norm{E_0-E_{\mathrm{hi}}}_2
+       +\norm{[J',\pi(u)]_{\mathrm{add}}}_2&\ll\tau^3\sqrt d
+                     && (u\in\mathcal D\cup B\cup\partial B),\\
+    \sum_{i\in\mathcal I}
+             \bigl(\alpha(e_i)^2+\norm{(I-E_{\mathrm{hi}})e_i}^2\bigr)
+       &\Le u_0^2 d,
+        & u_0&=\exp(-k^{A+31t}).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{The change of basis.} Apply Lemma~\ref{lem:30-2-partition} to $T_0=E_{\mathrm{hi}}$ and to $T_0=\pi(u)$ with $u\in\mathcal D\cup B\cup\partial B$. In the former case the test commutator norms are at most $(\varepsilon+2P^{-30})\sqrt d$. In the latter case they are at most $(2P^{-D}+2P^{-30})\sqrt d$ since the group elements commute. Thus the sum of squared entries across blocks is $O(\tau^6 d)$ in both cases. Here $J_*\tau^9\ll\tau^6$ and $J_*\tau^{-20}(\varepsilon+P^{-30})^2=o(\tau^6)$ by Definition~\ref{def:30-1-scales}.
+
+Put $M_0=\sum_C CE_{\mathrm{hi}}C$. Scalar rounding on $[0,1]$ gives
+\[
+ \norm{E_0-M_0}_2^2\Le\operatorname{tr}(M_0-M_0^2)
+                     =\norm{E_{\mathrm{hi}}-M_0}_2^2.
+\]
+The equality follows because block compression preserves trace and is an orthogonal projection for the Hilbert--Schmidt inner product. This yields the estimate on $E_0$. Write $J'=C_{\mathrm{sum}}E_0$ with $C_{\mathrm{sum}}$ a sum of blocks $C$. Use the bound across blocks for $[C_{\mathrm{sum}},\pi(u)]_{\mathrm{add}}$, and the given commutator estimate on $E_{\mathrm{hi}}$ together with the estimate just proved on $E_0-E_{\mathrm{hi}}$ for $[E_0,\pi(u)]_{\mathrm{add}}$. This proves the uniform commutator bound. By Lemma~\ref{lem:30-2-marks} the sum in the last assertion is at most $(\ell\zeta^2+O(\tau^6))d\Le u_0^2 d$.
+
+\noindent\textup{(2)}\enspace\emph{Recording phases.} For $x\in B$ replace each block mean of $Z_x$ by a nearest point of the unit circle, obtaining a unitary $D_x$ scalar on every block. Rounding costs no more in Hilbert--Schmidt norm than the error in taking means, since the distance from a mean to the circle is bounded by its distance from each individual entry. Hence
+\[
+ \norm{D_x-\pi(x)}_2\Le3\tau\sqrt d,\qquad
+ \norm{D_x^*D_y-\pi(x^{-1}y)}_2\Le7\tau\sqrt d\qquad(x,y\in B).
+\]
+For $U=D_x^*D_y$, the partial traces give
+\[
+ \norm{[R,U\otimes\overline U]_{\mathrm{add}}}_2
+                          \ll\sqrt\beta\;\tau\sqrt d.
+\]
+Indeed $\norm{(M\otimes I)R}_2\Le\sqrt\beta\norm{M}_2$ for any $M$, with corresponding bounds on the other side and for the second factor by adjoints and the other partial trace. Replace the two unitary factors one at a time by those for $\pi(x^{-1}y)$ and use the selected data.
+
+Take the set $M$ from Lemma~\ref{lem:30-2-marks} in the new basis. Record entries of $D_x$ on $M$ and one entry per block of rank greater than $R_b$, using $O(1/\tau)$ arcs of diameter at most $\tau$. The log number of records is
+\[
+ O((qd+d/R_b)\log(2/\tau))=o(m),
+\]
+by Lemma~\ref{lem:30-1-sizes} and $\log(2/\tau)=O(k)$. Since $h(B)\Ge a$ and $m=o(a)$, some distinct $x,y$ have the same record. Set $p_0=x^{-1}y$. For the diagonal entries $u_i$ of $U=D_x^*D_y$, Lemma~\ref{lem:30-2-marks} yields
+\[
+ \sum_{i\in\mathcal J}|u_i-1|^2
+       \ll\tau^2d\biggl(1+\frac{\beta}{\ell q^3\zeta^2}\biggr)
+       \Le\tau d.
+\]
+The last inequality uses $\log(\beta q^{-3}\zeta^{-2})=o(\log(1/\tau))$.
+
+\noindent\textup{(3)}\enspace\emph{Concentration and centralization.} The displacement of $U$ on the large blocks is at most $\tau\sqrt d$. On the small blocks meeting $\mathcal J$ its squared norm is at most $R_b\tau d$ since $U$ is scalar on each. These bounds cover the range of $E_0-J_0$. On $I-E_0$ use the selected estimate for $F=I-E_{\mathrm{hi}}$, and $\norm{E_0-E_{\mathrm{hi}}}_2\ll\tau^3\sqrt d$. Returning from $U$ to $\pi(p_0)$ gives the error bound $(\kappa+O(\tau+\sqrt{R_b\tau}))\sqrt d=(\kappa+o(1))\sqrt d$ on $I-J_0$.
+
+For $x'\in V_2$ with $r_{J_0}(x')\Le s$, insert $J_0+(I-J_0)$ between $\pi(x')-I$ and $\pi(p_0)-I$. For a unitary $V$ and a projection $J'$ the norms $\norm{(V-I)J'}_2$ and $\norm{J'(V-I)}_2$ coincide by normality of $V-I$. In either order the product of the two differences has norm at most $2s+2(\kappa+o(1))\sqrt d$. Their additive commutator equals that of the unitaries. By the product rule,
+\[
+ \norm{\pi([p_0,x'])-I}_2
+    \Le 4s+(4\kappa+o(1))\sqrt d<\sqrt{2\gamma d}.
+\]
+The trace gap proves centralization.
+\end{proof}
+\fi
+
+\section{Covering columns and averaging between blocks}\label{sec:pp-30-3}
+\ifoutline\else
+Fix \hyperref[def:30-1-scales]{admissible data} and \hyperref[def:30-2-retained]{retained blocks}. In recording a column of small approximate rank, we use a covering in $\mathcal H$ obtained by testing matrices against a Gaussian vector. A separate averaging step uses the tests from the original basis.
+
+% PP Pseudo-Proofs/30_exclusion/3_width.md#30_exclusion/3_width::lem::cover
+\begin{lemma}\label{lem:30-3-cover}
+For $\eta>0$ there exists a finite $\mathcal N\subseteq E_{\mathrm{hi}}\mathcal H$ such that
+\begin{equation}\label{eq:approximate-rank-cover}
+ \log|\mathcal N|\ll\ell\beta^2\sigma^{-2}\eta^{-2}\log(2d),
+  \qquad
+  \operatorname{dist}(w,\mathcal N)
+       \Le\norm{Fw}+\sqrt\beta\,\alpha(w)/\sigma+\eta
+                    \quad(\norm{w}\Le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{An image of low rank matrices.} Write $\mathcal Lw=L_w$ with the Hilbert--Schmidt norm on the target. We have in every orthonormal basis
+\[
+ \mathcal L^*\mathcal L=Q,\qquad
+ \sum_i L_i L_i^*=R,\qquad
+ \sum_i L_i^* L_i\Le\beta I.
+\]
+The first identity follows by summing the inner products of $R(w\otimes\overline e_j)$ and $R(w'\otimes\overline e_j)$ over $j$. For the second, insert the decomposition of the first factor in $R^2$. The third is the other partial trace bound. Let $Q^+$ invert $Q$ on $E_{\mathrm{hi}}\mathcal H$ and be zero on $F\mathcal H$. Put
+\[
+ \mathcal M=
+  \Bigl\{Q^+\mathcal L^*D':\operatorname{rank}D'\Le\ell,\quad
+                                 \norm{D'}_2\Le\sqrt\beta\Bigr\}.
+\]
+For $\norm{w}\Le1$ we have $\norm{L_w}_2\Le\sqrt\beta$. Its best singular value truncation $D'$ gives a point of $\mathcal M$ at distance at most $\sqrt\beta\,\alpha(w)/\sigma$ from $E_{\mathrm{hi}}w$, by the bounds on $Q^+$ and $\mathcal L$. We seek an $\eta$-net of $\mathcal M$.
+
+\noindent\textup{(2)}\enspace\emph{A Gaussian estimate.} View $\mathcal H$ as a real Euclidean space with pairing $(z,w)=\operatorname{Re}\langle z,w\rangle$. Let $g$ be standard Gaussian in it. Each admissible $D'$ has sum of singular values at most $\sqrt{\ell\beta}$ by Cauchy--Schwarz. Thus
+\[
+ \mathbb E\sup_{w\in\mathcal M}(g,w)
+  \Le\sqrt{\ell\beta}\,\mathbb E\norm{L_{Q^+g}}
+  \ll\sqrt\ell\,\beta\sigma^{-1}\sqrt{\log(2d)}.
+\]
+For the last estimate expand the real and imaginary parts of $g$ in a complex eigenbasis of $Q$. Form the Hermitian dilation of $L_{Q^+g}$, of size $d'=d+d^2$. It is a sum $Z=\sum_j g_j A_j$ with independent standard real Gaussians $g_j$ and Hermitian $A_j$. By the two sums in step 1, $\sum_j A_j^2\Le cI$ with $c=2\beta\sigma^{-2}$. Each of the two real coefficients per complex coordinate contributes a copy of the corresponding diagonal blocks $L_iL_i^*$ and $L_i^*L_i$ scaled by at most $\sigma^{-2}$.
+
+For any positive integer $l$, integration by parts against the Gaussian density gives
+\[
+ \begin{aligned}
+   \mathbb E\operatorname{tr} Z^{2l}
+     &=\sum_j\sum_{a'=0}^{2l-2}
+       \mathbb E\operatorname{tr}(A_j Z^{a'} A_j Z^{2l-2-a'})\\
+     &\Le(2l-1)c\,\mathbb E\operatorname{tr} Z^{2l-2}.
+ \end{aligned}
+\]
+Indeed expand the trace in an eigenbasis of $Z$. For $l>1$ bound each $|\lambda_i|^{a'}|\lambda_h|^{2l-2-a'}$ by the weighted arithmetic mean of the two powers of degree $2l-2$. The squared entry weights of each Hermitian coefficient are symmetric in the two eigenvalue indices. The result follows by summing the coefficient squares, directly also for $l=1$. Iteration gives $\mathbb E\norm{Z}\Le (d')^{1/(2l)}\sqrt{2lc}$. Take $l=\lceil\log(2d')\rceil$.
+
+\noindent\textup{(3)}\enspace\emph{Separation and Gaussian maxima.} Take a maximal $\eta$-separated subset $\mathcal N$ of the compact set $\mathcal M$. It is a finite $\eta$-net. Write $w_i$ for its points and $n'$ for its size. Put $X_i=(g,w_i)$ and take independent centered real Gaussians $Y_i$ of variance $\eta^2/2$, independent also of $X$. Then
+\[
+ \mathbb E\max_i X_i\ \Ge\ \mathbb E\max_i Y_i
+                    \gg\eta\sqrt{\log n'}.
+\]
+For the first inequality let $\phi(z)=l^{-1}\log\sum_i e^{l z_i}$ for $l>0$ and $Z_r=\sqrt r\,X+\sqrt{1-r}\,Y$. For $0<r<1$ differentiate the expectation of $\phi(Z_r)$ and integrate by parts in the independent normal variables. The derivative is half the contraction of the covariance difference of $X,Y$ with the expected Hessian. With $p_i=e^{l(Z_r)_i}/\sum_j e^{l(Z_r)_j}$, the Hessian is $l(\operatorname{diag}p-pp^{\mathsf T})$. Hence the derivative is
+\[
+ \frac l4\sum_{i,j}\mathbb E(p_i p_j)
+     \bigl(\mathbb E(X_i-X_j)^2-\mathbb E(Y_i-Y_j)^2\bigr)\Ge0.
+\]
+The gradient and Hessian are bounded for fixed $l$, justifying the calculation and continuity at the two endpoints. Send $l$ to infinity using the uniform error $(\log n')/l$ for the maximum.
+
+For a standard real Gaussian the upper tail at $x\Ge1$ is at least a constant times $e^{-x^2/2}/x$, by integrating from $x$ to $x+1/x$. With $x=\sqrt{\log n'}$ the maximum of $n'$ independent samples exceeds $x$ with probability tending to one. Its negative part has expectation bounded by the mean absolute value of the first sample. This proves the second inequality for large $n'$. For bounded $n'\Ge2$ use the positive expected maximum of two samples, and for $n'=1$ both sides vanish.
+
+Comparing with the preceding estimate proves the claimed size bound. The approximation follows by the triangle inequality in step 1.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/3_width.md#30_exclusion/3_width::lem::small_columns
+\begin{lemma}\label{lem:30-3-small-columns}
+Take $I'\subseteq\mathcal I$ with $r_0=|I'|\Le 10^9 R_b N k^6 s^2$ and let $P_{I'}$ project onto the corresponding basis vectors. For any nonempty $\mathcal B\subseteq V_\rho$ some $\mathcal B_1\subseteq\mathcal B$ satisfies
+\begin{equation}\label{eq:small-columns}
+ h(\mathcal B_1)\Ge h(\mathcal B)-o(f/k^C),\qquad
+       \norm{(\pi(x)-\pi(y))P_{I'}}_2=o(s)
+                    \quad(x,y\in\mathcal B_1),
+\end{equation}
+uniformly for every fixed $C>0$.
+\end{lemma}
+\begin{proof}
+If $r_0=0$, take $\mathcal B_1=\mathcal B$. Suppose $r_0>0$. Use the selected data to choose $\mathcal B_0\subseteq\mathcal B$ with loss at most $h_*$ and $\mathcal C(\pi(u))\Le\varepsilon\sqrt d$ for $u\in\partial\mathcal B_0$. Fix $x_0\in\mathcal B_0$. For $y\in\mathcal B_0$ put $U=\pi(x_0^{-1}y)$. Evaluating the tensor commutator on $e_i\otimes\overline U^*z$, with $z$ running through an orthonormal basis, gives
+\[
+ \sum_{i\in\mathcal I}
+    \norm{L_{U e_i}-(U\otimes\overline U)L_i\overline U^*}_2^2
+                               \Le\varepsilon^2d.
+\]
+The second term for each $i$ has the same singular values as $L_i$. Also $\sum_{i\in\mathcal I}\norm{FU e_i-UFe_i}^2\Le\varepsilon^2d$. Combining both estimates with Lemma~\ref{lem:30-2-retained} and $\varepsilon=o(u_0)$ gives
+\[
+ \sum_{i\in\mathcal I}\bigl(\alpha(Ue_i)^2+\norm{FUe_i}^2\bigr)
+                              \Le 8 u_0^2d.
+\]
+Apply \eqref{eq:approximate-rank-cover} of Lemma~\ref{lem:30-3-cover} with $\eta=s/(k^2\sqrt{r_0})$ to $Ue_i$ for $i\in I'$. Record one approximating point for each. By taking the Euclidean norm of the column errors and multiplying back by $\pi(x_0)$, the resulting diameter of $\pi(y)P_{I'}$ in any one class is at most
+\[
+ O\Bigl(\eta\sqrt{r_0}
+       +(\sqrt\beta\,u_0/\sigma+P^{-D})\sqrt d\Bigr)=o(s).
+\]
+The log number of records is at most
+\[
+ O(r_0\ell\beta^2\sigma^{-2}\eta^{-2}\log(2d))
+  \ll \ell\beta^2\sigma^{-2} k^5(R_b N k^6)^2 s^2
+  =o(f/k^C).
+\]
+Indeed $\log(\ell\beta^2\sigma^{-2}R_b N)+\log k+\log(2+d/f)=o(k^{A+25t})$ and $s^2=d\exp(-2k^{A+25t})$. A largest class suffices.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/3_width.md#30_exclusion/3_width::def::averaging
+\begin{definition}\label{def:30-3-averaging}
+Use a fixed suitable partition and its tests $b_1,\ldots,b_j$. Set
+\[
+ l_0=\lceil\tau^{-14}\rceil,\qquad
+ L=1+\lceil J_* l_0\rceil,\qquad
+ L_{\mathrm{av}}=10N(L+v_0).
+\]
+Take $\omega=\prod_{l=1}^j b_l^{n_l}\in V_L$ with the $n_l$ independent uniform on $\{0,\ldots,l_0-1\}$. For a sum $J'$ of retained projections define
+\[
+ \mathcal P_{J'}(M)=\sum_{P_i\Le J'} P_i M P_i.
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/3_width.md#30_exclusion/3_width::lem::average
+\begin{lemma}\label{lem:30-3-average}
+Suppose $g$ is a word whose individual letters $x$ lie in balls $V_{r_x}$ with $r_x\Ge1$ and $\mathcal C(\pi(x))\Le\varepsilon\sqrt d$. Suppose the sum of the radii, counting all occurrences, is at most $L_{\mathrm{av}}-2L$. Then $L_{\mathrm{av}}<R_*$ and, for every $J'$ as above,
+\[
+ \begin{gathered}
+    \bigl|r_{J'}(\omega g\omega^{-1})^2-r_{J'}(g)^2\bigr|=o(s^2),\\
+    M_g=\mathbb E_\omega\pi(\omega g\omega^{-1})J',
+    \qquad
+    \norm{M_g-\mathcal P_{J'}(M_g)}_2=o(s^2/\sqrt d).
+ \end{gathered}
+\]
+The first estimate holds pointwise and both estimates are uniform.
+\end{lemma}
+\begin{proof}
+\textup{(1)} By the parameters, $\log L_{\mathrm{av}}=O(k^{A+38t})=o(\log R_*)$. For $x'=\omega,g,\omega g\omega^{-1}$ the word product error, expanded on the original letters and tests, gives
+\[
+ \norm{[E_{\mathrm{hi}},\pi(x')]_{\mathrm{add}}}_2
+      \ll L_{\mathrm{av}}(\varepsilon+P^{-D})\sqrt d
+      =o(\tau^{10}\sqrt d).
+\]
+The selected data supply the estimate on each test and its inverse. Replace $E_{\mathrm{hi}}$ by $E_0$ once, using Lemma~\ref{lem:30-2-retained}, at cost $O(\tau^3\sqrt d)$. In the original basis the diagonal unitary $\widehat\omega=\prod_{l=1}^j Z_{b_l}^{n_l}$ satisfies
+\[
+ \norm{\widehat\omega-\pi(\omega)}\ll LP^{-30}.
+\]
+As $\widehat\omega$ preserves every $C$, and $J'$ is a sum of $CE_0$, we have $\norm{[J',\pi(\omega)]_{\mathrm{add}}}_2\ll\tau^3\sqrt d$. Replacing $\pi(\omega g\omega^{-1})$ by the exact unitary conjugate of $\pi(g)$, then moving the conjugating operator past $J'$, changes displacement by $O(\tau^3\sqrt d)$. The squared displacement changes by $O(\tau^3 d)=o(s^2)$, as desired.
+
+\noindent\textup{(2)} Let $T_g=\mathbb E_\omega\pi(\omega g\omega^{-1})$. It differs by $O(LP^{-30})$ in operator norm from the average of $\widehat\omega\pi(g)\widehat\omega^*$. In the latter average each entry across original blocks, with both indices outside the exceptional set of Definition~\ref{def:30-2-partition}, is multiplied by a scalar of absolute value at most $4/(l_0\tau^{10})=O(\tau^4)$. Indeed choose the separating test and average over its single exponent by the geometric sum formula. The squared entries in exceptional rows or columns sum to $O(J_*\tau^9 d)$ by unitarity. Hence
+\[
+ \Bigl\lVert T_g-\sum_C CT_g C\Bigr\rVert _2\ll\tau^3\sqrt d.
+\]
+We also have $\norm{[E_0,T_g]_{\mathrm{add}}}_2\ll\tau^3\sqrt d$ by step 1. Right multiply by $J'$ in the block estimate. Within each chosen $C$ the part of $CT_gCE_0$ with output orthogonal to $E_0$ is a compression of $[T_g,E_0]_{\mathrm{add}}$. The sum of its squared norms is bounded by the squared norm of that commutator. Since $\tau^3\sqrt d=o(s^2/\sqrt d)$ this proves the second estimate.
+\end{proof}
+\fi
+
+\section{Entropy growth for separated columns}\label{sec:pp-30-4}
+\ifoutline\else
+Fix an \hyperref[def:30-1-scales]{admissible choice} and \hyperref[def:30-2-retained]{retained blocks}. An independent left multiplier increases the entropy of a random group element by the information it reveals. A second multiplication controls the mean squared displacement, and the average over conjugates lets us repeat the construction. We use the entropy convention of Section~\ref{def:93-information} and the real pairing $(M,Z)=\operatorname{Re}\operatorname{tr}(M^*Z)$.
+
+% PP Pseudo-Proofs/30_exclusion/4_entropy.md#30_exclusion/4_entropy::lem::center
+\begin{lemma}\label{lem:30-4-center}
+Suppose $r>0$, $b'\Ge10$ and at least $e^{b'}$ matrices $W_x$ lie within Hilbert--Schmidt distance $5r$ of a common matrix $w$, with mutual distances at least $r/2$. Put $\eta=100r^2/b'$. There is a distribution $\mu$ on this finite family with mean $u$ such that
+\[
+ \mathbb E_\mu\norm{W_x-u}_2^2\Ge r^2/10,\qquad
+ \mathbb E_\mu\exp((W_x-u,Z))\Le \exp(\eta\norm{Z}_2^2/4)
+                                     \quad\text{for every } Z.
+\]
+\end{lemma}
+\begin{proof}
+For the uniform law $\nu$, choose $u$ maximizing
+\[
+ \Phi(u)=\mathbb E_\nu e^{-\norm{W_x-u}_2^2/\eta}.
+\]
+The function is positive and tends to zero at infinity. Weight $\nu$ by the exponential inside the expectation and normalize to a probability $\mu$. The derivative condition gives $u=\mathbb E_\mu W_x$, and $\Phi(u)\Ge\Phi(w)\Ge e^{-b'/4}$ gives $\max_x\mu(x)\Le e^{-3b'/4}$. Thus for independent $x,y$ sampled from $\mu$,
+\[
+ \mathbb E_\mu\norm{W_x-u}_2^2
+    =\tfrac12\mathbb E\norm{W_x-W_y}_2^2
+    \Ge (1-e^{-3b'/4})r^2/8\Ge r^2/10.
+\]
+The other inequality follows by expanding $\Phi(u+\eta Z/2)\Le\Phi(u)$.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/4_entropy.md#30_exclusion/4_entropy::lem::separated
+\begin{lemma}\label{lem:30-4-separated}
+Fix a sum $J'$ of retained blocks and $s/100\Le r\Le 2k^3s$. There is no set $\mathcal X\subseteq V_{v_0}$ with $h(\mathcal X)\Ge2b'$ for $b'\gg m/\log k$ satisfying
+\[
+ \begin{gathered}
+   \mathcal C(\pi(x))\Le\varepsilon\sqrt d,\qquad r_{J'}(x)\Le4r
+                             \quad(x\in\mathcal X),\\
+   \norm{(\pi(x)-\pi(y))J'}_2\Ge r\qquad(x\ne y\text{ in }\mathcal X).
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{The iteration.} Suppose such a set exists. Start at the constant group element $G_0=1$. Write $D_{J'}(G)=\mathbb E r_{J'}(G)^2$ for a group random variable. For $G=G_i$ we maintain
+\[
+ \begin{gathered}
+      D_{J'}(G)\Le40 i r^2,\qquad w=\mathbb E\pi(G)J',
+                 \qquad \bar w=\mathcal P_{J'}(w),\\
+      \norm{w-\bar w}_2=o(s^2/\sqrt d).
+ \end{gathered}
+\]
+Each realization of $G_i$ uses letters in $\mathcal X$ and their inverses of assigned radius $v_0$, and tests and their inverses of assigned radius one. The sum of the radii is at most $2i(v_0+L)$. All these letters satisfy the commutator bound in Lemma~\ref{lem:30-3-average}, also for inverses by unitarity. The conditions hold initially. We construct $G_{i+1}$ for $0\Le i<N$, with uniform errors.
+
+\noindent\textup{(2)}\enspace\emph{Selecting multipliers from the original set.} Both $w,\bar w$ are contractions and $\bar w=J'\bar w J'$. Jensen's inequality gives
+\[
+ \norm{\bar w-J'}_2^2\Le\norm{w-J'}_2^2\Le40 i r^2.
+\]
+Take the sum $P_{\mathrm{bad}}$ of those $P_j\Le J'$ for which $\norm{P_j(w-I)P_j}>1/4$. Its rank is at most $640R_b i r^2\Le10^9 R_b N k^6s^2$. By \eqref{eq:small-columns} of Lemma~\ref{lem:30-3-small-columns} with $\mathcal B=\mathcal X$ we can keep $\mathcal X'\subseteq\mathcal X$ of log size at least $b'$ and of diameter at most $r/10$ on $P_{\mathrm{bad}}$, because $v_0<\rho$ and the log loss is $o(b')$. This choice depends only on the law of $G$.
+
+Set $W_x=\pi(x)w$ for $x\in\mathcal X'$. Then
+\[
+ \norm{W_x-w}_2\Le5r,\qquad
+ \norm{W_x-W_y}_2\Ge r/2\quad(x\ne y).
+\]
+In both bounds one can replace $w$ by $\bar w$ at cost $o(r)$ since $s\Le\sqrt d$. For the first use $\bar w=J'\bar w$ and contractivity. For the second the separation on $J'-P_{\mathrm{bad}}$ is at least $9r/10$. The associated diagonal blocks of $\bar w$ have least singular value at least $3/4$, so the resulting separation is at least $(3/4)(9r/10)$ before the error.
+
+\noindent\textup{(3)}\enspace\emph{Information from one multiplier.} Take the law $\mu$, mean $u$ and parameter $\eta$ of Lemma~\ref{lem:30-4-center}. Use independent samples $X_1,X_2$ from $\mu$, both independent of $G$. Form $Y=X_1G$ and observe $Z(Y)=\pi(Y)J'-J'$. Conditional on $X_1$ the mean of $Z(Y)$ is $W_{X_1}-J'$ up to Hilbert--Schmidt error $P^{-D}\sqrt d$, by local multiplication.
+
+It follows that
+\[
+ \begin{aligned}
+   \mathbb E(W_{X_1}-u,Z(Y))
+      &\Ge\mathbb E\norm{W_{X_1}-u}_2^2-O(P^{-D}d)
+              \Ge r^2/11,\\
+   \mathbb E\norm{Z(Y)}_2^2&\Le200(i+1)r^2.
+ \end{aligned}
+\]
+Indeed $P^{-D}d=o(s^2)$, and the second line follows from $r_{J'}(Y)\Le4r+r_{J'}(G)+P^{-D}\sqrt d$ and the induction bound.
+
+For each realization of $Y$ compare the conditional law of $X_1$ given $Y$ to $\mu$ tilted by $\exp(\lambda(W_x-u,Z(Y)))$ and normalized. Nonnegativity of \hyperref[lem:93-calculus]{relative entropy} and the exponential estimate in Lemma~\ref{lem:30-4-center} give, on averaging,
+\[
+ \mathsf I(X_1;Y)\Ge
+     \lambda\mathbb E(W_{X_1}-u,Z(Y))-
+                 \frac{\eta\lambda^2}{4}\mathbb E\norm{Z(Y)}_2^2.
+\]
+In detail the relative entropy from the conditional law to $\mu$ equals the relative entropy to the tilted law plus the conditional expectation of the exponent minus the log normalizing factor. The left hand side here is its average. Taking $\lambda=1/(2000(i+1)\eta)$ yields
+\[
+ \mathsf H(Y)-\mathsf H(G)
+     =\mathsf I(X_1;Y)\gg b'/(i+1).
+\]
+The equality holds since for fixed $X_1$ left multiplication is a bijection.
+
+\noindent\textup{(4)}\enspace\emph{The independent inverse and the conjugation.} Set $G'=X_2^{-1}Y$. Conditioning on $X_2$ gives $\mathsf H(G')\Ge\mathsf H(Y)$. Put $T_0=\mathbb E_\mu\pi(X_1)$ and $C_0'=I-T_0^*T_0\Ge0$. By independence, $\mathbb E\pi(G')J'$ is within $2P^{-D}\sqrt d$ of $T_0^* T_0 w$ in Hilbert--Schmidt norm. Use $D_{J'}(G)=2\operatorname{tr}J'-2\operatorname{Re}\operatorname{tr}w$ to obtain
+\[
+ \begin{aligned}
+    D_{J'}(G')-D_{J'}(G)
+       &\Le2\operatorname{Re}\operatorname{tr}(C_0'\bar w)+o(s^2)\\
+       &\Le2\operatorname{tr}(J'C_0'J')+o(s^2)\\
+       &=2\mathbb E\norm{\pi(X_1)J'-T_0J'}_2^2+o(s^2)
+         \Le32r^2+o(s^2).
+ \end{aligned}
+\]
+Replacing $w$ by $\bar w$ costs at most $\sqrt d\,\norm{w-\bar w}_2$ in the trace. For the second inequality compress $C_0'$ to $J'$ and use $\operatorname{Re}\bar w\Le I$ in Hermitian order. For the last inequality the mean gives no greater squared error than $J'$.
+
+Finally take $G_{i+1}=\omega G'\omega^{-1}$ with independent $\omega$ as in Definition~\ref{def:30-3-averaging}. Again conditioning shows entropy cannot decrease. All radii count at most $2(i+1)(v_0+L)$, and the word $G'$ has the additional room of $2L$ required by Lemma~\ref{lem:30-3-average}. Averaging its two bounds over $G'$ gives the approximation by diagonal blocks with uniform error and at most $o(s^2)$ extra squared displacement. This preserves the induction bounds because $s\Le100r$.
+
+Since $L_{\mathrm{av}}<R_*$, Lemma~\ref{lem:93-calculus} and summation give
+\[
+ 3f\Ge h(V_{R_*})\Ge\mathsf H(G_N)
+         \gg b'\log N\gg m\log N/\log k.
+\]
+This contradicts Lemma~\ref{lem:30-1-sizes}.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/4_entropy.md#30_exclusion/4_entropy::def::deletion
+\begin{definition}\label{def:30-4-deletion}
+Put
+\begin{equation}\label{eq:soluble-deletion}
+ J_i=\sum_{j>i}P_j,\qquad
+ F_i=\{x\in V_2:r_{J_i}(x)\Le s\}\qquad(0\Le i\Le n),
+ \qquad J_{n+1}=0.
+\end{equation}
+Here $J_n=0$ also. The sets $F_i$ contain the identity and are increasing by orthogonality. They are symmetric since $\pi(x^{-1})=\pi(x)^*$ and $r_{J_i}(x^{-1})=r_{J_i}(x)$.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/4_entropy.md#30_exclusion/4_entropy::lem::return
+\begin{lemma}\label{lem:30-4-return}
+For $0\Le i\Le n$, every $\mathcal L\subseteq V_{v_0/4}$ with $h(\mathcal L)\Ge m$ and $r_{J_{i+1}}(x)\Le k^3s$ on $\mathcal L$ contains distinct $x,y$ with $x^{-1}y\in F_i$.
+\end{lemma}
+\begin{proof}
+The difference of the two projections has rank at most $R_b$. Hence $r_{J_i}(x)\Le k^3s+2\sqrt{R_b}\Le 2k^3s$ by Lemma~\ref{lem:30-1-sizes}. Suppose there is no such pair. Use the selected data on $\mathcal L$ to keep a subset of log loss $h_*=o(m)$ with the commutator estimate $\mathcal C\Le\varepsilon\sqrt d$ on the images of all differences. Restrict further to a subset carried into $V_1$ by a common left translation. Indeed each label $x$ has $|V_1|$ choices of translator in $V_1x^{-1}\subseteq V_{2v_0}$. Averaging gives log loss at most $h(V_{2v_0})-h(V_1)=o(m)$.
+
+Keep the original labels of this subset. All differences lie in $V_2$. Therefore the points $\pi(x)J_i$ have pairwise distances greater than $s-P^{-D}\sqrt d$, in a ball of radius $2k^3 s$ around $J_i$. Set
+\[
+ j_0=\lceil\log_{5/3}(16k^3)\rceil.
+\]
+In the current ball of radius $u'$ take a maximal subset with separation $3u'/5$. If its size is below $\exp(m/(3j_0))$, a ball of radius $3u'/5$ keeps a fraction at least $\exp(-m/(3j_0))$. This cannot continue for $j_0$ steps, since the last diameter would be at most $s/4$ and the log size would still be at least $m/2$.
+
+At the first successful separation take $r=11u'/20$. Before the last allowed shrinkage $u'>s/8$, so $s/100\Le r\Le2k^3s$. Left divide the separated labels by a fixed one among them. This gives a set $\mathcal X\subseteq V_2$ of log size at least $m/(3j_0)$ with the required commutator bound. Left division changes matrix distances on $J_i$ by at most $2P^{-D}\sqrt d$, since multiplication by the inverse model matrix is isometric. Thus the displacements are at most $2u'+o(s)\Le4r$, and separation is at least $3u'/5-o(s)\Ge r$. This contradicts Lemma~\ref{lem:30-4-separated} with $J'=J_i$ and $b'=m/(6j_0)$.
+\end{proof}
+\fi
+
+\section{Orbits of a local permutation group}\label{sec:pp-30-5}
+\ifoutline\else
+We use a second partition into blocks, adapted to an abelian normal subgroup. The diameter estimate for small factors applies to the permutation group generated by the resulting local action. We need to control the total dimension of the blocks moved by short permutations.
+
+% PP Pseudo-Proofs/30_exclusion/5_orbits.md#30_exclusion/5_orbits::def::action
+\begin{definition}\label{def:30-5-action}
+Take $A_1\triangleleft H\Le T$ with $A_1$ abelian. Write
+\[
+ P_1'=P^4,\qquad Q_1=(P_1')^{C_0},\qquad
+ s_1=P^{4C_0+1300}.
+\]
+Use a decomposition of $\mathcal H$ into mutually orthogonal nonzero blocks $\mathcal E$, writing $n_C$ for the dimension of a block $C$. The following data are required.
+\begin{enumerate}
+\item For $y\in H\cap V_{s_1}$ there is a unitary $U(y)$ within $P^{-80}$ of $\pi(y)$ in operator norm, inducing a permutation $\sigma_H(y)$ of the blocks. These permutations multiply exactly when both inputs and their product are in the domain.
+\item For $w\in A_1\cap V_{s_1}$ there are unit scalars $\lambda_C(w)$ with
+\[
+ \bigl\lVert \pi(w)-\bigoplus_C\lambda_C(w) I_C\bigr\rVert
+         \Le P^{-75}.
+\]
+\item Every nontrivial $\sigma_H(y)$ moves blocks of total dimension at least $\gamma d/3$.
+\end{enumerate}
+Put $Y=\sigma_H(H\cap V_{k^3})$ and $\Theta=\langle Y\rangle\Le\operatorname{Sym}(\mathcal E)$. These sets and maps depend on $A_1,H$. The notation $\sigma_H$ distinguishes this permutation from the threshold $\sigma$ in the spectral data.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/5_orbits.md#30_exclusion/5_orbits::lem::action
+\begin{lemma}\label{lem:30-5-action}
+For every such $A_1,H$ the required data exist. For $u\in A_1\cap V_2$ and $y\in H\cap V_{k^3}$ one has
+\begin{equation}\label{eq:soluble-phases}
+ \lambda_C([u,y])=
+    \lambda_C(u)\overline{\lambda_{\sigma_H(y)^{-1}C}(u)}
+                                       +O(P^{-75}).
+\end{equation}
+Also for $w,z\in A_1\cap V_{v_0}$ one has
+\[
+ \lambda_C(w^{-1}z)=
+   \overline{\lambda_C(w)}\lambda_C(z)+O(P^{-75}).
+\]
+\end{lemma}
+\begin{proof}
+We give the construction of Lemma~\ref{lem:42-block-action} on the local volume domain. The radius $s_1 P^{300}$ is at most $P^D$. By Lemma~\ref{lem:73-local-diagonal} applied to $A_1\cap V_{s_1 P^{120}}$ we have simultaneous diagonal approximations $Z_w$ of operator error at most $P^{-340}$ there. The lemma uses the doubled radius, $d\Le P^3$ and model error at most $P^{-1000}$.
+
+For integers $0\Le j\Le P^6$ set
+\[
+ r_j=s_1(P^{110}+jP^{100}),\qquad
+ \delta_j=P^{-200}-jP^{-230}.
+\]
+Join basis indices whenever their diagonal entries differ by at most $\delta_j$ in every $Z_w$ for $w\in A_1\cap V_{r_j}$. Partitions into connected components refine with $j$. Since fewer than $d$ refinements can be strict, choose consecutive identical partitions at $j,j+1$ and take the components as the blocks. For each indicated $w$ in radius $r_j$ the entries on each block have diameter at most $d\delta_j$. One entry per block gives the required scalars even through radius $r_j$.
+
+For $y\in H\cap V_{s_1}$ retain entries of $\pi(y)$ of absolute value at least $P^{-90}$. Every row and column has one by $d\Le P^3$. With $w$ as above, $w'=y^{-1}wy$ lies in $A_1\cap V_{r_{j+1}}$, so
+\[
+ \norm{Z_w\pi(y)-\pi(y)Z_{w'}}\Le3P^{-340}.
+\]
+At each retained entry the corresponding two diagonal entries differ by at most $3P^{-250}$. For two column indices equal or adjacent at $j+1$, any retained rows above them are equal or adjacent at $j$, by $6P^{-250}\Le\delta_j-\delta_{j+1}$. Paths imply that retained entries from one block go to a single block. Every target block occurs, giving a permutation.
+
+Deleting entries outside its pattern costs at most $dP^{-90}$ in operator norm. The new matrix is invertible, so paired blocks have equal dimension. Polar decomposition changes it by at most $dP^{-90}$ more, by the bounds on singular values. This gives $U(y)$. Different permutations force operator distance at least one on a block where destinations differ, so local multiplication gives exact multiplication of the permutations.
+
+For a moving permutation take a retained entry linking two different blocks. For these indices some $Z_w$ on the ball of radius $r_j$ separates the entries by more than $\delta_j$. If $y$ commuted with $w$ the comparison above with $w'=w$ would contradict this. Thus $[y,w]\ne1$. The unitary commutator between $U(y)$ and the block scalar approximation to $\pi(w)$ is the identity on fixed blocks. It is within $O(P^{-75})$ of $\pi([y,w])$ by the product rule, since $2s_1+2r_j<s_1 P^{120}$. With $M_y$ the total dimension of moving blocks,
+\[
+ 2\gamma d\Le\norm{\pi([y,w])-I}_2^2
+               \Le4M_y+O(dP^{-75}).
+\]
+This proves the asserted support bound.
+
+The two scalar identities follow by comparing the model products with the indicated block unitaries. In the first, the factor $y u^{-1} y^{-1}$ acts to error $O(P^{-75})$ on $C$ by the conjugate scalar from $\sigma_H(y)^{-1}C$. All inputs, products and prefixes here lie in $V_{s_1}$, and $[u,y]\in A_1$ by normality.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/5_orbits.md#30_exclusion/5_orbits::lem::orbits
+\begin{lemma}\label{lem:30-5-orbits}
+There exists $\Theta_0\triangleleft\Theta$ whose orbits in $\mathcal E$ have size at most $R_b$ and such that
+\begin{equation}\label{eq:soluble-permutations}
+ \log[\Theta:\Theta_0]\ll_\gamma k^8+(d/R_b) k^2=o(m),
+             \qquad \log(R_b!)=o(m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)} The generating set $Y$ is symmetric and contains $1$ by local multiplication. We have $\log|\Theta|\Le d\log(2d)\Le P_1'$. Represent the group by permutation matrices on the $d$ points $(C,j)$ for $1\Le j\Le n_C$, via $\tau'(C,j)=(\tau' C,j)$ for $\tau'\in\Theta$. The representation is faithful and every nonidentity permutation has operator distance at least one from the identity. Its normalized trace equals the proportion of points fixed.
+
+For $\tau'$ of $Y$-length at most $Q_1(P_1')^{300}$, lift the letters into $H\cap V_{k^3}$. Each prefix product belongs to $H\cap V_{s_1}$ since
+\[
+ k^3 Q_1(P_1')^{300}
+     = k^3 P^{4C_0+1200}\Le s_1.
+\]
+Therefore the product maps to $\tau'$ by local multiplication. Every nonidentity permutation in this word ball moves a fraction at least $\gamma/3$ of the $d$ points by Definition~\ref{def:30-5-action}. Thus the exact representation has trace gap $\gamma/3$ there.
+
+\noindent\textup{(2)} Write $q:\Theta\to Z=\Theta/\operatorname{Rad}\Theta$ and $A_Z=\operatorname{Soc}(Z)$ as in Section~\ref{def:63-socle}. Each simple direct factor of $A_Z$ is a quotient of its preimage under $q$. By Lemma~\ref{lem:46-permutation-quotient} it has a nontrivial permutation representation of degree at most $d$. If nonalternating it therefore has log order at most $C_{\mathrm{deg}}(\log P_1')^2$, where $C_{\mathrm{deg}}$ denotes the constant in Lemma~\ref{lem:13-degree} applied to the corresponding complex representation. Thus every factor is \hyperref[def:61-large]{small at the scale $P_1'$}.
+
+Use Lemma~\ref{lem:141-polynomial-sections} at $P_1',Q_1$. By Lemma~\ref{lem:63-base} generators of $A_Z$ lift to words of length at most $Q_1^{1/10}$. The product diameter bound in Section~\ref{hyp:63-range} applies because $\log|A_Z|\Le P_1'$. Hence every element lifts in length at most $Q_1^{1/10}Q_1^{1/100}\Le Q_1$.
+
+Apply Lemma~\ref{lem:84-visible-size} to $q^{-1}(A_Z)\to A_Z$ with soluble kernel, using the ambient group $\Theta$, its $Y$-word balls, the exact representation above and base radius $Q_1$. The ambient log order is bounded by $P_1'$, the dimension by $(P_1')^3$, and step 1 verifies both separation and the trace bound throughout the required domain. Consequently
+\[
+ \log|A_Z|\ll_\gamma\log^4(2d)\ll k^4.
+\]
+The action of $Z$ on $A_Z$ by conjugation is faithful by Section~\ref{def:63-socle}. A generating set of size at most $\log_2|A_Z|$ suffices by successive doubling. Its images determine an automorphism. Thus $\log|Z|\ll_\gamma k^8$, including the case $A_Z=1$.
+
+\noindent\textup{(3)} Apply Lemma~\ref{lem:21-3-small-orbits} to $\operatorname{Rad}\Theta\triangleleft\Theta$ on at most $d$ blocks. This gives a normal subgroup with the claimed orbit sizes at log index within the radical $O((d/R_b)\log^2(2R_b))$. Combine with step 2 and Lemma~\ref{lem:30-1-sizes}, using $\log R_b=O(k)$.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/5_orbits.md#30_exclusion/5_orbits::lem::digits
+\begin{lemma}\label{lem:30-5-digits}
+Take any subcollection $\mathcal E_0\subseteq\mathcal E$ and a nonempty set $\mathcal Z\subseteq A_1\cap V_{v_0/4}$ satisfying $|\lambda_C(z)-1|\Le3\theta$ for $z\in\mathcal Z$ and $C\in\mathcal E_0$. Some $\mathcal Z'\subseteq\mathcal Z$ has $h(\mathcal Z')\Ge h(\mathcal Z)-o(m)$ and
+\[
+ |\lambda_C(z)-\lambda_C(z')|\Le\theta/3
+            \qquad(z,z'\in\mathcal Z',\ C\in\mathcal E_0).
+\]
+\end{lemma}
+\begin{proof}
+The empty collection is immediate. Otherwise take a maximal $\mathcal Z_0\subseteq\mathcal Z$ with pairwise distances greater than $\theta/6$ in the maximum of the indicated scalar distances. Put $l=\lfloor\log_{1000}L_1\rfloor$. Map $l$-tuples from $\mathcal Z_0$ to the products
+\[
+ z_0 z_1^{1000}\cdots z_{l-1}^{1000^{l-1}}\in V_{L_1 v_0}.
+\]
+They have at most $L_1$ factors counting repetitions. We have $L_1 v_0<R_*$ and $L_1 P^{-75}=o(\theta)$. Replacing all factors by their block scalar approximations therefore gives operator error $O(L_1 P^{-75})=o(\theta)$ from the model of the product, by telescoping and local multiplication.
+
+On each $C\in\mathcal E_0$ the resulting scalar is
+\[
+ 1+\sum_{j=0}^{l-1}1000^j(\lambda_C(z_j)-1)
+              +O(L_1^2\theta^2).
+\]
+Indeed the total contribution of higher degrees is at most $\sum_{r\Ge2}(3 L_1\theta)^r/r!=o(\theta)$. At the last differing index $j$ of two tuples some such $C$ gives a linear term difference larger than $1000^j\theta/6$. Earlier terms differ in total by at most $6\theta\sum_{i<j}1000^i<1000^j\theta/100$. The product map is therefore injective. Thus $l h(\mathcal Z_0)\Le3f$, giving $h(\mathcal Z_0)=o(m)$ by Lemma~\ref{lem:30-1-sizes}. A largest class of the cover with radii $\theta/6$ around these points proves the claim.
+\end{proof}
+\fi
+
+\section{Short conjugates and their differences}\label{sec:pp-30-6}
+\ifoutline\else
+We keep the rescaled balls of \eqref{eq:exclusion-balls} and the projections in \eqref{eq:soluble-deletion}. The last enlargement of the acting group can introduce conjugators outside the domain of the model. The conjugates used for testing still lie in the simple normal subgroup.
+
+% PP Pseudo-Proofs/30_exclusion/6_centralizers.md#30_exclusion/6_centralizers::def::transition
+\begin{definition}\label{def:30-6-transition}
+Fix the element $p_0$ of Lemma~\ref{lem:30-2-retained}. For $0\Le i\Le n$ put
+\begin{equation}\label{eq:closure-levels}
+ K_i=\langle F_i\rangle,\qquad H_i=\langle\mathcal D,F_i\rangle,
+        \qquad N_i=\langle p_0^{H_i}\rangle.
+\end{equation}
+Here $p_0^U=\{g p_0 g^{-1}:g\in U\}$. We have $p_0\in H_i$ because $\partial B\subseteq\langle\mathcal D\rangle$. The groups $H_i$ increase and $N_i\triangleleft H_i$. Set
+\begin{equation}\label{eq:closure-enlargement}
+ (\Sigma,H')=
+    \begin{cases}
+        (\mathcal D\cup F_{i+1}, H_{i+1}),&i<n,\\
+        (\Omega,L_{\mathrm{ext}}),&i=n,
+    \end{cases}
+     \qquad N'=\langle p_0^{H'}\rangle.
+\end{equation}
+In either case $1\in\Sigma=\Sigma^{-1}\subseteq\mathcal V_2$, $H'=\langle\Sigma\rangle$ contains $H_i$ and $N_i\Le N'\Le T$. Use
+\begin{equation}\label{eq:closure-tests}
+ n_0=\lceil 10^4\gamma^{-2}\log(2d)\rceil,\qquad
+ \mathcal G=\Sigma^{n_0}.
+\end{equation}
+When $i<n$, each occurrence of a letter in a word on $\mathcal D,\{p_0^{\pm1}\},F_{i+1}$ is assigned to one of these sets, also in the case of membership in several sets. Write $w^\circ$ for the word obtained by deleting the occurrences assigned to $F_{i+1}$. For an inverse word use the same assignments in the reverse order.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/6_centralizers.md#30_exclusion/6_centralizers::lem::truncate
+\begin{lemma}\label{lem:30-6-truncate}
+If $u\in V_2$ commutes with $p_0^g$ for every $g\in\mathcal G$, then $u\in C_T(N')$.
+\end{lemma}
+\begin{proof}
+Let $M_j=\langle p_0^{\Sigma^j}\rangle$. Equality at any two consecutive levels gives $M_j=N'$ since conjugation by each element of $\Sigma$ then carries $M_j$ into itself. We claim $M_{2P}=N'$. Use the counting argument of Lemma~\ref{lem:74-short-closure} inside $T$. In the absence of an equality up to level $2P$, choose
+\[
+ z_j\in p_0^{\Sigma^j}\setminus M_{j-1}
+        \quad(1\Le j\Le2P).
+\]
+These are all in $T$ by normality and lie in $V_{2+8P}$ since $p_0\in V_2$ and $\Sigma\subseteq\mathcal V_2$. All $2^{2P}$ products $z_1^{e_1}\cdots z_{2P}^{e_{2P}}$ with $e_j\in\{0,1\}$ are distinct by cancellation from the largest differing index. They lie in $V_{2P(2+8P)}\subseteq V_{P^D}$, contradicting the log volume bound $P<2P\log2$.
+
+For $0\Le j\Le n_0$ set
+\[
+ C(j)= V_{P^3}\cap C_T(p_0^{\Sigma^j}).
+\]
+All test elements lie in $V_{2+4n_0}\subseteq V_{P^3}$, since $n_0=O(k)$. If all $n_0$ inclusions were strict, pick one new test at each step and a witness in $C(j-1)$ failing that test. Each witness passes the preceding tests. This contradicts Lemma~\ref{lem:73-short-chain} with $u,v$ there both equal to $P^3$, since $(2+4n_0)P^3\Le P^D$, $100P^{-D}\Le\gamma$ and $n_0>256\gamma^{-2}\log d$.
+
+Choose $j<n_0$ with $C(j)=C(j+1)$. A member of $C(j)$ then commutes with the tests at level $j+1$. Its conjugate by any generator lies in $C(j)$ provided the conjugate is in $V_{P^3}$, by moving the generator across the commutation relation. Starting with $u\in C(n_0)$, this applies through $2P$ steps since all such conjugates have radius at most $2+8P$. Hence all of them commute with $p_0$. Equivalently $u$ commutes with $p_0^{\Sigma^{2P}}$ and thus with $N'$.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/6_centralizers.md#30_exclusion/6_centralizers::lem::erase
+\begin{lemma}\label{lem:30-6-erase}
+Let $i<n$. Suppose a word $w$ as in Definition~\ref{def:30-6-transition} has length $O(k)$ and $w^\circ=1$ in the group. Then $r_{J_{i+1}}(w)=O(ks)$, uniformly with fixed constant in the length bound.
+\end{lemma}
+\begin{proof}
+Let $J'=J_{i+1}$. Approximate $w$ by the matrix product and replace the specified occurrences of $F_{i+1}$ by the identity, working from right to left. The current suffix product $U$ uses only matrices for $\mathcal D$ and $p_0^{\pm1}$. Thus by Lemma~\ref{lem:30-2-retained} and telescoping,
+\[
+ \norm{[J',U]_{\mathrm{add}}}_2\ll k\tau^3\sqrt d=o(s).
+\]
+For a deleted occurrence of $y\in F_{i+1}$ its cost on the right projection is at most
+\[
+ \norm{(\pi(y)-I)U J'}_2
+    \Le\norm{(\pi(y)-I)J'U}_2+2\norm{[J',U]_{\mathrm{add}}}_2
+    \Le s+o(s).
+\]
+Left prefixes are unitary. All prefixes for both group products are in $V_{O(k)}$, so the two product errors total $O(kP^{-D}\sqrt d)=o(s)$. Since $\pi(w^\circ)=I$ the result follows.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/6_centralizers.md#30_exclusion/6_centralizers::lem::cosets
+\begin{lemma}\label{lem:30-6-cosets}
+For each $g\in\mathcal G$ and each $U\in\mathscr Y$ there exists $U_g\subseteq U$ with
+\[
+ h(U_g)\Ge h(U)-2m,\qquad
+ (\partial U_g)^g\subseteq H_i\cap V_{k^3}.
+\]
+\end{lemma}
+\begin{proof}
+Every set $\mathcal X\subseteq V_{v_0/4}$ with $r_{J_{i+1}}\Le k^3s$ occupies fewer than $\lceil e^m\rceil$ left cosets of $K_i$. Representatives in $\mathcal X$ of distinct cosets have no pair with difference in $F_i$, since $F_i\subseteq K_i$. Apply Lemma~\ref{lem:30-4-return}.
+
+For $i<n$, choose a word of $g$ on $\mathcal D\cup F_{i+1}$ of length at most $n_0$. Fix $x_0\in U$. For $x\in U$ set
+\[
+ b_x=x_0^{-1}x\in\mathcal D,\qquad
+ w_x=b_x^g(b_x^{g^\circ})^{-1}.
+\]
+Use the indicated word of $g$, the word $g^\circ$ consisting of letters assigned to $\mathcal D$, and assign $b_x$ also to $\mathcal D$. Deleting the specified letters gives $w_x^\circ=1$. Each $w_x$ has radius $O(k)$ and displacement $O(ks)$ by Lemma~\ref{lem:30-6-erase}.
+
+Thus there are fewer than $\lceil e^m\rceil$ possible cosets $w_x K_i$. Choose the largest label class. Since $b_x^{g^\circ}\in H_i$ and $K_i\Le H_i$, all its $b_x^g$ lie in a common left coset of $H_i$. Hence all conjugated differences of the class belong to $H_i$.
+
+For $i=n$ set $J_{n+1}=0$. By normality we have
+\[
+ U^g\subseteq T\cap\mathcal V_{1+4n_0}\subseteq V_{v_0/4}.
+\]
+Take a largest class in a single left coset of $K_n$. This step makes no evaluation of $\pi$ at an external conjugator. In both cases the log loss is at most $2m$, and the conjugated differences have radius at most $2+4n_0<k^3$.
+\end{proof}
+\fi
+
+\section{Induction on normal closures}\label{sec:pp-30-7}
+\ifoutline\else
+Use $p_0$ and the groups in \eqref{eq:closure-levels}. A failed centralizer test for the current element lets us choose one set of labels from $\mathscr Y$. This choice can change at the next test, whereas $p_0$ stays fixed throughout the induction.
+
+% PP Pseudo-Proofs/30_exclusion/7_induction.md#30_exclusion/7_induction::def::invariant
+\begin{definition}\label{def:30-7-invariant}
+At level $i$ take an abelian normal subgroup $A_1\triangleleft H_i$ contained in $N_i$. We call $u$ a witness for this choice if
+\begin{equation}\label{eq:closure-witness}
+ 1\ne u\in A_1\cap(\{p_0\}\cup F_i).
+\end{equation}
+Use Lemma~\ref{lem:30-5-action} for $A_1,H_i$ with its block action $\sigma_{H_i}$, and the subgroup $\Theta_0$ of Lemma~\ref{lem:30-5-orbits}. The blocks remain fixed while the witness varies at this level.
+\end{definition}
+
+% PP Pseudo-Proofs/30_exclusion/7_induction.md#30_exclusion/7_induction::lem::activity
+\begin{lemma}\label{lem:30-7-activity}
+Let $u$ be a witness outside $Z(N')$. Given any $\Theta_0$-orbit $O$, there is a set $\mathcal Z$ of elements $[u,y]$ with $y\in H_i\cap V_{k^3}$, $\sigma_{H_i}(y)\in\Theta_0$ and $\sigma_{H_i}(y)|_O=1$, such that
+\[
+ \mathcal Z\subseteq A_1\cap V_{v_0/4},\qquad
+ h(\mathcal Z)\Ge a/2,\qquad
+ r_{J_{i+1}}(w)\Le k^3s\quad(w\in\mathcal Z).
+\]
+\end{lemma}
+\begin{proof}
+Since $u\in N_i\Le N'$ and $u\in V_2$, Lemma~\ref{lem:30-6-truncate} gives $g\in\mathcal G$ as in \eqref{eq:closure-tests} with $[u,p_0^g]\ne1$. Then
+\[
+ z=g^{-1}ug\in V_{2+4n_0}\subseteq V_\rho,\qquad [z,p_0]\ne1.
+\]
+This uses normality of $T$ also in the last enlargement. By \eqref{eq:selection-cosets}, choose $U\in\mathscr Y$ with $|U\cap w C_T(z)|<e^{-a}|U|$ for every $w\in T$. Take $U_g$ from Lemma~\ref{lem:30-6-cosets}.
+
+Write $\sigma'=\sigma_{H_i}$. Fix $x_1\in U_g$ and record the cosets
+\[
+ \sigma'((x_1^{-1}x)^g)\Theta_0\qquad(x\in U_g).
+\]
+Keep a largest class. For an anchor $x_2$ in this class, $\sigma'((x_2^{-1}x)^g)$ now belongs to $\Theta_0$ by local multiplication. Record its restriction to $O$ and again keep a largest class $U'$. The two log losses total at most
+\[
+ \log[\Theta:\Theta_0]+\log(R_b!)=o(m),
+\]
+by \eqref{eq:soluble-permutations}. All conjugated differences used here belong to $H_i\cap V_{k^3}$ by Lemma~\ref{lem:30-6-cosets}. Choose $x_3\in U'$ and put
+\[
+ y_x=(x_3^{-1}x)^g,\qquad
+ \mathcal Z=\{[u,y_x]:x\in U'\}.
+\]
+Exact multiplication of the permutations gives the required conditions on $\sigma'(y_x)$, applied also to the new differences. As $A_1\triangleleft H_i$, every such commutator lies in $A_1$. Its radius is at most $4+2k^3<v_0/4$. Equality of two commutators for $x,x'$ implies $y_{x'}^{-1}y_x\in C_T(u)$ by cancellation. Therefore $(x')^{-1}x\in C_T(z)$. Each fiber has size less than $e^{-a}|U|$, so
+\[
+ h(\mathcal Z)\Ge a-2m-o(m)\Ge a/2,
+\]
+by Lemma~\ref{lem:30-1-sizes}.
+
+If $i=n$, $J_{i+1}=0$. Otherwise use the chosen word of $g$ in the commutator and assign $x_3^{-1}x\in\partial U$ to $\mathcal D$. If $u\in F_i$, assign it to $F_{i+1}$, so erasing gives the identity. In the remaining case $u=p_0$ and the erased word gives
+\[
+ [p_0,(x_3^{-1}x)^{g^\circ}]=1,
+\]
+because $p_0$ centralizes $\mathcal D$. The word has length $O(k)$ in each case. Thus Lemma~\ref{lem:30-6-erase} gives $O(ks)\Le k^3s$, as claimed.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/7_induction.md#30_exclusion/7_induction::lem::next
+\begin{lemma}\label{lem:30-7-next}
+If $A_1$ has a witness at level $i$, it has a witness at that level in $Z(N')$.
+\end{lemma}
+\begin{proof}
+Starting with the given $u$, maintain a list of processed $\Theta_0$-orbits, initially empty. On their union require $|\lambda_C(u)-1|\Le\theta$. If $u\in Z(N')$ stop. Otherwise some orbit is unprocessed, since if all blocks satisfied this estimate we would have
+\[
+ \norm{\pi(u)-I}\Le\theta+P^{-75}<\sqrt{2\gamma},
+\]
+contradicting the trace gap at $u\ne1$. Choose any unprocessed orbit $O$ and take $\mathcal Z$ from Lemma~\ref{lem:30-7-activity}. For every $w=[u,y]\in\mathcal Z$,
+\[
+ \lambda_C(w)=
+  \lambda_C(u)\overline{\lambda_{\sigma_{H_i}(y)^{-1}C}(u)}
+                  +O(P^{-75}),
+\]
+by \eqref{eq:soluble-phases}. The permutation preserves the processed orbits and fixes each block in $O$. Thus on the union of all these orbits $|\lambda_C(w)-1|\Le2\theta+O(P^{-75})\Le3\theta$.
+
+By Lemma~\ref{lem:30-5-digits} retain a subset $\mathcal Z'$ of log size at least $a/2-o(m)>m$ whose scalar diameter on those blocks is at most $\theta/3$. By Lemma~\ref{lem:30-4-return} there are distinct $w,w'\in\mathcal Z'$ with $u'=w^{-1}w'\in F_i$. It lies in $A_1$, so it is another witness at the original level. On each of the indicated blocks Lemma~\ref{lem:30-5-action} gives
+\[
+ |\lambda_C(u')-1|
+    \Le\theta/3+O(P^{-75})\Le\theta.
+\]
+Replace $u$ by $u'$ and add $O$ to the list. The next use of Lemma~\ref{lem:30-7-activity} starts with a new witness of radius at most two and the full selected data. Thus the estimates are unchanged, while the number of processed orbits strictly increases. Finiteness forces a stop in $Z(N')$.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/7_induction.md#30_exclusion/7_induction::thm::exclusion
+\begin{proposition}\label{prop:30-7-exclusion}
+Under the \hyperref[hyp:30-1-environment]{local model hypotheses} there is no sequence with $P\to\infty$ satisfying \eqref{eq:soluble-radii}--\eqref{eq:excluded-sample} and the \hyperref[hyp:30-1-window]{order or derived length condition}.
+\end{proposition}
+\begin{proof}
+Suppose such a sequence exists. Take an admissible choice by Lemma~\ref{lem:30-1-choose}, a suitable partition by Lemma~\ref{lem:30-2-partition} and $p_0$ by Lemma~\ref{lem:30-2-retained}. By \eqref{eq:soluble-initial} and \eqref{eq:selected-family}, $p_0$ centralizes $F_0$ and $\mathcal D$, and belongs to $\langle\mathcal D\rangle$. Thus $\langle p_0\rangle\triangleleft H_0$ is abelian, lies in $N_0$ and has the witness $p_0$.
+
+Given an abelian normal subgroup with a witness satisfying \eqref{eq:closure-witness} at level $i<n$, Lemma~\ref{lem:30-7-next} gives a witness in $Z(N')=Z(N_{i+1})$. The center is characteristic in $N_{i+1}\triangleleft H_{i+1}$ and is abelian. Since $F_i\subseteq F_{i+1}$, it supplies the next required subgroup with this witness.
+
+At $i=n$ apply Lemma~\ref{lem:30-7-next} once more with the second choice in \eqref{eq:closure-enlargement}. It gives a nonidentity element of $Z(\langle p_0^{L_{\mathrm{ext}}}\rangle)$. The latter normal closure is contained in $T$ by normality and is nontrivial. It is normal in $T$, so equals $T$ by simplicity. This contradicts $Z(T)=1$.
+\end{proof}
+\fi
+
+\section{Two volume windows for soluble subsets}\label{sec:pp-30-8}
+\ifoutline\else
+We use the \hyperref[hyp:30-1-environment]{local environment} with $P$ chosen below. Let $X\to\infty$ through integers, $K=\log X$, $0<t\Le10^{-6}$ fixed and $\delta=.5-500t$. Write $\log^+ z=\max(0,\log z)$ for $z>0$ and $h(Y)=\log|Y|$ for a nonempty finite set.
+
+% PP Pseudo-Proofs/30_exclusion/8_windows.md#30_exclusion/8_windows::cor::weak_exclusion
+\begin{corollary}\label{cor:30-8-weak-exclusion}
+Use the environment at $P=X$ and assume $\log|T|\Le X$. Let $b_0>0$ satisfy
+\[
+ \log b_0\Ge (1-o(1))K^{.5+100t},\qquad
+ \log^+(d/b_0)\Le K^{\delta+2.1t}+O(1).
+\]
+Choose either of the pairs
+\begin{equation}\label{eq:soluble-pairs}
+ (u,v)=(\delta+44t,\delta+51t)
+       \quad\text{or}\quad
+ (u,v)=(.5+294t,.5+301t).
+\end{equation}
+Suppose $h(C_{\lfloor\exp(K^v)\rfloor})\Le 3b_0$. Then for all sufficiently large $X$, every nonempty set $Y\subseteq C_{\lfloor\exp(K^u)\rfloor}$ generating a soluble subgroup satisfies
+\begin{equation}\label{eq:soluble-weak}
+ h(Y)< b_0/K^{3t}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Otherwise pass to a sequence of violations with a fixed exponent pair. Take
+\[
+ k=K,\quad A=\delta,\quad f=b_0,\quad
+ W=K^{\delta+3.5t},\quad J=2K^{3t},
+ \qquad Y_{\mathrm{in}}=\{1\}\cup Y\cup Y^{-1}.
+\]
+For both choices $u\Ge A+44t$ and $v\Ge\max(A+51t,u+2t)$. Also $\log f\gg K^{A+80t}$ and $\log K+\log(2+d/f)=o(W)$, while $JW=2K^{A+6.5t}\Le K^{A+7t}$. The symmetrized set generates the same soluble group and has log size at least $f/J$. Hence \eqref{eq:soluble-radii}--\eqref{eq:excluded-sample} hold with the ambient order bound, contradicting Proposition~\ref{prop:30-7-exclusion}.
+\end{proof}
+
+% PP Pseudo-Proofs/30_exclusion/8_windows.md#30_exclusion/8_windows::cor::middle_exclusion
+\begin{corollary}\label{cor:30-8-middle-exclusion}
+Put
+\begin{equation}\label{eq:middle-scales}
+ \begin{gathered}
+       \eta_m=.75+410t,\qquad \beta_m=.25-65t,\qquad
+       P_m=\lceil\exp(K^{\eta_m})\rceil,\qquad k_m=\log P_m,\\
+       \delta_0=(\beta_m+t)/\eta_m,\qquad A_0=2\delta_0.
+ \end{gathered}
+\end{equation}
+Use the environment at $P=P_m$. Let $f>0$ satisfy
+\begin{equation}\label{eq:middle-volume}
+ \log f\Ge(1-o(1))K^{.5+100t},\qquad
+ \log^+(d/f)\Le K^{\beta_m}+O(1),\qquad
+ h(C_{\lfloor\exp(k_m^{A_0+51t})\rfloor})\Le 3f.
+\end{equation}
+For every sequence of nonempty sets $Y\subseteq C_{\lfloor\exp(k_m^{A_0+44t})\rfloor}$ satisfying $\operatorname{dl}\langle Y\rangle=o(k_m)$, we have for all sufficiently large $X$
+\begin{equation}\label{eq:soluble-middle}
+ h(Y)<f/k_m^{\delta_0+3t}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+If the inequality fails along a subsequence, take $Y_{\mathrm{in}}=\{1\}\cup Y\cup Y^{-1}$ there and use
+\[
+ k=k_m,\quad A=A_0,\quad u=A_0+44t,\quad v=A_0+51t,\qquad
+ W=k_m^{\delta_0+3.5t},\quad J=2k_m^{\delta_0+3t}.
+\]
+Here $0<A_0\Le2/3$ and $k_m\sim K^{\eta_m}$. We have
+\[
+ \eta_m(A_0+80t)=.5-128t+80\eta_m t<.5+100t,\qquad
+ \eta_m(\delta_0+3.5t)=\beta_m+(1+3.5\eta_m)t>\beta_m.
+\]
+Consequently $\log f\gg k_m^{A_0+80t}$ and $\log k_m+\log(2+d/f)=o(W)$. Also $JW=2k_m^{A_0+6.5t}\Le k_m^{A_0+7t}$. The symmetrized set has log size at least $f/J$ and its generated group retains the derived length bound. This verifies \eqref{eq:soluble-radii}--\eqref{eq:excluded-sample} with the derived length alternative. This contradicts Proposition~\ref{prop:30-7-exclusion}.
+\end{proof}
+\fi

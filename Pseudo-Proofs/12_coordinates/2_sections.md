@@ -71,7 +71,7 @@ The matrices span the full matrix algebra by the irreducible matrix algebra theo
 
 For bounded rank and growing field, a bounded degree representation exists. In [Luebeck](../references.md#references::ref::Luebeck) take a fixed fundamental weight in the defining characteristic. In the notation of that reference a coefficient must be below $q$ in the ordinary cases. For Suzuki and Ree the bounds are $q/\sqrt p$ at a long root and $q\sqrt p$ at a short root, with $q$ in the convention of that reference. Thus a fundamental weight is allowed for large parameter.
 
-The simple module is a quotient of the Weyl module. The integral construction gives the latter its characteristic-zero dimension, bounded in terms of the rank for these weights. Conjugation on its endomorphisms kills the center and is nontrivial on the simple quotient.
+For the chosen weight $\omega$, the simple module $L(\omega)$ is a quotient of its Weyl module. The integral construction gives the latter its characteristic-zero dimension, bounded in terms of the rank. The restriction of $L(\omega)$ to the finite cover is simple and nontrivial. The center acts by scalars by Schur's lemma. The whole cover cannot act by scalars since it is perfect. Thus conjugation on $\operatorname{End} L(\omega)$ gives a nontrivial representation of the simple quotient.
 
 The preceding estimate would give $\xi B\ll B/n$, impossible. Bounded orders and sporadic groups are excluded by $\xi B\to\infty$. By classification<sup>[Wilson](../references.md#references::ref::Wilson)</sup>, the selected factors are therefore classical of growing rank, hence large.
 

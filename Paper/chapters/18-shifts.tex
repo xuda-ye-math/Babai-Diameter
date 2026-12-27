@@ -1,0 +1,825 @@
+\chapter{Rational shifts and short representatives}\label{ch:shifts}
+\ifoutline\else
+Suppose that a soluble group acts on a union of small orbits. We can test whether a short word is nontrivial by looking at its restrictions to a positive proportion of the orbits. There is no such test a priori for an arbitrary element of a derived subgroup. To use the orbit actions we must first find short representatives.
+
+In an abelian quotient a failure to find a short sum gives a character which is small on all the summands. We lift its values on a ball of translates to rational numbers. A shift of these numbers is then a linear operator. Integral polynomials in the shifts let us impose invariance in one variable of a commutator map at a time. This gives short representatives in successive derived quotients. When almost every pair of orbit actions is independent, the same argument bounds the exponent and gives nilpotence in a term of the derived series.
+\fi
+
+\section{Orders and exponents on orbits}\label{sec:pp-17-1}
+\ifoutline\else
+Write $\exp G$ for the least common multiple of the element orders of a finite group $G$. In a transitive soluble action we need an estimate for $\exp G$ in terms of the degree. We first bound the order of a primitive group and then use a chain of block systems.
+
+% PP Pseudo-Proofs/17_shifts/1_soluble.md#17_shifts/1_soluble::lem::linear_order
+\begin{lemma}\label{lem:17-1-linear-order}
+If $P\Le\operatorname{GL}_n(q)$ is soluble and irreducible over $\mathbb F_q$, then $\log|P|\Le Cn\log q$ with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{Reduction to primitive groups.} Choose a direct sum decomposition into nonzero spaces permuted by $P$, maximizing the number $r$ of summands. Irreducibility gives transitivity. The stabilizer of one summand acts irreducibly on it, since a proper nonzero invariant subspace could be transported to all summands and their sum would contradict irreducibility. Its induced action is primitive as a linear group, since a further permuted direct sum decomposition could likewise be transported.
+
+The permutation image on the summands has logarithmic order at most $4r$ by Lemma~\ref{lem:44-soluble-permutations}. The kernel embeds in the product of the $r$ induced linear groups. Thus it suffices to prove the assertion for primitive linear groups, adding $4r$ to the sum of those bounds only once.
+
+\noindent\textup{(2)}\enspace\emph{The field of scalars.} Assume linear primitivity and put $V=\mathbb F_q^n$. Let $A$ be a maximal abelian normal subgroup under inclusion and put $C_0=C_P(A)$. No nontrivial normal $p$-subgroup can occur for $p=\operatorname{char}\mathbb F_q$. Such a subgroup has a nonzero fixed vector by counting orbits on $V\setminus\{0\}$, and the fixed space is $P$-invariant.
+
+In particular $p\nmid |A|$. The restriction to $A$ is semisimple, since a projection onto an invariant subspace can be averaged over $A$. Its isotypic components are permuted by $P$, so there is just one. The image of $\mathbb F_q[A]$ on a simple module is a field, since this algebra is commutative. Thus its image on $V$ is the same field $F$ of order $q^e$ with $e\mid n$. Conjugation induces field automorphisms fixing $\mathbb F_q$, with kernel $C_0$. Hence
+\[
+ |P:C_0|\Le e,\qquad |A|\Le q^e-1,
+ \qquad C_0\Le\operatorname{GL}_{n/e}(F).
+\]
+\noindent\textup{(3)}\enspace\emph{A subgroup of class at most two.} Construct $A\Le E\Le C_0$, normal in $P$, such that
+\[
+ E'\Le A=Z(E),\qquad C_{C_0}(E)=A.
+\]
+Start at $E=A$. If $C_{C_0}(E)>A$, choose a minimal nontrivial normal subgroup $B/A$ of $P/A$ in $C_{C_0}(E)/A$. It is abelian by solubility. Then $B$ centralizes $E$, and $B\cap E=A$. Replace $E$ by $EB$. The derived group remains in $A$ and the center remains equal to $A$, by maximality of $A$ among abelian normal subgroups. Each replacement strictly increases $E$, so the construction terminates.
+
+\noindent\textup{(4)}\enspace\emph{Counting automorphisms.} Under conjugation by $E$ on $\operatorname{End}_F(V)$ each $x\in E$ is a simultaneous eigenvector with eigenvalue $[y,x]\in A\Le F^\times$ at $y$. Two such eigenvalue lists coincide only if the representatives differ by $Z(E)=A$. Representatives of different cosets are linearly independent. Indeed applying an operator minus one of its eigenvalues would shorten any minimal dependence involving two different eigenvalue lists. Thus $m=|E:A|\Le(n/e)^2$.
+
+Conjugation embeds $C_0/A$ into the automorphisms of $E$ fixing $A$ pointwise. There are at most $m^{\log_2 m}$ possibilities for the action on $E/A$, since at most $\log_2 m$ elements generate this group. The kernel embeds into $\operatorname{Hom}(E/A,A)$ via $\alpha\mapsto(xA\mapsto\alpha(x)x^{-1})$. The images of the same generators are $m$th roots of unity in $F$, so there are at most $m^{\log_2 m}$ such homomorphisms. Consequently
+\[
+ \log |P|\Le\log e+e\log q+O(\log^2(2n))
+           =O(n\log q).\qedhere
+\]
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/1_soluble.md#17_shifts/1_soluble::lem::primitive_order
+\begin{lemma}\label{lem:17-1-primitive-order}
+A soluble primitive permutation group $G$ of degree $n$ satisfies $|G|\Le n^C$ with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+For $n=1$ the assertion is immediate. Otherwise a minimal nontrivial normal subgroup $V$ is elementary abelian, by solubility and minimality. It is transitive since its orbits are a nontrivial invariant partition unless it is transitive. An abelian transitive permutation group acts regularly, since all point stabilizers coincide and the action is faithful.
+
+Identify the points with $V$ by choosing a basepoint. The basepoint stabilizer acts faithfully on $V$ by conjugation and acts irreducibly over its prime field, since a proper nonzero invariant subspace would give a system of cosets contradicting primitivity. Now $|V|=n$, so Lemma~\ref{lem:17-1-linear-order} bounds the stabilizer's order by a fixed power of $n$.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/1_soluble.md#17_shifts/1_soluble::lem::orbit_exponent
+\begin{lemma}\label{lem:17-1-orbit-exponent}
+Every transitive soluble permutation group $G$ of degree $n$ satisfies
+\begin{equation}\label{eq:transitive-exponent}
+ \exp G\Le n^C,\qquad
+ \operatorname{dl}G\Le C\log n,
+\end{equation}
+for an absolute constant $C$, with derived length zero for the trivial group.
+\end{lemma}
+\begin{proof}
+Choose a maximal chain of $G$-invariant partitions from one block to the singleton partition. At the $i$th step each parent block has the same number $r_i$ of children by transitivity, with $\prod_i r_i=n$. The stabilizer of a parent acts transitively and primitively on its children, since any intermediate partition preserved by that stabilizer could be transported to all parents. Denote the induced group by $D_i$. The actions at different parents are isomorphic.
+
+Let $N_i$ be the kernel on the blocks after step $i$, starting with $N_0=G$. Then $N_{i-1}/N_i$ embeds in a direct product of copies of $D_i$. Its exponent divides $\exp D_i$ and its derived length is at most $\log_2|D_i|$ by solubility. In an extension the exponent divides the product of the two exponents, and the derived length is at most the sum of the two lengths. The result follows from $|D_i|\Le r_i^{O(1)}$ by Lemma~\ref{lem:17-1-primitive-order}.
+\end{proof}
+\fi
+
+\section{Short sums and rational shifts}\label{sec:pp-17-2}
+\ifoutline\else
+A small interval in the circle gives rational coordinates on a finite block of translates. The low rank of that block lets us shift its rows by invertible linear maps. We keep track of which identities can be read over the rationals and which hold only modulo one.
+
+% PP Pseudo-Proofs/17_shifts/2_fourier.md#17_shifts/2_fourier::def::small_characters
+\begin{definition}\label{def:17-2-small-characters}
+Write $\mathbb T=\mathbb R/\mathbb Z$ additively and $\norm{a}_{\mathbb T}$ for the distance to zero in this group. For an abelian group $M$ use $\widehat M=\operatorname{Hom}(M,\mathbb T)$. For a set $\mathcal B\subset M$ and $0<\rho<1/2$ put
+\begin{equation}\label{eq:short-sum-characters}
+ \Psi(\mathcal B,\rho)=\{\psi\in\widehat M:
+                 \norm{\psi(b)}_{\mathbb T}\Le\rho\quad(b\in\mathcal B)\}.
+\end{equation}
+A signed sum from $\mathcal B$ allows repetitions and both signs. Its length counts the summands with multiplicity.
+\end{definition}
+
+% PP Pseudo-Proofs/17_shifts/2_fourier.md#17_shifts/2_fourier::lem::short_sums
+\begin{lemma}\label{lem:17-2-short-sums}
+Let $X$ be sufficiently large, let $M$ be finite abelian with $\log |M|\Le X$, and take $0<\rho<1/2$. If $\norm{\psi(y)}_{\mathbb T}<1/8$ for all $\psi\in\Psi(\mathcal B,\rho)$, then $y$ is a signed sum from $\mathcal B$ of length at most $X^5\rho^{-2}$.
+\end{lemma}
+\begin{proof}
+Choose a maximal subset $B\subset\mathcal B$ with all subset sums distinct. Its size $m$ satisfies $2^m\Le |M|$, so $m\Le2X$. Each member of $\mathcal B$ is a sum of members of $B$ with coefficients in $\{0,1,-1\}$, by comparing two equal subset sums on adjoining that member. If $m=0$ then all characters are tested and $y=0$. Indeed a nonzero element has a character value at distance at least $1/3$ from zero, by decomposition into cyclic groups and taking a suitable character multiple.
+
+For $m>0$ take a random step equal to zero with probability $1/2$ and otherwise equal to a uniform member of $B$ with independent uniform sign. The expectation of the exponential of $2\pi i\psi$ on this step is
+\[
+ \lambda_\psi=\frac12+\frac1{2m}\sum_{b\in B}\cos(2\pi\psi(b))\in[0,1].
+\]
+For each character outside the test set some $b\in B$ satisfies $\norm{\psi(b)}_{\mathbb T}>\rho/m$. Consequently $\lambda_\psi\Le 1-c\rho^2/m^3$ for an absolute $c>0$. After $k=\lfloor X^5\rho^{-2}\rfloor$ independent steps the sum of $\lambda_\psi^k$ over those characters is at most $\exp(X-c'X^2)<1/2$, with an absolute $c'>0$.
+
+Character orthogonality gives $|M|$ times the probability of ending at $y$ as $\sum_\psi\lambda_\psi^k\cos(2\pi\psi(y))$. This identity also follows by multiplying the finite geometric sums on the cyclic factors of $M$. The terms of the test set are nonnegative and include one from the trivial character. Hence the probability is positive.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/2_fourier.md#17_shifts/2_fourier::as::shift_input
+\leavevmode\phantomsection\label{hyp:17-2-shift-input}%
+Let $X$ tend to infinity. Let $\mathcal F$ be the free group on a finite alphabet, with length $|u|$ allowing inverse letters. Suppose it acts from the right by automorphisms on a finite abelian group $M$ with $\log|M|\Le X$. Write $xu$ for the action, so $(xu)z=x(uz)$. A set $\mathcal X\subset M$ has translates generating $M$. Fix an integer $N\Ge\lfloor X^{20}\rfloor$, put $L=\lfloor N/X^3\rfloor$, and let $\mathcal P\subset\widehat M$ satisfy
+\[
+ \norm{\chi(xu)}_{\mathbb T}\Le\sigma
+ \qquad (x\in\mathcal X,\ |u|\Le N,\ \chi\in\mathcal P),
+ \qquad 0<\sigma\Le X^{-8}.
+\]
+Denote the lift to $[-\sigma,\sigma]$ by $\alpha(x,u,\chi)$. It is rational with denominator dividing $|M|$. For $P=\sum_u c_u[u]\in\mathbb Z[\mathcal F]$ write $xP=\sum_u c_u(xu)$. The support length of $P$ is the largest $|u|$ with $c_u\ne0$, taken to be zero for $P=0$. For a representation $T$ use $P(T)=\sum_u c_u T_u$.
+
+% PP Pseudo-Proofs/17_shifts/2_fourier.md#17_shifts/2_fourier::lem::shift_space
+\begin{lemma}\label{lem:17-2-shift-space}
+Under the finite translate assumption there are an integer $r\Ge\lceil2X\rceil$ with $r+4L\Le N/2$, a rational row space $V$ of dimension at most $2X$, rows $v_x$ for $x\in\mathcal X$, and a rational representation $u\mapsto T_u$ on $V$ with the following properties.
+\begin{enumerate}
+\item The coordinates are indexed by $(z,\chi)$ with $|z|\Le r+4L$ and $\chi\in\mathcal P$. For $|u|,|z|\Le r+4L$ one has
+\[
+ (v_x T_u)_{z,\chi}=\alpha(x,uz,\chi),\qquad
+ (v T_z)_{1,\chi}=v_{z,\chi}\quad(v\in V).
+\]
+The rows with $|u|\Le r$ span $V$ and the coordinates with $|z|\Le r$ separate its rows. If some $\chi\in\mathcal P$ is nontrivial then $V\ne0$.
+\item For any $v\in\mathcal F$ of length at most $L$, equality to the identity on $M$ implies $T_v=I$. For $P$ of support length at most $2L$, $|a|\Le r+L$ and $|z|\Le r+4L$,
+\begin{equation}\label{eq:shift-congruence}
+ \chi(xaP[z])\equiv
+        (v_xT_aP(T)T_z)_{1,\chi}\pmod 1.
+\end{equation}
+The coefficients of $P$ are unrestricted. If $P(T)=0$, then $\chi(yP)=0$ for every $y\in M$ and $\chi\in\mathcal P$.
+\item In a single row basis one has $\norm{T_w}\Le\exp(O(X^2))$ for every $|w|\Le L$, in Euclidean operator norm.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each integer $j\Le N/2$ form the matrix
+\[
+ \bigl(\alpha(x,uz,\chi)\bigr)_{(x,u),(z,\chi)},
+                \qquad |u|,|z|\Le j.
+\]
+Its rational rank is at most $2X$. Indeed choose a maximal subset of the $xu$ having distinct subset sums. As in Lemma~\ref{lem:17-2-short-sums}, every $xu$ is an integral combination of at most $2X$ selected elements with coefficients of absolute value at most one. After applying $z$ and then $\chi$, the discrepancy in the lifted equality is an integer bounded in absolute value by $(2X+1)\sigma<1$. Thus these are row relations over $\mathbb Q$.
+
+The ranks are nondecreasing. Starting at $\lceil2X\rceil$, more than $2X$ disjoint successive steps of size $4L$ fit before $N/2$. Choose one starting at $r$ where the rank stays constant. Take $V$ to be the row space at $r+4L$, writing $v_{x,u}$ for a row and $v_x=v_{x,1}$. Equality of the two ranks gives both the spanning and separation assertions.
+
+For a letter or its inverse $s$, the rule $v_{x,u}T_s=v_{x,us}$ for $|u|<r+4L$ respects all linear relations. At the separating coordinates $(z,\chi)$ the values on the right are those of $v_{x,u}$ at $(sz,\chi)$. The rule thus gives an operator, with inverse $T_{s^{-1}}$ as checked on the spanning rows. This defines a representation, and iteration from $v_x$ gives the first coordinate formula. For every row $v$ the identity $(vT_s)_{z,\chi}=v_{sz,\chi}$ holds whenever $|z|<r+4L$, by checking the spanning rows. Iterating this identity gives the second formula.
+
+The subgroups generated by $xu$ up to any given radius stabilize by $\lceil2X\rceil$. Each strict increase at least doubles the order and the first equality gives an invariant subgroup. Hence these translates already generate $M$, proving the claim about nontrivial characters.
+
+If $v$ acts trivially on $M$, the rows $v_{x,u}$ with $|u|\Le r$ are unchanged under $T_v$ by the coordinate formula. For the congruence, each $au$ with $c_u\ne0$ has length at most $r+3L$. Read the row at $(z,\chi)$ and sum the congruences with coefficients $c_u$. Finally, take $|a|\Le\lceil2X\rceil$ and $z=1$, using the generation just proved.
+
+Use a basis among the rows with $|u|\Le r$ and choose the same number of separating columns giving an invertible minor. Multiplying the minor by $|M|$ gives integer entries of size at most $|M|$, and the same holds upon replacing any row by its translate under $T_w$. The original scaled determinant has absolute value at least one. By Cramer's rule the coordinates in this basis are bounded by $(2X|M|)^{2X}$. This implies the asserted operator norm bound.
+\end{proof}
+\fi
+
+\section{Frequencies of bounded rational shifts}\label{sec:pp-17-3}
+\ifoutline\else
+We use three facts about an invertible rational shift. A short monic relation bounds its algebraic degrees. Bounds for many consecutive powers then force all frequencies to be roots of unity. Finally, averaging on shorter intervals controls the coefficients of each polynomial multiplying a frequency.
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::def::cyclotomic
+\leavevmode\phantomsection\label{def:17-3-cyclotomic}%
+For an integer $m\Ge1$ let $\Phi_m(T)$ be the monic polynomial whose roots are the complex primitive $m$th roots of unity, each taken once. Write $\varphi(m)$ for their number.
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::lem::root_facts
+\begin{lemma}\label{lem:17-3-root-facts}
+One has $T^m-1=\prod_{a\mid m}\Phi_a(T)$, and $\Phi_m$ is irreducible in $\mathbb Q[T]$ with integer coefficients and degree $\varphi(m)\Ge\sqrt{m/2}$. Over a field of prime characteristic $p$, every root of $\Phi_m$ has order equal to the prime-to-$p$ part of $m$.
+\end{lemma}
+\begin{proof}
+The factorization follows by grouping the roots by order. Monic division by the factors with $a<m$ proves integrality by induction. For irreducibility, take an irreducible monic factor $f$ of $\Phi_m$ over $\mathbb Q$ and one of its roots $\zeta$. Its coefficients are integers by Gauss's lemma.
+
+If $p\nmid m$ and $\zeta^p$ belonged to another irreducible factor $g$, then $f(T)$ would divide $g(T^p)$. Modulo $p$ this is $g(T)^p$. The reductions of $f$ and $g$ would have a common root, impossible since $T^m-1$ is separable there. Thus raising to any prime power with prime coprime to $m$ keeps a root of $f$ among its roots. Factoring positive integers coprime to $m$ proves $f=\Phi_m$.
+
+The bound on the degree follows by multiplying the prime power values $\varphi(p^a)=p^{a-1}(p-1)$, each at least $\sqrt{p^a}$ apart from $p^a=2$. For the characteristic statement, separability and the factorization handle $p\nmid m$. If $m=p^a s$ with $a>0$ and $p\nmid s$, then
+\[
+ \Phi_m(T)\Phi_s(T^{p^{a-1}})=\Phi_s(T^{p^a}),
+\]
+by comparing complex roots. Reducing gives $\Phi_m(T)=\Phi_s(T)^{\varphi(p^a)}$ in characteristic $p$.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::lem::root_gap
+\begin{lemma}\label{lem:17-3-root-gap}
+For an irreducible monic integer polynomial of degree $d\Le D$, if the largest modulus $M$ of its roots exceeds one, then $\log M\gg D^{-4}$ for $D\Ge2$.
+\end{lemma}
+\begin{proof}
+Choose a prime $5D^2<p\ll D^3$. For large $D$ such a prime occurs among the divisors of $\binom{2n}{n}$ for $n=\lceil D^3\rceil$. Indeed every prime contributes a power at most $2n$, since in the valuation formula each prime power up to $2n$ contributes at most one. If all primes were at most $5D^2$, the product would be at most $(2n)^{5D^2}<4^n/(2n+1)$, less than the central coefficient. Enlarging the absolute constant handles bounded $D$.
+
+Write $f$ for the polynomial, $\alpha_i$ for its roots and $\beta_i=\alpha_i^p$. The $\beta_i$ are distinct. Otherwise the ratio of two different $\alpha_i$ would be a primitive $p$th root of degree $p-1$ by Lemma~\ref{lem:17-3-root-facts}, though their compositum has degree at most $D^2$. The monic polynomial with roots $\beta_i$ has integral coefficients by symmetry. If the two sets met then irreducibility and equal degrees would make them identical, contradicting $M^p>M$.
+
+Since $f(T^p)\equiv f(T)^p\bmod p$, every $f(\beta_i)$ is $p$ times an algebraic integer. Their product is a nonzero integer divisible by $p^d$, by taking the norm from the field generated by one $\alpha_i$. The Vandermonde determinant for the union of the two root sets has modulus at least $p^d$. Its cross factors give this product in absolute value and each of the two internal determinants has nonzero integral square. The row norm bound for the same determinant gives
+\[
+ p^d\Le (2d)^d M^{4d^2p}.
+\]
+Taking logarithms proves the claim.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::lem::finite_frequencies
+\begin{lemma}\label{lem:17-3-finite-frequencies}
+Suppose $X$ tends to infinity, $2\Le D\Le X^{1/1000}$, and $A$ is an invertible rational matrix annihilated by a monic integer polynomial of degree at most $D$. Assume the spectral radii of $A^j$ for $j\Le X^6$ are at most $\exp(O(X^2))$. All eigenvalues are roots of unity of orders at most $2D^2$. There are at most $D$ distinct eigenvalues, and each Jordan block has size at most $D$.
+\end{lemma}
+\begin{proof}
+Each eigenvalue is an algebraic integer of degree at most $D$. Its conjugates all occur because the matrix is rational. A conjugate of modulus greater than one would, by Lemma~\ref{lem:17-3-root-gap}, give logarithmic spectral radius $\gg X^6D^{-4}$ at $j=\lfloor X^6\rfloor$, a contradiction. The monic polynomials formed by taking the same positive power of all the conjugates have integer coefficients bounded by $2^D$, so only finitely many such polynomials occur for the given $D$. The eigenvalue has only finitely many powers and is nonzero. Apply Lemma~\ref{lem:17-3-root-facts} to bound its order. The remaining assertions follow from the annihilating polynomial.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::lem::coefficient_bound
+\begin{lemma}\label{lem:17-3-coefficient-bound}
+Let $2\Le D\Le X^{1/1000}$ with $X$ sufficiently large, and $H=\lfloor X^6\rfloor$. Suppose
+\[
+ f(i)=\sum_\zeta\zeta^i P_\zeta(i),
+ \qquad |f(i)|\Le\delta\quad(0\Le i\Le H,\ i\in\mathbb Z),
+\]
+where at most $D$ distinct roots of unity occur, each of order at most $2D^2$, and each complex polynomial has degree less than $D$. Then
+\begin{equation}\label{eq:frequency-coefficients}
+ |[t^k]P_\zeta(t)|\Le3\delta X^{-5k}
+ \qquad(k\Ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any polynomial $P$ of degree less than $D$ use the supremum norm on $[0,H]$. Then $\norm{P'}_\infty\Le CD^3\norm{P}_\infty/H$. To see this, rescale to $[-1,1]$ and substitute $\cos\theta$ for the variable. Each cosine coefficient has modulus at most twice the supremum norm by integration. Differentiating in $\theta$ and dividing by $|\sin\theta|$ costs at most $j^2$ on $\cos(j\theta)$, since $|\sin(j\theta)|\Le j|\sin\theta|$. Summing and using continuity at the endpoints gives the derivative bound.
+
+Put $M=\max_\zeta\norm{P_\zeta}_\infty$. At each integer $i$ in the range, choose $\lfloor X\rfloor$ consecutive integers in the range containing $i$. Average $\zeta^{-j}f(j)$ over them. Replacing each $P_\xi(j)$ by $P_\xi(i)$ costs $O(D^4 XM/H)$ by the derivative bound. Each different frequency has $|1-\xi/\zeta|\gg D^{-4}$ since the order of the ratio is at most $4D^4$. Thus the other terms in the average contribute $O(D^5 M/X)$ by a geometric sum. We obtain
+\[
+ |P_\zeta(i)|\Le\delta+O\bigl((D^4 X/H+D^5/X)M\bigr).
+\]
+Passing from integer to real arguments costs a further $O(D^3 M/H)$. All three coefficients of $M$ tend to zero. Thus $M\Le 2\delta$ for large $X$. Iterating the derivative bound with $CD^3/H<X^{-5}$ and evaluating at zero proves the claim.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::lem::short_relation
+\begin{lemma}\label{lem:17-3-short-relation}
+For all sufficiently large $R$, there exists a nonzero $f\in\mathbb Z[T]$ of degree less than $D=\lceil R^4\rceil$, with coefficients in $\{0,1,-1\}$ and leading coefficient one, divisible by every $T^a-1$ for $1\Le a\Le R$.
+\end{lemma}
+\begin{proof}
+Consider the $2^D$ choices of coefficients zero or one at degrees from zero through $D-1$. The remainder modulo $T^a-1$ has coefficients between zero and $D$. The list of all remainders thus takes at most $(D+1)^{\sum_{a\Le R}a}<2^D$ values. Subtract two choices with the same list, choosing the sign to make the leading coefficient one.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/3_frequencies.md#17_shifts/3_frequencies::lem::joint_witness
+\begin{lemma}\label{lem:17-3-joint-witness}
+Let a finite family of commuting invertible matrices on a nonzero complex vector space of dimension at most $2X$ be marked as generators, with word length allowing inverses. For every word of length at most $X^5$ suppose its eigenvalues have order at most $2D^2$ and its Jordan blocks have size at most $D$, where $2\Le D\Le X^{1/1000}$ and $X$ is sufficiently large.
+
+Decompose the space into simultaneous generalized eigenspaces. On one such space, denote the eigencharacter by $\chi$ and write the action of $g$ as $\chi(g)\exp N_g$. Let $n$ be the order of $\chi$, and let $h$ be the least positive integer for which every product of $h$ of the $N_g$ is zero. Then $n\Le2D^2$, $h\Le D$, and a word $b$ of length at most $D^{10}$ satisfies
+\[
+ \operatorname{ord}\chi(b)=n,\qquad N_b^{h-1}\ne0.
+\]
+\end{lemma}
+\begin{proof}
+Decompose successively into generalized eigenspaces of each generator. All earlier spaces are preserved by each later generator. On a resulting space the scalar eigenvalues multiply, since the unipotent parts commute. Their logarithms are finite series in commuting nilpotents, and $N_{gu}=N_g+N_u$ by the exponential and logarithm identities. The nilpotents can be made simultaneously strictly upper triangular. Indeed their kernels have a common nonzero vector by intersecting successively in invariant spaces, and one can proceed in the quotient. In particular $h\Le2X$.
+
+The finite scalar image has order the least common multiple of the generator orders. For each prime dividing it take a generator realizing the highest power of that prime, and raise it to the complementary part of its scalar order. This gives a product with scalar order $n$ of length at most $4D^4$, since there are at most $2D^2$ primes to consider and each exponent is at most $2D^2$. The word hypothesis gives $n\Le2D^2$.
+
+Call this product $b_0$. If $h>1$, select generators $s_1,\ldots,s_{h-1}$ whose logarithms have nonzero product, using additivity of $N_g$. Introduce variables $a_i$ and consider the matrix polynomial
+\[
+ \Bigl(N_{b_0}+n\sum_{i=1}^{h-1}a_iN_{s_i}\Bigr)^{h-1}.
+\]
+It has a nonzero coefficient at $\prod_i a_i$, by commutativity and characteristic zero. Some choice $a_i\in\{0,\ldots,h-1\}$ makes the matrix nonzero, by interpolation one variable at a time. Take $b=b_0\prod_i s_i^{na_i}$, or just $b=b_0$ when $h=1$. Its length is at most $4D^4+n(h-1)^2<X^5$. On the chosen space its maximal Jordan size is $h$, since $\exp N_b-I$ equals $N_b$ times an invertible polynomial in $N_b$. Hence $h\Le D$, which in the same word estimate gives length at most $D^{10}$.
+\end{proof}
+\fi
+
+\section{Integral projections and factorial differences}\label{sec:pp-17-4}
+\ifoutline\else
+On a generalized eigenspace of dimension greater than one we shall need the highest nonzero power of the nilpotent part. An integral polynomial extracting that power can have large coefficients. To estimate its value on a bounded sequence, we control the multiplier of the highest power directly.
+
+% PP Pseudo-Proofs/17_shifts/4_cyclotomic.md#17_shifts/4_cyclotomic::lem::integral_projection
+\begin{lemma}\label{lem:17-4-integral-projection}
+Let $D\Ge2$ be an integer, $1\Le n\Le2D^2$ and $1\Le h\Le D$. Take nonnegative integers $k_a$ for $1\Le a\Le2D^2$, $a\ne n$, with $a k_a\Le nh$. There are a positive integer $c\Le D^{30h}$ and an integer polynomial $P$ of degree at most $10D^6$ such that
+\begin{equation}\label{eq:integral-congruences}
+ \begin{aligned}
+  &\Phi_n(T)^{h-1}\prod_{a\ne n}\Phi_a(T)^{k_a}\mid P(T),\\
+  &P(T)\equiv c(T-\zeta)^{h-1}\pmod{(T-\zeta)^h}
+                     \quad(\zeta\text{ primitive of order }n).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a primitive $\zeta$ of order $n$. We find a common integer multiple of the product
+\[
+ \Phi_n'(\zeta)^{h-1}
+ \prod_{a\ne n}\Phi_a(\zeta)^{k_a},
+\]
+in the ring $\mathbb Z[\zeta]$. The derivative divides $n$ in this ring by differentiating $T^n-1=\prod_{a\mid n}\Phi_a(T)$ at $\zeta$.
+
+If $a=np^j$ with $p$ prime and $j\Ge1$, then $\Phi_a(\zeta)$ divides $p$. Indeed $\Phi_a(T)$ divides the quotient of $T^{np^j}-1$ by $T^{np^{j-1}}-1$, which has value $p$ at $\zeta$. Here $k_a\Le h/p^j$. For $J=2D^2$, the total logarithm of the corresponding integer multiples is at most
+\[
+ h\sum_{p^j\Le J}\frac{\log p}{p^j}
+    \Le\frac{2h}{J}\log(J!)\Le 2h\log J,
+\]
+using the factorial valuations and $\lfloor J/p^j\rfloor\Ge J/(2p^j)$.
+
+If $n=ap^j$, then $\Phi_a(\zeta)$ divides $1-\xi$ with $\xi=\zeta^a$ of order $p^j$. The power $(1-\xi)^{\varphi(p^j)}$ divides the product of $1-\xi^i$ over the invertible residues $i$ modulo $p^j$, since $1-\xi$ divides each term. This product is $\Phi_{p^j}(1)=p$. As $k_a\Le p^j h\Le2h\varphi(p^j)$, we may take $p^{2h}$ for this factor. These logarithms sum to at most $2h\log n$.
+
+Each remaining $\Phi_a(\zeta)$ is a unit. Otherwise take a maximal ideal containing it. The residue field has prime characteristic, since multiplication by the nonzero element $\Phi_a(\zeta)$ on the finite rank free abelian group $\mathbb Z[\zeta]$ has nonzero determinant, which belongs to the ideal by the adjugate identity. In characteristic $p$, a common root of $\Phi_n$ and $\Phi_a$ forces equality of the prime-to-$p$ parts by Lemma~\ref{lem:17-3-root-facts}. This puts $a$ in one of the two cases already treated.
+
+Combining the multiples gives $c$ with $\log c\Le 3h\log n+2h\log J\Le30h\log D$. Represent the quotient of $c$ by the displayed product as $Q(\zeta)$ with $Q\in\mathbb Z[T]$ of degree less than $\varphi(n)$, by monic division. Set
+\[
+ P(T)=Q(T)\Phi_n(T)^{h-1}
+                 \prod_{a\ne n}\Phi_a(T)^{k_a}.
+\]
+This polynomial satisfies the required congruence at every primitive root by conjugacy from Lemma~\ref{lem:17-3-root-facts}. Its degree is at most $2D^2 nh+2D^2\Le10D^6$.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/4_cyclotomic.md#17_shifts/4_cyclotomic::lem::peak_estimate
+\begin{lemma}\label{lem:17-4-peak-estimate}
+Let $2\Le D\Le X^{1/1000}$, with $X$ sufficiently large. Let a complex matrix $A$ have at most $D$ distinct eigenvalues, all roots of unity of orders at most $2D^2$, and Jordan sizes at most $D$.
+
+Choose $n,h$ as in Lemma~\ref{lem:17-4-integral-projection}, and suppose the block sizes at order $n$ are at most $h$. Let a polynomial $P$ vanish on all generalized eigenspaces of other orders when applied to $A$, and satisfy the congruences in \eqref{eq:integral-congruences} at order $n$ with $1\Le c\Le D^{30h}$. If a row $v$ and column $w$ satisfy $|vA^iw|\Le\delta$ for integers $0\Le i\Le X^6$, then
+\begin{equation}\label{eq:projected-coefficient}
+ |vP(A)w|\Le3Dc(h-1)!\delta X^{-5(h-1)}
+     \Le
+      \begin{cases}
+         D^{34}\delta & h=1,\\
+         X^{-4(h-1)}\delta & h\Ge2
+      \end{cases}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the generalized eigenspace of $\zeta$, expand $(\zeta I+(A-\zeta I))^i$ by the binomial theorem. Its contribution to $vA^iw$ is $\zeta^i P_\zeta(i)$, where the polynomial degree is less than the largest block size there. Write $w_\zeta$ for the component of $w$ in this space. At order $n$ the coefficient of degree $h-1$ gives
+\[
+ v(A-\zeta I)^{h-1}w_\zeta
+    =\zeta^{h-1}(h-1)![t^{h-1}]P_\zeta(t).
+\]
+Apply \eqref{eq:frequency-coefficients} and sum over the at most $D$ retained eigenvalues. The last estimates use $(h-1)!\Le D^{h-1}$ and $D\Le X^{1/1000}$.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/4_cyclotomic.md#17_shifts/4_cyclotomic::lem::joint_projection
+\begin{lemma}\label{lem:17-4-joint-projection}
+Take the commuting family and eigencharacters of Lemma~\ref{lem:17-3-joint-witness} with integer $D$. Suppose also that each word of length at most $X^5$ has at most $D$ distinct eigenvalues.
+
+Choose a character $\chi$ maximizing $nh$, with $n$ its order and $h$ its joint nilpotence length. Use the word $b$ there for this character and let $A$ be its matrix. There is an integral polynomial $P$ of degree at most $10D^6$ as in Lemma~\ref{lem:17-4-peak-estimate} for $A,n,h$. The image of $P(A)$ has nonzero projection on the chosen space, is a sum of ordinary eigenlines for the joint action, and all the characters on it have order $n$.
+\end{lemma}
+\begin{proof}
+For each order $a$ occurring for $A$ let $k_a$ be the largest Jordan size at that order, taking zero for missing orders. Each eigenvalue of order $a$ comes from a character of order divisible by $a$, whose joint nilpotence length is at least the corresponding block size. Thus $a k_a\Le nh$ and $k_n=h$, the latter by the choice of $b$. Apply Lemma~\ref{lem:17-4-integral-projection}.
+
+A joint generalized eigenspace can survive only if its character order is a multiple of $n$ and its joint length is at least $h$, forcing equality in both bounds. There the polynomial acts as $c(A-\zeta I)^{h-1}$ for the corresponding eigenvalue $\zeta$. Its image is killed by all logarithms, since this expression has at least $h-1$ factors of $N_b$. It is nonzero on the chosen space.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/4_cyclotomic.md#17_shifts/4_cyclotomic::lem::factorial_difference
+\begin{lemma}\label{lem:17-4-factorial-difference}
+For every integer $n\Ge1$ there exists $P_n\in\mathbb Z[T]$ such that
+\[
+ \deg P_n,\ \sum_i |[T^i]P_n|\Le(2n)^C,\qquad
+ P_n(T)\equiv n!(T-1)^n\pmod{(T-1)^{n+1}},
+\]
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{A finite coefficient ring.} It suffices to treat sufficiently large $n$, since $n!(T-1)^n$ itself handles a fixed finite range by enlarging $C$. Set
+\[
+ X=(2n)^{10^6},\quad D=(2n)^4,\quad B=X^{1000(n+1)},\quad
+ M=(\mathbb Z/B\mathbb Z)[T]/(T-1)^{n+1}.
+\]
+Use the additive group of $M$. We have $\log|M|=(n+1)\log B<X$. Multiplication by $T$ is invertible since $T-1$ is nilpotent. The translates of $1$ generate $M$. Put $N=X^{30}$, $\rho=X^{-40}$, $\mathcal B=\{T^i:|i|\Le N\}$ and $\mathcal P=\Psi(\mathcal B,\rho)$ as in \eqref{eq:short-sum-characters}. Our first goal is
+\[
+ \norm{\psi(y)}_{\mathbb T}<1/8\quad(\psi\in\mathcal P),
+   \qquad y=n!(T-1)^n\in M.
+\]
+\noindent\textup{(2)}\enspace\emph{The rational shift.} Apply Lemma~\ref{lem:17-2-shift-space} with one generator and $\sigma=\rho$, writing $A$ for its matrix and $v$ for the seed row. If the space is zero then all tested characters are trivial. Otherwise the rows $vA^i$, $|i|\Le r$, span, and evaluation $\lambda_\psi$ at the coordinate indexed by the identity and $\psi$ gives
+\[
+ \lambda_\psi(vF(A)A^j)\equiv\psi(F(T)T^j)\pmod 1
+      \qquad (|j|\Le r,\ \deg F\Le2L,\ F\in\mathbb Z[T]),
+\]
+where $L=\lfloor N/X^3\rfloor$. These evaluations for $|j|\Le r$ and all $\psi$ separate the row $vF(A)$.
+
+\noindent\textup{(3)}\enspace\emph{A monic relation.} Choose a monic $f$ of degree less than $D$, with coefficients zero or $\pm1$, divisible by $(T-1)^{n+1}$. Indeed, among the $2^D$ polynomials with coefficients zero or one in that range, the coefficient of $(T-1)^i$ lies between zero and $D^{i+1}$. Hence the first $n+1$ coefficients take at most $(2D)^{(n+1)(n+2)/2}<2^D$ lists. Subtract two polynomials giving the same list and choose the sign. For $F=f$ the evaluation above is an integer of absolute value at most $D\rho<1$, so $vf(A)=0$. Spanning gives $f(A)=0$.
+
+The common basis bound of Lemma~\ref{lem:17-2-shift-space} on powers through $X^6$ allows Lemma~\ref{lem:17-3-finite-frequencies}. Thus $A$ has at most $D$ eigenvalues, of orders at most $2D^2$, and all Jordan sizes are at most $D$. For all $|j|\Le r$, all $\psi\in\mathcal P$, and $0\Le i\Le X^6$ we have
+\[
+ |\lambda_\psi(vA^{j+i})|\Le\rho,
+\]
+by the real coordinate identity.
+
+\noindent\textup{(4)}\enspace\emph{Orders times block sizes.} Write $h_m$ for the largest block at order $m$, with zero if absent. We claim
+\[
+ h_1\Le n+1,\qquad mh_m\Le n\quad(m>1).
+\]
+If this fails, choose $m$ maximizing $m h_m$ and preferring $m>1$ at a tie. Put $h=h_m$. If $m=1$ then $h\Ge n+2$, and otherwise $mh\Ge n+1$. In Lemma~\ref{lem:17-4-integral-projection} use the selected order $m$ and length $h$, with $k_a=h_a$ at the other orders except that for $m>1$ take $k_1=\max(h_1,n+1)$. The inequalities $a k_a\Le mh$ still hold.
+
+The resulting polynomial $P$ is divisible by $(T-1)^{n+1}$ also when $m=1$, by the bound on $h$ in that case.
+
+For $|j|\Le r$ the evaluation $\lambda_\psi(vA^jP(A))$ is an integer since $\deg P<2L$ and $P(T)=0$ in $M$. By Lemma~\ref{lem:17-4-peak-estimate} it has modulus at most $D^{34}\rho<1$. Thus $vP(A)=0$, hence $P(A)=0$. This contradicts the nonzero action on a block of size $h$ at order $m$. The claimed bounds follow.
+
+\noindent\textup{(5)}\enspace\emph{Producing the leading coefficient.} Form
+\[
+ G(T)=(T-1)^n Q(T),\qquad
+ Q(T)=\prod_{m=2}^n\Phi_m(T)^{\lfloor n/m\rfloor}.
+\]
+We have $Q(1)=n!$, by multiplying $\prod_{m\mid a,\ m>1}\Phi_m(1)=a$ for $1\Le a\Le n$, using Lemma~\ref{lem:17-3-root-facts}. Hence $G(T)=y$ in $M$. Its degree is at most $n+n^2$. The bounds on $h_m$ show that $G(A)$ kills all other generalized eigenspaces and equals $n!(A-I)^n$ at eigenvalue one. Apply Lemma~\ref{lem:17-4-peak-estimate} with order one, $h=n+1$, $c=n!$ and $j=0$. The congruence for $G$ gives
+\[
+ \norm{\psi(y)}_{\mathbb T}
+  \Le|\lambda_\psi(vG(A))|
+  \Le 3D(n!)^2\rho X^{-5n}<1/8.
+\]
+\noindent\textup{(6)}\enspace\emph{Lifting to integer coefficients.} By Lemma~\ref{lem:17-2-short-sums}, $y$ is a sum of at most $X^{85}$ signed powers of $T$ of exponents between $-N$ and $N$. Multiplication by $T^N$ fixes $y$, so we obtain an integer polynomial $P_n$ of degree at most $2N$ and coefficient one-norm at most $X^{85}$.
+
+For $0\Le i\Le n$ its coefficient at $(T-1)^i$ has absolute value at most $X^{85}(2N)^i<B/4$. Modulo $B$ these coefficients are zero through degree $n-1$ and $n!$ in degree $n$. Since $n!<B/4$, the congruences hold as integer equalities. This proves the result.
+\end{proof}
+\fi
+
+\section{Averages over a group of prime power order}\label{sec:pp-17-5}
+\ifoutline\else
+A short list of group elements will reproduce the exact invariant projection on most of a weighted family of modules. The list may depend on the modules. Its size depends only on bounds for the exponent and derived length of the group and for the dimensions or orders of the modules.
+
+% PP Pseudo-Proofs/17_shifts/5_sampling.md#17_shifts/5_sampling::def::averaged_module
+\leavevmode\phantomsection\label{def:17-5-averaged-module}%
+For a finite $q$-group $U$, where $q$ is prime, we use right $U$-modules $B$ of two types. They are finite dimensional rational spaces, or finite abelian groups of order coprime to $q$. On the latter, division by a power of $q$ means the inverse of multiplication by that power. For $D\Le U$ define the normalized average
+\[
+ e_D=|D|^{-1}\sum_{g\in D}g.
+\]
+This is a projection onto $B^D$, the subgroup fixed by $D$. Indeed its values are fixed by every element of $D$ and it is the identity on $B^D$. Let the size parameter of $B$ be $\dim B$ for rational spaces and $\log |B|$ for finite abelian groups.
+
+% PP Pseudo-Proofs/17_shifts/5_sampling.md#17_shifts/5_sampling::lem::average_step
+\begin{lemma}\label{lem:17-5-average-step}
+Suppose $D$ is a finite $q$-group of exponent at most $\exp J$ with $J>0$, and that the action of $D$ on a module $B$ as above factors through its abelianization. Write $b$ for the size parameter. For $1\Le i\Le k=\lfloor J/\log q\rfloor$ choose independent uniform $g_i\in D$ and put
+\[
+ m_i=q^{\lfloor J/(i\log q)\rfloor},\qquad
+ H_i=m_i^{-1}\sum_{j=0}^{m_i-1}g_i^j.
+\]
+Then $\prod_{i=1}^kH_i=e_D$ on $B$ except with probability at most $2b\exp(-J/2)$.
+\end{lemma}
+\begin{proof}
+For a rational space extend scalars to $\mathbb C$. For a finite module take each primary component $B_p$ separately and extend scalars of $B_p/pB_p$ to an algebraic closure of $\mathbb F_p$. The resulting spaces have total dimension at most $2b$ because $p\ne q$ and each nontrivial cyclic factor contributes at least $\log 2$ to the size parameter. On each space the commuting operators decompose into simultaneous characters, as their orders are powers of $q$ and the corresponding root polynomials are separable.
+
+For a nontrivial character $\chi$ of order $a$, write $s=\lfloor J/\log a\rfloor$. Then $1\Le s\Le k$ and $a\mid m_i$ for $i\Le s$, since $a$ is a power of $q$. The probability that all of these $g_i$ lie in the kernel is $a^{-s}\Le\exp(-J/2)$.
+
+Outside the union of these failure events, every nontrivial character has some $g_i$ with $\chi(g_i)\ne1$ and $\chi(g_i)^{m_i}=1$. On that character $H_i$ vanishes. All $H_i$ preserve the invariant vectors. This proves the assertion for rational spaces and after reduction modulo each $p$ for a finite module.
+
+Work on $B_p$ for a successful choice. Write $e_i$ for the full cyclic average over $\langle g_i^{m_i}\rangle$, and $f_i$ for the one over $\langle g_i\rangle$. Then $H_i e_i=f_i$, by averaging first over successive exponents and then over multiples of $m_i$. In detail the $m_i|\langle g_i^{m_i}\rangle|$ consecutive powers so obtained run through the cyclic group with equal multiplicities. Put
+\[
+ P_i=1-e_i+f_i.
+\]
+These idempotents commute with each other and with all $H_j$, since the action is abelian, and $H_iP_i=H_i$. Each detected nontrivial character in the preceding step is killed by at least one $P_i$, because that $e_i$ is one there and $f_i$ is zero.
+
+Therefore $P=\prod_i P_i$ agrees with $e_D$ modulo $p$. It is idempotent and $Pe_D=e_DP=e_D$, so $P-e_D$ is an idempotent with image in $pB_p$. Its $j$th power has image in $p^jB_p$, hence it is zero. Thus $P=e_D$. Multiplying $\prod_i H_i$ by $P$ leaves it unchanged and gives $e_D$, as desired.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/5_sampling.md#17_shifts/5_sampling::lem::simultaneous_average
+\begin{lemma}\label{lem:17-5-simultaneous-average}
+Fix $C\Ge1$, $0<\epsilon<1$ and let $W\Ge1$. Let $U$ be a finite $q$-group with exponent at most $\exp(CW)$ and derived length at most an integer $1\Le d\Le CW$. Let $(B_Q)$ be a finite family of the indicated modules with a probability on its indices and each size parameter at most $\exp(CW)$. There is a power $m$ of $q$ depending only on $q,W,C,d,\epsilon$, with
+\[
+ \log m\ll_{C,\epsilon} dW\log(2W),
+\]
+and a list $u_1,\ldots,u_m\in U$ with repetitions allowed, such that on every $B_Q$ except for indices of total mass less than $\epsilon$,
+\begin{equation}\label{eq:exact-average}
+ \sum_{i=1}^m u_i=m e_U.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the subgroups $D=U^{(d-1)},\ldots,U^{(0)}$ in this order. For each, apply Lemma~\ref{lem:17-5-average-step} with $J=C_1 W$ to the action of $D$ on $(B_Q)^{D'}$, since $D'$ acts trivially there. Its size parameter is at most that of $B_Q$. Make the same random choices for every $Q$ at each step. With $C_1$ sufficiently large in terms of $C,\epsilon$, the failure probability for a fixed $Q$ in any of the steps is bounded by $2d\exp(CW-J/2)<\epsilon$. Thus some choices work outside a set of mass less than $\epsilon$.
+
+At each successful step the previous normalized product has image in $(B_Q)^{D'}$ and is the average over $D'$, starting with the identity. Multiplying by the new product gives $e_{D'}e_D=e_D$. At the end expand the products in their given order. They are the normalized sum of a list of elements of $U$, with
+\[
+ \log m=d\sum_{i\Le J/\log q}\lfloor J/(i\log q)\rfloor\log q
+        \Le dJ\sum_{i\Le J/\log q}\frac1i
+        \ll_{C,\epsilon} dW\log(2W).
+\]
+The empty product gives a one-element list.
+\end{proof}
+\fi
+
+\section{Invariance in one variable of a multilinear map}\label{sec:pp-17-6}
+\ifoutline\else
+We use right actions in this section. To obtain invariance we must annihilate some local actions without killing the character which detects the input. We shall use two expressions for the same operator on a subspace. The support of one determines where we can read a congruence. The coefficients of the other bound the real number we read.
+
+% PP Pseudo-Proofs/17_shifts/6_projection.md#17_shifts/6_projection::as::target
+\leavevmode\phantomsection\label{hyp:17-6-target}%
+Let $X\to\infty$, $K=\log X$, $R=e^W$, $\log K=o(W)$ and $W^2\log(2W)=o(K)$. Fix $C\Ge1$ and $0<\eta\Le1$. Let $\mathcal O$ be a set of at most $X^6$ indices with probability $\nu$.
+
+A finite abelian group $M$ with $\log|M|\Le X$ has generators $\mathcal B$ and surjections $\pi_Q:M\to M_Q$ for $Q\in\mathcal O$, with $\exp M_Q\Le R^C$.
+
+For any nonzero $y\in M$ which is a signed sum from $\mathcal B$ of length at most $X^{160}$ assume
+\begin{equation}\label{eq:target-detection}
+ \nu\{Q:\pi_Q(y)\ne0\}\Ge\eta.
+\end{equation}
+Define
+\begin{equation}\label{eq:kernel-exponent}
+ \begin{aligned}
+      &\rho=X^{-40},\qquad
+       \Psi=\Psi(\mathcal B,\rho),\qquad
+       U=\bigcap_{\psi\in\Psi}\ker\psi,\\
+      &b_p=\max\{a\Ge0:\nu\{Q:p^a\mid\exp M_Q\}\Ge\eta\},
+         \qquad E=\prod_{p\ {\mathrm{prime}}} p^{b_p}.
+ \end{aligned}
+\end{equation}
+
+% PP Pseudo-Proofs/17_shifts/6_projection.md#17_shifts/6_projection::lem::target_kernel
+\begin{lemma}\label{lem:17-6-target-kernel}
+In this setting, any $y$ with $\norm{\psi(y)}_{\mathbb T}<1/8$ for all $\psi\in\Psi$ is a signed sum from $\mathcal B$ of length at most $X^{85}$. In particular this holds throughout $U$. Moreover
+\begin{equation}\label{eq:kernel-intersection}
+ \log E\Le CW/\eta,\qquad EU=0,\qquad U\cap EM=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The short sum assertion is Lemma~\ref{lem:17-2-short-sums}. For each $p$ the mean valuation at $p$ of $\exp M_Q$ is at least $\eta b_p$. Summing with weights $\log p$ gives the bound on $E$. If $u\in U$ has order $p^a>1$, the nonzero element $p^{a-1}u$ belongs to $U$, so is detected on mass at least $\eta$. On each detecting index $p^a\mid\exp M_Q$, giving $a\Le b_p$. Taking the primary components gives $EU=0$.
+
+If $U\cap EM$ were nonzero it would contain some $Ey$ of prime order $p$. Wherever $\pi_Q(Ey)\ne0$, the order of $\pi_Q(y)$ is divisible by $p^{b_p+1}$. These indices have mass less than $\eta$, contradicting detection.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/6_projection.md#17_shifts/6_projection::as::variable
+\leavevmode\phantomsection\label{hyp:17-6-variable}%
+Let $F=\langle S\rangle$ be a finite soluble group with $1\in S=S^{-1}$, $\log|F|\Le X$ and $\operatorname{dl}F\Le CW$. Write $\mathcal F$ for the free group on letters marked by $S$, mapping onto $F$. Use the word and group ring notation of the finite translate assumption.
+
+Let $D$ be a finite abelian right $F$-module with $\log|D|\Le X$, generated by the translates of a set $\mathcal X$. It has equivariant surjections $D\to D_Q$ with $B_Q$ the corresponding action image of $F$ on $D_Q$. Assume
+\[
+ \log |D_Q|\Le R^C,\qquad
+ \exp D_Q\Le R^C,\qquad \exp B_Q\Le R^C.
+\]
+For each $O$, the map $F\to B_O\times B_Q$ is onto except for $Q$ of total mass at most $\eta/8$.
+
+Take a family $\mathcal L\subset\operatorname{Hom}(D,M)$ such that $\pi_Q\circ l$ factors through $D_Q$ for all $l\in\mathcal L$ and all $Q$. The maps $l$ need only be additive. Fix
+\[
+ N=\lfloor X^{80}\rfloor,\qquad
+ \mathcal H=\{xa:x\in\mathcal X,\ a\in\mathcal F,\ |a|\Le N\}.
+\]
+Assume, with $\rho\Le\sigma\Le X^{-30}$, that
+\[
+ 0<\max_{x\in\mathcal H,\ l\in\mathcal L,\ \psi\in\Psi}
+              \norm{\psi(l(x))}_{\mathbb T}\Le\sigma.
+\]
+
+% PP Pseudo-Proofs/17_shifts/6_projection.md#17_shifts/6_projection::lem::separate_character
+\begin{lemma}\label{lem:17-6-separate-character}
+Use the parameters $X,R,W,C,\eta,\mathcal O,\nu$ of the target assumption. Let a finite group $G$ be generated by a symmetric set $Y$ of size at most $10X$ and have derived length at most $C_1 W$ for a fixed $C_1\Ge C$. Suppose its actions on finite abelian groups $D_Q$ and on a complex space $V_0$ jointly separate its elements. Use $G_Q$ for the image on $D_Q$. Assume
+\[
+ \log|D_Q|,\ \exp D_Q,\ \exp G_Q\Le R^{C_1},
+\]
+and that for each $O$, $G\to G_O\times G_Q$ is onto except for $Q$ of mass at most $\eta/8$. Suppose the image on $V_0$ is abelian of exponent at most $R^{C_1}$. Choose a nontrivial character $\chi$ occurring on $V_0$.
+
+There is an integral linear combination $B$ of $Y$ words of length at most $X^9$, acting as zero on $D_Q$ except for indices of total mass less than $\eta/2$. On $V_0$ it acts nontrivially on the $\chi$-space, and its action there and on the rest of $V_0$ is given by a single integral linear combination of coefficient one-norm at most $X$ and word lengths at most $X^2$.
+\end{lemma}
+\begin{proof}
+Take a prime $q$ dividing the order of $\chi$. For $P\in\operatorname{Syl}_q(G)$ the restriction $\chi|_P$ is nontrivial, since a Sylow subgroup maps onto a Sylow subgroup in every quotient. Write $P_0=P\cap\ker\chi$ and choose $u\in P$ with $\chi(u)\ne1$. The exponent of $P$ is at most $R^{C_1}$, since the action images jointly separate elements and their individual $q$-parts are powers of the same prime.
+
+On every pair with joint surjectivity for $G$, the image of $P$ is the product of its two images by the Sylow theorem. If $(P_0)_Q\ne P_Q$, then $P_Q/(P_0)_Q$ is a nontrivial quotient of the cyclic $q$-group $P/P_0$. Thus a fixed character of order $q$ of $P/P_0$ factors through $P_Q$, since every proper subgroup of a cyclic $q$-group is in the kernel of this character. Two such indices cannot have joint surjectivity. Fixing one of them if any exist shows that the total mass of all such indices is at most $\eta/8$.
+
+On the prime-to-$q$ parts of $D_Q$ use Lemma~\ref{lem:17-5-simultaneous-average} for $P_0$, with failure mass less than $\eta/8$ and $d=\lceil C_1 W\rceil$, increasing the constant there by one. It gives a common list $c_1,\ldots,c_m\in P_0$ with $\log m=O(W^2\log(2W))$. Put $b=\lceil C_1 W/\log q\rceil$ and consider
+\[
+ B_* = q^b\Bigl(\sum_{i=1}^m[c_i]\Bigr)([u]-[1]).
+\]
+The factor $q^b$ annihilates the $q$-part of every $D_Q$. At a successful index with $(P_0)_Q=P_Q$, \eqref{eq:exact-average} sends the prime-to-$q$ part into the vectors fixed by $P$, so the rightmost factor kills it. On the $\chi$-space the operator is the nonzero scalar $q^b m(\chi(u)-1)$. Its coefficient one-norm is bounded by $2q^b m\Le X$ for large $X$, as $q\Le R^{C_1}$ and $W^2\log(2W)=o(K)$.
+
+In the abelian image on $V_0$ each element is represented by a $Y$ word of length at most $|Y|R^{C_1}\Le X^2$, by reducing powers of the generators. Replacing each term just on that image gives the claimed expression of small coefficient one-norm.
+
+Let $C_j$ be the additive subgroup generated by the joint images of all $Y$ words of length at most $j$ in
+\[
+ \bigl(\bigoplus_Q\operatorname{End}(D_Q)\bigr)
+                  \oplus\operatorname{End}_{\mathbb C}(V_0).
+\]
+The projection onto the last summand stabilizes by $j=\lfloor X^2\rfloor$. The first summand has logarithmic order at most $X^6 R^{2C_1}/\log 2\Le X^7$, since at most $\log_2|D_Q|$ generators suffice for each $D_Q$.
+
+Once the last projection has stabilized, strict enlargement of $C_j$ strictly enlarges its intersection with the first summand, by subtracting a previous element with matching last projection. Equality $C_{j+1}=C_j$ makes the subgroup closed under right multiplication by $Y$, so all later groups are equal. Therefore by $j=\lfloor X^9\rfloor$ the group contains the joint image of $B_*$. Choose the corresponding linear combination $B$ of words. This preserves the two actions simultaneously and requires no bound on the coefficients in this last expression.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/6_projection.md#17_shifts/6_projection::lem::local_relation
+\begin{lemma}\label{lem:17-6-local-relation}
+Under the target and variable assumptions apply Lemma~\ref{lem:17-2-shift-space} to $D$ with
+\[
+ \mathcal P=\{\psi\circ l:\psi\in\Psi,\ l\in\mathcal L\}.
+\]
+Use $r,L,V,v_x,T$ from that lemma. Then $V$ is nonzero and the following assertions hold.
+\begin{enumerate}
+\item If a group ring element $P$ of support length at most $2L$ acts as zero on $D_Q$ except for $Q$ of mass less than $\eta$, and
+\[
+ |(v_xT_aP(T)T_z)_{1,\chi}|<1/8
+ \quad(x\in\mathcal X,\ |a|,|z|\Le r,\ \chi\in\mathcal P),
+\]
+then $P(T)=0$.
+\item Put $D_0=\lceil R^{4C}\rceil$. For every $|b|\Le X^{12}$ the matrix $T_b$ has at most $D_0$ distinct eigenvalues. Their orders are at most $2D_0^2$, and all Jordan sizes are at most $D_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)} The positive maximum in the variable assumption gives a nontrivial character in $\mathcal P$, so the space is nonzero. For each $x,a,z,l$ in the stated ranges set $y=l(xaP[z])$. The congruence \eqref{eq:shift-congruence} gives $\norm{\psi(y)}_{\mathbb T}<1/8$ for every $\psi\in\Psi$. By Lemma~\ref{lem:17-6-target-kernel} the element $y$ is a short sum, and its images in $M_Q$ vanish except on mass less than $\eta$ because $D\to D_Q$ is equivariant and $\pi_Q\circ l$ factors through $D_Q$. The target assumption gives $y=0$.
+
+Each entry in the displayed test is therefore an integer of absolute value less than $1/8$, hence zero. The rows $v_xT_a$ span $V$ and the indicated columns separate rows. This proves the first assertion.
+
+\noindent\textup{(2)} Use Lemma~\ref{lem:17-3-short-relation} with parameter $R^C$ to obtain a monic polynomial $f$ of degree below $D_0$. It gives $f([b])=0$ on all $D_Q$ since their action orders are at most $R^C$. Its support length is at most $D_0 X^{12}<L$. For $|a|,|z|\Le r$ each term $v_xT_aT_b^i$ read at $(z,\chi)$ is bounded by $\sigma$ by the coordinate formula, and $D_0\sigma<1/8$. Thus part 1 gives $f(T_b)=0$.
+
+All powers of $T_b$ up to $\lfloor X^6\rfloor$ have norm $\Le\exp(O(X^2))$ in the basis of Lemma~\ref{lem:17-2-shift-space}, because their word lengths are at most $X^{18}<L$. Since $D_0=X^{o(1)}$, Lemma~\ref{lem:17-3-finite-frequencies} proves part 2.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/6_projection.md#17_shifts/6_projection::lem::one_variable
+\begin{lemma}\label{lem:17-6-one-variable}
+Under the target and variable assumptions there is $P\in\mathbb Z[\mathcal F]$ of support length at most $N$ such that
+\[
+ \begin{aligned}
+      0&<\max_{x\in\mathcal H,\ l\in\mathcal L,\ \psi\in\Psi}
+                  \norm{\psi(l(xP))}_{\mathbb T}\Le\sigma,\\
+      &l((xg-x)P)\in U
+          \qquad(x\in D,\ g\in F,\ l\in\mathcal L).
+ \end{aligned}
+\]
+The same bounds on the maximum hold with $\mathcal H$ replaced by $\mathcal X$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{Words for the derived series.} Keep the rational representation and the notation of Lemma~\ref{lem:17-6-local-relation}. Regard the rational matrices also as acting on complex coordinate columns by left multiplication. A coordinate functional on rows, such as evaluation at $(1,\chi)$, is represented by a column.
+
+Put $d=\operatorname{dl}F$. Start with $S_0$ the letters and their inverses. Inductively let $S_{i+1}$ consist of the conjugates of $[s,t]$ for $s,t\in S_i$ by words of length at most $\lceil4X\rceil$, together with their inverses. We use $[s,t]=sts^{-1}t^{-1}$.
+
+The image of $S_i$ generates $F^{(i)}$. Indeed when a set generates a normal subgroup, the normal closure in $F$ of its pairwise commutators equals the derived group of that subgroup. Conjugating through length $\lceil4X\rceil$ suffices, since equality of two successive generated subgroups implies normality and there are at most $\log_2 |F|$ strict increases. The lengths of these words are $O(X4^i)<X^2$ for $i\Le d$.
+
+Choose a symmetric $Y_i\subseteq S_i$ of size at most $10X$ that still generates $F^{(i)}$ in $F$ and whose common fixed subspace of columns equals that of $S_i$. At most $\log_2|F|$ choices suffice for generation and at most $\dim V\Le 2X$ for the fixed subspace, before adjoining inverses.
+
+\noindent\textup{(2)}\enspace\emph{Induction on the columns.} Descend through $i=d-1,\ldots,0$. After $j=d-1-i$ steps we have a group ring element $P$ of support length at most $jX^{20}$ with
+\[
+ P(T)\ne0,\qquad (T_s-I)P(T)=0\quad(s\in S_{i+1}).
+\]
+Put $A_j=r+L-jX^{25}$. Maintain the estimate
+\[
+ |(v_xT_aP(T)T_z)_{1,\lambda}|\Le\sigma
+ \quad (x\in\mathcal X,\ |a|\Le A_j,\ |z|\Le r,\ \lambda\in\mathcal P).
+\]
+Initially $P=[1]$. Each member of $S_d$ is trivial in $F$ and has length below $L$, so Lemma~\ref{lem:17-2-shift-space} gives $T_s=I$ there. The estimate follows by reading $v_xT_a$ at the column $(z,\lambda)$. In particular one need not represent $az$ as a row index. At every stage $A_j>r+X^{30}$ since $L=\lfloor N/X^3\rfloor$ and $d=O(W)$.
+
+Let $V_1$ be the span of the columns $T_uP(T)w$ for arbitrary columns $w$ and $|u|\Le\lceil2X\rceil$. This span is invariant under every $T_g$, since the spans obtained by increasing the word bound stabilize by the dimension bound. On $V_1$ the matrices from $S_i$ commute. Indeed $u^{-1}[s,t]u\in S_{i+1}$ for $s,t\in S_i$ and every $u$ in this range. Thus $T_{[s,t]}$ fixes each of the indicated columns.
+
+\noindent\textup{(3)}\enspace\emph{A projection with a bounded value.} On $V_1$ the commuting family from $Y_i$ satisfies Lemma~\ref{lem:17-3-joint-witness} with $D_0$ in place of $D$. Every $Y_i$ word of length at most $X^5$ has original length below $X^{12}$, so this follows from part 2 of Lemma~\ref{lem:17-6-local-relation}.
+
+Choose a joint character $\chi$ maximizing the product of order $n$ and length $h$ there. Take the corresponding word $b$ and polynomial $p$ of Lemma~\ref{lem:17-4-joint-projection}. The original length of $b$ is at most $X^2D_0^{10}<X^4$. Write $V_0=p(T_b)V_1$. The $Y_i$ image on $V_0$ is abelian of exponent dividing $n$ and contains the character $\chi$.
+
+For a word $u_0$ of length at most $\lceil2X\rceil$ set
+\[
+ P'=p([b])[u_0]P.
+\]
+Choose $u_0$ so that some column of $P'(T)$ has nonzero component in the $\chi$-space. This is possible by the spanning definition of $V_1$. The support length of $P'$ is at most $(j+1)X^{20}$ since $\deg p\Le10D_0^6$.
+
+For $|a|\Le A_j-X^{22}$, $|z|\Le r$, examine
+\[
+ (v_x T_a T_b^\ell T_{u_0}P(T)T_z)_{1,\lambda},
+             \qquad 0\Le\ell\Le X^6.
+\]
+This has absolute value at most $\sigma$ by the maintained estimate, since $|ab^\ell u_0|\Le A_j$. The column on the right of $T_b^\ell$ is in $V_1$. Applying \eqref{eq:projected-coefficient} on this space gives
+\[
+ |(v_x T_a P'(T)T_z)_{1,\lambda}|
+    \Le
+    \begin{cases}
+       D_0^{34}\sigma & h=1,\\
+       X^{-4(h-1)}\sigma & h\Ge2
+    \end{cases}.
+\]
+If $n=1$ and $h\Ge2$, then $V_0$ is pointwise fixed by $Y_i$, hence by $S_i$. The new element $P'$ satisfies the next induction conditions because $A_{j+1}\Le A_j-X^{22}$. If $n=h=1$, all joint characters on $V_1$ have order and length one by maximality. Then $Y_i$ already fixes $V_1$ pointwise and we keep $P$ unchanged. This latter case is important for retaining precisely $\sigma$.
+
+\noindent\textup{(4)}\enspace\emph{Excluding nontrivial characters.} Suppose $n>1$. Form $G$ as the joint image of the group generated by $Y_i$ in its actions on all $D_Q$ and on $V_0$. Here and for group rings, products act from the right on $D_Q$ and by matrix multiplication on columns of $V_0$ from the left. Both conventions preserve the indicated order of the factors in the group ring.
+
+This group is finite. Its projection to the finite actions is a quotient of $F^{(i)}$, and its action on $V_0$ is abelian of exponent dividing $n$ with finitely many generators. Hence its derived length is at most $d+1$. The action image on $D_Q$ is $B_Q^{(i)}$, and pairwise surjectivity for these images holds on the same pairs as for $F$, since derived groups commute with surjections and direct products. We may use Lemma~\ref{lem:17-6-separate-character} with $C_1=20C$, as $n\Le2D_0^2\Le R^{20C}$.
+
+Let $B$ be the resulting combination, lifting each $Y_i$ word to $\mathcal F$. It has support length at most $X^{11}$. Its action on $V_0$ is nonzero on the $\chi$-space and preserves all character spaces. Thus $B(T)P'(T)\ne0$. Yet for every test with $|a|,|z|\Le r$,
+\[
+ |(v_xT_a B(T)P'(T)T_z)_{1,\lambda}|
+               \Le X D_0^{34}\sigma<1/8.
+\]
+Indeed the column after $B(T)$ in this expression is in $V_0$. There we can substitute the other expression for $B$ of coefficient one-norm at most $X$, each term of original length at most $X^4$. The estimate of step 3 applies to each term since $r+X^4\Le A_j-X^{22}$.
+
+Now $BP'$ has support length less than $2L$ and acts as zero on $D_Q$ except for mass less than $\eta/2$. Part 1 of Lemma~\ref{lem:17-6-local-relation} forces $B(T)P'(T)=0$, a contradiction. This proves the induction step.
+
+\noindent\textup{(5)}\enspace\emph{Reading the final coefficient.} At the end $P(T)\ne0$ and $T_sP(T)=P(T)$ for every letter $s$, hence $T_aP(T)=P(T)$ for every word $a$. The same conclusion holds if $d=0$ by the initial conditions. The spanning and separation assertions give $x\in\mathcal X$, $|z_0|\Le r$, $\psi\in\Psi$, $l\in\mathcal L$ such that
+\[
+ 0<|(v_xP(T)T_{z_0})_{1,\psi\circ l}|\Le\sigma.
+\]
+The upper bound holds for all $x,\psi,l$. Use $P[z_0]$ as the output, of support length at most $d X^{20}+r<N$. By the congruence of Lemma~\ref{lem:17-2-shift-space} these values read the desired characters modulo one, so the strict lower bound survives.
+
+For any generator $s$ and any $y\in D$, $l(y([s]-[1])P[z_0])$ belongs to $U$. Indeed it suffices by generation to use $y=xa$ with $|a|\Le\lceil2X\rceil$. The same congruence evaluates its characters in $\Psi$ using $(T_s-I)P(T)=0$. Telescoping over letters now gives the assertion for any $g\in F$. In particular on all translates of a seed the character values agree with those on the seed itself.
+\end{proof}
+\fi
+
+\section{Detecting a derived quotient by multilinear maps}\label{sec:pp-17-7}
+\ifoutline\else
+Apply the preceding construction to one variable at a time. After the last projection we multiply the map by a single integer to remove all the errors. This allows us to substitute commutators and pass to an abelian quotient in each new variable.
+
+% PP Pseudo-Proofs/17_shifts/7_detection.md#17_shifts/7_detection::lem::many_variables
+\begin{lemma}\label{lem:17-7-many-variables}
+Keep the target group of Section~\ref{hyp:17-6-target}, together with the module, action, local images and translates specified in Section~\ref{hyp:17-6-variable}. We replace the family $\mathcal L$ and its character bound by the following data. Take a map $\tau:D^m\to M$, additive in each variable, with $m\Ge1$. Suppose each $\pi_Q\tau$ factors through $D_Q^m$. Assume
+\[
+ 0<\max_{\mathbf x\in\mathcal H^m,\ \psi\in\Psi}
+          \norm{\psi(\tau(\mathbf x))}_{\mathbb T}\Le\sigma,
+          \qquad \rho\Le\sigma\Le X^{-30}.
+\]
+Take $c=E$, or take $c=1$ if the values are already in $EM$. There are integral group ring elements $P_1,\ldots,P_m$ of support length at most $N$ with the following properties. Define $T:D^m\to M$ by
+\begin{equation}\label{eq:multilinear-projection}
+ T(x_1,\ldots,x_m)=c\,\tau(x_1P_1,\ldots,x_m P_m).
+\end{equation}
+Then $T$ takes values in $EM$ and is $F$-invariant in each variable separately. Each $\pi_Q T$ still factors through $D_Q^m$. The same strict lower and weak upper bounds for the maximum hold for $T$, with $c\sigma$ replacing $\sigma$.
+\end{lemma}
+\begin{proof}
+Process the variables one at a time. In the current map fix all the other variables to arbitrary members of $\mathcal H$, obtaining a family of additive maps in the selected variable. Their projected maps factor through $D_Q$. Apply Lemma~\ref{lem:17-6-one-variable} to this family and precompose that variable by the resulting operator. Both the positive lower bound and the upper bound $\sigma$ persist for the new map on $\mathcal H^m$. The operators on $D$ induce operators on each $D_Q$ by equivariance.
+
+Changing the selected input from $x$ to $xg$ now changes the output by an element of $U$. This holds for the other inputs in $\mathcal H$, hence for all inputs by additivity since $\mathcal H$ generates $D$. Indeed the translates generate and the generated subgroups stabilize by $\lceil2X\rceil$ steps because $\log |D|\Le X$. Thus later changes in other variables preserve the assertion for every processed variable.
+
+Finally multiply by $c$. In the case $c=E$ this kills the errors by \eqref{eq:kernel-intersection}. In the other case the errors belong to $EM\cap U=0$ by the same lemma. Since $\log E\Le CW/\eta=o(K)$, one has $E\sigma<1/2$. Thus at least one tested character value remains nonzero after multiplication, with all values bounded in distance by $c\sigma$.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/7_detection.md#17_shifts/7_detection::def::primary_part
+\leavevmode\phantomsection\label{def:17-7-primary-part}%
+For an element $x$ of a finite group and a prime $p$, write $x_p$ for the component of $x$ in the Sylow $p$-subgroup of $\langle x\rangle$ in its direct product decomposition. Thus $x_p$ is a power of $x$ and maps to the corresponding part under any homomorphism.
+
+% PP Pseudo-Proofs/17_shifts/7_detection.md#17_shifts/7_detection::lem::detect_quotient
+\begin{lemma}\label{lem:17-7-detect-quotient}
+Let $X$ tend to infinity and put $K=\log X$, $R=e^W$, $\log K=o(W)$ and $W^2\log(2W)=o(K)$. Let $F=\langle S\rangle$ be a finite soluble permutation group with $1\in S=S^{-1}$ and $\log|F|\Le X$, acting faithfully on a union of at most $X^6$ orbits of size at most $R$.
+
+The orbits have a probability $\nu$. Use $F_Q$ for the action image on $Q$, with the same notation for subgroups. For a fixed $0<\eta\Le1$, suppose for each $O$ that $F\to F_O\times F_Q$ is onto except for $Q$ of mass at most $\eta/8$.
+
+Write $F_i=F^{(i)}$ and take $0\Le j<\operatorname{dl}F$. Suppose $N_0\triangleleft F$ has derived length at most $j$ and contains $s_p$ for each $s\in S$ and each $p$ outside a set $\mathcal Q$ of at most $2^j$ primes. Suppose also that $L_0\triangleleft F$ with $F_{j+1}\Le L_0\Le F_j$ satisfies
+\begin{equation}\label{eq:quotient-detection}
+ x\in F_j\setminus L_0,\quad |x|_S\Le X^{245}
+ \quad\Longrightarrow\quad
+ \nu\{Q:x_Q\notin (L_0)_Q\}\Ge\eta.
+\end{equation}
+Then every element of $F_j/L_0$ has a representative of $S$ length at most $X^{240}$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{Local groups and seed sets.} By Lemma~\ref{lem:17-1-orbit-exponent} one has $\operatorname{dl}F\Le CW$ and $\exp F_Q\Le R^C$ with an absolute $C$, since $F$ embeds in the product of its orbit images. Increase $C$ to ensure $\log |F_Q|\Le R\log R\Le R^C$. Set
+\[
+ D_i=F_i/F_{i+1},\qquad D_{i,Q}=(F_i)_Q/(F_{i+1})_Q,
+ \qquad M=F_j/L_0,\qquad M_Q=(F_j)_Q/(L_0)_Q.
+\]
+The right action on the $D_i$ sends $x$ to $a^{-1}xa$ under $a\in F$, hence is conjugation by $a^{-1}$ in the convention $x^a=axa^{-1}$. Each $D_i\to D_{i,Q}$ is equivariant. The exponent and order assumptions of Section~\ref{hyp:17-6-variable} hold by passage to sections, and joint surjectivity passes to the local action images.
+
+For $q\Le R$ prime set $a_q=\lfloor\log R/\log q\rfloor$. Take $N=\lfloor X^{80}\rfloor$ and form sets in the actual group by
+\[
+ \begin{aligned}
+   Z_0&=S\cup\{s^{q^{a_q}}:s\in S,\ q\Le R\text{ prime}\},\\
+   Z_i^*&=\{a^{-1}xa:x\in Z_i,\ |a|_S\Le N\},\\
+   Z_{i+1}&=\{[x,y]:x,y\in Z_i^*\}.
+ \end{aligned}
+\]
+Each $Z_i^*$ generates $F_i$. Indeed $Z_0$ generates $F$, and if $Z_i^*$ generates $F_i$, the normal closure of $Z_{i+1}$ in $F$ equals $F_{i+1}$. Length $N$ suffices for the conjugating elements by the successive doubling argument, since $N>\log_2 |F|$.
+
+If the length bound for $Z_i^*$ is $l_i$, we may use $l_0=R+2N$ and $l_{i+1}=4l_i+2N$. Thus all these lengths are at most $X^{81}$ for $i\Le j$.
+
+Denote the respective images of $Z_i,Z_i^*$ on $D_i$ by $\mathcal X_i,\mathcal H_i$. For the target $M$ take $\mathcal B$ to be the image of $Z_j^*$. It generates $M$. A signed sum of length $\Le X^{160}$ from it lifts to an element of $F_j$ of length at most $X^{241}$, so the hypothesis on $L_0$ gives the detection condition \eqref{eq:target-detection}. Take $\Psi,U,E,\rho$ as in \eqref{eq:kernel-exponent}.
+
+\noindent\textup{(2)}\enspace\emph{Replacing one variable by a commutator.} If $\Psi$ has only the trivial character, each element of $M$ is a signed sum from $\mathcal B$ of length at most $X^{85}$ by Lemma~\ref{lem:17-6-target-kernel}. This gives a representative of length at most $X^{166}$, which suffices. Suppose instead a nontrivial character occurs in $\Psi$. Then the natural quotient $\tau_j:D_j\to M$ satisfies the hypothesis of Lemma~\ref{lem:17-7-many-variables} with one variable and $\sigma=\rho$, because $\mathcal B$ generates $M$. Apply it with $c=E$ to obtain $T_j$.
+
+Descend from $i=j$ to $i=0$. At stage $i$ we have
+\[
+ T_i:D_i^{m_i}\to EM,\qquad m_i=2^{j-i},
+\]
+additive and $F$-invariant in each slot, factoring locally through $D_{i,Q}^{m_i}$ upon projection to $M_Q$. Its maximum tested distance on $\mathcal H_i^{m_i}$ is positive and at most $E\rho\Le X^{-30}$. For $i>0$, substitute into each slot the operation
+\[
+ (x,y)\mapsto [x,y]F_{i+1},\qquad x,y\in F_{i-1}.
+\]
+This defines a map $\tau_{i-1}$ on $D_{i-1}^{2m_i}$, additive in each variable. Indeed invariance means $T_i$ factors in that slot through $F_i/[F_i,F]$. Modulo $[F_i,F]$ the group $F_i$ is central, so the commutator of two members of $F_{i-1}$ is multiplicative in each argument and unchanged by multiplying either argument by a member of $F_i$.
+
+The same reasoning is valid after projection to $M_Q$. The induced map on $D_{i,Q}^{m_i}$ is separately invariant under $F_Q$, since the input maps and $F\to F_Q$ are surjective. Thus $\pi_Q\tau_{i-1}$ factors through the required local variables. On $\mathcal H_{i-1}^{2m_i}$ the commutators range independently through $\mathcal X_i$. Invariance gives exactly the same set of outputs on $\mathcal X_i^{m_i}$ as on $\mathcal H_i^{m_i}$. Hence the positive maximum and the bound $E\rho$ persist. Apply Lemma~\ref{lem:17-7-many-variables} with $\sigma=E\rho$ and $c=1$ to obtain $T_{i-1}$. This completes the descent.
+
+\noindent\textup{(3)}\enspace\emph{Vanishing on the given normal subgroup.} Let $N_i=N_0^{(i)}$, normal in $F$ and contained in $F_i$. We show $T_i$ vanishes when all its variables come from $N_i$. At $i=j$ this holds because $N_j=1$. If it holds at $i>0$, then $\tau_{i-1}$ vanishes on inputs from $N_{i-1}$, since every substituted commutator belongs to $N_i$.
+
+Every integral group ring operator on $D_{i-1}$ preserves the image of $N_{i-1}$ by normality. Formula \eqref{eq:multilinear-projection} now gives the assertion for $T_{i-1}$. In particular $T_0$ vanishes on inputs from $N_0$.
+
+\noindent\textup{(4)}\enspace\emph{A prime outside the exceptions.} Compose $T_0$ with the quotient maps from $F$ and a character $\psi\in\Psi$ giving a nonzero value on the tested inputs. This gives $\beta:F^{2^j}\to\mathbb T$ a homomorphism in each slot. On inputs from $Z_0$ all distances to zero are bounded by $E\rho<1/R$. By generation there is a tuple from $S$ with value $v\ne0$.
+
+For every prime $q$, the $q$-part of any element order in $F$ is at most $R$, since each cycle has length at most $R$ on every orbit and the action is faithful. This also holds for the order of $v$, a homomorphic image with the other inputs fixed.
+
+If all its prime divisors were in $\mathcal Q$, keep one of them, say $p$. Assign a distinct slot to each other prime divisor $q$. There are enough slots since $|\mathcal Q|\Le2^j$. Replace each assigned input by its $q^{a_q}$th power. The resulting tuple belongs to $Z_0^{2^j}$. Its value is $v$ multiplied by the product of these powers, so has nontrivial $p$-power order at most $R$. Its distance to zero is at least $1/R$, a contradiction.
+
+Thus a prime $p\notin\mathcal Q$ divides the order of $v$. Replacing every original input by its cyclic $p$-part preserves the nonzero $p$-component of $v$, by the homomorphism in each variable. All the new inputs lie in $N_0$, contradicting step 3. This proves the lemma.
+\end{proof}
+\fi
+
+\section{Short words in a nilpotent derived subgroup}\label{sec:pp-17-8}
+\ifoutline\else
+Independence of the actions on most pairs of orbits forces a group to be nilpotent if every nonidentity element acts nontrivially on sufficiently many orbits. We first prove this assertion. We then use short representatives to verify its support hypothesis on a derived subgroup.
+
+% PP Pseudo-Proofs/17_shifts/8_tail.md#17_shifts/8_tail::lem::coprime_support
+\begin{lemma}\label{lem:17-8-coprime-support}
+Let $G$ be a finite soluble group with a family of quotients $G_Q$ on a finite probability space of indices. Suppose each nonidentity element is nontrivial in the quotients on mass at least $\kappa>0$. For each index $O$ suppose $G\to G_O\times G_Q$ is onto except for $Q$ of mass at most $\epsilon<\kappa$. Then $G$ is nilpotent.
+\end{lemma}
+\begin{proof}
+\textup{(1)} Let $U$ be a Sylow $q$-subgroup and $M$ a normal $p$-subgroup of $G$, where $p\ne q$. We show $[U,M]=1$. Take $M_0=M$ and $M_{i+1}=M_i^p[M_i,M_i]$. This series terminates at one, since every nontrivial finite $p$-group has a quotient of order $p$. If the assertion fails, take the last $i$ with $[U,M_i]\ne1$ and put $V=M_{i+1}$.
+
+The group $U$ fixes $V$ pointwise. Its action on the elementary abelian group $M_i/V$ must be nontrivial. Otherwise for $y\in U$ and $x\in M_i$ the commutator $[y,x]$ lies in $V$ and $[y^k,x]=[y,x]^k$ for positive integers $k$, by pointwise fixation. Taking $k=|y|$ would give $[y,x]=1$ by coprimality.
+
+Over $\mathbb F_p$ a projection onto any $U$-invariant subspace can be averaged over $U$, so choose a simple submodule $D\Le M_i/V$ with nontrivial action. Choose $y\in U$ and $x\in M_i$ such that $xV\in D$ is moved by $y$. Then $z=[y,x]\ne1$.
+
+If the natural map $D\to (M_i)_Q/V_Q$ is zero, we have $x_Q\in V_Q$, so $z_Q=1$. At every other index the map is injective by simplicity, and the action of $U$ on $D$ factors through $U_Q$.
+
+At least one such injection occurs, say at $O$, by support of $z$. For every $Q$ with $G\to G_O\times G_Q$ onto, $U$ surjects onto $U_O\times U_Q$, since Sylow images are Sylow and a Sylow subgroup of a direct product is the product of its two images. A nontrivial action cannot factor through both projections of this product. Thus $z$ has support at most $\epsilon$, a contradiction.
+
+\noindent\textup{(2)} Write $D_*=\prod_p O_p(G)$, where $O_p(G)$ is the largest normal $p$-subgroup. Distinct factors centralize each other since their commutators lie in the intersection. If $D_*<G$, take a nontrivial elementary abelian minimal normal subgroup $B/D_*$ of $G/D_*$, of characteristic $q$.
+
+For a Sylow $q$-subgroup $U_0$ of $B$, step 1 gives centralization of $\prod_{p\ne q} O_p(G)$ by $U_0$. This product is a normal Hall $q'$-subgroup of $B$, so $B$ is its direct product with $U_0$.
+
+Then $U_0$ is characteristic in $B$, hence normal in $G$, although it strictly contains $O_q(G)$. This contradiction gives $G=D_*$ and proves nilpotence.
+\end{proof}
+
+% PP Pseudo-Proofs/17_shifts/8_tail.md#17_shifts/8_tail::thm::short_tail
+\begin{proposition}\label{prop:17-8-short-tail}
+Let $X\to\infty$, $K=\log X$, $W'=\log R$, $\log K=o(W')$ and $(W')^2\log(2W')=o(K)$. Let $A=\langle Z\rangle$ be a faithful soluble permutation group on at most $X^5$ points, with $1\in Z=Z^{-1}$ and $\log |A|\Le X^5$.
+
+Give the points an invariant probability $\nu$ and a partition into $A$-invariant sets $O$ of size at most $R$. Use $A_O$ for the induced permutation group on $O$, and $\nu$ also for the probability induced on the partition.
+
+Fix $0<\kappa\Le1$. Suppose every $1\ne g\in A$ with $|g|_Z\Le X^{3000}$ moves points of mass at least $\kappa$. For each $O$, suppose $A\to A_O\times A_Q$ is onto except for $Q$ of total mass at most $\kappa/100$.
+
+Suppose $N\triangleleft A$ has derived length at most an integer $d\Ge0$ and contains the cyclic $p$-part of each $z\in Z$ for every prime $p$ outside a finite set $\mathcal Q$. Put
+\[
+ J=\max\{d,\lceil\log_2(2+|\mathcal Q|)\rceil\}.
+\]
+Then $A^{(J)}$ is nilpotent with exponent at most $R^{O_\kappa(1)}$, and every one of its elements has $Z$-length at most $X^{20}$.
+\end{proposition}
+\begin{proof}
+\textup{(1)}\enspace\emph{A common exponent.} Refine the partition to actual $A$-orbits, using their point masses. For each refined $O$ the pair assertion holds except possibly over the original exceptional sets for its parent, so the same bound holds. A permutation moving point mass at least $\kappa$ acts nontrivially on orbits of total mass at least $\kappa$.
+
+Put $A_j=A^{(j)}$ and $s=\operatorname{dl}A$. By \eqref{eq:transitive-exponent}, $\log\exp A_O\Le C W'$ and $s\Le C W'$ for an absolute $C$. The latter follows by embedding $A$ in the product. We may assume $s>J$. Define
+\begin{equation}\label{eq:orbit-common-exponent}
+ b_p=\max\{a\Ge0:\nu\{O:p^a\mid\exp A_O\}\Ge\kappa\},
+       \qquad D=\prod_p p^{b_p}.
+\end{equation}
+Then $\log D\Le C W'/\kappa$ by summing the mean prime valuations. In particular $D=X^{o(1)}$.
+
+If every member of a subgroup $H\Le A$ has a representative of length at most $X^{3000}$, then $\exp H\mid D$. Indeed, if $x\in H$ has order $p^a>1$, the support bound for $x^{p^{a-1}}$ shows $p^a\mid\exp A_O$ on mass at least $\kappa$. Apply this to each cyclic primary part in $H$.
+
+\noindent\textup{(2)}\enspace\emph{A quotient detected on short words.} Set $X_*=X^{10}$ and prove downwards for $s\Ge j\Ge J$ that all members of $A_j$ have representatives of length at most $(s-j)X_*^{248}$. This is true at $s$. Assume it at $j+1$. Define
+\[
+ \mathcal T_j=\{x\in A_j: |x|_Z\Le X_*^{245},\ x^D=1\},
+  \qquad L=A_{j+1}\langle x^a:x\in\mathcal T_j,\ a\in A\rangle.
+\]
+Then $L$ is normal in $A$ and $L/A_{j+1}$ is abelian of exponent dividing $D$. We may take just the $a$ with $|a|_Z\Le l=\lceil2X^5\rceil$, since the generated subgroup doubles at every strict increase and the first equality makes it normal. At most $l$ of the resulting conjugates suffice to generate this quotient by the same order bound. Therefore representatives for $L/A_{j+1}$ have lengths at most
+\[
+ lD(X_*^{245}+2l)\Le X_*^{247}.
+\]
+Combining with the induction hypothesis puts every element of $L$ within length $s X_*^{248}< X^{3000}$. Thus $\exp L\mid D$ by the argument following \eqref{eq:orbit-common-exponent}.
+
+If $y\in A_j$ has length at most $X_*^{245}$ and $y_O\in L_O$ outside mass less than $\kappa/4$, then $y^D$ is supported on orbits of total mass less than $\kappa/4$. Its length is at most $DX_*^{245}<X^{3000}$. The support assumption implies $y^D=1$, hence $y\in\mathcal T_j\subset L$.
+
+\noindent\textup{(3)}\enspace\emph{Recovering all cosets.} Apply Lemma~\ref{lem:17-7-detect-quotient} to $A$ with parameter $X_*$, $W=W'$ and $\eta=\kappa/4$. The scale hypotheses hold since $\log X_*=10K$. The group order and orbit count satisfy the required bounds. Pair exceptions have mass at most $\kappa/100<\eta/8$, and the preceding paragraph verifies \eqref{eq:quotient-detection} in $A_j/L$. The given normal subgroup $N$ is allowed since $d\Le j$ and $|\mathcal Q|\Le2^j$.
+
+We obtain representatives for $A_j/L$ of length at most $X_*^{240}$. Combining all three lengths gives the induction step, since
+\[
+ X_*^{240}+X_*^{247}+(s-j-1)X_*^{248}
+                  \Le(s-j)X_*^{248}.
+\]
+Now every member of $A_J$ has length below $X^{3000}$, so $\exp A_J\mid D$ and every nonidentity member has the required support on orbits. Derived subgroups preserve joint surjectivity on the same pairs. Thus Lemma~\ref{lem:17-8-coprime-support} applied to the images of $A_J$ on the orbits gives nilpotence.
+
+\noindent\textup{(4)}\enspace\emph{Shortening the representatives.} For $j\Le s$ each $A_j$ has a generating set of $Z$ length at most $X^7$. To see this, start with $Z$, and at each step take all pairwise commutators of the present generators and conjugate them by words of length at most $l$. Their normal closure is the next derived group, and the chosen length suffices by the doubling argument in step~\textup{(2)}. The generator length is thus at most $O(4^s l)<X^7$ since $s=O(W')$ and $W'=o(K)$.
+
+For $J\Le j<s$, choose at most $l$ generators of this kind whose images generate $A_j/A_{j+1}$. Each quotient is abelian of exponent dividing $D$. Successively representing the cosets and passing to the remainder in the next subgroup gives length at most $s l D X^7<X^{20}$ for every element of $A_J$.
+\end{proof}
+\fi

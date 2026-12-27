@@ -1,0 +1,26 @@
+\chapter*{Preface}
+\addcontentsline{toc}{part}{Preface}
+\markboth{Preface}{}
+
+How many row operations does it take to build a matrix? Over the field with two elements, there are $(8-1)(8-2)(8-4)=168$ invertible matrices of size three. Starting with the identity, we can reach any of them by adding one row to another. With all six additions available, the largest number of steps we need is six.
+
+Now allow only the addition of row two to row one and a cyclic rotation of the rows in either direction. The same matrices are still within reach. Conjugating the addition by rotations gives the three additions around a directed triangle. Commutators give the three reverse additions. The largest distance from the identity has doubled.
+
+\begin{center}
+  \input{figures/word-balls}
+\end{center}
+
+\noindent
+Each bar counts matrices reached for the first time at the indicated length. To reproduce the counts, start with the identity. At each step apply every allowed operation to the matrices in the preceding layer and discard all matrices seen earlier. Count each new matrix once. The two rows of counts both sum to $168$.
+
+The group here is $\mathrm{PSL}_3(2)$. Babai's question asks for a bound that works for all generating sets of every nonabelian finite simple group. A short description of one generating set tells us little about the distances for another.
+
+\ifpartialcopy
+This reading copy begins with the relation between distance and displacement in the regular representation. The local models let us count words that commute with a given element.
+\else
+\medskip
+\noindent\textbf{\color{Ink}Reading the proof.}
+Parts~\ref{part:models} and~\ref{part:preliminary} give the preliminary diameter bound. The last lemma of Chapter~\ref{sec:diameter} bounds the cost of working in small sections by a polynomial. Parts~\ref{part:commuting} and~\ref{part:ranks} develop the estimates on centralizers, ranks and simple sections.
+
+From here there are two routes. For the intermediate bound of Proposition~\ref{thm:diameter}, Part~\ref{part:intermediate} follows the orders of several simple factors. For Theorem~\ref{thm:uniform} one can go directly to Part~\ref{part:short-words}. The construction of a short word in the original generators is completed in Chapter~\ref{ch:diameter}. Appendix~\ref{app:exponent} collects the exponents used in that construction.
+\fi

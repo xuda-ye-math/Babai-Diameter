@@ -1,0 +1,634 @@
+\chapter{Order, dimension and generating sets}\label{ch:comparison}
+\ifoutline\else
+We compare a generating set of a simple group with generating sets of its sections. A decrease in the order of the group is useful even when its natural dimension changes very little. A decrease in the dimension is useful even for sections whose log orders remain comparable with that of the group. Both comparisons must allow for a loss in the size of the generating set.
+
+We give these three changes separate coefficients in a bound for inverse displacement. At a smallest counterexample this gives upper bounds on the volumes of balls, both in the original group and in each section on which displacement is still small. To pass to subgroups we also need to know which simple factors can be reached by short words. We keep the length in the original group fixed in defining the corresponding perfect subgroups.
+\fi
+
+\section{A bound in terms of three parameters}\label{sec:pp-25-1}
+\ifoutline\else
+The preliminary estimate of Proposition~\ref{prop:preliminary} will be applied at the actual order of a group. For the extremal problem we use a larger parameter in all the local models. This permits the log size of a generating set to be as large as the prescribed bound on the log order.
+
+% PP Pseudo-Proofs/25_comparison/1_weight.md#25_comparison/1_weight::def::scales
+\begin{definition}\label{def:25-1-scales}
+Fix $0<t\Le10^{-6}$. Let $Z_b$ tend to infinity through the positive integers. Set
+\begin{equation}\label{eq:ambient-scales}
+ \begin{gathered}
+ K_b=\log Z_b,\quad \ell_b=1+\log(1+K_b),\quad
+ X=\lceil Z_b^{\ell_b}\rceil,\quad K=\log X,\quad \lambda=\log K,\\
+ \delta=\tfrac12-500t,\quad w=K^\delta,\quad
+ L=K^{\delta+2t},\quad L_-=K^{\delta+1.5t},\quad \xi=e^{-w}.
+ \end{gathered}
+\end{equation}
+All groups in the extremal problem have log order at most $Z_b$. We use $X$ for the classification into large and small groups and for lengths and errors. The constants in asymptotic estimates may depend on $t$ and on fixed exponents of the ambient parameters. All bounds along sequences are uniform in choices satisfying the stated hypotheses.
+
+For the iteration use
+\begin{equation}\label{eq:iteration-scales}
+ \begin{gathered}
+ J_*=\lceil24/t\rceil,\qquad \kappa=K^{-.3t},\qquad \sigma=K^{-.4t},
+ \\
+ M=\lceil\exp K^{.5+400t}\rceil,\quad u_*=\lceil\exp K^{.5+450t}\rceil,
+ \quad \mathcal M=M^2,\quad L'=10M^4,\quad U=M^{50000}.
+ \end{gathered}
+\end{equation}
+Radii of powers of a set are rounded down. In defining a permitted length by an exponential we may round up. Products of integer lengths are taken before any further rounding.
+\end{definition}
+
+% PP Pseudo-Proofs/25_comparison/1_weight.md#25_comparison/1_weight::def::weight
+\begin{definition}\label{def:25-1-weight}
+Under Assumption~\ref{as:alternating} let $C_0\Ge 10^4$ be the exponent for the section range in Lemma~\ref{lem:141-polynomial-sections} and $C_L$ the exponent in Lemma~\ref{lem:74-large-window} at accuracy $1000$. Set $Q=X^{C_0}$ and $F=100$. Choose fixed integers
+\begin{equation}\label{eq:uniform-constants}
+ R_0>10^6(J_*+1)(F+C_0+C_L+10^5),\quad R=2R_0.
+\end{equation}
+We fix the constants in this order before making any extremal choice. For a large simple group $T$ of natural dimension $n_T$ and a symmetric generating set $J$ containing $1$, put $b=\log|T|$ and $u=\log|J|$. Define
+\begin{equation}\label{eq:uniform-weight}
+ \begin{aligned}
+ \Phi(T,u)
+  ={}&100R\,\frac K w(K+\log b)\\
+    &+2^{40}R K\min(\log n_T,10w)
+      +\frac K L(K-\log u).
+ \end{aligned}
+\end{equation}
+Here $1\Le u\Le b\Le Z_b$ and $0<\delta<1/2$. Consequently
+\begin{equation}\label{eq:weight-range}
+ 100R K^{2-\delta}\Le\Phi(T,u)
+       \ll_t K^{2-\delta}+K^{1+\delta}+K^2/L\ll_t K^{2-\delta}.
+\end{equation}
+\end{definition}
+
+% PP Pseudo-Proofs/25_comparison/1_weight.md#25_comparison/1_weight::as::extremal
+\leavevmode\phantomsection\label{hyp:25-1-extremal}%
+We use $D_J=D_0(J)$ and the word ball notation of \eqref{eq:word-data}. We argue by contradiction under Assumption~\ref{as:alternating}. Suppose there are arbitrarily large $Z_b$ for which a large simple group $T$ of log order at most $Z_b$ has a symmetric generating set $J$ containing $1$ with $D_J>\exp\Phi(T,\log|J|)$. For each such $Z_b$ choose a violating group $P$ of smallest order. Among the symmetric generating sets of $P$ containing $1$ choose $S$ maximizing $D_S\exp(-\Phi(P,\log|S|))$. Write
+\begin{equation}\label{eq:extremal-data}
+ \begin{gathered}
+ B=\log|P|,\quad n=n_P,\quad h=\log|S|,\quad k=\log h,\quad
+ D=D_S,\quad D_*=DX^{-R_0},\quad D_1=DX^{-10R},\\
+ B_s=S^{\lfloor s\rfloor},\qquad H(s)=\log|V_s|,
+ \qquad \rho_j=nK^{-.1tj}\quad(0\Le j\Le J_*),
+ \end{gathered}
+\end{equation}
+with $V_s$ the displacement balls for $S$. In particular $B_s\subseteq V_s$. When applying a local result with a parameter also called $D$, we write $D_{\mathrm{par}}$ for $D_S$. We work along this sequence until we obtain a contradiction. In particular $h$ and $k$ always refer to the original generators, even after restriction.
+
+% PP Pseudo-Proofs/25_comparison/1_weight.md#25_comparison/1_weight::lem::size
+\begin{lemma}\label{lem:25-1-size}
+One has
+\begin{equation}\label{eq:extremal-size}
+ k\Le K_b=o(K),\quad
+ 100R K^{2-\delta}\Le\log D\ll(\log B)^2,\qquad
+ \log B-w\gg K^{.75}.
+\end{equation}
+All the thresholds $D X^{-c}$ with $c$ fixed dominate every fixed power of $X$. Every large socle factor of a subgroup of $P$ modulo its radical has natural dimension at most $n$. Once $n>e^{10w}$, the selected factors at threshold $\xi B$ of every subgroup are large, have the defining characteristic of $P$ and satisfy
+\begin{equation}\label{eq:selected-dimensions}
+ m\Le e^w,\qquad \log|T_i|\Ge e^{-w}B,\qquad
+ n_i\Ge e^{-2w}n,\qquad \sum_i n_i\Le n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:ambient-scales} we have $K\sim K_b\ell_b$, and $h\Le Z_b$ gives the first comparison. For the second use the extremal inequality with \eqref{eq:weight-range} and Lemma~\ref{lem:12-comparison} followed by Proposition~\ref{prop:preliminary} at the actual parameter $\lceil B\rceil$. In particular $B$ tends to infinity, since bounded order gives bounded diameter. Now $1-\delta/2=.75+250t$ and $w=o(K^{.75})$. For the dimension bound use Lemma~\ref{lem:121-central-dimension} with $x=1$. If $n>e^{10w}$ then $n\xi^2>e^{8w}$ and $\xi B/K^2\to\infty$. Apply Lemmas~\ref{lem:122-stabilize} and~\ref{lem:122-natural}. The absolute lower factor $c_0\xi$ there exceeds $\xi^2$ eventually.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/1_weight.md#25_comparison/1_weight::lem::comparison
+\begin{lemma}\label{lem:25-1-comparison}
+Let $T$ be large of order less than $|P|$ and dimension $n_T\Le n$, or isomorphic to $P$ with its natural dimension. With $J,b,u$ as in Definition~\ref{def:25-1-weight}, put $z=\log(B/b)$ and $a_T=\min(\log n_T,10w)$. Then
+\begin{enumerate}
+\item The inverse displacement constants satisfy
+\begin{equation}\label{eq:weight-difference}
+ \frac{\log(D_J/D)}K
+      \Le -100R z/w+2^{40}R(a_T-a_P)+\frac{k-\log u}L.
+\end{equation}
+\item If $u/b\Ge h e^{-L}/B$, either of the following conditions implies $\Delta(T,J)\Le D_1$.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item $b<\xi B$.
+\item $n\Le e^{10w}$ and $n_T\Le(1-2^{-32})n$.
+\end{itemize}
+\item If $D_J\Ge DX^{-r}$, $r\Ge0$, the log size $H'(s)$ of its displacement ball satisfies
+\begin{equation}\label{eq:uniform-volume}
+ \log H'(s)\Le k+L(r+(\log s)/K) \qquad(s\Ge1).
+\end{equation}
+In particular $V_1=S$, and $\log(H(s)/h)\Le L(\log s)/K$.
+\item Under the same lower bound, $\log(D_T^+/D_J)\Le K(r+k/L)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{Potential difference.} For smaller order the choice of $P$ gives $D_J\Le e^{\Phi(T,u)}$. For an isomorphic copy transport the generating set to $P$ and use maximality. Both comparisons bound $\log(D_J/D)$ by $\Phi(T,u)-\Phi(P,h)$. Subtract the three terms in \eqref{eq:uniform-weight} separately and divide by $K$.
+
+\noindent\textup{(2)}\enspace\emph{Saving a fixed power.} The density hypothesis gives $k-\log u\Le z+L$. Thus the order and volume terms together are at most $1-(100R-w/L)z/w$. For $z>w$ this is below $-10R-3$. In the second case add $2^{40}R\log(1-2^{-32})\Le-256R$ to the upper bound $1$. Use $\Delta(T,J)\Le200X D_J$ from Lemma~\ref{lem:12-comparison}.
+
+\noindent\textup{(3)}\enspace\emph{Displacement balls.} The ball at $s$ contains $J$. Testing on the minimizing vector for $J$ gives its inverse displacement constant at least $D_J/s$. Apply \eqref{eq:weight-difference} to the ball and discard the nonpositive first two terms. For $S$ take $r=0$ and use containment at $s=1$ to deduce equality.
+
+\noindent\textup{(4)}\enspace\emph{Worst generating set.} For any generating set in the maximum defining $D_T^+$, part 1 gives the upper bound $Kk/L$ for the log ratio with $D$. Subtract the lower bound for $\log(D_J/D)$.
+\end{proof}
+\fi
+
+\section{Windows on the parent group and its sections}\label{sec:pp-25-2}
+\ifoutline\else
+There are three choices of radius. To test the presence of an entire factor we use a long interval. For fixed powers of $X$ we have a smaller dimension bound. On still shorter intervals we can also decrease the parameter of the model, using the ratio of inverse displacement constants.
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::def::action
+\begin{definition}\label{def:25-2-action}
+For $n>e^{10w}$ take a stable $\Gamma\Le P$ at threshold $\xi B$. Give it a symmetric generating set $Y$ containing $1$ with $Y\subseteq B_{X^F}$. Use the action $\alpha$ on all its selected factors, and set
+\begin{equation}\label{eq:current-action}
+ \begin{gathered}
+  A=\alpha(\Gamma),\qquad A_0=\prod_i T_i,\qquad
+  \Sigma=\alpha(Y),\qquad f=\log|\Sigma|,\qquad
+  C_s=A_0\cap\Sigma^{\lfloor s\rfloor},\\
+  L_i=\alpha_i(\Gamma),\qquad
+  \Omega_i=\alpha_i(Y),\qquad
+  J_i=T_i\cap\Omega_i^{2[L_i:T_i]+1}.
+ \end{gathered}
+\end{equation}
+Call $i$ slow if $\Delta(L_i,\Omega_i)\Ge D_*$. Write $\pi$ for projection to the slow coordinates, including their outer actions. This choice is made anew on changing either $\Gamma$ or $Y$. We say the letters are inner if $\Sigma\subseteq A_0$, in which case $A=A_0$.
+\end{definition}
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::lem::slow
+\begin{lemma}\label{lem:25-2-slow}
+For every selected $i$ the set $J_i$ of \eqref{eq:current-action} generates $T_i$, and
+\[
+ T_i\cap\Omega_i^{\lfloor s\rfloor}\subseteq J_i^{\lfloor s\rfloor}
+ \quad(s\Ge0),\qquad
+ H_{J_i}(r)\Le H(X^{F+2}r)\quad(r\Ge1).
+\]
+A slow coordinate satisfies $D_{J_i}\Ge D_* X^{-4}$.
+\end{lemma}
+\begin{proof}
+Choose representatives of length at most $[L_i:T_i]-1$ for the quotient, including the identity. Inserting them at the prefixes as in Lemma~\ref{lem:63-schreier} proves the inclusion and generation. By Kohl \citep[Theorem~1]{Kohl} the index is $O(X)$, so each $J_i$-letter lifts into $B_{X^{F+2}}$. In addition
+\[
+ \Delta(L_i,\Omega_i)\Le [L_i:T_i]+(2[L_i:T_i]+1)\Delta(T_i,J_i).
+\]
+Use Lemma~\ref{lem:12-comparison} and the lower bound on $D_*$ from Lemma~\ref{lem:25-1-size}.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::def::separated
+\begin{definition}\label{def:25-2-separated}
+A separated model has dimension at most $X^3$, error at most $X^{-1000}$, distance at least $10^{-5}$ from the identity in operator norm at nonidentity elements, and absolute trace gap $\gamma=10^{-36}/4$ there. The gap means that the absolute normalized trace is at most $1-\gamma$.
+\end{definition}
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::lem::windows
+\begin{lemma}\label{lem:25-2-windows}
+Take $(T,J)=(P,S)$, or take $(T,J)=(T_i,J_i)$ at any slow coordinate. For the former use either its word balls or $V_s$, for the latter its word balls.
+\begin{enumerate}
+\item At every fixed radius $X^a$, $a\Ge1$, there is a separated model of error $\Le X^{-b}$ for any prescribed fixed $b\Ge1000$, with
+\begin{equation}\label{eq:fixed-model-dimension}
+ \log(2d)\Le k+O_{a,b,t}(L).
+\end{equation}
+\item There is a separated model up to radius $D X^{-C_L}$ on $P$ and up to radius $D X^{-R_0-4-C_L}$ on a slow factor. In particular, every $1\ne x\in B_{DX^{-7R}}$ satisfies $p(x)\Ge n K^{-1.01}$.
+\item If $k\Le K^{.5+100t}$ the fixed power assertion also holds for $T_i,J_i$ at any selected coordinate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)} The groups have the required classical dimension by Definition~\ref{def:61-large} and Lemma~\ref{lem:25-1-size}. Use Lemma~\ref{lem:25-2-slow} and \eqref{eq:uniform-volume} at the larger fixed radius specified in Lemma~\ref{lem:74-large-window}. Indeed $D_J$ dominates every fixed power by Lemma~\ref{lem:25-1-size}. The model dimension is at most a constant times one plus the log size of the enlarged ball divided by $K$.
+
+\noindent\textup{(2)} Use the same model lemma with accuracy $1000$ and the lower bound on $D_J$. For projective support use Corollary~\ref{cor:112-long-support} on the parent word balls with $v=DX^{-7R}$, since $D X^{-C_L}\Ge vX^{4000}$.
+
+\noindent\textup{(3)} For each fixed $a'$ we have $\log H_{J_i}(X^{a'})\Le k+(F+2+a')L$ by Lemmas~\ref{lem:25-2-slow} and~\ref{lem:25-1-comparison}. This is $o(\log B-w)$ by Lemma~\ref{lem:25-1-size}. Hence the corresponding word ball is proper and $\Delta(T_i,J_i)>X^{a'}$. We may take $a'$ arbitrarily large and apply Corollary~\ref{cor:74-large-model} with the same volume estimate.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::def::small
+\begin{definition}\label{def:25-2-small}
+For the range $k\Le K^{.5+100t}$ put
+\begin{equation}\label{eq:small-scales}
+ \begin{gathered}
+ \alpha_0=.5+100t,\quad\theta=.5+150t,\quad\beta=.5+200t,
+ \quad\chi=.5+250t,\quad\mu=.5+350t,\quad \nu=1+400t,\\
+ \widehat k=K^\theta,\qquad \mathsf B=K^\beta,\qquad
+ L_0=\lceil e^{K^\chi}\rceil,\qquad X_0=\lceil e^{K^\mu}\rceil.
+ \end{gathered}
+\end{equation}
+In particular $2\theta<\nu<2\mu$, $X_0^a<M$ for every fixed $a$ eventually and $M L_0^6<\mathcal M$.
+\end{definition}
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::lem::local
+\begin{lemma}\label{lem:25-2-local}
+Let $(T,J)$ be as in Lemma~\ref{lem:25-1-comparison}, with $D_J\Ge D X^{-r}$ for fixed $r$. Suppose $P_s$ is an integer at most $X$ and
+\begin{equation}\label{eq:reduced-parameter}
+ k+L=o(\log P_s),\qquad K(1+k/L)=o((\log P_s)^2).
+\end{equation}
+For any fixed $a\Ge1$, $b\Ge1000$ there is a fixed $c>a$ such that on $J^{\lfloor P_s^a\rfloor}$ there is a unitary model with error at most $P_s^{-b}$, distance at least $5\cdot10^{-5}$ from every unit scalar on nonidentity elements and dimension
+\begin{equation}\label{eq:reduced-dimension}
+ d\ll 1+H_J(P_s^c)/\log P_s.
+\end{equation}
+In particular this holds at $P_s=X_0$ in the small range.
+\end{lemma}
+\begin{proof}
+We have $P_s^c\Le D_J$ for every fixed $c$ by Lemma~\ref{lem:25-1-size}, and $\log D_J\ll K^2=o(P_s)$ by Proposition~\ref{prop:preliminary} at $\lceil\log|T|\rceil\Le X$ and Lemma~\ref{lem:12-comparison}. Parts 3 and 4 of Lemma~\ref{lem:25-1-comparison} give
+\[
+ H_J(P_s^c)\Le \exp(k+(r+c)L)=P_s^{o(1)},\qquad
+ \log(D_T^+/D_J)\Le K(r+k/L)=o((\log P_s)^2).
+\]
+Use Proposition~\ref{prop:74-word-model} with ratio constant one. The proposition uses only this local volume bound at the prescribed fixed power. For $X_0$ in \eqref{eq:small-scales}, note $\alpha_0<\mu$ and
+\[
+ K(1+k/L)\ll K^{1+598t}=o(K^{2\mu}).
+\]
+This proves both assertions.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/2_windows.md#25_comparison/2_windows::cor::initial
+\begin{corollary}\label{cor:25-2-initial}
+In the small range we have $H(X_0^c)=(1+o(1))h$ for each fixed $c\Ge1$, and $h\gg K^{2\mu}$. In all ranges $k\Ge\lambda$ eventually.
+\end{corollary}
+\begin{proof}
+The first estimate follows from Lemma~\ref{lem:25-1-comparison} since $\mu+\delta+2t=1-148t$. The word ball at $X_0$ contains a geodesic of length $X_0$ by Lemmas~\ref{lem:25-1-size} and~\ref{lem:12-comparison}, so $h\to\infty$. Take the model with dimension bound \eqref{eq:reduced-dimension} on $P$ with $J=S$, $a=1$. For different letters $x,y$ the matrices are a fixed distance apart in operator norm, using the error at $x^{-1}y$ and separation there. Balls of a fixed sufficiently small radius about the matrices are disjoint in the real normed space of dimension $2d^2$ and lie in a ball of fixed radius. Comparison of volumes yields
+\[
+ \sqrt h\ll d\ll 1+h/K^\mu.
+\]
+This gives the lower bound and $k\Ge\lambda$ since $2\mu>1$. Outside the small range the last assertion is immediate.
+\end{proof}
+\fi
+
+\section{The cost of recording actions on the socle}\label{sec:pp-25-3}
+\ifoutline\else
+We record the actions on simple factors whose elements all have short lifts. Treating these factors separately would charge the dimension of the model once for each factor. Instead we estimate their total log order by summing over the three families of labels.
+
+% PP Pseudo-Proofs/25_comparison/3_records.md#25_comparison/3_records::lem::order
+\begin{lemma}\label{lem:25-3-order}
+Assume the local model hypotheses and a fixed trace gap $\gamma>0$ on $V_{sX^{200}}$. Suppose $\prod_{i\in I}T_i$ has lifts in $V_s$ with soluble kernel. Write $l=\log(2d)$ and $I_0$ for the indices of nonalternating factors. Then
+\begin{equation}\label{eq:section-total}
+ \sum_{i\in I_0}\log|T_i|\ll_\gamma l^2,\qquad
+ \sum_{i\in I}\log|T_i|+\log(|I|!)\ll_\gamma l^2\log(2+l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace\emph{Weights.} Decrease $\gamma$ to $\min\{\gamma,1/2\}$ if necessary. As in Lemma~\ref{lem:84-visible-size}, take $\lceil (2\gamma d)^{-1}\rceil$ copies of the model. The new dimension $d'$ is $O_\gamma(d)$, still at most $X^3$ for large $X$, and the squared Hilbert--Schmidt displacement at nonidentity elements on the indicated ball is at least $2\gamma d'\Ge1$. Use Lemma~\ref{lem:45-three-actions} and the weights of Lemmas~\ref{lem:47-permutation-weights},~\ref{lem:47-column-weights} and~\ref{lem:47-central-weights}. Each list has total weight at most $d'$, and each factor receives weight $\gg\gamma d'$. Write $I_E$ for the nonalternating factors assigned to label $E$ of weight $n_E$. We establish
+\[
+ \sum_{i\in I_E}\log |T_i|\ll\log^2(2n_E).
+\]
+\noindent\textup{(2)}\enspace\emph{Permutation labels.} In the notation of Lemma~\ref{lem:47-permutation-weights} there are $v$ orbits of $N_E$, of size $a$, with $av\Le n_E$. The kernel in $L_E/N_E$ of the action on them has log order $O(\log^2(2a))$ by the restriction to one orbit proved there. The image is a transitive coordinate product.
+
+In it choose a transitive subproduct minimal by inclusion. Add its factors one at a time. At step $j$ the orbit of a fixed point grows by an integer factor $b_j>1$. Indeed the preceding product is normal, and if the orbit does not grow the remaining commuting factors can achieve transitivity with this factor omitted. The new simple factor acts transitively on the $b_j$ old orbits in the new one. For each nonalternating factor used, Lemma~\ref{lem:13-degree} gives log order $O(\log^2 b_j)$. Their sum is $O(\log^2 v)$ since $\prod b_j=v$. The other image factors centralize the minimal transitive product, so their product acts freely and has order at most $v$.
+
+\noindent\textup{(3)}\enspace\emph{Column and central labels.} For a column label the log order of the whole relevant quotient is $O(\log^2(2n_E))$ by Lemma~\ref{lem:47-column-weights}. For an irreducible summand of the central cover the assigned quasisimple groups act on tensor factors of degrees $m_i\Ge2$ with $\prod_{i\in I_E}m_i\Le n_E$. On the endomorphisms of such a tensor factor the action factors through $T_i$. It is nontrivial since a perfect group acting by scalars acts trivially. Apply Lemma~\ref{lem:13-degree} in dimension $m_i^2$ and use $\sum_i\log^2 m_i\Le\log^2 n_E$.
+
+\noindent\textup{(4)}\enspace\emph{Summation.} Multiply the per-label bounds by $n_E$ and sum. This gives
+\[
+ \gamma d'\sum_{i\in I_0}\log |T_i|
+     \ll\sum_E n_E\log^2(2n_E)\ll d'\log^2(2d').
+\]
+For all the alternating factors $A_{m_i}$ replace them simultaneously by the products of $\lfloor m_i/5\rfloor$ disjoint copies of $A_5$. The lift property holds by taking the preimage. The count in Lemma~\ref{lem:84-visible-size} gives $|I|+\sum_{i\notin I_0}m_i\ll_\gamma l^2$. This controls the log factorial and the remaining orders as claimed.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/3_records.md#25_comparison/3_records::def::cost
+\begin{definition}\label{def:25-3-cost}
+Put
+\begin{equation}\label{eq:record-error}
+ h_\flat=h e^{-L},\qquad
+ E_{\mathrm{rec}}=h_\flat+(k+L)^2\log(2+k+L).
+\end{equation}
+If $h\Le e^L$ then $E_{\mathrm{rec}}=o(K)$ since $2(\delta+2t)=1-996t$. If $h>e^L$, for every $f\Ge he^{-4L_-}$ and every fixed $c>0$ we have
+\begin{equation}\label{eq:record-saving}
+ E_{\mathrm{rec}}+Ke^{7w}=o(f K^{-c}).
+\end{equation}
+Indeed $L_-+w+\log K=o(L)$ and $k\Le K$.
+\end{definition}
+
+% PP Pseudo-Proofs/25_comparison/3_records.md#25_comparison/3_records::lem::record
+\begin{lemma}\label{lem:25-3-record}
+Use one of the following groups $T$, balls $\mathcal B$ and thresholds $D'$.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item On $P$ take $V_s$ or $B_s$ and $D'=D_*$.
+\item On a slow $T_i$ take the $J_i$-word balls and $D'=D_1$.
+\end{itemize}
+Suppose $Y'\subseteq\mathcal B_{X^{F+20}}$ is symmetric, contains $1$ and generates $H$. Use its socle coordinates at $Q$, writing $U_i,S_i,h_i$ for the factors, conditional inner generating sets and their log sizes. Let $q_H$ denote the quotient by the soluble radical. Use $h_\flat,E_{\mathrm{rec}}$ from \eqref{eq:record-error}. For any nonempty $W\subseteq (Y')^{\lfloor Q^{1/5}\rfloor}$ either
+\begin{equation}\label{eq:record-radical}
+ \log|q_H W|\ll E_{\mathrm{rec}},
+\end{equation}
+or there is a word $x$ of $Y'$-length at most $Q^{1/4}$ with $q_H(x)$ in the socle satisfying all the following conditions.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item Its support omits each source factor on which the elements of $W$ induce the same isomorphism to the same destination.
+\item Every large factor in its support has $h_i/\log|U_i|\Ge h_\flat/B$.
+\item Some large factor in its support has $\Delta(U_i,S_i)>D'$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $M'$ be the union of orbits of small factors visible in the sense of Section~\ref{def:63-coordinates}. Their product has lifts over the radical of length at most $Q$ in $Y'$ by Lemma~\ref{lem:63-visible}. Use the dimension bound \eqref{eq:fixed-model-dimension} up to radius $X^{F+320}Q$ and apply \eqref{eq:section-total} with $s=X^{F+20}Q$. Thus recording the permutation on $M'$ and the full isomorphisms there takes log cost
+\[
+ O((k+L)^2\log(2+k+L)).
+\]
+Indeed for fixed destinations the choices per source are at most $|U_i||\operatorname{Out}U_i|$, with $\log|\operatorname{Out}U_i|\ll\log |U_i|$ by Kohl \citep[Theorem~1]{Kohl}.
+
+For each large factor violating the density condition, record the destination and the isomorphism up to inner automorphisms. There are at most $X$ factors and the same outer bound gives log cost $O(K)$ per source. Within such a class, left differences have length at most $2Q^{1/5}$ and act by elements of $S_i$. Thus $h_i$ more in log cost suffices. Since $h_i\Ge K$ by Section~\ref{def:63-coordinates}, the total for these sources is $O(h_\flat)$, since $\sum_i\log|U_i|\Le B$.
+
+If the first conclusion fails with the constant just obtained, choose $w_1,w_2\in W$ with equal records and distinct radical images. Then $z=w_1^{-1}w_2$ centralizes in the quotient all recorded sources and every source with common action. The socle has trivial centralizer there by Section~\ref{def:63-socle}. For some $y$ in the generating set of Lemma~\ref{lem:63-base} the word $x=[z,y]$ has nontrivial image in the socle. The image is trivial on all the indicated factors, and its length bound follows from $4Q^{1/5}+2Q^{1/10}\Le Q^{1/4}$. If its support were entirely small, every coordinate in the support would have belonged to $M'$.
+
+Small factors have diameter at most $Q^{1/100}$ by Lemma~\ref{lem:141-polynomial-sections}, less than $D_1$ by Lemma~\ref{lem:25-1-size}. If no large factor has the asserted diameter, Lemma~\ref{lem:63-isolate} gives lifts of every element of one large factor over a soluble kernel in $\mathcal B_s$ for $s=X^{F+20}Q^2 D'$. For $T=P$ we have $sX^{300}\Le DX^{-C_L}$. For a slow factor $sX^{300}\Le DX^{-R_0-4-C_L}$. In each case Lemma~\ref{lem:25-2-windows} supplies the long model in Proposition~\ref{prop:46-simple-section}, which contradicts largeness.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/3_records.md#25_comparison/3_records::cor::fibers
+\begin{corollary}\label{cor:25-3-fibers}
+\begin{enumerate}
+\item In $Y^{\lfloor Q^{1/5}\rfloor}$ each fiber of $\pi\alpha$ has at most $\exp(O(E_{\mathrm{rec}}))$ images under $q_\Gamma$. In $\Sigma^{\lfloor Q^{1/5}\rfloor}$ each fiber of $\pi$ has size at most $\exp(O(E_{\mathrm{rec}}))$.
+\item If $n\Le e^{10w}$ and $H\Le C_P(x)$ for $p(x)\Ge2^{-32}n$, the bound \eqref{eq:record-radical} always holds for $H$ with its indicated letters on $P$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\textup{(1)} Apply Lemma~\ref{lem:25-3-record} with $Y'=Y$ to a fiber. A large unselected factor satisfying the density condition has diameter at most $D_1$ by Lemmas~\ref{lem:25-1-size} and~\ref{lem:25-1-comparison}. A slow factor is omitted. At any other selected coordinate, $S_i$ contains $J_i$ since $2[L_i:T_i]+1<Q$. Rewriting words in $\Omega_i$ by Lemma~\ref{lem:25-2-slow} bounds the diameter in $S_i$ by $\Delta(L_i,\Omega_i)<D_*$. The second alternative is impossible. The assertion for $\Sigma$ follows since $\alpha$ factors through $q_\Gamma$.
+
+\noindent\textup{(2)} By Lemma~\ref{lem:121-central-dimension} all large factors in the socle modulo the radical have dimension at most $(1-2^{-32})n$. Use part 2 of Lemma~\ref{lem:25-1-comparison} in the second alternative to rule it out.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/3_records.md#25_comparison/3_records::cor::injective
+\begin{corollary}\label{cor:25-3-injective}
+If $h\Le e^L$, the slow projection $\pi$ is injective on $\Sigma^{\lfloor Q^{1/10}\rfloor}$. For $f>0$ with $f\Ge he^{-4L_-}$, there is a slow coordinate in either range of $h$.
+\end{corollary}
+\begin{proof}
+Suppose two different labels have the same slow projection and let $y$ be the left difference of lifts in $Y^{\lfloor Q^{1/10}\rfloor}$. In some selected coordinate $i$ its action is nonidentity. The normal closure of that action in $L_i$ contains $T_i$, since the inner group is normal, simple and has trivial centralizer. The conjugates of $y$ by $Y^{\lceil 2X\rceil}$ therefore generate an image containing $T_i$, by Lemma~\ref{lem:11-normal-generation}. Adjoin the inverses and identity to these conjugates to form $U'$. By Lemma~\ref{lem:25-1-size} the projection of $(U')^X$ to $L_i$ has at least $X+1$ elements, using a geodesic if this ball is proper. Yet
+\[
+ (U')^X\subseteq Y^{\lfloor Q^{1/5}\rfloor},
+\]
+and all its slow projections are trivial. This contradicts Corollary~\ref{cor:25-3-fibers} since $E_{\mathrm{rec}}=o(K)$. Thus injectivity holds, and $f>0$ forces a slow factor. When $h>e^L$ the same existence conclusion follows from Corollary~\ref{cor:25-3-fibers} on $Y$ since $E_{\mathrm{rec}}=o(f)$.
+\end{proof}
+\fi
+
+\section{Matching factors during restriction}\label{sec:pp-25-4}
+\ifoutline\else
+The group before a restriction can permute its selected factors. We need a way of fixing them while keeping all short conjugates of certain differences. The sum of the cubes of the natural dimensions controls the number of changes of permutation action.
+
+% PP Pseudo-Proofs/25_comparison/4_restriction.md#25_comparison/4_restriction::def::parts
+\leavevmode\phantomsection\label{def:25-4-parts}%
+Suppose $n>e^{10w}$. For every $H\Le P$, including groups that permute the selected factors, let $I(H)$ be the set of these factors and write
+\begin{equation}\label{eq:selected-product}
+ \begin{gathered}
+  A_0(H)=\prod_{i\in I(H)} T_i,\quad U_H=q_H^{-1}(A_0(H)),\quad
+  J_H=U_H^{(\infty)},\quad J_{H,i}=(q_H^{-1}(T_i))^{(\infty)},\\
+  N(H)=\sum_{i\in I(H)}n_i^3,\qquad \epsilon_*=n^3e^{-6w}.
+ \end{gathered}
+\end{equation}
+Here $q_H$ is the map modulo the soluble radical, and the stable derived group is the eventual value of the derived series. The product in the quotient has all other socle coordinates trivial. Let $H^\circ$ be the kernel of the permutation action on $I(H)$. We call $H$ stable when $H^\circ=H$. Write $\alpha_H$ for the action on the selected product, including permutations if necessary.
+
+% PP Pseudo-Proofs/25_comparison/4_restriction.md#25_comparison/4_restriction::lem::nesting
+\begin{lemma}\label{lem:25-4-nesting}
+For $H'\Le H$ the following assertions hold.
+\begin{enumerate}
+\item $J_H$ is normal in $H$ and perfect, maps onto $A_0(H)$ and has soluble kernel. Moreover $J_{H'}\Le J_H$.
+\item The kernel of $\alpha_H$ has no section isomorphic to any selected factor of $H'$. In particular $H'\cap\ker\alpha_H\Le\ker\alpha_{H'}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The selected product is normal in the radical quotient, so $U_H$ is normal in $H$. Derived groups continue to surject onto the product by perfectness. Any nontrivial image of $J_{H'}$ is perfect, so quotienting that image by the image of its soluble kernel leaves a nontrivial quotient of $A_0(H')$. It therefore has a selected factor of $H'$ as a section.
+
+For both $H/U_H$ and $\ker\alpha_H$, all possible nonabelian simple sections come from a permutation group of degree at most $X$ or from an unselected socle factor. Indeed modulo the radical $H$ acts faithfully on its socle. Remove the permutations, then the outer actions, which are soluble \citep[Proposition~1.18]{NikolovSegal}. In the inner product the selected factors have been divided out for $H/U_H$ and are trivial for $\ker\alpha_H$. For a simple section, intersection of its source with a normal subgroup either surjects or lies in the kernel, justifying this passage through the series.
+
+As in Lemma~\ref{lem:122-factor-through}, order excludes the unselected nonalternating factors. The permutation groups and alternating factors have degree $O(X)$, so Lemmas~\ref{lem:46-permutation-quotient} and~\ref{lem:13-degree} exclude a nonalternating section of log order at least $\xi B$ by Lemma~\ref{lem:25-1-size}. It follows that $J_{H'}\Le U_H$ and hence $J_{H'}\Le J_H$ by perfectness.
+
+The same exclusion applies to the action kernel. The image of $H'\cap\ker\alpha_H$ in the action of $H'$ is normal. If nontrivial it has a nontrivial commutator with $A_0(H')$, since the centralizer of the group of inner automorphisms of a centerless group in its automorphism group is trivial. Its intersection with $A_0(H')$ then contains a whole factor, contradicting the exclusion just proved.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/4_restriction.md#25_comparison/4_restriction::lem::match
+\begin{lemma}\label{lem:25-4-match}
+For $H'\Le H$ one has $N(H')\Le N(H)\Le n^3$. If $N(H)-N(H')<\epsilon_*$ there is an $H'$-equivariant bijection $I(H')\to I(H)$, so $(H')^\circ=H'\cap H^\circ$.
+\end{lemma}
+\begin{proof}
+Using \eqref{eq:selected-product}, for $i\in I(H')$, join $i$ to $j\in I(H)$ if $J_{H',i}$ acts nontrivially on $T_j$. By Lemma~\ref{lem:25-4-nesting} its action is inner in every coordinate, and there is at least one edge from $i$. Conjugation by $H'$ preserves the graph. For any choice of one edge $i\mapsto j(i)$ from each $i$ we claim
+\[
+ \sum_{i:j(i)=j} n_i\Le n_j.
+\]
+On each old natural module of dimension $n_j$, pull the action of $J_{H'}$ back to the natural cover of $T_j$ and take the stable derived group of this fiber product. This adds a central kernel and the resulting group still maps onto $J_{H'}$. It is perfect over $A_0(H')$ with soluble kernel. Use Lemmas~\ref{lem:121-scalar-kernel} and~\ref{lem:122-natural} on its simple constituents over the algebraic closure. Each nontrivial one comes from a single new factor, of the corresponding dimension. Indeed the product of any two such dimensions exceeds $n$, since $n e^{-4w}>1$ by hypothesis. A constituent with trivial projective action is trivial by perfectness.
+
+For an incident $i$, if the factor never occurred, take the stable derived group over $J_{H',i}$ in the same pullback. It would act by scalars and hence trivially on every constituent. Its image would be unitriangular and perfect, hence trivial. This contradicts the incidence, proving the claim. This argument uses the perfect group alone and requires no linear lifts of the permutations.
+
+The dimension bound gives monotonicity after cubing and summing. Also $\sum_j n_j\Le n$ by Lemma~\ref{lem:25-1-size}. If any old factor receives no edge, the drop is at least $\epsilon_*$ by the individual dimension bound there. Two factors assigned to the same one also give this drop by the cross terms of the cube. Thus in the stated range every choice gives a bijection. No vertex on the new side can have two choices since changing just one would destroy bijectivity. The unique matching is equivariant, giving the kernel identity.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/4_restriction.md#25_comparison/4_restriction::lem::refine
+\begin{lemma}\label{lem:25-4-refine}
+Let $A=A^{-1}\subseteq P$ contain $1$. For a partition $\mathscr P$ of $A$ put
+\[
+ D(\mathscr P)=\bigcup_{U\in\mathscr P} U^{-1}U,\qquad
+ H_j(\mathscr P)=\langle d^a:d\in D(\mathscr P),\ a\in A^j\rangle.
+\]
+For any integer $l\Ge1$ there is a refinement $\mathscr Q$ and an integer $j$ with
+\[
+ \begin{gathered}
+ l\Le j\Le T=l+\lceil e^{6w}\rceil+1,\qquad
+ \log|\mathscr Q|\Le\log|\mathscr P|+O(Ke^{7w}),\\
+ H_j(\mathscr Q)\ \text{stable}.
+ \end{gathered}
+\]
+Its indicated generators have $A$-length at most $2T+2$ and belong to the normal closure of the original differences in $\langle A\rangle$.
+\end{lemma}
+\begin{proof}
+Start at $j=T$ and update the partition and $j$. Write $H_i$ for the groups before an update. Stop when $H_j$ is stable. If $N(H_j)-N(H_{j-1})\Ge\epsilon_*$ decrease $j$ by one. Otherwise refine each class by the left cosets of $H_j^\circ$. An old class lies in a single left coset of $H_j$. The cost in log size is therefore at most $\log(|I(H_j)|!)=O(Ke^w)$ by Lemma~\ref{lem:25-1-size}.
+
+We claim the refined group at the same $j$ lies in $H_j^\circ$. By Lemma~\ref{lem:25-4-match} for $H_{j-1}$ and each $H_{j-1}^a\Le H_j$ with $a\in A$,
+\[
+ H_{j-1}\cap H_j^\circ=H_{j-1}^\circ,\qquad
+                (H_{j-1}^\circ)^a\Le H_j^\circ.
+\]
+Here conjugation carries the radical, socle and selected factors to the corresponding ones and preserves $N$. Start with a new difference, which lies in $H_j^\circ$. After fewer than $j$ successive conjugations by letters of $A$ the word is in the old $H_{j-1}$. If also in $H_j^\circ$, it is therefore in $H_{j-1}^\circ$, and the next conjugate remains in $H_j^\circ$. This proves the claim by induction.
+
+If the new group is unstable, Lemma~\ref{lem:25-4-match} applied to it and $H_j$ gives a drop of at least $\epsilon_*$ since it lies in $H_j^\circ$. Each nonterminating update thus decreases $N$ by at least $\epsilon_*$. There are at most $\lfloor e^{6w}\rfloor$ such updates, so the procedure cannot pass $l$ and the total cost, including a final refinement, has the required bound. The last assertions follow directly from refinement and the definition of $H_j$.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/4_restriction.md#25_comparison/4_restriction::lem::subset
+\begin{lemma}\label{lem:25-4-subset}
+For a nonempty set $\mathcal A\subseteq P$ one can take $\mathcal A'\subseteq\mathcal A$ with
+\[
+ H'=\langle (\mathcal A')^{-1}\mathcal A'\rangle\ \text{stable},\qquad
+ \log|\mathcal A'|\Ge\log|\mathcal A|-O(Ke^{7w}).
+\]
+In particular, let $Z'\subseteq A_0\cap\Sigma^a$ be nonempty in a current action, for an integer $a\Ge1$. Suppose its intersection with any left coset of any soluble subgroup has size at most $e^b$. Use one lift to $Y^a$ for each member of $Z'$ as $\mathcal A$. If $Y'=(\mathcal A')^{-1}\mathcal A'\subseteq B_{X^F}$, then
+\[
+ Y'\subseteq Y^{2a},\quad\alpha_\Gamma(H')\Le A_0,\qquad
+ \log|\alpha_{H'} Y'|\Ge\log|Z'|-b-O(Ke^{7w}+E_{\mathrm{rec}}).
+\]
+\end{lemma}
+\begin{proof}
+At each stage form $H$ from all left differences of the current subset. If $H$ is unstable, restrict the subset to its largest intersection with a left coset of $H^\circ$. Since it lay in a single coset of $H$ this costs $O(Ke^w)$ in log size by Lemma~\ref{lem:25-1-size}. The next group lies in $H^\circ$. If still unstable, Lemma~\ref{lem:25-4-match} gives a drop of at least $\epsilon_*$. At most $1+\lfloor e^{6w}\rfloor$ restrictions are needed.
+
+For the second claim divide $\mathcal A'$ on the left by one member. The resulting elements of $Y'$ still have distinct old actions. Inside a fiber of $q_{H'}$ their old actions lie in a coset of the soluble image of $\operatorname{Rad}H'$. Translating back gives at most $e^b$ such elements. Now use Corollary~\ref{cor:25-3-fibers} for the new action to count its images modulo the radical over any one new label. This proves the estimate.
+\end{proof}
+\fi
+
+\section{A nested family of perfect subgroups}\label{sec:pp-25-5}
+\ifoutline\else
+We use the same word ball of the parent for all subgroups. This choice makes the restriction maps compatible. On short words the action on the resulting perfect subgroup is determined by the selected labels.
+
+% PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect
+\leavevmode\phantomsection\label{def:25-5-perfect}%
+For $n>e^{10w}$ set
+\begin{equation}\label{eq:short-perfect}
+ \begin{gathered}
+ v=D_1 X^{F+C_0+50},\qquad
+ H_0=\langle x^g:x\in J_H\cap B_v,\ g\in H\rangle,\qquad
+ P_H=H_0^{(\infty)} \quad(H\Le P).
+ \end{gathered}
+\end{equation}
+Let
+\begin{equation}\label{eq:perfect-support}
+ I_*(H)=\{i\in I(H):q_H(P_H)\text{ projects nontrivially to }T_i\}.
+\end{equation}
+In the fixed natural central cover of $P$ write $\widehat H$ for the full preimage and $\widehat P_H$ for the stable derived subgroup of the preimage of $P_H$. A length in $\widehat H$ will be the length of its image, in $S$ or, where stated, in generators of $H$. In particular it vanishes on the central kernel.
+
+% PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::lem::normal
+\begin{lemma}\label{lem:25-5-normal}
+The group $P_H$ is perfect, normal in $H$, contained in $J_H$ and maps onto the product of the factors in $I_*(H)$ with soluble kernel. The same holds for $\widehat P_H$ over this product, with normality in $\widehat H$. Both constructions respect inclusions of groups.
+
+If $H$ has generators in $B_{X^{F+20}}$, then $P_H$ has generators in $B_{vX^{40}}$. Also, if $H'\Le H$ and $x\in P_{H'}$ with $q_{H'}(x)\ne1$, then $q_H(x)\ne1$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:short-perfect} we have $H_0\triangleleft H$ and $H_0\Le J_H$. Use Lemma~\ref{lem:25-4-nesting}. A normal subgroup of a product of nonabelian simple groups is a \hyperref[lem:41-coordinate-kernels]{subproduct}. Passing to the stable derived group preserves that product image. The preimage in the natural cover adds a central kernel, and its stable derived subgroup still surjects onto $P_H$. All operations are monotone, using the same $B_v$ and Lemma~\ref{lem:25-4-nesting} at the first step.
+
+For the generator assertion, conjugate by words of length at most $\lceil2X\rceil$ by Lemma~\ref{lem:11-normal-generation}, obtaining generators in $B_{2v}$. The quotient $H_0/P_H$ is soluble of log order at most $X$. Thus $P_H=H_0^{(\lceil4\log_2 X\rceil)}$ and Lemma~\ref{lem:41-derived-words} gives the length bound. Finally $H'\cap\operatorname{Rad}H$ is a soluble normal subgroup of $H'$ and is contained in $\operatorname{Rad}H'$.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::lem::kernel
+\begin{lemma}\label{lem:25-5-kernel}
+Let $H$ have generators in $B_{X^{F+20}}$. For $z\in H\cap B_{DX^{-7R}}$ the following are equivalent.
+\begin{enumerate}
+\item $z$ induces the identity on $q_H(P_H)$.
+\item $z$ centralizes $P_H$.
+\item Every lift of $z$ centralizes $\widehat P_H$.
+\end{enumerate}
+In particular the implications from part 1 hold if $\alpha_H(z)=1$.
+\end{lemma}
+\begin{proof}
+\textup{(1)} Take $r=10DX^{-7R}$. Both $H$ and $P_H$ have generators in $B_r$ by Lemma~\ref{lem:25-5-normal}. Their log orders are at most $X$ and the simple factors occurring in the image of $P_H$ are large by Lemma~\ref{lem:25-1-size}. The model from Lemma~\ref{lem:25-2-windows} covers $B_{rQX^{300}}$ since $rQX^{300}\Le DX^{-C_L}$. Apply Proposition~\ref{prop:21-7-centralize} with the soluble normal subgroup $\operatorname{Rad}H$. Thus all members of this radical in $B_r$ centralize $P_H$.
+
+Under the first condition the commutators $[a,z]$ with the indicated short generators $a$ of $P_H$ lie in this short radical, and in $P_H$ by normality. They are central in $P_H$. The identity $[a b,z]=a[b,z]a^{-1}[a,z]$ makes $a\mapsto[a,z]$ a homomorphism on $P_H$ into its center. It vanishes by perfectness. This gives the second condition.
+
+\noindent\textup{(2)} Now every lift of $z$ commutes with $\widehat P_H$ modulo the central kernel of the cover. The commutator with this lift defines a homomorphism from $\widehat P_H$ to that kernel. It is trivial by perfectness.
+
+\noindent\textup{(3)} Surjectivity in Lemma~\ref{lem:25-5-normal} shows that part 3 gives part 1.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::lem::accounted
+\begin{lemma}\label{lem:25-5-accounted}
+Let $H\Le P$ have symmetric generators $Y'\subseteq B_{X^{F+20}}$ containing $1$. Suppose the members of a nonempty $W\subseteq(Y')^{\lfloor Q^{1/5}\rfloor}$ act identically on $q_H(P_H)$, including their permutation of its factors. Then $\log|q_H W|\ll E_{\mathrm{rec}}$.
+
+More generally, whenever the second alternative of Lemma~\ref{lem:25-3-record} on $P$ holds for $W$, each selected factor in the resulting support belongs to $I_*(H)$. At every such factor there is an element of $P_H$ with nonidentity projection and $Y'$-length at most $D_1 X^{C_0+60}$.
+\end{lemma}
+\begin{proof}
+The support in the second alternative contains a selected factor. Indeed its large unselected factors have conditional diameter at most $D_1$ by Lemmas~\ref{lem:25-1-size} and~\ref{lem:25-1-comparison}, and the small factors have smaller diameter by Lemma~\ref{lem:141-polynomial-sections}. Keep any selected factor $i$ in the support. By Lemma~\ref{lem:63-remove}, removing the unselected ones gives $y\in U_H$ of $Y'$-length at most $D_1 X^{C_0+4}$, still nontrivial at $i$.
+
+If a normal subgroup $N\triangleleft H$ lies in $U_H$ and has a nontrivial projection to $i$, then its image contains $T_i$ and the image of $N^{(\infty)}$ contains $T_i$ as well. This follows from normality in the socle and perfectness.
+
+Use this with $N$ the normal closure of $y$. Take conjugates of length at most $\lceil2X\rceil$ in the conjugating letters, and apply Lemma~\ref{lem:41-derived-words} at $\lceil4\log_2 X\rceil$ as in Lemma~\ref{lem:25-5-normal}. The resulting generators of $N^{(\infty)}\Le J_H$ have $Y'$-length at most $D_1 X^{C_0+16}$. One of them projects nontrivially to $i$. Its parent length is at most $D_1 X^{C_0+16+F+20}\Le v$.
+
+The normal closure of that generator is contained in $H_0$. Repeat the same argument to reach $P_H$, adding at most a factor $X^{12}$ to the length. This proves the more general assertion. Under the common action hypothesis, Lemma~\ref{lem:25-3-record} requires the support to be disjoint from the set $I_*(H)$ in \eqref{eq:perfect-support}, a contradiction.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::cor::terminal
+\begin{corollary}\label{cor:25-5-terminal}
+For a current action with $f>0$, $f\Ge h e^{-4L_-}$, there is an $x\in P_\Gamma$ with $q_\Gamma(x)\ne1$ and $|x|_Y\Le D_1 X^{C_0+60}$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:25-3-record} with $Y'=Y$ and $W=Y^X$. If $h>e^L$, $\log|q_\Gamma W|\Ge f$ dominates the error. Otherwise the nontrivial selected action implies a selected factor is present, of order greater than $X+1$ by Lemma~\ref{lem:25-1-size}. The radical quotient ball has at least $X+1$ points, taking a geodesic if necessary. Its log size dominates $E_{\mathrm{rec}}=o(K)$. Now apply Lemma~\ref{lem:25-5-accounted}.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::cor::commute
+\begin{corollary}\label{cor:25-5-commute}
+Let $x\in\Gamma$, $H\Le\Gamma$. If $[x,H]\subseteq C_\Gamma(P_\Gamma)$, conjugation by any lift of $x$ commutes with the action of $\widehat H$ on $\widehat P_\Gamma$, and that lift centralizes $\widehat P_H$. Suppose $\Gamma$ has generators in $B_{X^{F+20}}$, as it does for a current action. It then suffices that $x$ and generators $Z$ of $H$ have parent length at most $D X^{-7R}/4$ and $[\alpha_\Gamma(x),\alpha_\Gamma(Z)]=1$.
+\end{corollary}
+\begin{proof}
+The action of $\Gamma$ on $P_\Gamma$ lifts to the action on $\widehat P_\Gamma$ with the same kernel by perfectness, as in Lemma~\ref{lem:25-5-kernel}. For $a\in P_H\Le P_\Gamma$ the commutator $[x,a]$ is in $P_\Gamma\cap C_\Gamma(P_\Gamma)$, so again it vanishes by perfectness of $P_H$. Lift once more to the central cover. The sufficient condition follows by applying Lemma~\ref{lem:25-5-kernel} to the individual commutators and then taking the generated group in the quotient by $C_\Gamma(P_\Gamma)$.
+\end{proof}
+\fi
+
+\section{Centralizer tests in subgroups}\label{sec:pp-25-6}
+\ifoutline\else
+To compare short words we use conjugation on the selected factors reached by the perfect subgroup. On a sufficiently long interval the kernel of this action agrees with the centralizer of the perfect subgroup. This allows us to test commutation by a bounded number of conjugates and to compare radical images under restriction.
+
+% PP Pseudo-Proofs/25_comparison/6_chains.md#25_comparison/6_chains::def::tests
+\leavevmode\phantomsection\label{def:25-6-tests}%
+For $H\Le P$ generated in $B_{X^{F+20}}$, consider the conjugation action
+\begin{equation}\label{eq:test-action}
+ \beta_H:H\longrightarrow \operatorname{Aut}(q_H(P_H)).
+\end{equation}
+Its image contains the inner group. Write $a_*=DX^{-7R}/10$ and $m_*=\lceil 10^8\gamma^{-2}162K\rceil$. We always assume $n>e^{10w}$ here.
+
+% PP Pseudo-Proofs/25_comparison/6_chains.md#25_comparison/6_chains::lem::chain
+\begin{lemma}\label{lem:25-6-chain}
+For tests and candidates lifting to $H\cap B_{a_*}$, a chain of intersections with centralizers in $\beta_H(H)$ has fewer than $m_*$ strict drops. Suppose $A=A^{-1}\subseteq H$ contains $1$ and lies in $B_{X^{F+20}}$, and $x\in H\cap B_{a_*/2}$. One can choose fewer than $m_*$ conjugates $x^{g_j}$, $g_j\in A^{m_*}$, with the following property. If $b\in H\cap B_{a_*/2}$ commutes in this action with them all, then $b$ commutes in the action with $x^g$ for all $g\in\langle A\rangle$.
+\end{lemma}
+\begin{proof}
+Consider the action \eqref{eq:test-action}. For two lifts of length at most $a_*$ the commutator has length at most $4a_*$. Thus commuting in this action is equivalent by Lemma~\ref{lem:25-5-kernel} to commuting modulo $C_H(P_H)$. By Lemma~\ref{lem:25-5-normal} the group $P_H$ is generated in $B_{a_*}$. The model in Lemma~\ref{lem:25-2-windows} covers $B_{a_*X^2}$, so Lemma~\ref{lem:21-1-quotient-chain} gives the bound, using lifts of each test and each removed candidate.
+
+In $H\cap B_{a_*}$ take the successive sets of elements commuting in the action with all $x^g$, $g\in A^j$, for $0\Le j\Le m_*$. Each conjugate is in $B_{a_*}$ by Lemma~\ref{lem:25-1-size}. There is equality of consecutive sets at some $j<m_*$. The earlier set can be specified by fewer than $m_*$ tests by adjoining one at a time and omitting redundant ones. By equality this set is closed under conjugation by $A$ whenever the result stays in the ball. Starting from $b$ one may therefore conjugate by $A^{\lceil2X\rceil}$ and still commute in the action with $x$.
+
+For the final extension, the subgroups generated by $x^{A^i}$ stabilize by $i=\lceil2X\rceil$, since strict growth doubles their order and equality gives invariance under $A$. Thus the tested conjugates suffice for all $g\in\langle A\rangle$, also when $x$ lies outside $\langle A\rangle$.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/6_chains.md#25_comparison/6_chains::lem::triple
+\begin{lemma}\label{lem:25-6-triple}
+Let $x\in P_\Gamma$ satisfy $q_\Gamma(x)\ne1$ and $|x|_Y\Le D X^{-8R}$. There are $d\in Y$, $g_1,g_2\in Y^{\lceil K^2\rceil}$ such that
+\[
+ u=[d,x],\qquad z=[[u,u^{g_1}],u^{g_2}]
+  \quad\text{satisfy}\quad q_\Gamma(z)\ne1.
+\]
+There is also $a=x^g$ with $g\in Y^{\lceil2X\rceil}$ such that $q_\Gamma([a,z])\ne1$. All the displayed commutators lie in $P_\Gamma$.
+\end{lemma}
+\begin{proof}
+The image of $x$ acts nontrivially on the centerless product $q_\Gamma(P_\Gamma)$. Some generator $d$ fails to centralize it there, since the action contains the inner group. In particular $q_\Gamma(u)\ne1$. The subgroup generated by the conjugates of $q_\Gamma(u)$ contains each simple coordinate on which it is nontrivial. Thus $u$ cannot commute in the action with all its conjugates.
+
+By Lemma~\ref{lem:25-6-chain} some $g_1$ of $Y$-length at most $m_*\Le K^2$ gives $q_\Gamma([u,u^{g_1}])\ne1$. The new element is in the same normal closure in the product, which has trivial center. Apply the same argument with this new candidate and the same test $u$ to choose $g_2$. The parent lengths in both tests are at most $100X^F(DX^{-8R}+K^2+1)<a_*/2$.
+
+Finally $z$ belongs to the normal closure of $x$ in $\Gamma$. Its image lies in a nontrivial subproduct and cannot centralize that subproduct. Apply Lemma~\ref{lem:11-normal-generation} to choose $a$. Membership in $P_\Gamma$ follows throughout from normality.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/6_chains.md#25_comparison/6_chains::lem::radical
+\begin{lemma}\label{lem:25-6-radical}
+Suppose $H=\langle A\rangle$, $1\in A=A^{-1}\subseteq B_{X^{F+20}}$. Let $J\Le H$ and $z\in A^2\cap\operatorname{Rad}J$ satisfy $z^g\in J$ for every $g\in A^{\lceil K^9\rceil}$. Then $\beta_H(z)=1$.
+\end{lemma}
+\begin{proof}
+Write $d=\lceil4\log_2(2X)\rceil$ and $r=d m_*$. The group $U=\langle z^g:g\in A^r\rangle$ is soluble. Indeed $g^{-1}Ug\Le J$ for every $g\in A^r$ since $2r\Le K^9$. Thus
+\[
+ z^g\in U\cap(\operatorname{Rad}J)^g
+                   \Le\operatorname{Rad}U.
+\]
+All the generators lie in this radical.
+
+For any $w\in A^{X^{12}}$ with $\beta_H(w)\ne1$ there exists $a\in A^{m_*}$ with $\beta_H([w,w^a])\ne1$. Otherwise Lemma~\ref{lem:25-6-chain} would show that $\beta_H(w)$ commutes with all its conjugates. Their generated group would then be abelian and normal in $\beta_H(H)$. Such a subgroup intersects the inner product trivially since the product is semisimple. Hence it centralizes that product, and must itself be trivial in its automorphism group.
+
+If $\beta_H(z)\ne1$, start at $w_0=z$ and take $w_{j+1}=[w_j,w_j^{a_j}]$ with nontrivial image as just proved. The length recurrence $s_{j+1}\Le4s_j+4m_*$ gives
+\[
+ s_j\Le 4^j(2+2m_*)\Le X^{12}\quad(0\Le j\Le d).
+\]
+Each leaf of this iterated commutator at depth $j$ is a conjugate of $z$ by at most $jm_*$ letters. Consequently $w_d\in U^{(d)}=1$ by Lemma~\ref{lem:41-derived-words}. This is impossible.
+\end{proof}
+
+% PP Pseudo-Proofs/25_comparison/6_chains.md#25_comparison/6_chains::cor::transfer
+\begin{corollary}\label{cor:25-6-transfer}
+Suppose $A=A^{-1}\subseteq B_{X^{F+2}}$ contains $1$ and generates $H$. For any partition $\mathscr P$ of $A$, there exist a stable $J\Le H$ and a symmetric generating set $Z'$ containing $1$, with
+\[
+ \begin{gathered}
+ Z'\subseteq A^{\lfloor e^{7w}\rfloor},\qquad
+ J\Le\langle D(\mathscr P)^H\rangle,\\
+ \log|q_H A|\Le
+       \log|\alpha_J Z'|+\log|\mathscr P|+O(E_{\mathrm{rec}}+Ke^{7w}).
+ \end{gathered}
+\]
+Here $D(\mathscr P)$ is the union of within-class left differences. If the initial partition is trivial its contribution is zero.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:25-4-refine} with $l=\lceil K^9\rceil$ and take $J=H_j(\mathscr Q)$, with the displayed conjugates there as generators. Since $2T+2<e^{7w}$ eventually, $Z'\subseteq B_{X^{F+3}}$.
+
+For any class $W$ of $\mathscr Q$, fix $w_0\in W$. We have $w_0^{-1}W\subseteq Z'$. In any fiber of $w\mapsto q_J(w_0^{-1}w)$ on $W$, all left differences belong to $\operatorname{Rad}J$ and their conjugates by $A^l$ belong to $J$. By Lemma~\ref{lem:25-6-radical} the action $\beta_H$ is constant on the fiber. By Lemma~\ref{lem:25-5-accounted} there are at most $\exp(O(E_{\mathrm{rec}}))$ different $q_H$-images there.
+
+Now the record argument on $J$ with letters $Z'$ bounds $\log |q_J Z'|\Le\log|\alpha_J Z'|+O(E_{\mathrm{rec}})$. Indeed, apply Lemma~\ref{lem:25-5-accounted} to each fiber of $\alpha_J$. Summing counts over fibers and over the classes of $\mathscr Q$ proves the estimate.
+\end{proof}
+\fi
+
+\section{Returning to the original spaces}\label{sec:pp-25-7}
+\ifoutline\else
+We measure lengths in the current letters and use the model on the parent group. The length comparison is made before applying the estimate for flags, so the output has a single lift on all the spaces.
+
+% PP Pseudo-Proofs/25_comparison/7_flags.md#25_comparison/7_flags::lem::return
+\begin{lemma}\label{lem:25-7-return}
+Work in a current action $(\Gamma,Y)$. Write $|\widehat x|_Y$ for the $Y$-length of the image of $\widehat x$. For $\widehat x\in\widehat P_\Gamma$ with $q_\Gamma(x)\ne1$ and $|\widehat x|_Y\Le DX^{-8R}$ consider any finite family of linear $\widehat\Gamma$-modules $E$ in the defining characteristic of $P$, of dimensions at most $X^2$, with invariant flags of lengths at most $K^{2/3}$. There exists $\widehat z\in\widehat P_\Gamma$ with
+\begin{equation}\label{eq:parent-flag-return}
+ \begin{gathered}
+ q_\Gamma(z)\ne1,\qquad |\widehat z|_Y+1\Le X^{20000}(|\widehat x|_Y+1),\\
+ \operatorname{rank}_E(\widehat z-I)\Le
+          144^2\sum_{M}\operatorname{rank}_M(\widehat x-I)
+                            \quad\text{for every }E,
+ \end{gathered}
+\end{equation}
+where the sum runs over the layers of its flag.
+\end{lemma}
+\begin{proof}
+We check the hypotheses of Proposition~\ref{prop:24-7-whole-flag} for $\widehat P_\Gamma\triangleleft\widehat\Gamma$ with the length induced by $Y$. In the control hypothesis take $G=P_\Gamma$, $\tau:\widehat P_\Gamma\to P_\Gamma$ the natural cover map, $\pi=q_\Gamma\circ\tau$ and $V_a=P_\Gamma\cap B_a$. The kernel of the cover lies among scalar matrices of determinant one and has size at most $n$. Hence $\log|\widehat P_\Gamma|\Le2X$ and the projection image has log order at most $X$. Its factors are among the selected factors, with dimensions tending to infinity by \eqref{eq:selected-dimensions}. They have the required types and Witt indices.
+
+For a factor $i$, lift $J_i$ to $Y$-words of length at most $2[L_i:T_i]+1\Le X^3$ by Lemma~\ref{lem:25-2-slow} and Kohl \citep[Theorem~1]{Kohl}. These words give inner generators on $i$ and automorphisms on every other coordinate by stability. The sets of lifts can include their inverses and the identity.
+
+Put $b=X^{20000}(|\widehat x|_Y+1)$ and $D_{\mathrm{wr}}=X^F$. Then $D_{\mathrm{wr}} b\Le DX^{-7R}$ by \eqref{eq:uniform-constants}. On this interval a word with trivial projection centralizes $\widehat P_\Gamma$ by Lemma~\ref{lem:25-5-kernel}. Restrict the parent model on $B_{D_{\mathrm{wr}} b}$ from Lemma~\ref{lem:25-2-windows} to $V_{D_{\mathrm{wr}} b}$. A word of current length $l$ has parent length at most $D_{\mathrm{wr}}(l+1)$. This verifies Definition~\ref{def:24-1-control}, so \eqref{eq:whole-flag-return} gives the estimates.
+\end{proof}
+\fi

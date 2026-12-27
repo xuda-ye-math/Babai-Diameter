@@ -99,7 +99,7 @@ Replace letters in the matrix product from right to left. Each replaced suffix p
 <a id="9_commuting/8_samples::lem::last_columns"></a>`lem::last_columns` << [def::sample](#9_commuting/8_samples::def::sample), [2_stability::as::window](2_stability.md#9_commuting/2_stability::as::window), [2_stability::def::scales](2_stability.md#9_commuting/2_stability::def::scales), [4_deletion::def::threshold_sets](4_deletion.md#9_commuting/4_deletion::def::threshold_sets)
 
 **Lemma (A variable in the final columns).**
-Let $Y\subseteq V_{v/20}$ be nonempty and commuting. Consider words $W_y$ with at most four variable occurrences, each $y$ or $y^{-1}$. All other letters are fixed in $T$. Suppose that the sum of the ball radii used for all the letters is at most $v/4$. Then the following hold.
+Let $Y\subseteq V_{v/20}$ be nonempty and commuting. Fix a word $W$ in one variable and constant letters in $T$, with at most four occurrences of the variable or its inverse in total. For $y\in Y$ write $W_y=W(y)$, using the same word and signs for all labels. Suppose that the sum of the ball radii used for all the letters is at most $v/4$. Then the following hold.
 
 1. There is $Y''\subseteq Y$ of loss at most $2m$ such that $W_x^{-1}W_y\in K_\ell$ for all $x,y\in Y''$.
 2. If there are at least $e^{2m}$ distinct values of $W_y$, some pair has $1\ne W_x^{-1}W_y\in F_\ell$.

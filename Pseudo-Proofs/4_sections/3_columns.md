@@ -92,7 +92,7 @@ Use the actions of [column_action](#4_sections/3_columns::lem::column_action).
                        w=[ycy^{-1}c^{-1},a].
    $$
 
-   On the chosen block the phase of the commutator differs from one by at least $2/n_E$. The local errors are $O(X^{-70})$, so $w\ne1$. On each block with $\theta_E(y)=1$ the same column and the same test give phase one. The block scalar approximation to $\pi(w)$ therefore equals the identity there, with total operator error $O(X^{-70})$. On the other blocks each scalar is at distance at most two from one. The squared norm estimate follows since $d X^{-70}=o(1)$. All letters lie in $V_{sX^{56}}$, so every intermediate product lies in $V_{sX^{70}}$. $\blacksquare$
+   On the chosen block the phase of the commutator differs from one by at least $2/n_E$. The local errors are $O(X^{-70})$, so $w\ne1$. On each block with $\theta_E(y)=1$ the same column and the same test give phase one. Use the rounded commutator phases as the block scalar approximation to $\pi(w)$. This approximation equals the identity there and has total operator error $O(X^{-70})$. On the other blocks each scalar is at distance at most two from one. The squared norm estimate follows since $d X^{-70}=o(1)$. All letters lie in $V_{sX^{56}}$, so every intermediate product lies in $V_{sX^{70}}$. $\blacksquare$
 
 ---
 

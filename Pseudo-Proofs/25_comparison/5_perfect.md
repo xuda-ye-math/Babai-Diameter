@@ -1,0 +1,110 @@
+---
+namespace: 25_comparison/5_perfect
+imports:
+  - 1_weight.md
+  - ../1_foundations/1_notation.md
+  - ../1_foundations/3_classical.md
+  - 2_windows.md
+  - 3_records.md
+  - 4_restriction.md
+  - ../4_sections/1_setup.md
+  - ../6_diameter/3_socle.md
+  - ../14_extremum/1_dimension.md
+  - ../21_closures/7_perfect.md
+---
+
+# A nested family of perfect subgroups
+
+We use the same word ball of the parent for all subgroups. This choice makes the restriction maps compatible. On short words the action on the resulting perfect subgroup is determined by the selected labels.
+
+---
+
+<a id="25_comparison/5_perfect::def::perfect"></a>`def::perfect` << [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/1_weight::def::weight](1_weight.md#25_comparison/1_weight::def::weight), [1_foundations/3_classical::def::support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support)
+
+**Definition (The perfect subgroup generated from short words).**
+For $n>e^{10w}$ set
+
+$$
+ \begin{gathered}
+ v=D_1 X^{F+C_0+50},\qquad
+ H_0=\langle x^g:x\in J_H\cap B_v,\ g\in H\rangle,\qquad
+ P_H=H_0^{(\infty)} \quad(H\le P).
+ \end{gathered}
+$$
+
+Put $I_*(H)=\{i\in I(H):q_H(P_H)\text{ projects nontrivially to }T_i\}$. In the fixed natural central cover of $P$ write $\widehat H$ for the full preimage and $\widehat P_H$ for the stable derived subgroup of the preimage of $P_H$. A length in $\widehat H$ will be the length of its image, in $S$ or, where stated, in generators of $H$. In particular it vanishes on the central kernel.
+
+---
+
+<a id="25_comparison/5_perfect::lem::normal"></a>`lem::normal` << [def::perfect](#25_comparison/5_perfect::def::perfect), [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal)
+
+**Lemma (Normality, inclusion and short generators).**
+The group $P_H$ is perfect, normal in $H$, contained in $J_H$ and maps onto the product of the factors in $I_*(H)$ with soluble kernel. The same holds for $\widehat P_H$ over this product, with normality in $\widehat H$. Both constructions respect inclusions of groups.
+
+If $H$ has generators in $B_{X^{F+20}}$, then $P_H$ has generators in $B_{vX^{40}}$. Also, if $H'\le H$ and $x\in P_{H'}$ with $q_{H'}(x)\ne1$, then $q_H(x)\ne1$.
+
+**Proof.**
+Use [nesting](4_restriction.md#25_comparison/4_restriction::lem::nesting) and normality of $H_0$ in $H$. A normal subgroup of a product of nonabelian simple groups is a subproduct<sup>[coordinate_kernels](../4_sections/1_setup.md#4_sections/1_setup::lem::coordinate_kernels)</sup>. Passing to the stable derived group preserves that product image. The preimage in the natural cover adds a central kernel, and its stable derived subgroup still surjects onto $P_H$. All operations are monotone, using the same $B_v$ and [nesting](4_restriction.md#25_comparison/4_restriction::lem::nesting) at the first step.
+
+For the generator assertion, conjugate by words of length at most $\lceil2X\rceil$ by [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation), obtaining generators in $B_{2v}$. The quotient $H_0/P_H$ is soluble of log order at most $X$. Thus $P_H=H_0^{(\lceil4\log_2 X\rceil)}$ and [derived_words](../4_sections/1_setup.md#4_sections/1_setup::lem::derived_words) gives the length bound. Finally $H'\cap\operatorname{Rad}H$ is a soluble normal subgroup of $H'$ and is contained in $\operatorname{Rad}H'$. $\blacksquare$
+
+---
+
+<a id="25_comparison/5_perfect::lem::kernel"></a>`lem::kernel` << [def::perfect](#25_comparison/5_perfect::def::perfect), [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/2_windows::def::separated](2_windows.md#25_comparison/2_windows::def::separated)
+
+**Lemma (Centralization on the whole short kernel).**
+Let $H$ have generators in $B_{X^{F+20}}$. For $z\in H\cap B_{DX^{-7R}}$ the following are equivalent.
+
+1. $z$ induces the identity on $q_H(P_H)$.
+2. $z$ centralizes $P_H$.
+3. Every lift of $z$ centralizes $\widehat P_H$.
+
+In particular the implications from part 1 hold if $\alpha_H(z)=1$.
+
+**Proof.**
+
+1. **From the quotient to the group.** Take $r=10DX^{-7R}$. Both $H$ and $P_H$ have generators in $B_r$ by [normal](#25_comparison/5_perfect::lem::normal). Their log orders are at most $X$ and the simple factors occurring in the image of $P_H$ are large by [size](1_weight.md#25_comparison/1_weight::lem::size). The model from [windows](2_windows.md#25_comparison/2_windows::lem::windows) covers $B_{rQX^{300}}$ since $rQX^{300}\le DX^{-C_L}$. Apply [centralize](../21_closures/7_perfect.md#21_closures/7_perfect::thm::centralize) with the soluble normal subgroup $\operatorname{Rad}H$. Thus all members of this radical in $B_r$ centralize $P_H$.
+
+   Under the first condition the commutators $[a,z]$ with the indicated short generators $a$ of $P_H$ lie in this short radical, and in $P_H$ by normality. They are central in $P_H$. The identity $[a b,z]=a[b,z]a^{-1}[a,z]$ makes $a\mapsto[a,z]$ a homomorphism on $P_H$ into its center. It vanishes by perfectness. This gives the second condition.
+
+2. **From the group to the cover.** Now every lift of $z$ commutes with $\widehat P_H$ modulo the central kernel of the cover. The commutator with this lift defines a homomorphism from $\widehat P_H$ to that kernel. It is trivial by perfectness.
+
+3. **Projection.** Surjectivity in [normal](#25_comparison/5_perfect::lem::normal) shows that part 3 gives part 1. $\blacksquare$
+
+---
+
+<a id="25_comparison/5_perfect::lem::accounted"></a>`lem::accounted` << [def::perfect](#25_comparison/5_perfect::def::perfect), [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts), [25_comparison/3_records::def::cost](3_records.md#25_comparison/3_records::def::cost), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/1_weight::def::weight](1_weight.md#25_comparison/1_weight::def::weight), [6_diameter/3_socle::def::coordinates](../6_diameter/3_socle.md#6_diameter/3_socle::def::coordinates)
+
+**Lemma (Recording only the factors reached by short words).**
+Let $H\le P$ have symmetric generators $Y'\subseteq B_{X^{F+20}}$ containing $1$. Suppose the members of a nonempty $W\subseteq(Y')^{\lfloor Q^{1/5}\rfloor}$ act identically on $q_H(P_H)$, including their permutation of its factors. Then $\log|q_H W|\ll E_{\rm rec}$.
+
+More generally, whenever the second alternative of [record](3_records.md#25_comparison/3_records::lem::record) on $P$ holds for $W$, each selected factor in the resulting support belongs to $I_*(H)$. At every such factor there is an element of $P_H$ with nonidentity projection and $Y'$-length at most $D_1 X^{C_0+60}$.
+
+**Proof.**
+The support in the second alternative contains a selected factor. Indeed its large unselected factors have conditional diameter at most $D_1$ by [size](1_weight.md#25_comparison/1_weight::lem::size) and [comparison](1_weight.md#25_comparison/1_weight::lem::comparison), and the small factors have smaller diameter by [polynomial_sections](../14_extremum/1_dimension.md#14_extremum/1_dimension::lem::polynomial_sections). Keep any selected factor $i$ in the support. By [remove](../6_diameter/3_socle.md#6_diameter/3_socle::lem::remove), removing the unselected ones gives $y\in U_H$ of $Y'$-length at most $D_1 X^{C_0+4}$, still nontrivial at $i$.
+
+If a normal subgroup $N\triangleleft H$ lies in $U_H$ and has a nontrivial projection to $i$, then its image contains $T_i$ and the image of $N^{(\infty)}$ contains $T_i$ as well. This follows from normality in the socle and perfectness.
+
+Use this with $N$ the normal closure of $y$. Take conjugates of length at most $\lceil2X\rceil$ in the conjugating letters, and apply [derived_words](../4_sections/1_setup.md#4_sections/1_setup::lem::derived_words) at $\lceil4\log_2 X\rceil$ as in [normal](#25_comparison/5_perfect::lem::normal). The resulting generators of $N^{(\infty)}\le J_H$ have $Y'$-length at most $D_1 X^{C_0+16}$. One of them projects nontrivially to $i$. Its parent length is at most $D_1 X^{C_0+16+F+20}\le v$.
+
+The normal closure of that generator is contained in $H_0$. Repeat the same argument to reach $P_H$, adding at most a factor $X^{12}$ to the length. This proves the more general assertion. With the common action hypothesis the support must omit $I_*(H)$ by [record](3_records.md#25_comparison/3_records::lem::record), a contradiction. $\blacksquare$
+
+---
+
+<a id="25_comparison/5_perfect::cor::terminal"></a>`cor::terminal` << [def::perfect](#25_comparison/5_perfect::def::perfect), [25_comparison/2_windows::def::action](2_windows.md#25_comparison/2_windows::def::action), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/3_records::def::cost](3_records.md#25_comparison/3_records::def::cost)
+
+**Corollary (A terminal word).**
+For a current action with $f>0$, $f\ge h e^{-4L_-}$, there is an $x\in P_\Gamma$ with $q_\Gamma(x)\ne1$ and $|x|_Y\le D_1 X^{C_0+60}$.
+
+**Proof.**
+Use [record](3_records.md#25_comparison/3_records::lem::record) with $Y'=Y$ and $W=Y^X$. If $h>e^L$, $\log|q_\Gamma W|\ge f$ dominates the error. Otherwise the nontrivial selected action implies a selected factor is present, of order greater than $X+1$ by [size](1_weight.md#25_comparison/1_weight::lem::size). The radical quotient ball has at least $X+1$ points, taking a geodesic if necessary. Its log size dominates $E_{\rm rec}=o(K)$. Now apply [accounted](#25_comparison/5_perfect::lem::accounted). $\blacksquare$
+
+---
+
+<a id="25_comparison/5_perfect::cor::commute"></a>`cor::commute` << [def::perfect](#25_comparison/5_perfect::def::perfect), [25_comparison/2_windows::def::action](2_windows.md#25_comparison/2_windows::def::action), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal)
+
+**Corollary (Restriction after a centralizer test).**
+Let $x\in\Gamma$, $H\le\Gamma$. If $[x,H]\subseteq C_\Gamma(P_\Gamma)$, conjugation by any lift of $x$ commutes with the action of $\widehat H$ on $\widehat P_\Gamma$, and that lift centralizes $\widehat P_H$. Suppose $\Gamma$ has generators in $B_{X^{F+20}}$, as it does for a current action. It then suffices that $x$ and generators $Z$ of $H$ have parent length at most $D X^{-7R}/4$ and $[\alpha_\Gamma(x),\alpha_\Gamma(Z)]=1$.
+
+**Proof.**
+The action of $\Gamma$ on $P_\Gamma$ lifts to the action on $\widehat P_\Gamma$ with the same kernel by perfectness, as in [kernel](#25_comparison/5_perfect::lem::kernel). For $a\in P_H\le P_\Gamma$ the commutator $[x,a]$ is in $P_\Gamma\cap C_\Gamma(P_\Gamma)$, so again it vanishes by perfectness of $P_H$. Lift once more to the central cover. The sufficient condition follows by applying [kernel](#25_comparison/5_perfect::lem::kernel) to the individual commutators and then taking the generated group in the quotient by $C_\Gamma(P_\Gamma)$. $\blacksquare$

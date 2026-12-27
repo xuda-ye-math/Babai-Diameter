@@ -1,0 +1,62 @@
+% The outline groups the parts into two contents pages.
+\ifoutline
+  \addtocontents{toc}{\protect\OutlineContentsBreak}
+\else
+  \addtocontents{toc}{\protect\NextContentsPage}
+\fi
+\part{Short words in soluble groups}\label{part:short-words}
+\input{chapters/18-shifts}
+\input{chapters/19-phases}
+\input{chapters/20-nilpotent}
+
+\ifnum\StopAfterPart>6
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Rectangles and normal closures}\label{part:rectangles}
+\input{chapters/21-rectangles}
+\input{chapters/22-normal-closures}
+\fi
+
+\ifnum\StopAfterPart>7
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Centralizers, phases and columns}\label{part:phases}
+\input{chapters/23-centralizer-tests}
+\input{chapters/24-sampling}
+\input{chapters/25-phase-recovery}
+\fi
+
+\ifnum\StopAfterPart>8
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Subgroup volume and invariant flags}\label{part:flags}
+\input{chapters/26-volume}
+\input{chapters/27-flags}
+\fi
+
+\ifnum\StopAfterPart>9
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{The extremal group and rank descent}\label{part:descent}
+\input{chapters/28-comparison}
+\input{chapters/29-rank-levels}
+\input{chapters/30-compression}
+\fi
+
+\ifnum\StopAfterPart>10
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Small volume and spectral selection}\label{part:selection}
+\input{chapters/31-small-volume}
+\input{chapters/32-selection}
+\fi
+
+\ifnum\StopAfterPart>11
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Reduced models and one coordinate}\label{part:coordinate}
+\input{chapters/33-soluble-subsets}
+\input{chapters/34-reduced-models}
+\input{chapters/35-coordinate}
+\fi
+
+\ifnum\StopAfterPart>12
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Growth and the final iteration}\label{part:iteration}
+\input{chapters/36-growth}
+\input{chapters/37-diameter}
+\fi
