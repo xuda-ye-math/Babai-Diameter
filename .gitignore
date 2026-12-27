@@ -11,6 +11,9 @@ tmp/
 *.zip
 *.tar.gz
 
+# Local Lean project
+/Lean/
+
 # TeX and BibTeX build products. Keep Paper/main.pdf and Paper/pages.json.
 build/
 out/

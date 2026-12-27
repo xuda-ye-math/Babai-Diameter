@@ -1,0 +1,421 @@
+\section{Short words of small support}\label{sec:small-support}
+
+We shall need two consequences of small support. First, elements of small support that are separated from one another are few. Second, if all short products have small support, a few of them suffice to test the action at both ends of a flag.
+
+\subsection{Counting separated elements}\label{sec:111}
+
+% PP Pseudo-Proofs/11_support/1_counting.md#11_support/1_counting::as::single
+\leavevmode\phantomsection\label{hyp:111-single}%
+Use the natural action of Section~\ref{sec:31}, now writing $T$ for the simple group and $N$ for the dimension of $V$ over the full scalar field. Keep $B_s=S^{\lfloor s\rfloor}$, $H(s)=\log|B_s|$ and $t_0=40(2N^2+1)N^2$. For $p(x)<N/2$ the normalized representative of $x$ is the unique scalar multiple $Y$ of a lift with $\operatorname{rank}(Y-I)=p(x)$. Indeed the unique eigenvalue of geometric multiplicity greater than $N/2$ is fixed by Frobenius.
+
+% PP Pseudo-Proofs/11_support/1_counting.md#11_support/1_counting::lem::intersection_tail
+\begin{lemma}\label{lem:111-intersection-tail}
+Let $W_1,\ldots,W_b$ be independent random subspaces of an $N$-dimensional space $E$ with finite laws. Suppose $\mathbb E\dim(D\cap W_i)\Le\rho\dim D$ for each $D\Le E$ and $i$, where $0\Le\rho\Le1$. For $1\Le u\Le N$ and $0<\theta<1$,
+\[
+ \Pr\biggl\{\exists D\Le E,\ \dim D\Ge u,\ \sum_{i=1}^b\dim(D\cap W_i)\Ge\theta b\dim D\biggr\}
+ \Le\frac{N}{u}\big(1+\rho(\mathrm e-1)\big)^b e^{-\theta b}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the slope comparison in the proof of Lemma~\ref{lem:101-uniform-intersections} for the first $j$ samples. Write $s_i$ for the slopes, $\mathcal F$ for the flag and $c_i=\mathbf 1_{\{i\in J_{\mathcal F}(W_{j+1})\}}$. The sorted partial sums of $s_i+c_i$ dominate those of the new slopes. Comparing positive parts as there and integrating against $e^t\,\D t$ over the real line gives, for $\Phi_j=\sum_i e^{s_i}$,
+\[
+ \Phi_{j+1}\Le\Phi_j+(\mathrm e-1)\sum_i c_i e^{s_i}.
+\]
+Indeed $\int_{-\infty}^x(x-t)e^t\,\D t=e^x$. The conditional expectation of $\sum_{i\Le l}c_i$ is at most $\rho l$. Summation by parts bounds the conditional expectation of $\sum_i c_i e^{s_i}$ by $\rho\Phi_j$. Starting with $\Phi_0=N$ gives $\mathbb E\Phi_b\Le N(1+\rho(\mathrm e-1))^b$. On the event in question the first $\dim D$ slopes average at least $\theta b$ by Lemma~\ref{lem:101-slope-bound}, so $\Phi_b\Ge ue^{\theta b}$. Apply Markov's inequality.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/1_counting.md#11_support/1_counting::lem::rank_difference
+\begin{lemma}\label{lem:111-rank-difference}
+For linear maps $A,B$ with common domain and codomain,
+\[
+ \operatorname{rank}(A-B)\Ge\operatorname{rank}A+\operatorname{rank}B
+ -\dim(\operatorname{im}A\cap\operatorname{im}B)-\dim(\operatorname{row}A\cap\operatorname{row}B).
+\]
+\end{lemma}
+
+\begin{proof}
+The rank of $v\mapsto(Av,Bv)$ is the dimension of the sum of the row spaces. On its image, subtraction has kernel contained in the diagonal copy of $\operatorname{im}A\cap\operatorname{im}B$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/1_counting.md#11_support/1_counting::lem::separated_count
+\begin{lemma}\label{lem:111-separated-count}
+Let $s\Ge1$, $1\Le u\Le r$ and take integral $L\Ge2$ with $Lr\Le N/100$. If $\varnothing\ne\mathcal A\subseteq B_s$ has
+\[
+ p(x)\Le r\quad(x\in\mathcal A),\qquad p(y^{-1}x)\Ge u\quad(x,y\in\mathcal A,\ x\ne y),
+\]
+then $\log|\mathcal A|\ll L^{-1}\log(2N/u)H(Ls+2Lt_0)$.
+\end{lemma}
+
+\begin{proof}
+Put $q=\lceil100\log(2N/u)\rceil$. Independently for $1\Le j\Le q$, $1\Le i\Le L$ take words from Lemma~\ref{lem:31-walk}, with lifts $G_{j,i}$. For $(x_1,\ldots,x_L)\in\mathcal A^L$ with normalized representatives $X_i$ record the projective classes of
+\[
+ P_j=\prod_{i=1}^L G_{j,i}X_iG_{j,i}^{-1}\qquad(1\Le j\Le q),
+\]
+where the factors are taken in increasing order of $i$. Each class lies in $B_{Ls+2Lt_0}$. The rank after subtracting $I$ is at most $Lr$ for each product and each suffix. Thus equality of recorded classes implies equality of matrices.
+
+Fix an input and a position $i$. Let $B'_{j,i}$ be the suffix after $i$ in $P_j$ and put
+\[
+ W_{j,i}=G_{j,i}^{-1}B'_{j,i}G_{j,i},\qquad
+ C_{j,i}=\operatorname{im}(W_{j,i}-I),\qquad D_{j,i}=\operatorname{row}(W_{j,i}-I).
+\]
+Condition on all words at later positions, fixing the suffixes. Columns transform by $G_{j,i}^{-1}$ and rows by right multiplication by $G_{j,i}$. On either side the subspaces are conditionally independent over $j$. Lemma~\ref{lem:31-walk} gives the hypothesis of Lemma~\ref{lem:111-intersection-tail} with $\rho=2Lr/N\Le1/50$.
+
+Call the input good if at every position $i$,
+\[
+ \sum_j\dim(F\cap C_{j,i})\Le q\dim F/4,\qquad
+ \sum_j\dim(F'\cap D_{j,i})\Le q\dim F'/4,
+\]
+for all $F\Le V$, $F'\Le V^*$ of dimension at least $u$. Apply Lemma~\ref{lem:111-intersection-tail} conditionally, remove the conditioning and sum over both sides and all positions. The failure probability is at most
+\[
+ 2L(N/u)(1+(\mathrm e-1)/50)^q e^{-q/4}\Le 2(N/u)^2e^{-q/5}<1/2.
+\]
+Fix the words so that at least half the inputs are good.
+
+Suppose two good inputs with equal records first differ at $i$. Use tildes for the second input. Cancel the common prefixes and undo the conjugation at $i$. We obtain
+\[
+ X_i W_{j,i}=\widetilde X_i\widetilde W_{j,i},\qquad
+ \widetilde W_{j,i}=A W_{j,i},\qquad A=\widetilde X_i^{-1}X_i.
+\]
+Here $A$ is independent of $j$ and $a=\operatorname{rank}(A-I)\Ge u$. Apply Lemma~\ref{lem:111-rank-difference} to the sum
+\[
+ \widetilde W_{j,i}-I=(A-I)W_{j,i}+(W_{j,i}-I),
+\]
+negating the second summand in the lemma. The column intersection is $\operatorname{im}(A-I)\cap C_{j,i}$. Right multiplication by $W_{j,i}^{-1}$ preserves $D_{j,i}$, since it commutes with $W_{j,i}-I$. Thus the row intersection has dimension $\dim(\operatorname{row}(A-I)\cap D_{j,i})$. Goodness of the first input gives
+\[
+ \sum_j\operatorname{rank}(\widetilde W_{j,i}-I)\Ge\sum_j\operatorname{rank}(W_{j,i}-I)+qa/2.
+\]
+Interchanging inputs gives the reverse inequality with the same positive increment. Hence the records are injective on good inputs. Now $L\log|\mathcal A|\Le\log2+qH(Ls+2Lt_0)$ and $H(Ls+2Lt_0)\Ge\log2$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/1_counting.md#11_support/1_counting::cor::conjugate_records
+\begin{corollary}\label{cor:111-conjugate-records}
+For sufficiently large $K$ suppose
+\[
+ s\Ge t_0,\qquad H(sK^{20})\Le2H(s),\qquad p(z)\Ge NK^{-2}\qquad(1\ne z\in B_{6s}).
+\]
+Let $K^{-2}\Le\rho\Le1/200$ and let $g_1,\ldots,g_b\in B_s$ have support at most $\rho N$. The logarithm of the number of lists $(yg_i y^{-1})_{i=1}^b$ with $y\in B_s$ is $O(b\rho\log K)H(s)$. Consequently
+\[
+ \log\biggl|B_{2s}\cap\bigcap_{i=1}^b C_T(g_i)\biggr|\Ge(1-O(b\rho\log K))H(s).
+\]
+\end{corollary}
+
+\begin{proof}
+If $\rho N<1$ all tests are the identity. Otherwise apply Lemma~\ref{lem:111-separated-count} to the conjugates of each $g_i$ by $B_s$, a subset of $B_{3s}$. Distinct members have quotient in $B_{6s}$ so we can take $u=\max(1,NK^{-2})$, $r=\rho N$ and $L=\lfloor1/(100\rho)\rfloor\Ge2$. We have $1/L\Le200\rho$, $L(3s+2t_0)\Le5Ls\Le sK^{20}$ and $\log(2N/u)\Le\log(2K^2)$. Multiply the individual counts. In a largest fiber fix $y_0$ and send $y$ to $y_0^{-1}y$ to get the last inequality.
+\end{proof}
+
+\subsection{Minimum support at two radii}\label{sec:112}
+
+% PP Pseudo-Proofs/11_support/2_minimum.md#11_support/2_minimum::as::window
+\leavevmode\phantomsection\label{hyp:112-window}%
+Take $X\Ge\log|T|$ tending to infinity, $N\Le X$, $K=\log X$ and $\lambda=\log K$. Suppose a model on $B_R$ has dimension $d\Le X^3$, error at most $X^{-1000}$ and fixed trace gap $0<\gamma<1$. Write $m=\log(2d)$.
+
+% PP Pseudo-Proofs/11_support/2_minimum.md#11_support/2_minimum::lem::dyadic_count
+\begin{lemma}\label{lem:112-dyadic-count}
+Put $\tau=1/1000$. If $s\Ge t_0$ and $H(t)\Le(t/s)^\tau H(s)$ for $s\Le t\Le10N^2s$, then for $1\Le r\Le N$ and $a=r/N$,
+\[
+ \log|\{x\in B_{3s}:p(x)\Le r\}|\ll a^{1-\tau}\log(\mathrm e/a)H(s).
+\]
+\end{lemma}
+
+\begin{proof}
+For $a>1/200$ use the growth bound at $3s$. Otherwise take
+\[
+ r_i=2^{-i}r,\qquad s_i=3\cdot2^i s,\qquad \mathcal C_i=\{x\in B_{s_i}:p(x)\Le r_i\}.
+\]
+Stop at the first $r_i<1$, when $\mathcal C_i=\{1\}$. At each earlier step take a maximal $\mathcal A_i\subseteq\mathcal C_i$ with $p(y^{-1}x)>r_i/2$ for distinct members. Every $x\in\mathcal C_i$ has $y\in\mathcal A_i$ with $y^{-1}x\in\mathcal C_{i+1}$, so $|\mathcal C_i|\Le|\mathcal A_i||\mathcal C_{i+1}|$.
+
+Take $u_i=\max(1,r_i/2)$ and $L_i=\lfloor N/(100r_i)\rfloor\Ge2$. Then $1/L_i\Le200r_i/N$ and $L_i(s_i+2t_0)\Le5a^{-1}4^i s\Le5N^2s$, since $2^i\Le r\Le N$. By Lemma~\ref{lem:111-separated-count} and the growth bound,
+\[
+ \log|\mathcal A_i|\ll(r_i/N)\log(2N/u_i)(5a^{-1}4^i)^\tau H(s)
+ \ll a^{1-\tau}2^{-(1-2\tau)i}\big(\log(\mathrm e/a)+i\big)H(s).
+\]
+Sum the geometric series and its first moment.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/2_minimum.md#11_support/2_minimum::lem::support_test
+\begin{lemma}\label{lem:112-support-test}
+For $v\Ge1$ suppose either $R\Ge vX^{3010}$, or $R\Ge vX^{12}$ and $m=o(K)$. For $1\ne x\in B_v$ and $a=p(x)/N$ we have $1\ll_\gamma m a^{999/1000}\log(\mathrm e/a)$.
+\end{lemma}
+
+\begin{proof}
+Put $s_0=vX^6$ and $\tau=1/1000$. In the first case maximize $H(z)z^{-\tau}$ over integers $z\Ge\lceil s_0\rceil$. Since $\log2\Le H(z)\Le X$, the maximum is attained at some
+\[
+ s\Le\lceil s_0\rceil(X/\log2)^{1/\tau}\Le s_0 X^{2000}.
+\]
+In the second case maximize over $\lceil s_0\rceil\Le z\Le\lfloor s_0 X^5\rfloor$. Throughout this range $2z\Le R$. For distinct $g,h\in B_z$ the model $\pi$ satisfies
+\[
+ \|\pi(g)-\pi(h)\|\Ge\|I-\pi(g^{-1}h)\|-X^{-1000}\Ge\sqrt{2\gamma}-X^{-1000},
+\]
+by averaging squared singular values. Operator norm balls of radius $\sqrt\gamma/4$ about these matrices are disjoint and lie in the ball of radius $1+\sqrt\gamma/4$ about zero. Volume comparison in real dimension $2d^2$ gives $H(z)\ll_\gamma d^2$. Comparison with the first point now gives $s\Le s_0\exp(O_\gamma(m))=s_0 X^{o(1)}$.
+
+In both cases $s\Ge t_0$, $sX^4\Le R$ and the maximizing range includes all integers from $s$ to $10N^2s$. Taking integer parts gives the growth hypothesis of Lemma~\ref{lem:112-dyadic-count} for real radii.
+
+The conjugates of $x$ by words of length at most $\lceil2X\rceil$ belong to $B_s$ and generate $T$ by Lemma~\ref{lem:11-normal-generation}. Starting with $B_{2s}$, intersect with centralizers of these conjugates, each time choosing a strict decrease until only $1$ remains. Lemma~\ref{lem:73-short-chain} bounds the number of tests by $O_\gamma(m)$. Indeed an initial segment of $\lceil10^4\gamma^{-2}m\rceil$ strict decreases would already be excluded at radius $O_\gamma((1+m)s)\Le sX^4$.
+
+Write $x_1,\ldots,x_l$ for the tests. On $B_s$ the map $y\mapsto(yx_i y^{-1})_{i=1}^l$ is injective since equal lists put the quotient of two inputs in the common centralizer in $B_{2s}$. Each entry is in $B_{3s}$ and has support $p(x)$. By Lemma~\ref{lem:112-dyadic-count},
+\[
+ H(s)\ll_\gamma m a^{1-\tau}\log(\mathrm e/a)H(s).
+\]
+Cancel $H(s)>0$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/2_minimum.md#11_support/2_minimum::cor::short_support
+\begin{corollary}\label{cor:112-short-support}
+If $v\Ge1$, $R\Ge vX^{12}$ and $\log(2d)=O(\lambda^{110})$, then $p(x)\Ge N\lambda^{-1100}$ for all $1\ne x\in B_v$ and large $X$.
+\end{corollary}
+
+\begin{proof}
+Here $m=o(K)$. The function $a^{.999}\log(\mathrm e/a)$ increases for $0<a\Le1/2$. At $a=\lambda^{-1100}$ its product with $m$ is $O(\lambda^{110-1100\cdot.999}\log\lambda)=o(1)$. Apply Lemma~\ref{lem:112-support-test}.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/2_minimum.md#11_support/2_minimum::cor::long_support
+\begin{corollary}\label{cor:112-long-support}
+For $v\Ge1$ and $R\Ge vX^{4000}$, $p(x)\Ge NK^{-1.01}$ for all $1\ne x\in B_{vX^6}$ and large $X$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:112-support-test} at $vX^6$, requiring radius $vX^{3016}$. Now $m=O(K)$ and at $a=K^{-1.01}$ we have $ma^{.999}\log(\mathrm e/a)\ll K^{1-1.01\cdot.999}\log K=o(1)$. Use the same monotonicity.
+\end{proof}
+
+\subsection{A common flag from a short list of tests}\label{sec:113}
+
+% PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::def::rectangle
+\leavevmode\phantomsection\label{def:113-rectangle}%
+For the moment let $V$ be of dimension $N$ over any field. Order pairs $a=(W,U)$ of subspaces by inclusion in both coordinates, with no inclusion required between $W$ and $U$. Write $\wedge,\vee$ for coordinatewise intersection and sum. Put
+\[
+ c(a)=\dim W+\dim U,\qquad d(a,b)=c(a\vee b)-c(a\wedge b),\qquad
+ r_a(g)=\partial(g-I;U,W).
+\]
+The distance $d$ is the sum of the two distances of Section~\ref{sec:101}, so is invariant under $x(W,U)=(xW,xU)$ for $x\in\mathrm{GL}(V)$.
+
+% PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::def::weighted_rank
+\leavevmode\phantomsection\label{def:113-weighted-rank}%
+For an integer $M\Ge3$ and $1\Le j\Le M$ set $\beta_j=1/8+j/(16M)$ and $\beta'_j=1/8-j/(16M)$. For a finite law $\mu$ on $\mathrm{GL}(V)$ put
+\[
+ F_j^\mu(a)=\mathbb E_\mu r_a(g)+\beta_j\dim W+\beta'_j\operatorname{codim}U,\qquad
+ f_j(\mu)=\min_a F_j^\mu(a).
+\]
+The ranks on a finite list and the two dimensions take only finitely many patterns. Thus each minimum is attained, and on a fixed finite support $f_j$ is continuous as the minimum of finitely many linear functions.
+
+% PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::lem::stable_minima
+\begin{lemma}\label{lem:113-stable-minima}
+Choose any minimizers $a_j$ of $F_j^\mu$. Then $a_{j+1}\Le a_j$ and for arbitrary pairs $b_j$, averaging uniformly in $j$,
+\[
+ \mathbb E_j d(a_j,b_j)\Le8N/M+32M\mathbb E_j\big(F_j^\mu(b_j)-f_j(\mu)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:102-rectangle-rules}, $r_a(g)$ is $1$-Lipschitz in $a$. Also
+\[
+ r_a(g)=\dim U-\dim\big(U\cap(g-I)^{-1}W\big),
+\]
+where the inverse denotes a preimage. The subspace in parentheses takes intersections to intersections and sums to spaces containing the sums of the corresponding subspaces. Its dimension is supermodular. Thus $r_a(g)$ and $F_j^\mu$ are submodular.
+
+Write $\Delta_j=F_j^\mu(b_j)-f_j(\mu)$. Since $F_j^\mu-F_{j-1}^\mu=(c-N)/(16M)$, for $j>1$ we have
+\[
+ \Delta_j\Ge F_j^\mu(b_j)-F_j^\mu(b_j\wedge a_{j-1})
+ \Ge F_j^\mu(b_j\vee a_{j-1})-F_j^\mu(a_{j-1})
+ \Ge\big(c(b_j\vee a_{j-1})-c(a_{j-1})\big)/(16M).
+\]
+Here we used submodularity and then minimality at $j-1$. For $j<M$ subtract the value at $b_j\vee a_{j+1}$ and use minimality at $j+1$ to get
+\[
+ \Delta_j\Ge F_j^\mu(b_j\wedge a_{j+1})-F_j^\mu(a_{j+1})
+ \Ge\big(c(a_{j+1})-c(b_j\wedge a_{j+1})\big)/(16M).
+\]
+Taking $b_j=a_j$ gives nesting. For $1<j<M$ use $a_{j+1}\Le a_j\Le a_{j-1}$ to get
+\[
+ d(a_j,b_j)\Le c(a_{j-1})-c(a_{j+1})+32M\Delta_j.
+\]
+The differences of $c$ sum to at most $4N$, as do the endpoint distances. Divide by $M$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::lem::uniform_pair
+\begin{lemma}\label{lem:113-uniform-pair}
+Let $\mathcal D\subseteq\mathrm{GL}(V)$ be finite and symmetric with $I\in\mathcal D$. For an integer $k\Ge10$ and $0\Le p\Le N$ suppose
+\begin{equation}\label{eq:probe-rank}
+ \operatorname{rank}(g-I)\Le p\qquad(g\in\mathcal D^{k^{16}}).
+\end{equation}
+There are a law $\mu$ on $\mathcal D^{k^{16}}$ and a minimizer $a=(W,U)$ of one of the $F_j^\mu$ for $M=k^4$ such that
+\[
+ \dim W+\operatorname{codim}U\Le16p,\qquad r_a(x)+d(xa,a)\ll N/k^2\qquad(x\in\mathcal D).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $f(\mu)=\mathbb E_j f_j(\mu)$ and let $v_l$ be its maximum over laws on $\mathcal D^l$, attained by compactness. These maxima increase weakly and lie in $[0,N]$ by comparison with $(0,V)$. Summing $v_{l+2}-v_l$ for $1\Le l\Le k^{16}-2$ gives at most $2N$. Fix $l$ with $v_{l+2}-v_l\Le4Nk^{-16}=\delta$. Take $\mu$ attaining $v_l$ and minimizers $a_j=(W_j,U_j)$ as in Lemma~\ref{lem:113-stable-minima}. Comparison with $(0,V)$ gives $f_j(\mu)\Le p$, so $\dim W_j+\operatorname{codim}U_j\Le16p$ since both weights are at least $1/16$.
+
+Fix $x\in\mathcal D$. For the law $\mu^x$ of $xgx^{-1}$ we have $F_j^{\mu^x}(b)=F_j^\mu(x^{-1}b)$. Take minimizers $b_j$ for the equal mixture of $\mu$ and $\mu^x$. Its support lies in $\mathcal D^{l+2}$, so
+\[
+ \mathbb E_j\big(F_j^\mu(b_j)-f_j(\mu)+F_j^\mu(x^{-1}b_j)-f_j(\mu)\big)\Le2\delta.
+\]
+Apply Lemma~\ref{lem:113-stable-minima} to $b_j$ and $x^{-1}b_j$. By the triangle inequality through $b_j$,
+\[
+ \mathbb E_j d(xa_j,a_j)\Le16N/M+64M\delta\ll Nk^{-4}.
+\]
+
+For left translation let $\nu$ be the law of $xg$, $\zeta=k^{-9}$ and $\omega=(1-\zeta)\mu+\zeta\nu$. Now choose $b_j$ minimizing $F_j^\omega$. As $|F_j^\omega-F_j^\mu|\Le\zeta N$, comparison at $a_j$ gives $F_j^\mu(b_j)-f_j(\mu)\Le2\zeta N$. Thus $\mathbb E_j d(a_j,b_j)\Le8N/M+64M\zeta N\ll Nk^{-4}$. Put $D_x(b)=\mathbb E_\mu(r_b(xg)-r_b(g))$. Then
+\[
+ \delta\Ge f(\omega)-f(\mu)=\mathbb E_j\big(F_j^\mu(b_j)-f_j(\mu)+\zeta D_x(b_j)\big)
+ \Ge\zeta\mathbb E_j D_x(b_j).
+\]
+Since $D_x$ is $2$-Lipschitz, $\mathbb E_j D_x(a_j)\Le\delta/\zeta+O(Nk^{-4})\ll Nk^{-4}$.
+
+At fixed $j$ write $(W,U)=a_j$ and let $M_g=P_W(g-I)|_U$ have image $C_g$ and row space $R_g$. For $E\Le V/W$ enlarge $W$ to the preimage of $E$. This decreases rank by $\dim(C_g\cap E)$ at cost $\beta_j\dim E$. For $F\Le U^*$ restrict $U$ to the common kernel of $F$, decreasing rank by $\dim(R_g\cap F)$ at cost $\beta'_j\dim F$. Minimality gives
+\[
+ \mathbb E_\mu\dim(C_g\cap E)\Le\beta_j\dim E,\qquad
+ \mathbb E_\mu\dim(R_g\cap F)\Le\beta'_j\dim F.
+\]
+Use $E=C_{x^{-1}}$ and $F=R_{x^{-1}}$ in Lemma~\ref{lem:111-rank-difference}. As $\beta_j+\beta'_j=1/4$,
+\[
+ \mathbb E_\mu\operatorname{rank}(M_g-M_{x^{-1}})\Ge\mathbb E_\mu r_{a_j}(g)+\tfrac34 r_{a_j}(x^{-1}).
+\]
+Now $xg-I=x(g-x^{-1})$, so $r_{a_j}(xg)$ is the rank of $P_{x^{-1}W}(g-x^{-1})|_U$. Changing $x^{-1}W$ to $W$ costs at most $d(xa_j,a_j)$. Thus $D_x(a_j)\Ge\tfrac34 r_{a_j}(x^{-1})-d(xa_j,a_j)$. Averaging and using symmetry gives
+\[
+ \mathbb E_j\big(r_{a_j}(x)+d(xa_j,a_j)\big)\ll Nk^{-4}\qquad(x\in\mathcal D).
+\]
+
+Partition the $k^4$ indices into $k^2$ consecutive intervals of size $k^2$. By nesting, the distances between the endpoints sum to at most $2N$. Fix an interval of endpoint distance at most $2N/k^2$. Any two pairs in it have distance at most this much. For each $x$ the average on the interval is at most $k^2$ times the overall average by nonnegativity. Some index in it therefore gives a sum $O(N/k^2)$ for that $x$. Transfer to the first index of the interval. The rank changes by at most the distance and the movement by at most twice the distance. This gives a common index for all $x$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::thm::linear_probes
+\begin{proposition}\label{prop:113-linear-probes}
+Under \eqref{eq:probe-rank} with $\mathcal D,k,p$ as in Lemma~\ref{lem:113-uniform-pair}, there are $b\Le\lceil64\log(2k)\rceil$ matrices $g_i\in\mathcal D^{k^{16}}$ and $W'\Le U'\Le V$ with
+\[
+ \begin{gathered}
+ \dim W'+\operatorname{codim}U'\Le16p,\qquad r_{(W',U')}(x)\ll N/k^2\quad(x\in\mathcal D),\\
+ W'\Le\sum_i\operatorname{im}(g_i-I),\qquad (U')^\circ\Le\sum_i\operatorname{row}(g_i-I).
+ \end{gathered}
+\]
+\end{proposition}
+
+\begin{proof}
+Take $\mu,j,a=(W,U)$ from Lemma~\ref{lem:113-uniform-pair}. Put $Z=U^\circ$ and for a sample $g$ set
+\[
+ E_g=W\cap\operatorname{im}(g-I),\qquad F_g=Z\cap\operatorname{row}(g-I).
+\]
+For $W_0\Le W$ replacing $W$ by $W_0$ raises rank by the dimension of $W\cap(g-I)U$ modulo $W_0$. This is at most $\dim((E_g+W_0)/W_0)$. The penalty decreases by $\beta_j\dim(W/W_0)$, so minimality gives
+\[
+ \mathbb E_\mu\dim((E_g+W_0)/W_0)\Ge\tfrac1{16}\dim(W/W_0).
+\]
+For $Z_0\Le Z$ put $L_g=\operatorname{row}(P_W(g-I))$. Enlarging $U$ to $Z_0^\circ$ raises rank by $\dim(L_g\cap Z)-\dim(L_g\cap Z_0)$, at most $\dim((F_g+Z_0)/Z_0)$. The penalty decreases by $\beta'_j\dim(Z/Z_0)$, giving
+\[
+ \mathbb E_\mu\dim((F_g+Z_0)/Z_0)\Ge\tfrac1{16}\dim(Z/Z_0).
+\]
+Start at $W_0=Z_0=0$ and add $E_g,F_g$ to the two spaces at each step. Adding the estimates gives a common sample reducing the sum of codimensions by at least a sixteenth. After $b=\lceil64\log(2k)\rceil$ choices the sums $W',Z'$ satisfy
+\[
+ \dim(W/W')+\dim(Z/Z')\Le2N(15/16)^b\Le N/k^2.
+\]
+Set $U'=(Z')^\circ+W'$. Both containments and the dimension bound follow. Replacing $W,U$ by $W',(Z')^\circ$ raises rank by at most $N/k^2$. On the additional domain $W'$,
+\[
+ \operatorname{rank}(P_{W'}(x-I)|_{W'})\Le\dim((xW+W)/W)+\dim(W/W')\Le d(xa,a)+\dim(W/W').
+\]
+Apply the simultaneous bounds of Lemma~\ref{lem:113-uniform-pair}.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::cor::projective_probes
+\begin{corollary}\label{cor:113-projective-probes}
+In the classical group $T$ let $K$ be sufficiently large and $\mathcal D$ symmetric with $1\in\mathcal D$. Suppose $p(x)\Le p_0<N/3$ for $x\in\mathcal D^{\lceil K^{40}\rceil}$. There are $O(\log K)$ tests $g_i\in\mathcal D^{\lceil K^{40}\rceil}$ and a flag $W\Le U\Le V$ such that, with hats denoting normalized representatives,
+\[
+ \begin{gathered}
+ \dim W+\operatorname{codim}U\Le16p_0,\qquad r_{(W,U)}(\widehat x)\ll N/K^2\quad(x\in\mathcal D^{\lceil K^2\rceil}),\\
+ W\Le\sum_i\operatorname{im}(\widehat g_i-I),\qquad U^\circ\Le\sum_i\operatorname{row}(\widehat g_i-I).
+ \end{gathered}
+\]
+\end{corollary}
+
+\begin{proof}
+Whenever $x,y,xy$ belong to the support range, $\widehat x\widehat y$ differs from $I$ by rank at most $2p_0$. If $\widehat x\widehat y=\alpha\widehat{xy}$ with $\alpha\ne1$, then $\operatorname{rank}(\widehat x\widehat y-\widehat{xy})=N$, contradicting the bound $3p_0<N$. Hence $\widehat x\widehat y=\widehat{xy}$. Normalization also commutes with inversion. Apply Proposition~\ref{prop:113-linear-probes} with $k=\lceil K\rceil$ to the normalized representatives of $\mathcal D^{\lceil K^2\rceil}$. Each product and prefix has length at most $\lceil K^2\rceil\lceil K\rceil^{16}\Le\lceil K^{40}\rceil$ in $\mathcal D$, so all products are normalized.
+\end{proof}
+
+\subsection{A decrease in the group order}\label{sec:114}
+
+In the model on $B_R$ of Section~\ref{sec:112} we extend a short triple commutator identity to a subgroup.
+
+% PP Pseudo-Proofs/11_support/4_descent.md#11_support/4_descent::lem::triple_chain
+\begin{lemma}\label{lem:114-triple-chain}
+Let $v\Ge1$, $R\Ge X^{10}v$ and put
+\[
+ j_*=\lceil2X\rceil,\qquad l=\lceil10^6\gamma^{-2}\log(2d)\rceil,\qquad u=100Xv.
+\]
+Let $1\in\mathcal D=\mathcal D^{-1}\subseteq B_v$ and put $D=\langle\mathcal D\rangle$. For any $\mathcal F\subseteq B_{(2j_*+2)v}$ let $E_i=\mathcal F^{\mathcal D^i}$ and $H=\langle\mathcal F^D\rangle$. If $[[a,b],c]=1$ for all $a,b,c\in E_l$, then $[H,H]\Le Z(H)$ for large $X$. We need not have $\mathcal F\subseteq D$.
+\end{lemma}
+
+\begin{proof}
+The group $D$ normalizes $H$ and its center. By the doubling argument of Lemma~\ref{lem:11-normal-generation}, $H=\langle E_{j_*}\rangle$, since the increasing subgroups all lie in $T$. For large $X$ we have $l=O_\gamma(K)\Le j_*$, $R\Ge100lu$ and
+\[
+ E_l\subseteq E_{j_*}\subseteq H\cap B_{(4j_*+2)v}\subseteq H\cap B_u.
+\]
+For $C=1$ or $C=Z(H)$ put
+\[
+ Z_i(C)=\{z\in H\cap B_u:[z,e]\in C\text{ for every }e\in E_i\}.
+\]
+For either choice some $0\Le i<l$ satisfies $Z_i(C)=Z_{i+1}(C)$. Indeed list the tests from $E_0$, then the new tests at each level. A strict decrease at each step gives at least $l$ in all. For $C=1$ this contradicts Lemma~\ref{lem:73-short-chain}, and for $C=Z(H)$ it contradicts Lemma~\ref{lem:73-central-chain}, since $H\cap B_u$ generates $H$.
+
+Fix such an $i$ and take $z\in Z_l(C)\cap B_{u/2}$. If $z'\in Z_i(C)=Z_{i+1}(C)$ and $g\in\mathcal D$, then $gz'g^{-1}\in Z_i(C)$ whenever its length is at most $u$. Indeed $g^{-1}E_i g\subseteq E_{i+1}$ and $g$ normalizes $C$. Starting at $z$, up to $j_*$ successive conjugations stay in $B_u$ since $u/2+2j_*v\Le u$. All such conjugates centralize $\mathcal F$ modulo $C$. Equivalently $z$ centralizes $E_{j_*}$ modulo $C$, so $[z,H]\Le C$.
+
+For $C=1$ take $z=[a,b]$ with $a,b\in E_l$. The hypothesis puts $z$ in $Z_l(1)$ and its length is at most $4(2j_*+2+2l)v<u/2$. Thus these commutators belong to $Z(H)$. Now take $C=Z(H)$ and $z\in\mathcal F\subseteq E_l$. We obtain $[z,H]\Le Z(H)$. The same holds for all $D$-conjugates of $z$, which together for $z\in\mathcal F$ generate $H$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/4_descent.md#11_support/4_descent::lem::repair
+\begin{lemma}\label{lem:114-repair}
+For $W\Le U\Le V$ and $x\in\mathrm{GL}(V)$ let $e=r_{(W,U)}(x)$. There is an invertible $x_0$ preserving $W,U$ and acting trivially on $U/W$ with $\operatorname{rank}(x-x_0)\Le3e$.
+\end{lemma}
+
+\begin{proof}
+Use three blocks adapted to $W,U$. Replace the submatrix in the last two block rows and first two block columns by the corresponding part of $I$. This costs rank $e$ and leaves an upper triangular block matrix with identity middle block and nullity at most $e$. The first block has nullity at most $e$ by restriction to $W$, and the last has image of codimension at most $e$ by projection onto $V/U$. As in Lemma~\ref{lem:102-middle-model}, make each invertible by mapping its kernel isomorphically onto a complement of its image, at total additional cost at most $2e$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/4_descent.md#11_support/4_descent::lem::mixed_normal
+\begin{lemma}\label{lem:114-mixed-normal}
+Let $v\Ge1$, $R\Ge vX^{10}$ and suppose
+\begin{equation}\label{eq:mixed-support}
+ p(z)\Ge NK^{-1.01}\qquad(1\ne z\in B_{vX^6}).
+\end{equation}
+Take symmetric $\mathcal D,\mathcal Y\subseteq B_v$ containing $1$. Assume the following for $W\Le U\Le V$ and fixed $C>0$.
+\begin{enumerate}
+\item Each $x\in\mathcal D^{\lceil K^2\rceil}$ has a representative $X_x$ with $r_{(W,U)}(X_x)\Le CN/K^2$.
+\item Each $y\in\mathcal Y$ has a representative $Y_y$ fixing $W$ pointwise with $\phi Y_y=\phi$ for all $\phi\in U^\circ$.
+\end{enumerate}
+Let $H$ be the normal closure of $\{[d_0,y]:d_0\in\mathcal D,\ y\in\mathcal Y\}$ in $\Gamma=\langle\mathcal D,\mathcal Y\rangle$. For large $X$ we have $[H,H]\Le Z(H)$.
+\end{lemma}
+
+\begin{proof}
+Write $D=\langle\mathcal D\rangle$ and for $j\Ge1$ put
+\[
+ \mathcal F_j=\{[d_0,y]:d_0\in\mathcal D,\ y\in\mathcal Y^j\},\qquad H_j=\langle\mathcal F_j^D\rangle.
+\]
+These subgroups increase inside $H$, as the alphabets commute in $\Gamma/H$. Each is normalized by $D$. For $y_0\in\mathcal Y$ we have
+\[
+ y_0[d_0,y]y_0^{-1}=[d_0,y_0]^{-1}[d_0,y_0y],\qquad y_0d_0y_0^{-1}=[d_0,y_0]^{-1}d_0.
+\]
+Thus $y_0\mathcal F_j y_0^{-1}\subseteq H_{j+1}$ and $y_0Dy_0^{-1}\Le H_{j+1}D$. The latter product normalizes $H_{j+1}$, so $y_0H_jy_0^{-1}\Le H_{j+1}$. Equality of successive terms gives normality in $\Gamma$ and hence equality with $H$. Since $j_*-1>X/\log2$ for large $X$, doubling gives $H_{j_*}=H$.
+
+Use $\mathcal F=\mathcal F_{j_*}\subseteq B_{(2j_*+2)v}$ in Lemma~\ref{lem:114-triple-chain}. We need the triple identity for entries
+\[
+ g[d_0,y]g^{-1},\qquad g\in\mathcal D^l,\qquad d_0\in\mathcal D,\qquad y\in\mathcal Y^{j_*}.
+\]
+Choose representatives of $g,d_0$ by part~(1) since $l=O_\gamma(K)\Le\lceil K^2\rceil$. Adjust both by Lemma~\ref{lem:114-repair}. Each change costs at most $3CN/K^2$ in rank, including the change for the entire conjugator $g$. For $y$ multiply representatives of its letters from part~(2). The result fixes $W$ pointwise and acts trivially on $V/U$, since $(Y_y-I)V\Le U$ for each letter.
+
+All adjusted matrices are block upper triangular. The adjusted $d_0$ acts trivially in the middle and $y$ acts trivially at both ends. Their commutator and its conjugate by the adjusted $g$ therefore have all three diagonal blocks equal to the identity. Commutators of two such matrices differ from the identity only in the upper right block and commute with all such matrices. The adjusted triple commutator is trivial.
+
+Rank distance is invariant under inversion and is subadditive under products by telescoping. Each entry uses $g,d_0$ twice each, counting inverses. A triple commutator uses ten entries with repetitions, so the original one has a representative at rank distance at most $120CN/K^2$ from $I$. Its length is at most $10(2l+2+2j_*)v\Le X^6v$. Since $120CN/K^2<NK^{-1.01}$ eventually, \eqref{eq:mixed-support} makes it trivial in $T$. Lemma~\ref{lem:114-triple-chain} finishes the proof.
+\end{proof}
+
+% PP Pseudo-Proofs/11_support/4_descent.md#11_support/4_descent::thm::order_drop
+\begin{proposition}\label{prop:114-order-drop}
+Under the hypotheses of Lemma~\ref{lem:114-mixed-normal} put $D=\langle\mathcal D\rangle$ and $A=\langle\mathcal Y\rangle$. Write $\operatorname{Rad}(D)$ for the largest soluble normal subgroup of $D$. If a subgroup of $A$ maps onto a nonabelian simple group $J$, then for large $X$,
+\[
+ |D/\operatorname{Rad}(D)|\Le |T|/|J|.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:114-mixed-normal} the group $H$ is soluble. Write $\overline D,\overline A$ for the images in $\Gamma/H$. They commute elementwise, so $C=\overline D\cap\overline A$ is central in each. Since $D\cap H$ is soluble and normal in $D$, $|\overline D|\Ge|D/\operatorname{Rad}(D)|$.
+
+The kernel of $A\to\overline A/C$ is an extension of $A\cap H$ by $C$ and is soluble. Restrict to a subgroup mapping onto $J$. The image of the restricted kernel in $J$ is soluble and normal, hence trivial. The epimorphism factors through the image of this subgroup in $\overline A/C$, giving $|\overline A/C|\Ge|J|$. Thus
+\[
+ |T|\Ge|\Gamma/H|=|\overline D|\,|\overline A/C|\Ge|D/\operatorname{Rad}(D)|\,|J|.\qedhere
+\]
+\end{proof}

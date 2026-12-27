@@ -17,7 +17,7 @@ R. A. Wilson, [*The Finite Simple Groups*](https://doi.org/10.1007/978-1-84800-9
 
 <a id="references::ref::NikolovSegal"></a>`ref::NikolovSegal`
 
-N. Nikolov and D. Segal, [*Generators and commutators in finite groups. Abstract quotients of compact groups*](https://arxiv.org/pdf/1102.3037v6#page=9), Propositions 1.18, 1.19 and 1.21, pp. 9–10. We use the bound three on the derived length of the outer automorphism group of a nonabelian finite simple group and commutator width at most one for a simple group and two for a quasisimple group.
+N. Nikolov and D. Segal, [*Generators and commutators in finite groups. Abstract quotients of compact groups*](https://arxiv.org/pdf/1102.3037v6#page=9), Propositions 1.18, 1.19 and 1.21, pp. 9–10. We use the bound three on the derived length of the outer automorphism group of a nonabelian finite simple group and commutator width at most one for a nonabelian simple group and two for a quasisimple group.
 
 ---
 
@@ -29,7 +29,7 @@ S. Kohl, [*A bound on the order of the outer automorphism group of a finite simp
 
 <a id="references::ref::NikolovPyber"></a>`ref::NikolovPyber`
 
-N. Nikolov and L. Pyber, [*Product decompositions of quasirandom groups and a Jordan type theorem*](https://ems.press/content/serial-article-files/31788#page=2), J. Eur. Math. Soc. **13** (2011), 1063–1077. The paragraph immediately preceding Prop. 2 on p. 1064 records the Landazuri–Seitz estimate for the minimum degree of a nontrivial complex representation of a simple group of Lie type. We need only $\log|T|\ll\log^2(2d)$ for a degree $d$ representation.
+N. Nikolov and L. Pyber, [*Product decompositions of quasirandom groups and a Jordan type theorem*](https://ems.press/content/serial-article-files/31788#page=2), J. Eur. Math. Soc. **13** (2011), 1063–1077. The paragraph immediately preceding Prop. 2 on p. 1064 records the Landazuri–Seitz estimate for the minimum degree of a nontrivial complex representation of a simple group of Lie type. We need only $\log|T|\ll\log^2(2d)$ for a nontrivial degree $d$ representation.
 
 ---
 
@@ -59,7 +59,7 @@ L. Pyber and E. Szabó, [*Growth in finite simple groups of Lie type of bounded 
 
 <a id="references::ref::EMST"></a>`ref::EMST`
 
-S. Eberhard, E. Maini, L. Sabatini and G. Tracey, [*Diameter bounds for arbitrary finite groups and applications*](https://arxiv.org/pdf/2604.15303v3), version 3. The rank and the parameter $\theta_1$ are specified on pp. 2–3. The proof of Thm. 1.2 on p. 9 quotes Glasby's bound on soluble derived length. We use [Thm. 5.5, p. 18](https://arxiv.org/pdf/2604.15303v3#page=18) on direct products, and [Lem. 7.2 and the proof of Cor. 1.5, p. 22](https://arxiv.org/pdf/2604.15303v3#page=22) on transitive groups.
+S. Eberhard, E. Maini, L. Sabatini and G. Tracey, [*Diameter bounds for arbitrary finite groups and applications*](https://arxiv.org/pdf/2604.15303v3), version 3. The rank and the parameter $\theta_1$ are specified on pp. 2–3. The proof of Thm. 1.2 on p. 9 quotes Glasby's bound on soluble derived length. We use [Thm. 5.5, p. 18](https://arxiv.org/pdf/2604.15303v3#page=18) on direct products. For a transitive group $G$ of degree $n$, [Cor. 1.5, p. 4](https://arxiv.org/pdf/2604.15303v3#page=4) gives $\Delta(G)\ll n^{32+7\theta_1(G)}$ uniformly. See also [Lem. 7.2 and the proof of Cor. 1.5, p. 22](https://arxiv.org/pdf/2604.15303v3#page=22) for the minimum permutation degrees of composition factors.
 
 ---
 
@@ -96,3 +96,9 @@ S. Eberhard, repository for [*Growth from short rotations and spectral restricti
 <a id="references::ref::Gupta"></a>`ref::Gupta`
 
 A. Gupta, [*Log-squared and stretched-exponential one-radius growth gaps for finitely generated groups*](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap), revision 2e68fde. Background on growth gaps and local actions.
+
+---
+
+<a id="references::ref::Luebeck"></a>`ref::Luebeck`
+
+F. Lübeck, [*Small degree representations of finite Chevalley groups in defining characteristic*](https://www.math.rwth-aachen.de/~Frank.Luebeck/preprints/smdegdefchar_v2.pdf), LMS J. Comput. Math. **4** (2001), 135–169, revised preprint of 21 January 2016. See §1 for projective representations, Thms. 2.2 and 2.3 for the tensor product and restriction theorems, §3 for the integral Weyl module and its simple quotient, and Thm. 5.1 with Table 2 for the list of small restricted modules in rank greater than eleven. Use the numbering of the fundamental weights in §6.1.

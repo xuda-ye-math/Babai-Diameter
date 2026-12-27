@@ -4,7 +4,7 @@ We use two even moments of a matrix coefficient to bound $T$ in Definition~\ref{
 
 \subsection{Two even moments and a spherical cap}\label{sec:51}
 
-Take two independent samples from the same distribution on a real unit sphere. If the $L^m$ and $L^{2m}$ norms of their inner product have ratio close to one, we can find two opposite caps of combined probability greater than $e^{-m}$. We begin with a tensor estimate uniform over all finite dimensions.
+All spaces in this subsection are finite dimensional. Take two independent samples with the same law on a real unit sphere. If the $L^m$ and $L^{2m}$ norms of their inner product have ratio close to one, we can find two opposite caps of combined probability greater than $e^{-m}$. We begin with a tensor estimate uniform over all finite dimensions.
 
 % PP Pseudo-Proofs/5_caps/1_moments.md#5_caps/1_moments::def::slot_projection
 \leavevmode\phantomsection\label{def:51-slot-projection}%
@@ -247,7 +247,7 @@ We regard matrices $\gamma$ with $d$ rows and any finite number of columns as ve
 F_\gamma(x)=\langle\gamma,\pi(x)\gamma\rangle,\qquad
 t(\gamma)=\max_{x\in\mathcal X}|F_\gamma(x)|,
 \]
-using zero for an empty maximum. For any probability law $\sigma$ on $C_p$ let $\gamma^\sigma$ be the horizontal concatenation of the matrices $\sqrt{\sigma(k)}\pi(k)\gamma$ over $k\in C_p$. For fixed $\sigma$ this is a linear isometry on the entire matrix space. The coefficient of the concatenation is the $\sigma$-average of the coefficients of $\pi(k)\gamma$. Thus for $x\in C_s$ two local multiplications give
+using zero for an empty maximum. For any probability law $\sigma$ on $C_p$ let $\gamma^\sigma$ be the horizontal concatenation of the matrices $\sqrt{\sigma(k)}\pi(k)\gamma$ over $k\in C_p$. For fixed $\sigma$ this is a linear isometry on the entire matrix space. The coefficient of the concatenation is the $\sigma$-average of the coefficients of $\pi(k)\gamma$. For $\norm{\gamma}_2=1$ and $x\in C_s$, two local multiplications give
 \begin{equation}\label{eq:6-translate}
 \Bigl| F_{\gamma^\sigma}(x)-\mathbb E_{k\sim\sigma} F_\gamma(k^{-1}xk)\Bigr|
 \Le 2\epsilon.
@@ -571,5 +571,5 @@ For fixed $Z_1\ne1$ and fixed $Z$, the conjugate $Z_2 Z_1^{-1}Z_2^{-1}=Z_1^{-1}Z
 \[
 \max_z\Pr(Z=z)\Le e^{-9h/10}(1+e^{o(h/W)})\Le e^{-3h/4}.
 \]
-Apply Lemma~\ref{lem:53-translated-moment} to $\gamma$ with translation law $\lambda$ on $C_s$ and sample $Z$ in $C_{24}$. Since $\Gamma=\gamma^\lambda$, it gives $\norm{M\Gamma}_2^2\Le(1+o(1))t$, a contradiction.
+Extend $\lambda$ by zero to $C_p$ and apply Lemma~\ref{lem:53-translated-moment} to $\gamma$ with this law and sample $Z$ in $C_{24}$. Since $\Gamma=\gamma^\lambda$, it gives $\norm{M\Gamma}_2^2\Le(1+o(1))t$, a contradiction.
 \end{proof}

@@ -75,7 +75,7 @@ The diameter is at most $Q^{o(1)}$ for every generating set in either family.
 
    Every small factor with $b\le X$ now has log diameter $o(u)$. For $b>C_*(\log X)^2$ use the classification in [Wilson](../references.md#references::ref::Wilson), the alternating input and the fixed-rank bound in [PyberSzabo](../references.md#references::ref::PyberSzabo). The degree of an alternating group of order at most $e^X$ is $O(X)$. For a product of $j$ factors of maximum rank $r$, the direct product theorem in [EMST](../references.md#references::ref::EMST) bounds its diameter by $O(j^3r)$ times the largest factor diameter. Since $j,r=O(X)$, this costs $Q^{o(1)}$, proving the first assertion.
 
-2. **Transitive groups.** For a transitive group of degree $2\le n\le X$, [EMST](../references.md#references::ref::EMST) gives diameter at most $n^{O(1+\theta)}$. Here $\theta$ is the maximum of $1$ and the ratios
+2. **Transitive groups.** For a transitive group of degree $2\le n\le X$, [EMST](../references.md#references::ref::EMST) gives diameter $\ll n^{32+7\theta}$ with a uniform implied constant. Here $\theta$ is the maximum of $1$ and the ratios
 
    $$
                       \frac{\log\Delta(T)}{\log\mu(T)}

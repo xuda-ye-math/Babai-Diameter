@@ -1,0 +1,221 @@
+\section{Matrix coefficients with exceptional differences}\label{sec:tests}
+
+A model obtained from one coordinate may send a whole kernel to the identity. We shall use the argument of Section~\ref{sec:moments} with a set of exceptions. We impose no closure condition on this set.
+
+\subsection{Conditional moments}\label{sec:131}
+
+% PP Pseudo-Proofs/13_moments/1_tests.md#13_moments/1_tests::as::screen
+\leavevmode\phantomsection\label{hyp:131-screen}%
+Let $V_s$ be increasing balls in $G$, $W\to\infty$, $h=\log|V_1|$ and $L=W^6$. Assume
+\begin{equation}\label{eq:test-window}
+ W^2=o(h),\qquad \log|V_L|=h+o(h),\qquad 1\in\mathcal N\subseteq V_L,\qquad \log|\mathcal N|\Le h/2.
+\end{equation}
+For $x\in V_L\setminus\mathcal N$ suppose
+\begin{equation}\label{eq:test-centralizer}
+ \log|C_G(x)\cap V_L|\Le\Gamma=o(h/W).
+\end{equation}
+Take a model $\pi$ of dimension $d$ on $V_L$ with error $\epsilon\Le e^{-100W}$. The estimates below are uniform in the test vectors and probability measures.
+
+% PP Pseudo-Proofs/13_moments/1_tests.md#13_moments/1_tests::def::retained
+\leavevmode\phantomsection\label{def:131-retained}%
+Put $n=\lceil W^2\rceil$. Minimize $\log(|V_{b+2}|/|V_b|)$ over $b=1+2i$, $0\Le i<n$, then minimize $\log(|V_{r+b}|/|V_r|)$ over $r=(1+i)b$, $0\Le i<n$. Set
+\[
+ A=V_1,\qquad B=V_b,\qquad D=V_r,\qquad C_s=V_{sr}.
+\]
+For the kernel $N$ of \eqref{eq:6-kernel} with these sets retain the tests
+\[
+ \mathcal X=\{a^{-1}a':a,a'\in A,\ a^{-1}a'\notin\mathcal N,\ N(a,a')\Ge1/2\}.
+\]
+For a matrix $v$ with $d$ rows and $\norm{v}_2=1$ write
+\[
+ F_v(x)=\langle v,\pi(x)v\rangle,\qquad t(v)=\max_{x\in\mathcal X}|F_v(x)|,\qquad
+ t=\min_v t(v),\qquad j=2\biggl\lfloor\frac{h}{2000W}\biggr\rfloor.
+\]
+An empty maximum is zero. The minimum is attained even allowing any finite number of columns since the coefficients depend only on the state $vv^*$. We have $j\sim h/(1000W)$, $W=o(j)$ and $C_s\subseteq V_L$ eventually for every fixed $s$, as $r=O(W^4)$.
+
+% PP Pseudo-Proofs/13_moments/1_tests.md#13_moments/1_tests::lem::test_probabilities
+\begin{lemma}\label{lem:131-test-probabilities}
+We have
+\[
+ N\succeq\mathbf1\mathbf1^\top,\qquad 0\Le N(a,a')\Le e^{o(h)},\qquad
+ N(a,a')\Le e^{o(j)}\quad(a^{-1}a'\notin\mathcal N).
+\]
+For $x\in\mathcal X$ and $E\subseteq D$ with $|E|\Ge e^{-4W}|D|$, some right translate $Ak\subseteq C_3$ has the following property. Independent uniform $Y,Y'$ on it satisfy
+\[
+ \Pr\{Y^{-1}Y'\in\{g^{-1}xg:g\in E\}\}\Ge e^{-o(j)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both sums of log increments telescope to at most $o(h)$. Thus the ratios $M,M'$ of Section~\ref{sec:52} have logarithms $o(h)/n=o(j)$. The Gram calculation in Lemma~\ref{lem:52-three-sets} gives domination of the all-ones matrix unconditionally. The diagonal of $N$ equals $|AB^{-1}A^{-1}|/|A|=e^{o(h)}$ and bounds every entry.
+
+For a difference outside $\mathcal N$, each conjugation fiber on $B$ has size at most $e^\Gamma$ since $BB^{-1}\subseteq V_L$. The off-diagonal calculation in that proof uses only the fibers for this difference and gives $Me^\Gamma$. The translation argument for the same difference gives $k\in B^{-1}D$ and probability at least $e^{-4W}/(2MM'e^\Gamma)$. This suffices since $W,\Gamma=o(j)$.
+\end{proof}
+
+% PP Pseudo-Proofs/13_moments/1_tests.md#13_moments/1_tests::lem::posterior
+\begin{lemma}\label{lem:131-posterior}
+Fix $v$ as above and $\max(t(v),e^{-3W})\Le u\Le1$. Given an observation, let $U,U'$ be conditionally independent samples from the same conditional law on $A$. If their unconditional collision probability is at most $e^{-3h/4}$, then
+\[
+ \big\|\langle\pi(U)v,\pi(U')v\rangle\big\|_{L^j}\Le(1+o(1))u.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend the conditional law $q$ by zero outside $A$. For each $x$ the conditional probability of $U^{-1}U'=x$ is $\sum_a q_a q_{ax}\Le\sum_a q_a^2$. Summing over $\mathcal N$ and averaging gives probability at most $e^{-h/4}$ of an exceptional difference.
+
+The matrix $R(a,a')=|\langle\pi(a)v,\pi(a')v\rangle|^j$ is a Gram matrix by taking $j/2$ tensor copies each of the vector and its complex conjugate. Multiplying $N-\mathbf1\mathbf1^\top$ entrywise by $R$ gives a positive semidefinite matrix by Lemma~\ref{lem:131-test-probabilities}. Test against $q$ and average. The exceptional entries cost at most $e^{-h/4+o(h)}$. Among the others those with $N<1/2$ cost at most half the original expectation. The remaining entries use retained tests and one multiplication, giving
+\[
+ \tfrac12\mathbb E R(U,U')\Le e^{o(j)}(u+\epsilon)^j+e^{-h/4+o(h)}.
+\]
+The $j$th root of the last term is $o(e^{-3W})$ and $\epsilon=o(u)$.
+\end{proof}
+
+% PP Pseudo-Proofs/13_moments/1_tests.md#13_moments/1_tests::lem::translated
+\begin{lemma}\label{lem:131-translated}
+Use $v,u$ from Lemma~\ref{lem:131-posterior}. Let $Y,Y'$ be independent with the same law in a fixed $C_a$ of maximum mass at most $e^{-7h/8}$. For $k$ in a fixed $C_p$,
+\[
+ \big\|\mathbb E\pi(Y)\pi(k)v\big\|_2^2
+ \Le\big\|\langle\pi(Y)\pi(k)v,\pi(Y')\pi(k)v\rangle\big\|_{L^j}\Le(1+o(1))u.
+\]
+\end{lemma}
+
+\begin{proof}
+For the first inequality use independence and bound the $L^1$ norm by the $L^j$ norm. For the second take $U$ uniform on $A$, independent of $Y$, and observe $Z=YkU^{-1}$. Each joint atom of $(U,Z)$ has mass at most $e^{-h-7h/8}$. The expected maximum conditional mass of $U$ is the sum over $z$ of the largest joint mass at $z$. This is at most $|C_{a+p+1}|e^{-h-7h/8}\Le e^{-3h/4}$, bounding the collision probability for a conditional pair.
+
+For $w=\pi(Y)\pi(k)v$ the $j$th power of the middle expression is the squared norm of the mean of $w^{\otimes j/2}\otimes\bar w^{\otimes j/2}$. Jensen's inequality bounds it by the mean squared norm of the conditional mean given $Z$. This is the $j$th moment for a conditionally independent pair. Replace $w$ by $\pi(Z)\pi(U)v$ at norm cost at most $2\epsilon$. The inner product changes by at most $4\epsilon$ and the two copies of $\pi(Z)$ cancel. Apply the $L^j$ triangle inequality and Lemma~\ref{lem:131-posterior}.
+\end{proof}
+
+\subsection{Two averages of a minimizing vector}\label{sec:132}
+
+% PP Pseudo-Proofs/13_moments/2_mixture.md#13_moments/2_mixture::def::averages
+\leavevmode\phantomsection\label{def:132-averages}%
+Call $E\subseteq C_3$ admissible if $|E|\Ge e^{h-j}/2$. Put
+\[
+ M_E=|E|^{-1}\sum_{y\in E}\pi(y),\qquad B_E=M_E^*M_E.
+\]
+Each $B_E$ is a positive contraction. Fix $0<c<1$ and put $\delta=c^2/10^8$, $\theta=\delta/100$.
+
+% PP Pseudo-Proofs/13_moments/2_mixture.md#13_moments/2_mixture::lem::cap
+\begin{lemma}\label{lem:132-cap}
+Suppose $t\Ge e^{-2W}$. For every unit matrix vector $v$ with $t(v)\Le10t/c$, some admissible $E$ satisfies $\|M_E v\|_2^2\Ge(1-2\theta)t$.
+\end{lemma}
+
+\begin{proof}
+Take $0<\zeta<\theta$ with $3\zeta<c_\theta$ in Lemma~\ref{lem:51-two-moments}. Fix an integer $J$ with $(1-\zeta)^{-J}>100/c$. Concatenate the matrices $\pi(g)v/\sqrt{|D|}$ horizontally over $g\in D$. This gives a unit matrix vector. By minimality of $t$ and local multiplication, some $x\in\mathcal X$ satisfies
+\[
+ \big|\mathbb E_{g\in D}F_v(g^{-1}xg)\big|\Ge t-2\epsilon.
+\]
+Thus a fraction at least $\zeta t/4\Ge e^{-4W}$ of the $g$ have $|F_v(g^{-1}xg)|\Ge(1-\zeta/2)t$, since coefficients have modulus at most one. By Lemma~\ref{lem:131-test-probabilities}, for independent uniform $Y,Y'$ on some $Ak\subseteq C_3$ we have
+\[
+ Z=|\langle\pi(Y)v,\pi(Y')v\rangle|,\qquad \Pr\{Z\Ge(1-2\zeta/3)t\}\Ge e^{-o(j)}.
+\]
+
+Put $m_0=2\lfloor j/2^{J+1}\rfloor$, so $m_0\asymp j$ and $2^Jm_0\Le j$. With $u=\max(t(v),e^{-3W})$ and identity translation, Lemma~\ref{lem:131-translated} gives the upper bound in
+\[
+ (1-\zeta)t\Le\|Z\|_{L^{m_0}}\Le\|Z\|_{L^{2^Jm_0}}\Le(1+o(1))10t/c,
+\]
+and the probability estimate gives the lower bound. Hence for some $m=2^im_0$, $0\Le i<J$, we have $\|Z\|_{L^m}\Ge(1-\zeta)s$ with $s=\|Z\|_{L^{2m}}$.
+
+Multiply each sampled vector by an independent uniform complex phase and take the underlying real vectors. The $2m$-norm of their real inner product is at most $s$. Its $m$th moment is $2^{-m}\binom m{m/2}\mathbb E Z^m$ by integrating a cosine power. The binomial factor is at least $1/(m+1)$, so the $m$-norm is at least $(1-2\zeta)s$. By Lemma~\ref{lem:51-two-moments} some real unit direction has squared projection greater than $(1-\theta)s$ with probability greater than $e^{-m}$. Fix a phase by averaging and retain the more frequent sign. This gives at least $e^{h-m}/2$ elements whose average vector has squared norm at least $(1-\theta)s\Ge(1-2\theta)t$.
+\end{proof}
+
+% PP Pseudo-Proofs/13_moments/2_mixture.md#13_moments/2_mixture::lem::agreement
+\begin{lemma}\label{lem:132-agreement}
+Suppose $t\Ge e^{-2W}$ and let $\gamma$ be a unit minimizer. For admissible $E,F$ put $q_E=\|M_E\gamma\|_2^2$ and similarly for $F$. Uniformly for $k\in V_2$ we have $\|M_E\pi(k)\gamma\|_2^2\Le(1+o(1))t$. If $2\theta\Le\lambda<1$ and $q_E,q_F\Ge(1-\lambda)t$, then
+\[
+ \|(B_E-B_F)\gamma\|_2^2+(q_E-\|B_E\gamma\|_2^2)+(q_F-\|B_F\gamma\|_2^2)\Le14\lambda t.
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:131-translated} for the first assertion since $2e^{-h+j}\Le e^{-7h/8}$. For the second take $U,Y_1,Y_2$ independent uniform on $A,E,F$ respectively and observe $L_i=Y_iU^{-1}$ for $i=1,2$. The expected maximum conditional mass of $U$ is at most
+\[
+ \frac{|C_4|^2}{|A||E||F|}\Le4e^{-h+2j+o(h)}\Le e^{-3h/4},
+\]
+since $U$ and the two observations fix the $Y_i$. For $\xi_0=\mathbb E(\pi(U)\gamma\mid L_1,L_2)$ we have $\mathbb E\|\xi_0\|_2^2\Le(1+o(1))t$ by taking the inner product of two conditionally independent samples in Lemma~\ref{lem:131-posterior}.
+
+Write $E_1=E$, $E_2=F$ and $W_i=\pi(L_i)^*M_{E_i}\gamma$. These vectors are functions of the observations and independent given $U$. Since $\pi(L_i)\pi(U)=\pi(Y_i)+O(\epsilon)$ in operator norm,
+\[
+ \mathbb E\|W_i\|_2^2=q_{E_i},\quad
+ \mathbb E(W_i\mid U)=\pi(U)B_{E_i}\gamma+O(\epsilon),\quad
+ \mathbb E\langle\xi_0,W_i\rangle=\mathbb E\langle\pi(U)\gamma,W_i\rangle=q_{E_i}+O(\epsilon).
+\]
+The vector error is in Hilbert--Schmidt norm. Hence $\mathbb E\|W_i-\xi_0\|_2^2\Le3\lambda t$ and $\mathbb E\|W_1-W_2\|_2^2\Le12\lambda t$. By conditional independence the latter expectation equals
+\[
+ q_E+q_F-2\operatorname{Re}\langle B_E\gamma,B_F\gamma\rangle+O(\epsilon).
+\]
+Complete the square and use $\epsilon=o(\lambda t)$. Each term on the left of the claimed bound is nonnegative by positivity and contractivity.
+\end{proof}
+
+% PP Pseudo-Proofs/13_moments/2_mixture.md#13_moments/2_mixture::lem::mixture
+\begin{lemma}\label{lem:132-mixture}
+For every fixed $0<\alpha<1$ the inequalities $e^{-2W}\Le t\Le1-\alpha$ are impossible for all sufficiently large parameters under the hypotheses of Section~\ref{sec:131}.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise and set $c=\alpha^2/4$. Take a minimizer $\gamma$ and an admissible $E$ from Lemma~\ref{lem:132-cap} for $\gamma$. Put $B=B_E$. By Lemma~\ref{lem:132-agreement} at $k=1$,
+\[
+ b=\|(I-B)\gamma\|_2^2\Ge(1-q_E)^2\Ge c,\qquad \xi=(I-B)\gamma/\sqrt b.
+\]
+For admissible $F$, $\|M_F\xi\|_2^2\Le2(q_F+\|B\gamma\|_2^2)/b\Le10t/c$. If $q_F\Ge(1-\lambda)t$ with $2\theta\Le\lambda<1$, write $I-B=(I-B_F)+(B_F-B)$. Using $B_F(I-B_F)^2\preceq B_F-B_F^2$ and Lemma~\ref{lem:132-agreement} gives
+\[
+ \|M_F\xi\|_2^2\Le\frac2b\big(q_F-\|B_F\gamma\|_2^2+\|(B_F-B)\gamma\|_2^2\big)\Le28\lambda t/c.
+\]
+
+Also $t(\xi)\Le10t/c$. For $x\in\mathcal X$ the cross term $|\langle B\gamma,\pi(x)\gamma\rangle|$ is at most $\sqrt{q_E}\|M_E\pi(x)\gamma\|_2\Le(1+o(1))t$. The other uses $x^{-1}\in V_2$. The term with $B\gamma$ on both sides is bounded by $q_E$. Expand $F_\xi(x)$ and divide by $b$.
+
+Concatenate $\sqrt{1-\delta}\,\gamma$ and $\sqrt\delta\,\xi$ horizontally. This unit vector still has test maximum at most $10t/c$. By Lemma~\ref{lem:132-cap} some admissible $F$ gives
+\[
+ (1-\delta)q_F+\delta\|M_F\xi\|_2^2\Ge(1-2\theta)t.
+\]
+The first bound on $\|M_F\xi\|_2^2$ gives $q_F\Ge(1-\lambda)t$ with $\lambda=20\delta/c$. Since $2\theta\Le\lambda<1$, the sharper bound gives $\|M_F\xi\|_2^2<t/10$. Together with $q_F\Le(1+o(1))t$ this contradicts the display as $2\theta=\delta/50$.
+\end{proof}
+
+\subsection{Detecting a centralizer in one coordinate}\label{sec:133}
+
+% PP Pseudo-Proofs/13_moments/3_detection.md#13_moments/3_detection::thm::detection
+\begin{proposition}\label{prop:133-detection}
+Assume \eqref{eq:test-window} and \eqref{eq:test-centralizer} with the model of Section~\ref{sec:131}. Suppose for some fixed $0<\alpha<1$ that
+\[
+ d^{-1}|\operatorname{tr}\pi(x)|\Le1-\alpha\qquad(x\in V_2\setminus\mathcal N).
+\]
+For sufficiently large parameters the following hold.
+\begin{enumerate}
+\item There is a state $\rho$ with $|\operatorname{tr}(\rho\pi(z))|\Le2e^{-W}$ for every $z\in V_2\setminus\mathcal N$.
+\item The hypotheses are impossible when $W=\log(2d)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} The normalized identity gives $t\Le1-\alpha$ on the retained tests, so $t<e^{-2W}$ by Lemma~\ref{lem:132-mixture}. Fix a minimizer $\gamma$. For each such $z$ take $g$ uniform on $V_1$ and put $Y=g^{-1}zg$. Its masses are at most $e^{-h+\Gamma}\Le e^{-7h/8}$ by the bound on $|C_G(z)\cap V_2|$. Since $Y\in V_4$, Lemma~\ref{lem:131-translated} gives
+\[
+ \|(\mathbb E\pi(Y))\gamma\|_2^2\Le(1+o(1))e^{-2W}.
+\]
+Use $\rho=\mathbb E_g\pi(g)\gamma\gamma^*\pi(g)^*$ for every $z$. Its coefficient at $z$ differs from $\langle\gamma,(\mathbb E\pi(Y))\gamma\rangle$ by at most $2\epsilon$. Apply Cauchy--Schwarz.
+
+\noindent\textup{(2)} For independent uniform $U,U'$ on $A$, the unit vectors $\pi(U)\gamma$ lie in the image of $M\mapsto M\gamma$ of complex dimension at most $d^2$. The mean rank-one projection has trace one, so the trace of its square is at least $1/d^2$. Lemma~\ref{lem:131-posterior} with $u=e^{-2W}$ and no observation gives
+\[
+ d^{-1}\Le\|\langle\pi(U)\gamma,\pi(U')\gamma\rangle\|_{L^2}\Le(1+o(1))e^{-2W}.
+\]
+This contradicts $e^W=2d$.
+\end{proof}
+
+% PP Pseudo-Proofs/13_moments/3_detection.md#13_moments/3_detection::lem::projection
+\begin{lemma}\label{lem:133-projection}
+Take increasing balls $\mathcal V_s$ in $\Lambda\Le\prod_{i=1}^m T_i$. Take $t\Ge1$, $s\Ge2t$, $v\Ge s+3t$ and suppose
+\[
+ h_*=\log|\mathcal V_t|\to\infty,\qquad \log|\mathcal V_v|=(1+o(1))h_*,\qquad
+ 1\in\mathcal N\subseteq\mathcal V_v,\qquad \log|\mathcal N|\Le h_*/4.
+\]
+If $\log|C_\Lambda(z)\cap\mathcal V_{2t}|=o(h_*)$ uniformly for $z\in\mathcal V_s\setminus\mathcal N$, some coordinate $i$ satisfies
+\[
+ \ker\operatorname{pr}_i\cap\mathcal V_s\subseteq\mathcal N,\qquad
+ \log|\operatorname{pr}_i\mathcal V_t|\Ge3h_*/4.
+\]
+\end{lemma}
+
+\begin{proof}
+If the kernel for a subset $I$ of coordinates meets $\mathcal V_s\setminus\mathcal N$, choose $z$ there. Conjugating by $\mathcal V_t$ gives a subset of the same kernel of size at least $\exp(h_*-o(h_*))$. Multiply on the left by representatives of the distinct projections of $\mathcal V_t$. The products for different projections are disjoint and lie in $\mathcal V_v$. Thus $\log|\operatorname{pr}_I\mathcal V_t|=o(h_*)$.
+
+For every other $I$ each fiber on $\mathcal V_t$ translates into $\mathcal N$ since $2t\Le s$. Its projection therefore has log size at least $3h_*/4$. If every single coordinate were of the first kind, adding one coordinate at a time would increase the log size by at most $o(h_*)$ per step, uniformly. It could never cross the gap between the alternatives, whereas the full projection has log size $h_*$.
+\end{proof}

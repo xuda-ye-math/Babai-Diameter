@@ -1,0 +1,897 @@
+\section{Commuting sets in a short ball}\label{sec:commuting}
+
+We compare two ways of counting short products. Simultaneous diagonalization represents a commuting set by columns of phases. Observing a product with a small amount of independent noise in each column will allow us to recover many of its factors. The number of choices for the product is limited by the size of the ball.
+
+\subsection{Diagonal approximation and packing}\label{sec:91}
+
+% PP Pseudo-Proofs/9_commuting/1_diagonal.md#9_commuting/1_diagonal::lem::simultaneous
+\begin{lemma}\label{lem:91-simultaneous}
+Let $A$ be a nonempty pairwise commuting set. Suppose a model of dimension $d$ and error at most $\delta$ is defined on a domain containing $A\cup A^2$. If $t>0$, $b=4d^2\delta/t<1$ and $6db^2\Le2\delta$, there are diagonal unitaries $D_x$ in a common basis with
+\[
+ \|\pi(x)-D_x\|\Le t+d(b+b^2)\qquad(x\in A).
+\]
+For sufficiently large $D$, if $d\Le D^4$ and $\delta\Le D^{-100}$ we can take the error to be $D^{-25}$.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:42-diagonal-approximation}, start with additive commutator norms at most $2\delta$. If a unitary on a current block is farther than $t$ from all unit scalars, split its spectrum at distance $t/d$ by taking a connected component. With commutator bound $a\Le4\delta$, each entry across the split has modulus at most $da/t$, so the off-diagonal blocks have norm at most $b$. The polar corrections cost at most $b^2$ since the squared singular values are at least $1-b^2$. The omitted products and the corrections increase $a$ by at most $6b^2$. There are fewer than $d$ splits, preserving the bound $4\delta$. Each costs at most $b+b^2$, and the final scalar approximation costs $t$. For the last assertion take $t=D^{-32}$. Then $b\Le4D^{-60}$ and $6db^2\Le96D^{-16}\delta$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/1_diagonal.md#9_commuting/1_diagonal::cor::packing
+\begin{corollary}\label{cor:91-packing}
+In the last case of Lemma~\ref{lem:91-simultaneous} suppose the domain includes $A^{-1}A$. If $\|\pi(w)-I\|\Ge c>0$ for $1\ne w\in A^{-1}A$ with $c$ fixed, then $\log|A|\ll_c d$. A trace gap $\alpha$ suffices with $c=\sqrt{2\alpha}$.
+\end{corollary}
+
+\begin{proof}
+For $x\ne y$, $\norm{D_x-D_y}\Ge\|\pi(x^{-1}y)-I\|-2D^{-25}-\delta\Ge c/2$. Partition the circle into $O_c(1)$ arcs of smaller diameter. The $d$ arcs identify $x$. For the trace gap argue as in Lemma~\ref{lem:81-trace-blocks}.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/1_diagonal.md#9_commuting/1_diagonal::cor::gram
+\begin{corollary}\label{cor:91-gram}
+In the last case of Lemma~\ref{lem:91-simultaneous}, with $\delta\Le D^{-100}$, suppose the domain contains $A^{-1}A$ and a state $\omega$ satisfies
+\[
+ |\operatorname{tr}(\omega\pi(x^{-1}y))|\Le u\Le1/5\quad(x\ne y,\ x,y\in A),\qquad u\Ge0.
+\]
+Then $\log|A|\ll(1+du^2)\log(2d)$.
+\end{corollary}
+
+\begin{proof}
+The unit vectors $D_x\sqrt\omega$ in Hilbert--Schmidt space span at most $d$ dimensions. Distinct ones have absolute inner product at most $z=u+2D^{-25}+\delta\Le1/4$. Put $l=\max(1,\lceil20dz^2\rceil)$ and $N=\binom{d+l-1}l$. The Gram matrix of the $l$-fold tensor powers has rank at most $N$ by symmetry. Comparing its trace and squared norm gives
+\[
+ |A|^{-1}+z^{2l}\Ge N^{-1},\qquad
+ Nz^{2l}\Le\bigl(\mathrm e(d+l)z^2/l\bigr)^l\Le(\mathrm e/20+\mathrm e/16)^l<1/2.
+\]
+Thus $|A|\Le2N$, and $l\ll1+du^2$ since $d\Le D^4$.
+\end{proof}
+
+\subsection{Restricting a commuting set}\label{sec:92}
+
+% PP Pseudo-Proofs/9_commuting/2_stability.md#9_commuting/2_stability::def::scales
+\leavevmode\phantomsection\label{def:92-scales}%
+Let $k\to\infty$ and $f\Ge\exp(k^{.41})$. Fix $C>0$ and $0<\alpha\Le1$. For the estimates on a short ball put
+\begin{equation}\label{eq:short-scales}
+ \begin{gathered}
+ D=e^k,\qquad v=k^6,\qquad \rho=\exp(k^{.105}),\qquad R_{\rm av}=\exp(k^{.352}),\\
+ m=f/k^{.210},\qquad \eta=\rho^{-1},\qquad \Lambda=\exp(k^{.102}),\qquad
+ \kappa=\sqrt{2\alpha}/100.
+ \end{gathered}
+\end{equation}
+For $0\Le i\Le10$ use $\epsilon_i=\exp(-k^{.345-.001i})$ and write $\epsilon=\epsilon_{10}$. Thus for fixed $a,b,c>0$ and $i<10$ we have $\rho^ak^a\epsilon_i^b=o(\epsilon_{i+1}^c)$. Constants may depend on $C,\alpha$.
+
+% PP Pseudo-Proofs/9_commuting/2_stability.md#9_commuting/2_stability::as::window
+\leavevmode\phantomsection\label{hyp:92-window}%
+In a finite group $T$ take increasing balls $V_t$ with $H(t)=\log|V_t|$. Suppose
+\begin{equation}\label{eq:short-volumes}
+ H(R_{\rm av}^2)\Le Cf,\qquad H(2v)-H(1)=o(m).
+\end{equation}
+On $V_{R_{\rm av}^2}$ assume a model $\pi$ of error at most $D^{-100}$ and trace gap $\alpha$ with
+\begin{equation}\label{eq:short-dimension}
+ \exp(k^{.39})\Le d\Le\min(D^3,f\exp(k^{.013})).
+\end{equation}
+In particular $\|\pi(w)-I\|_2\Ge\sqrt{2\alpha d}$ for nonidentity $w$ in this ball. All Hilbert--Schmidt norms, also on tensor products, are unnormalized.
+
+% PP Pseudo-Proofs/9_commuting/2_stability.md#9_commuting/2_stability::def::stable
+\begin{definition}\label{def:92-stable}
+The loss in restricting a nonempty finite set $A$ to a nonempty subset $B$ is $\log|A|-\log|B|$. A nonempty commuting set $B$ is \emph{stable with loss $b$} if every restriction $B'\subseteq B$ of loss at most $b$ satisfies
+\[
+ C_T((B')^{-1}B')\cap V_\rho=C_T(B^{-1}B)\cap V_\rho.
+\]
+\end{definition}
+
+Equivalently, for each $z\in V_\rho$ not centralizing $B^{-1}B$, every coset of $C_T(z)$ meets $B$ in fewer than $e^{-b}|B|$ elements. Either side works since $x^{-1}y=yx^{-1}$ for $x,y\in B$. A restriction of loss at most $b'<b$ remains stable with loss $b-b'$.
+
+% PP Pseudo-Proofs/9_commuting/2_stability.md#9_commuting/2_stability::lem::restriction
+\begin{lemma}\label{lem:92-restriction}
+If $A\subseteq V_{\rho/2}$ is pairwise commuting and $M=\log|A|\Ge f/k^{.1}$, then $A$ contains $B$ stable with loss $b=M/k^{.014}$ such that $\log|B|\Ge(1-o(1))M$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:91-simultaneous} take diagonal unitaries $D_x$ within $D^{-25}$ of $\pi(x)$ in one basis for $x\in A$. Write $z_i(x,y)$ for entry $i$ of $D_x^*D_y$. We have $\|\pi(x^{-1}y)-D_x^*D_y\|\Le3D^{-25}$.
+
+Start with $B=A$. Join indices $i,l$ when $\max_{x,y\in B}|z_i(x,y)-z_l(x,y)|\Le D^{-10}$. As $B$ shrinks, components can only merge. Within a component the phase differences are at most $dD^{-10}\Le D^{-7}$. Denote the component of $i$ by $C_i$ and put $R=\lceil e^{2k^{.013}}k^{10}\rceil$. Whenever a component of size at least $R$ contains no marked index, mark one of its indices. Partition the unit circle into $O(D^{12})$ arcs of length at most $D^{-12}$ and retain a largest class of $x$ according to the arc of the marked entry of $D_x$. Recompute the components and repeat. The components at their times of marking are disjoint. The total loss for these markings throughout the proof is $O(kd/R)=o(f/k)$ by \eqref{eq:short-dimension}. After marking,
+\[
+ |z_i(x,y)-1|\Le2D^{-7}\qquad(|C_i|\Ge R,\ x,y\in B).
+\]
+
+If stability fails, take $B'$ of loss at most $b$ and $w\in V_\rho$ centralizing $(B')^{-1}B'$ but not $B^{-1}B$. Fix $x,y\in B$ with $[w,x^{-1}y]\ne1$. For $W=\pi(w)$ the norm of its additive commutator with $D_x^*D_y$ differs in Hilbert--Schmidt norm from the displacement of the group commutator by $O(D^{-25}\sqrt d)$. All products lie in $V_{4\rho}$. Hence
+\[
+ \sum_{i,l}|W_{il}|^2|z_i(x,y)-z_l(x,y)|^2\Ge\alpha d.
+\]
+Entries with $|W_{il}|<D^{-5}$ contribute at most $4d^2D^{-10}=o(d)$. Pairs within a component or with both components of size at least $R$ contribute $O(dD^{-14})$ by unitarity. The remaining weight $\sum|W_{il}|^2$ is at least $\alpha d/8$. For $u,u'\in B'$ the operator norm comparison with the trivial commutator gives
+\[
+ |W_{il}|\,|z_i(u,u')-z_l(u,u')|\Le8D^{-25}.
+\]
+All remaining pairs therefore become adjacent on restriction to $B'$.
+
+Assign the weight of each such pair to the index in the smaller component, breaking ties arbitrarily. No index receives more than two by the row and column sums. Each receiving component has size less than $R$ and at least doubles even with sizes truncated at $2R$. Thus $\sum_i\log\min(2R,|C_i|)$ increases by at least $\alpha d(\log2)/16$. Retain $B'$ and repeat the markings. The sum is at most $d\log(2R)$, so there are $O_\alpha(k^{.013}+\log k)=o(k^{.014})$ stability restrictions. The total loss is $o(f/k)+o(k^{.014})b=o(M)$.
+\end{proof}
+
+\subsection{Information in noisy observations}\label{sec:93}
+
+% PP Pseudo-Proofs/9_commuting/3_information.md#9_commuting/3_information::def::information
+\leavevmode\phantomsection\label{def:93-information}%
+For a finite variable $U$ of law $(p_u)$ write $\mathsf H(U)=-\sum_u p_u\log p_u$ with $0\log0=0$. Conditional entropy is the average entropy of the conditional law. For an observation $O$ write
+\[
+ \mathsf I(U;O\mid Z)=\mathsf H(U\mid Z)-\mathsf H(U\mid O,Z).
+\]
+We omit $Z$ when constant. More generally we use the average, over $Z$, of the relative entropy of the joint conditional density with respect to the product of the conditional marginals. Densities are with respect to counting or Lebesgue measure. For finite $U$ this agrees with the formula above by Bayes' rule. The continuous observations below use nondegenerate Gaussians and finite mixtures.
+
+% PP Pseudo-Proofs/9_commuting/3_information.md#9_commuting/3_information::lem::calculus
+\begin{lemma}\label{lem:93-calculus}
+Conditional mutual information is symmetric, nonnegative, zero under conditional independence and satisfies
+\begin{equation}\label{eq:information}
+ \mathsf I(A;B,C\mid Z)=\mathsf I(A;B\mid Z)+\mathsf I(A;C\mid B,Z).
+\end{equation}
+If $U$ has at most $N$ values, $\mathsf I(U;O\mid Z)\Le\mathsf H(U\mid Z)\Le\log N$. If $U$ can be estimated from $O,Z$ with error probability $p$, then $\mathsf H(U\mid O,Z)\Le\log2+p\log N$.
+\end{lemma}
+
+\begin{proof}
+Relative entropy is nonnegative by $-\log t\Ge1-t$. Symmetry and independence follow from the densities, and factoring the density ratio proves the chain rule. Comparison with the uniform law gives the entropy bound. Adjoin the error indicator to $U$. Conditional on $O,Z$ its entropy is at most $\log2$ and the remaining uncertainty is at most $\log N$ on error and zero otherwise.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/3_information.md#9_commuting/3_information::lem::Gaussian
+\begin{lemma}\label{lem:93-Gaussian}
+Let a finite pair $(U,Y)$ determine a real vector $a(U,Y)$. Observe $O=a(U,Y)+\lambda G$ for an independent standard Gaussian vector $G$ and $\lambda>0$. Any reference vector $b(Y)$ gives
+\[
+ \mathsf I(U;O\mid Y)\Le\frac{\mathbb E\norm{a(U,Y)-b(Y)}^2}{2\lambda^2}.
+\]
+If for each $Y$ the means of distinct candidates are separated by at least $s>0$, the nearest mean estimate among at most $N$ candidates has error probability at most $N\exp(-s^2/(8\lambda^2))$.
+\end{lemma}
+
+\begin{proof}
+The right side is the mean relative entropy of the conditional observation law given $U,Y$ with respect to the Gaussian of mean $b(Y)$ and covariance $\lambda^2I$, by expanding the squares. Insert the density given $Y$ alone into the ratio. This gives the mutual information plus a nonnegative relative entropy. For a competing mean at distance $t$, an error requires a standard Gaussian in its direction to exceed $t/(2\lambda)$. The probability is at most $\exp(-t^2/(8\lambda^2))$ by the Gaussian moment generating function. Sum over competitors.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/3_information.md#9_commuting/3_information::def::columns
+\leavevmode\phantomsection\label{def:93-columns}%
+For finite $U$ take real vectors $X_j=X_j(U)$ indexed by a finite set $\mathcal I$. With independent standard Gaussians $G_j$ independent of $U$, put
+\begin{equation}\label{eq:column-information}
+ \mathcal F(I,\lambda)=\mathsf I\bigl(U;(X_j+\lambda G_j)_{j\in I}\bigr),\qquad
+ I\subseteq\mathcal I,\quad\lambda>0 .
+\end{equation}
+For $0<\lambda^-<\lambda^+$ write $\Delta(I)=\mathcal F(I,\lambda^-)-\mathcal F(I,\lambda^+)$. Couple $O_j^-,O_j^+$ at these levels by adding independent Gaussian noise of variance $(\lambda^+)^2-(\lambda^-)^2$ in each coordinate to $O_j^-$, independently for each $j$. Write $O_I^\pm=(O_j^\pm)_{j\in I}$.
+
+% PP Pseudo-Proofs/9_commuting/3_information.md#9_commuting/3_information::lem::weights
+\begin{lemma}\label{lem:93-weights}
+The function $\mathcal F$ is nonincreasing in noise and nondecreasing in the column set. For either $h(I)=\mathcal F(I,\lambda)$ or $h(I)=\Delta(I)$ there are nonnegative weights $a_j(I)$, $j\in I$, such that
+\begin{equation}\label{eq:column-weights}
+ h(I)=\sum_{j\in I}a_j(I),\qquad h(J)\Ge\sum_{j\in J}a_j(I)\quad(J\subseteq I).
+\end{equation}
+For finite $Y$ and noises independent of $(U,Y)$ we also have
+\begin{equation}\label{eq:conditional-columns}
+ \mathsf I(U;O_I^-\mid Y)-\mathsf I(U;O_J^+\mid Y)
+ \Le\mathcal F(I,\lambda^-)-\mathcal F(J,\lambda^+)\qquad(J\subseteq I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The chain rule \eqref{eq:information} gives monotonicity in the column set. Applying it in both orders gives monotonicity in noise, since the second coupled observation is independent of $U$ given the first.
+
+For observations independent given $U,Z$, the increments of $g(J)=\mathsf I(U;O_J\mid Z)$ decrease as $J$ increases. For $A\subseteq B$ and $j\notin B$, the difference of the increments at $A,B$ is
+\[
+ \mathsf I(O_j;O_{B\setminus A}\mid O_A,Z)
+ -\mathsf I(O_j;O_{B\setminus A}\mid U,O_A,Z)\Ge0,
+\]
+by conditional independence in the second term. Use the increments in any order of $I$ as weights. Restricting to $J$ can only increase each increment. This proves \eqref{eq:column-weights} for $\mathcal F$.
+
+For $\Delta$ use $g_I(J)=\mathsf I(U;O_J^-\mid O_I^+)$ on subsets of $I$. The $O_j^-$ are independent given $U,O_I^+$ by independence of the noise pairs. We have $g_I(I)=\Delta(I)$ and
+\[
+ \Delta(J)-g_I(J)=\mathsf I(O_J^-;O_{I\setminus J}^+\mid O_J^+)
+ -\mathsf I(O_J^-;O_{I\setminus J}^+\mid U,O_J^+)\Ge0.
+\]
+Thus the weights for $g_I$ suffice. Finally $\mathsf I(U;O\mid Y)=\mathsf I(U;O)-\mathsf I(Y;O)$ for either observation, by independence of the noises from $(U,Y)$. Subtract and use $\mathsf I(Y;O_I^-)\Ge\mathsf I(Y;O_J^+)$ to obtain \eqref{eq:conditional-columns}.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/3_information.md#9_commuting/3_information::lem::survival
+\begin{lemma}\label{lem:93-survival}
+Let $I_b\supseteq\cdots\supseteq I_e$ be random subsets. Given the history, suppose each surviving index has probability at most $p\in(0,1/2]$ of removal next. If $e-b\Le1/p$ and $u>0$, then
+\[
+ \Pr\Bigl(\max_{b\Le i\Le e}\Delta(I_i)>u\Bigr)\Le4\mathbb E\Delta(I_e)/u.
+\]
+\end{lemma}
+
+\begin{proof}
+Condition on the history at the first $i$ with $\Delta(I_i)>u$. Each index survives to the end with probability at least $(1-p)^{1/p}\Ge1/4$, by concavity of $\log(1-p)$ on $[0,1/2]$. Apply \eqref{eq:column-weights} at $I_i$. The final conditional expectation is at least a quarter of the total weight. Sum over first occurrences.
+\end{proof}
+
+\subsection{Deleting columns at a common threshold}\label{sec:94}
+
+Return to \eqref{eq:short-scales}--\eqref{eq:short-dimension}. In a fixed orthonormal basis let $P_J$ be projection onto coordinates in $J$ and put $r_J(x)=\|(\pi(x)-I_d)P_J\|_2$. Unitarity gives $r_J(x^{-1})=r_J(x)$.
+
+% PP Pseudo-Proofs/9_commuting/4_deletion.md#9_commuting/4_deletion::lem::path
+\begin{lemma}\label{lem:94-path}
+Let $U$ be uniform in $V_1$. In \eqref{eq:column-information} use the real and imaginary parts of the columns of $\pi(U)$ indexed by an arbitrary set $\mathcal I$. There are sets
+\[
+ I_0=\mathcal I\supsetneq I_1\supsetneq\cdots\supsetneq I_\ell,\qquad
+ \ell=O_C(k^{.315}),\qquad |I_\ell|\Le\eta d,
+\]
+and a single threshold $s$ with
+\begin{equation}\label{eq:delete-threshold}
+ \sqrt d\exp(-k^{.327})\Le s\Le\sqrt d\exp(-k^{.318}),
+\end{equation}
+such that, writing $J_i=I_{i+1}$ for $i<\ell$ and $J_\ell=I_\ell$, we have
+\begin{equation}\label{eq:delete-bound}
+ \mathcal F\Bigl(I_i,\frac{s}{20\sqrt m}\Bigr)
+ -\mathcal F\Bigl(J_i,\frac{20k^4s}{\sqrt m}\Bigr)\Le m/10
+ \qquad(0\Le i\Le\ell).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $1\Le a\Le N=\lceil k^{.318}\rceil$ take
+\[
+ s_a=\sqrt d\exp(-k^{.318}-20a\log k),\quad
+ \lambda_a^-=\frac{s_a}{20\sqrt m},\qquad \lambda_a^+=\frac{20k^4s_a}{\sqrt m}.
+\]
+These thresholds satisfy \eqref{eq:delete-threshold} since $k^{.318}\log k=o(k^{.327})$. The noise intervals are disjoint as $s_{a+1}/s_a=k^{-20}$. At any set $I$ the sum of the corresponding differences $\Delta_a(I)$ is at most $\mathsf H(U)=H(1)\Le Cf$ by monotonicity.
+
+Put $p=m/(10^4\max(1,C)f)$ and run $n=\lceil1+2k^{.105}/p\rceil$ steps. Once $|I_i|\Le\eta d$, keep the set unchanged. Otherwise use \eqref{eq:column-weights} for each $\mathcal F(I_i,\lambda_a^+)$. Protect every column of weight greater than $m/k^8$ for at least one $a$, at most $NCfk^8/m=k^{O(1)}$ columns. Remove each unprotected column independently with probability $p$.
+
+For any of the weight systems the removed weight bounds the information loss above. Conditionally on the history its mean is at most $pCf\Le m/10^4$ and its variance at most $(m/k^8)pCf\Le m^2/k^8$. Chebyshev's inequality and a union bound over $nN=O_C(k^2)$ choices give loss at most $m/20$ throughout with probability $1-o(1)$. Before stopping, at least three quarters of the columns are eligible since $\eta d$ exceeds every fixed power of $k$. The number removed has conditional mean at least $3p|I_i|/4$ and variance at most $p|I_i|$. By the same argument each such step removes at least $p|I_i|/2$ columns with probability $1-o(1)$ simultaneously. This suffices as $(1-p/2)^n\Le\eta$.
+
+Without conditioning on either event, split the process into $O_C(k^{.105})$ intervals of at most $\lfloor1/p\rfloor$ steps. By Lemma~\ref{lem:93-survival}, summing over $a$ and using the sum bound at each interval end, the expected number of $a$ with $\Delta_a(I_i)>m/20$ at some time is
+\[
+ O_C(k^{.105}f/m)=O_C(k^{.315})=o(N).
+\]
+Thus we can fix a successful path with one $a$ avoiding this event. Take $s=s_a$ and keep only the first set in the constant tail. Each difference in \eqref{eq:delete-bound} is the sum of $\Delta_a(I_i)$ and a deletion loss, the latter zero at $i=\ell$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/4_deletion.md#9_commuting/4_deletion::def::threshold_sets
+\leavevmode\phantomsection\label{def:94-threshold-sets}%
+For this sequence and threshold put
+\begin{equation}\label{eq:short-sets}
+ F_i=\{x\in V_2:r_{I_i}(x)\Le s\},\qquad K_i=\langle F_i\rangle.
+\end{equation}
+The sets $F_i$ are symmetric, contain $1$ and increase with $i$.
+
+% PP Pseudo-Proofs/9_commuting/4_deletion.md#9_commuting/4_deletion::lem::overlap
+\begin{lemma}\label{lem:94-overlap}
+For $0\Le i\Le\ell$ suppose $\mathcal L\subseteq V_v$ satisfies
+\[
+ r_{J_i}(x)\Le k^4s\quad(x\in\mathcal L),\qquad |\mathcal L|\Ge\lceil e^m\rceil.
+\]
+Some distinct $x,y\in\mathcal L$ have $xy^{-1}\in F_i$. A possibly different pair has $x^{-1}y\in F_i$. Thus any set in $V_v$ with this displacement bound meets at most $e^m$ left cosets and at most $e^m$ right cosets of $K_i$.
+\end{lemma}
+
+\begin{proof}
+Suppose the first assertion fails. Retain $\lceil e^m\rceil$ elements and take $x$ uniform on them independently of $U$. Reveal $Y=Ux$. Given $x$ this is uniform on a translate of $V_1$, whence
+\[
+ \mathsf I(x;Y)=\mathsf H(Y)-H(1)\Le H(2v)-H(1)=o(m).
+\]
+Given $Y$, the variables $x,U$ determine each other. Distinct candidates $x,x'$ give $U^{-1}U'=x(x')^{-1}\in V_2\setminus F_i$. The corresponding means on $I_i$ have Euclidean distance at least $s-D^{-100}\sqrt d=(1-o(1))s$. Use $\lambda^-=s/(20\sqrt m)$ and $\lambda^+=20k^4s/\sqrt m$. By Lemma~\ref{lem:93-Gaussian} the nearest mean estimate from $Y,O_{I_i}^-$ has error at most $\lceil e^m\rceil e^{-40m}$. Apply Lemma~\ref{lem:93-calculus} to $x$ on its retained alphabet. Since the conditional entropies of $x$ and $U$ agree given $Y$ and any further data,
+\[
+ \mathsf I(U;O_{I_i}^-\mid Y)=\mathsf H(x\mid Y)-\mathsf H(x\mid Y,O_{I_i}^-)\Ge m-o(m).
+\]
+On $J_i$ use the columns of $\pi(Y)$ as reference. Their distance from those of $\pi(U)$ is at most $k^4s+D^{-100}\sqrt d\Le2k^4s$ by local multiplication. Lemma~\ref{lem:93-Gaussian} gives
+\[
+ \mathsf I(U;O_{J_i}^+\mid Y)\Le(2k^4s)^2/(2(\lambda^+)^2)=m/200.
+\]
+The difference contradicts \eqref{eq:conditional-columns} and \eqref{eq:delete-bound}. Apply the first assertion to $\mathcal L^{-1}$ for the other quotient. Taking one representative per coset gives the last assertion.
+\end{proof}
+
+\subsection{Fourth moments and recovery of factors}\label{sec:95}
+
+We next find a subspace on which many of the commuting matrices are close together. Otherwise one could recover a long sequence of independent choices from a short product and some noisy observations of low information.
+
+% PP Pseudo-Proofs/9_commuting/5_decoding.md#9_commuting/5_decoding::def::moments
+\leavevmode\phantomsection\label{def:95-moments}%
+On $\mathcal H=\mathbb C^d$ define the partial trace by
+\[
+ \operatorname{tr}(B\operatorname{Tr}_2 A)=\operatorname{tr}((B\otimes I)A)
+ \qquad(B\in\operatorname{End}(\mathcal H)).
+\]
+Exchange factors for $\operatorname{Tr}_1$. Both maps preserve positivity and trace, by testing on rank one projections and the identity. For an orthonormal basis $W=(w_l)$, viewed also as a matrix of columns, let $P(W)$ project onto the span of $w_l\otimes w_l$. Its rank is $d$ and both partial traces are $I$. In particular
+\begin{equation}\label{eq:fourth-bases}
+ \operatorname{tr}\bigl(P(W)B^{\otimes2}P(V)(B^{\otimes2})^*\bigr)
+ =\sum_{i,l}|\langle w_i,Bv_l\rangle|^4.
+\end{equation}
+Let $\mathcal Y$ consist of all unitaries within $D^{-25}$ in operator norm of some $\pi(z)$, $z\in V_\rho$. We use positive contractions $\mathcal T$ on $\mathcal H^{\otimes2}$ with both partial traces $I$ and
+\begin{equation}\label{eq:tensor-commutes}
+ \|[\mathcal T,Y^{\otimes2}]_{\mathrm{add}}\|_2\Le\epsilon_0\sqrt d\qquad(Y\in\mathcal Y).
+\end{equation}
+
+% PP Pseudo-Proofs/9_commuting/5_decoding.md#9_commuting/5_decoding::lem::averaging
+\begin{lemma}\label{lem:95-averaging}
+For any positive contraction $\mathcal T_0$ with both partial traces $I$, there is a distribution on $g\in V_{R_{\rm av}}$ such that, for
+\[
+ \mathcal T=\mathbb E_g\pi(g)^{\otimes2}\mathcal T_0(\pi(g)^{\otimes2})^*,
+\]
+we have \eqref{eq:tensor-commutes} and both partial traces of $\mathcal T$ equal $I$.
+\end{lemma}
+
+\begin{proof}
+Start at $B=\mathcal T_0$. Whenever $W=\pi(y)^{\otimes2}$, $y\in V_\rho$, satisfies $\|B-WBW^*\|_2>\epsilon_0\sqrt d/4$, replace $B$ by $(B+WBW^*)/2$. This preserves both partial traces and decreases the squared norm by more than $\epsilon_0^2d/64$. As $\norm{\mathcal T_0}_2^2\Le d$, at most $64\epsilon_0^{-2}$ steps are possible. In the expanded average the group products have radius at most $64\rho\epsilon_0^{-2}<R_{\rm av}$. Replacing each product of matrices by the corresponding model matrix costs at most $64\epsilon_0^{-2}D^{-100}$ before tensoring. The change to the average has Hilbert--Schmidt norm at most four times this times $\sqrt d$, hence is $o(\epsilon_0\sqrt d)$. Allowing $Y$ within $D^{-25}$ costs another $4D^{-25}\sqrt d$ in the commutator.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/5_decoding.md#9_commuting/5_decoding::def::cuts
+\leavevmode\phantomsection\label{def:95-cuts}%
+For such an average take two successive spectral projections
+\begin{equation}\label{eq:tensor-cuts}
+ R=\mathbf1_{[u,\infty)}(\mathcal T),\quad Q=\operatorname{Tr}_2R,\quad
+ E=\mathbf1_{[t,\infty)}(Q),\quad F=I-E,\quad\beta_0=3\Lambda^2.
+\end{equation}
+Choose $u\in[1/(3\Lambda),2/(3\Lambda)]$ with at most $24\Lambda^2\epsilon_0^{1/2}d$ eigenvalues of $\mathcal T$ within $\epsilon_0^{1/2}$ of $u$, counting multiplicity. Choose $t\in[1/\Lambda,2/\Lambda]$ with at most $2\Lambda\epsilon_2^{1/2}d$ eigenvalues of $Q$ within $\epsilon_2^{1/2}$ of $t$. These choices will be independent of any subsequent choice of basis.
+
+% PP Pseudo-Proofs/9_commuting/5_decoding.md#9_commuting/5_decoding::lem::spectral
+\begin{lemma}\label{lem:95-spectral}
+The cuts in \eqref{eq:tensor-cuts} exist and satisfy
+\[
+ Q,\operatorname{Tr}_1R\Le\beta_0 I,\qquad
+ \operatorname{rank}R\Le\beta_0d,\qquad \operatorname{tr}(FQ)\Le2d/\Lambda.
+\]
+Uniformly for $Y\in\mathcal Y$,
+\begin{equation}\label{eq:tensor-projections}
+ \|[R,Y^{\otimes2}]_{\mathrm{add}}\|_2+\|[Q,Y]_{\mathrm{add}}\|_2\Le\epsilon_1\sqrt d,\qquad
+ \|[E,Y]_{\mathrm{add}}\|_2\Le\epsilon_3\sqrt d .
+\end{equation}
+For every orthogonal projection $P$ of rank at most $d$,
+\[
+ \operatorname{tr}(\mathcal T F^{\otimes2}P F^{\otimes2})\Le4d/\Lambda.
+\]
+\end{lemma}
+
+\begin{proof}
+Only eigenvalues at least $1/(4\Lambda)$ can be close to the first cut, at most $4\Lambda d$ by trace. A uniform $u$ in its interval comes close to any one with probability at most $6\Lambda\epsilon_0^{1/2}$. Averaging gives the first cut, and averaging over $t$ using the $d$ eigenvalues of $Q$ gives the second. Use $R\Le3\Lambda\mathcal T$ and $FQF\Le(2/\Lambda)F$ for the first estimates.
+
+In a spectral basis of $\mathcal T$, only entries crossing the cut contribute to the commutator with $R$. Rows and columns near the cut contribute at most their number to the squared norm. Elsewhere divide the commutator entries for $\mathcal T$ by eigenvalue differences of modulus at least $\epsilon_0^{1/2}$. Thus for $R'=Y^{\otimes2}R(Y^{\otimes2})^*$,
+\[
+ \|R-R'\|_2^2\Le48\Lambda^2\epsilon_0^{1/2}d+\epsilon_0d.
+\]
+Partial trace contracts the trace norm on self-adjoint operators, by decomposing into positive and negative parts. As $R-R'$ has rank at most $2\beta_0d$,
+\[
+ \|Q-YQY^*\|_2^2\Le2\beta_0\|\operatorname{Tr}_2(R-R')\|_1
+ \Le2\beta_0\sqrt{2\beta_0d}\,\|R-R'\|_2.
+\]
+This gives the first inequality of \eqref{eq:tensor-projections}. At the second cut the same entry estimate bounds the squared commutator norm by $4\Lambda\epsilon_2^{1/2}d+\epsilon_1^2d/\epsilon_2\Le\epsilon_3^2d$. Finally $\mathcal T\Le\Lambda^{-1}I+R$ and $F^{\otimes2}PF^{\otimes2}\Le F\otimes I$. The identity term costs at most $d/\Lambda$ by rank and the other term at most $\operatorname{tr}(FQ)$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/5_decoding.md#9_commuting/5_decoding::lem::noisy_scores
+\begin{lemma}\label{lem:95-noisy-scores}
+Let $U=(U_1,\ldots,U_n)$ and $Z$ be finite random variables. Given $Z$, let $Q_i=(q_{il})_{l=1}^d$ be known orthonormal bases, $\Pi_i$ the operation of retaining the diagonal in basis $Q_i$, and $B_j,M$ known contractions. Let $A_i$ be unitary, diagonal in $Q_i$ and determined by $(U_i,Z)$. Put
+\[
+ T_j=\Pi_j(B_j A_{j-1}^*\cdots A_1^* M A_n^*\cdots A_{j+1}^*B_j),\qquad
+ D_{ji}=B_j A_{j-1}^*\cdots A_{i+1}^*\quad(i<j).
+\]
+For $\tau\Ge0$ suppose $\mathbb E\sum_{a,b}|\langle q_{ja},D_{ji}q_{ib}\rangle|^4\Le\tau d$ for all $i<j$. For any $\sigma>0$ there is one observation $L$ with $\mathsf I(U;L\mid Z)\Le nd/\sigma^2$ and estimators $\widehat T_j$ from $(Z,L,U_{j+1},\ldots,U_n)$ satisfying
+\[
+ \mathbb E\norm{\widehat T_j-T_j}_2^2\Le d\sqrt\tau\bigl((1+\sigma^2)^{j-1}-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+In each specified basis add independent centered complex Gaussian noises to the diagonal entries, with real and imaginary parts independent of variance $\sigma^2/2$. Let $N_i$ be the noise matrices and $L$ the lists of diagonal entries of all $A_i+N_i$. Lemma~\ref{lem:93-Gaussian} with reference zero gives the information bound since the squared norm of the means is $nd$.
+
+Use noisy matrices only for $i<j$, leaving the suffix exact. The difference from $T_j$ expands over nonempty subsets $S\subseteq\{1,\ldots,j-1\}$ of factors replaced by noise. Different subsets give orthogonal terms in conditional mean square by integrating a centered noise in the symmetric difference.
+
+For $i=\max S$ the term is $\Pi_j(D_{ji}N_i^*V)$ with $a_0=|S|-1$ other noises among contractions in $V$. Write $\mathbb E_N$ for expectation over noise. Using $\mathbb E_N N_l^*N_l=\mathbb E_N N_lN_l^*=\sigma^2 I$ successively from the inside out gives $\mathbb E_N VV^*\Le(\sigma^2)^{a_0}I$. Integrating $N_i$ first gives
+\[
+ \mathbb E_N\norm{\Pi_j(D_{ji}N_i^*V)}_2^2
+ =\sigma^2\sum_{a,b}|\langle q_{ja},D_{ji}q_{ib}\rangle|^2 v_{ab},
+ \qquad v_{ab}=\mathbb E_N|\langle q_{ib},Vq_{ja}\rangle|^2.
+\]
+Each sum over $a$ of $v_{ab}$ is at most $(\sigma^2)^{a_0}$, so $\sum_{a,b}v_{ab}^2\Le d(\sigma^2)^{2a_0}$. Cauchy--Schwarz over indices and data bounds the contribution by $d\sqrt\tau(\sigma^2)^{|S|}$. Sum over $S$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/5_decoding.md#9_commuting/5_decoding::lem::concentration
+\begin{lemma}\label{lem:95-concentration}
+For a nonempty commuting $B\subseteq V_1$ let $D_x^0$ be unitary and diagonal in a common basis $Q_*$ with $\|D_x^0-\pi(x)\|\Le D^{-25}$. Suppose $\log|B|\Ge b_0\Ge f/(2k^{.084})$. There exist an average as in Lemma~\ref{lem:95-averaging}, with cuts \eqref{eq:tensor-cuts}, and a subset $B_1\subseteq B$ of loss at most $b_0/4$ such that
+\begin{equation}\label{eq:lower-space}
+ \|(D_x^0-D_y^0)F\|_2\Le2\kappa\sqrt d\qquad(x,y\in B_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $n=\lceil k^{.086}\rceil$ and $N=\lceil\exp(b_0/4)\rceil$. We choose distributions for mutually independent $g_i\in V_{R_{\rm av}}$ and $U_i$ uniform on $N$-element subsets of $B$. Each law uses only earlier laws. Set
+\[
+ G_i=\pi(g_i),\qquad Q_i=G_i^*Q_*,\qquad A_i=G_i^*D_{U_i}^0G_i .
+\]
+Start with $g_1=1$, $F_1=I$. At $j\Ge2$ form
+\[
+ W_{ji}=A_{j-1}^*\cdots A_{i+1}^*Q_i,\qquad
+ \mathcal T_0=\frac1{j-1}\sum_{i<j}\mathbb E P(W_{ji}).
+\]
+This positive contraction has both partial traces $I$. Lemma~\ref{lem:95-averaging} gives the law of $g_j$. Use Lemma~\ref{lem:95-spectral} on the resulting average $\mathcal T_j$, with lower projection $F_j$.
+
+At position $j$ seek $N$ choices with $\|(D_x^0-D_y^0)F_j\|_2\Ge\kappa\sqrt d$ for every distinct pair. At $j=1$ all pairs suffice by the trace gap and local multiplication. If selection fails, a maximal separated subset has size at most $N-1<\exp(b_0/4)$. Its balls of radius $\kappa\sqrt d$ cover $B$, giving \eqref{eq:lower-space} on a largest class. Otherwise use these choices for $U_j$.
+
+Suppose all positions succeed. Set $B_j=G_j^*F_jG_j$ in Lemma~\ref{lem:95-noisy-scores}, so $D_{ji}Q_i=B_jW_{ji}$. By independence of $g_j$ and the earlier data, \eqref{eq:fourth-bases} gives
+\[
+ \frac1{j-1}\sum_{i<j}\mathbb E\sum_{a,b}|\langle q_{ja},D_{ji}q_{ib}\rangle|^4
+ =\operatorname{tr}\bigl(\mathcal T_j F_j^{\otimes2}P(Q_*)F_j^{\otimes2}\bigr)
+ \Le4d/\Lambda .
+\]
+We may therefore take $\tau=4n/\Lambda$ for every pair. Reveal
+\[
+ Z=(g_1,\ldots,g_n,p),\qquad p=\prod_{i=1}^n g_i^{-1}U_i g_i .
+\]
+All partial products lie in $V_{3nR_{\rm av}}\subseteq V_{R_{\rm av}^2}$. Take $M=\pi(p)$ in the lemma. Since $\norm{M-A_1\cdots A_n}=O(nD^{-25})$, the score matrix $T_j$ differs from $\Pi_j(G_j^*F_jD_{U_j}^0F_j G_j)$ by $o(\sqrt d)$ in Hilbert--Schmidt norm uniformly.
+
+Given the suffix, estimate $U_j$ by maximizing over the $N$ choices of $x$ at position $j$
+\[
+ \operatorname{Re}\operatorname{tr}\bigl((G_j^*D_x^0G_j)^*\widehat T_j\bigr).
+\]
+For the exact $T_j$ we may drop the diagonal projection inside the trace since the candidate is diagonal in $Q_j$. Also $F_j$ commutes with $D_y^0$ up to $o(\sqrt d)$ in Hilbert--Schmidt norm by \eqref{eq:tensor-projections}, or exactly for $j=1$. Hence the true $y=U_j$ beats any $x\ne y$ by
+\[
+ \operatorname{Re}\operatorname{tr}\bigl(((D_y^0)^*-(D_x^0)^*)D_y^0F_j\bigr)+o(d)
+ =\tfrac12\|(D_x^0-D_y^0)F_j\|_2^2+o(d)\Ge\kappa^2d/3.
+\]
+All scores change by at most $\sqrt d\,\norm{\widehat T_j-T_j}_2$ simultaneously. Take $\sigma^2=\exp(2k^{.014})$. The mean squared error divided by $d$ is at most $2\sqrt{n/\Lambda}(1+\sigma^2)^n=o(1)$, since $n\log(1+\sigma^2)=O(k^{.100})=o(\log\Lambda)$. The error probability is $o(1)$ uniformly in $j$.
+
+With the same $L$ at every position, Lemma~\ref{lem:93-calculus} and the entropy chain rule give
+\[
+ \mathsf H(U\mid Z,L)=\sum_{j=1}^n\mathsf H(U_j\mid Z,L,U_{j+1},\ldots,U_n)
+ \Le n(\log2+o(1)\log N)=o(nb_0).
+\]
+By \eqref{eq:short-dimension}, $\mathsf I(U;L\mid Z)\Le nd/\sigma^2=o(nb_0)$. Thus $\mathsf H(U\mid Z)=o(nb_0)$. Independence from the conjugators gives
+\[
+ (1-o(1))nb_0/4\Le\mathsf I(U;Z)\Le\mathsf H(p)\Le H(R_{\rm av}^2)\Le Cf.
+\]
+This contradicts $nb_0/f\Ge k^{.002}/2$.
+\end{proof}
+
+\subsection{Products of phases}\label{sec:96}
+
+Fix $\mathcal T$ and the cuts \eqref{eq:tensor-cuts}. Let a finite nonempty set $B$ index unitaries $D_x^0\in\mathcal Y$ diagonal in one basis. Different indices may specify the same matrix. We will choose a new basis for each such family, keeping the same cuts.
+
+% PP Pseudo-Proofs/9_commuting/6_phases.md#9_commuting/6_phases::lem::partition
+\begin{lemma}\label{lem:96-partition}
+Let $S$ be a matrix on at most $d^2$ coordinates with $\norm S_2\Le\Lambda^{O(1)}\sqrt d$. Suppose diagonal unitaries $U_x$ with phases $\phi_p(x)$, indexed by a finite nonempty set, satisfy $\|[S,U_x]_{\mathrm{add}}\|_2\Le\epsilon_i\sqrt d$ for $0\Le i<10$. For $u=\epsilon_{i+1}$ there is a partition of the coordinates with identical phase functions in the same class and
+\[
+ \mathbb E_x|\phi_p(x)-\phi_{p'}(x)|^2\Le u
+ \qquad(p,p'\text{ in the same class}),
+\]
+where $x$ is uniform. Deleting entries of $S$ between different classes gives $S_0$ with $\norm{S-S_0}_2\Le u\sqrt d$.
+\end{lemma}
+
+\begin{proof}
+Take $\lceil u^{-3}\rceil$ independent test labels. At each test partition the circle into equal arcs of length between $u/2$ and $u$ with independent uniform starting angle. Use the lists of arcs as class labels. If the mean square difference exceeds $u$, a single test gives a difference greater than $u$ with probability at least $(u-u^2)/4$. This forces separation. The union bound over at most $d^4$ pairs tends to zero since $\log(2d)=O(k)$.
+
+At a fixed test, random endpoints separate two phases with probability $O(|\phi_p-\phi_{p'}|/u)$. By Cauchy--Schwarz,
+\[
+ \sum_{p,p'}|S_{pp'}|^2|\phi_p(x)-\phi_{p'}(x)|
+ \Le\norm S_2\|[S,U_x]_{\mathrm{add}}\|_2.
+\]
+Summing gives $\mathbb E\norm{S-S_0}_2^2\Le\Lambda^{O(1)}u^{-4}\epsilon_i d=o(u^2d)$. Now use Markov's inequality.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/6_phases.md#9_commuting/6_phases::def::pair_data
+\leavevmode\phantomsection\label{def:96-pair-data}%
+We use $B_1\subseteq B$ with $|B_1|\Ge|B|/2$, an orthonormal basis $(e_i)$, diagonal unitaries $D_x$ with entries $\chi_i(x)$ for $x\in B_1$ and a positive semidefinite diagonal $Q_0$ in this basis. For $E_0=\mathbf1_{[t,\infty)}(Q_0)$ require
+\begin{equation}\label{eq:phase-changes}
+ \norm{Q-Q_0}_2\Le\epsilon_2\sqrt d,\qquad
+ \norm{E-E_0}_2\Le\epsilon_3\sqrt d,\qquad
+ \norm{D_x-D_x^0}_2\Le\epsilon_3\sqrt d.
+\end{equation}
+Partition ordered pairs, writing $C(i,j)$ for the class of $(i,j)$. Require $C(i,j)=C(j,i)$ and
+\begin{equation}\label{eq:phase-products}
+ C(i,j)=C(l,h)\quad\Longrightarrow\quad
+ \mathbb E_{x\in B_1}|\chi_i(x)\chi_j(x)-\chi_l(x)\chi_h(x)|^2\Le\epsilon_5.
+\end{equation}
+We seek a projection $P$ on the tensor square preserving each class subspace such that
+\begin{equation}\label{eq:pair-projection}
+ \norm{P-R}_2\Le2\epsilon_5\sqrt d,\quad
+ \operatorname{rank}P\Le2\beta_0d,\quad
+ \|[R,D_x^{\otimes2}]_{\mathrm{add}}\|_2\Le\epsilon_4\sqrt d\quad(x\in B_1).
+\end{equation}
+Put $L_w z=P(w\otimes z)$ and $L_w^0 z=R(w\otimes z)$. Write $L_i,L_i^0$ for $w=e_i$ and $p_{ij}=L_i e_j$.
+
+% PP Pseudo-Proofs/9_commuting/6_phases.md#9_commuting/6_phases::lem::pair_projection
+\begin{lemma}\label{lem:96-pair-projection}
+The choices in \eqref{eq:phase-changes}--\eqref{eq:pair-projection} exist. They satisfy
+\begin{equation}\label{eq:column-sums}
+ \sum_iL_i L_i^*=P,\quad \sum_i(L_i^0)^*L_i^0\Le\beta_0 I,\quad
+ \norm{L_w^0}_2^2=\langle w,Qw\rangle,\quad
+ \sum_i\norm{L_i-L_i^0}_2^2\Le4\epsilon_5^2d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:96-partition} to $Q$ and $D_x^0$ with $i=1$, using \eqref{eq:tensor-projections} and $\norm Q_2\Le\beta_0\sqrt d$. This gives $Q_0$. Diagonalize it within each class and replace each $D_x^0$ on that class by the phase at one fixed representative times the identity. The resulting matrices have $\mathbb E_{x\in B}\norm{D_x-D_x^0}_2^2\Le\epsilon_2d$. Discarding labels with error exceeding $\epsilon_3\sqrt d$ leaves at least $(1-o(1))|B|$ labels.
+
+Use eigenvectors of $Q$ for rows and of $Q_0$ for columns. For eigenvalues $\lambda,\mu$ and corresponding vectors $v,w$ we have $\langle v,(Q-Q_0)w\rangle=(\lambda-\mu)\langle v,w\rangle$. Only entries across $t$ contribute to the difference of projections. Rows within $\epsilon_2^{1/2}$ of $t$ contribute at most their number to its squared norm. Dividing by the eigenvalue difference elsewhere gives
+\[
+ \norm{E-E_0}_2^2\Le2\Lambda\epsilon_2^{1/2}d+\epsilon_2d\Le\epsilon_3^2d.
+\]
+For any matrix $A$ and unitary $U$ the partial trace gives
+\begin{equation}\label{eq:partial-tensor}
+ \|R(A\otimes U)\|_2^2=\operatorname{tr}(QAA^*)\Le\beta_0\norm A_2^2 .
+\end{equation}
+The same bound holds in the other factor and on the left. Replacing $D_x^0$ by $D_x$ in the tensor commutator therefore costs at most $4\sqrt{\beta_0}\epsilon_3\sqrt d$, giving the last estimate of \eqref{eq:pair-projection}.
+
+Apply Lemma~\ref{lem:96-partition} to $R$ and $D_x^{\otimes2}$ on $B_1$ with $i=4$. The two orders of a pair have identical phases. The block compression $R_0$ is a positive contraction of trace $\operatorname{rank}R$ within $\epsilon_5\sqrt d$ of $R$ in Hilbert--Schmidt norm. Take $P=\mathbf1_{[1/2,\infty)}(R_0)$. This is a nearest orthogonal projection since the term depending on a projection $P'$ in the squared distance is $\operatorname{tr}((I-2R_0)P')$. Hence $\norm{P-R}_2\Le2\epsilon_5\sqrt d$ and $\operatorname{rank}P\Le2\operatorname{tr}R_0$. Summing over the tensor basis gives \eqref{eq:column-sums}, using $\sum_i(L_i^0)^*L_i^0=\operatorname{Tr}_1R$ and $\sum_i\norm{L_i-L_i^0}_2^2=\norm{P-R}_2^2$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/6_phases.md#9_commuting/6_phases::def::groups
+\leavevmode\phantomsection\label{def:96-groups}%
+Set
+\[
+ q_0=\Lambda^{-12},\qquad r_0=\lceil\Lambda^{30}\rceil,\qquad
+ s_0=\lceil\Lambda^{200}\rceil,\qquad \sigma_0=\Lambda^{-1}.
+\]
+Partition the indices into $B_0,J$ and take a family $\mathcal U$ of disjoint subsets of $J$, each of size at most $r_0$. Write $J_*=\bigcup_{U\in\mathcal U}U$ and $A=\{i\in J_*:E_0e_i=e_i\}$. We require the following properties.
+\begin{enumerate}
+\item Each $i\in J$ has $\operatorname{rank}L_i\Le s_0$ and at most $s_0$ neighbors $j\in J$ for which $p_{ij}\ne0$ or $p_{ji}\ne0$, counting itself if applicable.
+\item For $i,l$ in different members of $\mathcal U$ we have $C(i,j)\ne C(l,j)$ for every $j$, and $C(i,j)\ne C(l,h)$ whenever $j,h\in B_0$.
+\item Each $U\in\mathcal U$ satisfies
+\begin{equation}\label{eq:coordinate-error}
+ \sum_{i\in U}\bigl(\norm{L_i-L_i^0}_2^2+\|(Q-Q_0)e_i\|^2\bigr)\Le\epsilon_6^2.
+\end{equation}
+\end{enumerate}
+
+% PP Pseudo-Proofs/9_commuting/6_phases.md#9_commuting/6_phases::lem::records
+\begin{lemma}\label{lem:96-records}
+There are such sets of coordinates and $B_*\subseteq B_1$ with
+\begin{equation}\label{eq:phase-records}
+ \log|B_*|\Ge\log|B|-\log2-d\Lambda^{-8},\qquad
+ \|(D_x-D_y)(E_0-P_A)\|_2\Le\epsilon_7\sqrt d\quad(x,y\in B_*).
+\end{equation}
+For $w$ supported on $U\cap A$ with $U\in\mathcal U$ we have $\norm{L_w}_2^2\Ge(\sigma_0/2)\norm w^2$.
+\end{lemma}
+
+\begin{proof}
+View each class of pairs as an undirected graph, allowing loops. Call a class large if it has a matching of at least $r_0$ edges with disjoint endpoint sets. Let $\mathcal G$ be the union of the large classes. Choose a set $I$ of at most $4dq_0$ indices containing both endpoints of some edge of each large class. Require also that every vertex with at least $r_0$ neighbors in $\mathcal G$ have a neighbor there in $I$ and impose the same requirement in each individual class. Indeed, including vertices independently with probability $q_0$ gives failure probabilities at most $e^{-q_0^2r_0}$ per matching and $e^{-q_0r_0}$ per neighborhood. The union bound over $O(d^3)$ conditions is $o(1)$ since $\log d=O(k)$ and $q_0^2r_0\Ge\Lambda^6$. Use Markov's inequality for the size.
+
+Start $B_0$ with $I$. Add all vertices of degree at least $r_0$ in $\mathcal G$. In each class add the neighbors of every vertex of degree at least $r_0$ in that class. We can predict each added phase with mean squared error at most $\epsilon_5$ on $B_1$ using \eqref{eq:phase-products}. In the first case, for $i$ choose $j\in I$ with an edge to $i$ in a large class containing an edge $l,h$ in $I$. Use $\chi_l\chi_h\overline{\chi_j}$ for $\chi_i$. In the second case, for $C(i,j)=C(l,j)$ with $l$ a selected neighbor of $j$ use $\chi_l$ for $\chi_i$. Fix one choice at each index.
+
+On the current complement $J_0$, each index has fewer than $r_0$ neighbors in $\mathcal G$. Each other class involves at most $4r_0^2$ indices of $J_0$. Indeed the at most $2r_0$ endpoints of a maximal matching cover its edges. Each endpoint has fewer than $r_0$ neighbors or its entire neighborhood is in $B_0$. The columns of $L_i$ in one class have images in the corresponding block of $P$. Counting columns for large classes and ranks for the others gives
+\[
+ \sum_{i\in J_0}\operatorname{rank}L_i\Le r_0d+4r_0^2\operatorname{rank}P.
+\]
+The degree sum in $J_0$ for the neighbor rule in part~(1) above is at most $r_0d+16r_0^4\operatorname{rank}P$, since at most $\operatorname{rank}P$ classes have nonzero projection. By \eqref{eq:pair-projection} fewer than $dq_0$ indices have rank or degree greater than $s_0$. Add them to $B_0$, record their phases and write $J$ for the complement.
+
+On $J$ join $i,l$ when $C(i,j)=C(l,j)$ for some $j$, or when $C(i,j)=C(l,h)$ for some $j,h\in B_0$. In the first case predict $\chi_i/\chi_l$ by one. In the second use the predictions or direct records for $\chi_h/\chi_j$. Each ratio uses at most six recorded phases or their inverses and has $L^2$ error at most $3\sqrt{\epsilon_5}$.
+
+On each component of size greater than $r_0$, choose a maximal set of centers at pairwise graph distance greater than $2r_0$. Their balls of radius $r_0$ are disjoint and each contains at least $r_0$ vertices. Record the phases at these at most $d/r_0$ centers. Predict the remaining phases in these components along paths of length at most $2r_0$ to a center. Each prediction uses at most $12r_0+1$ factors and has $L^2$ error at most $6r_0\sqrt{\epsilon_5}$.
+
+Record every index in every component of size at most $r_0$ violating \eqref{eq:coordinate-error}. By \eqref{eq:phase-changes} and \eqref{eq:column-sums} this adds at most $r_0(4\epsilon_5^2+\epsilon_2^2)d/\epsilon_6^2\Le dq_0$ indices. Use the remaining small components for $\mathcal U$. Their separation follows from the definition of the graph. For $w$ supported on $U\cap A$, Cauchy--Schwarz and \eqref{eq:coordinate-error} give
+\[
+ \norm{L_w^0}_2^2=\langle w,Qw\rangle\Ge(\sigma_0-\epsilon_6)\norm w^2,\qquad
+ \norm{L_w-L_w^0}_2\Le\epsilon_6\norm w,
+\]
+giving the stated lower bound.
+
+Outside $J_*$ the expected sum of squared prediction errors is $O(dr_0^2\epsilon_5)$. Discard the $o(1)$ fraction of labels where this exceeds $d\epsilon_6^2$. Partition the at most $7dq_0$ directly recorded phases into arcs of length at most $\epsilon_6$, using $O(1/\epsilon_6)$ arcs each. Keep a largest common class $B_*$. The log number of records is $O(dq_0k)=o(d\Lambda^{-8})$. Since $d\Lambda^{-8}\to\infty$ this also absorbs the loss from discarding labels, and $|B_1|\Ge|B|/2$. Predictions within the final class differ by at most $(12r_0+1)\epsilon_6$ per coordinate. Thus
+\[
+ \|(D_x-D_y)(I-P_{J_*})\|_2\Le(12r_0+3)\epsilon_6\sqrt d\Le\epsilon_7\sqrt d .
+\]
+The projection $E_0-P_A$ is supported outside $J_*$.
+\end{proof}
+
+\subsection{Sparse columns in two bases}\label{sec:97}
+
+% PP Pseudo-Proofs/9_commuting/7_sparsity.md#9_commuting/7_sparsity::lem::original_columns
+\begin{lemma}\label{lem:97-original-columns}
+Suppose a matrix $V$ is within Hilbert--Schmidt distance $\delta$ of a matrix of rank at most $l$. Some span $W$ of at most $l$ columns of $V$ satisfies
+\[
+ \|(I-P_W)V\|_2^2\Le(l+1)\delta^2,
+\]
+where $P_W$ projects orthogonally onto $W$.
+\end{lemma}
+
+\begin{proof}
+For rank at most $l$ take a column basis. Otherwise let $\lambda_1\Ge\lambda_2\Ge\cdots$ be the eigenvalues of $V^*V$ and $e_j$ their elementary symmetric functions, with $e_0=1$. Give each set $I$ of $l$ columns weight $\det(V_I^*V_I)$. The sum is $e_l>0$ by the principal minor expansion of $\det(I+tV^*V)$.
+
+The weight times the squared residual is the sum of the Gram determinants obtained by adjoining one remaining column. Indeed one may subtract its projection onto the chosen span. For zero weight both sides vanish. Each set of $l+1$ columns occurs $l+1$ times, so the weighted average is
+\[
+ (l+1)e_{l+1}/e_l\Le(l+1)\sum_{i>l}\lambda_i\Le(l+1)\delta^2.
+\]
+Each product of $l+1$ eigenvalues includes an index greater than $l$. For the last inequality the projection onto the approximating range has trace against $VV^*$ at most $\sum_{i\Le l}\lambda_i$, by taking its diagonal in a spectral basis. The residual from this range is at most $\delta$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/7_sparsity.md#9_commuting/7_sparsity::lem::sparse_vector
+\begin{lemma}\label{lem:97-sparse-vector}
+Use the choices of Lemma~\ref{lem:96-records}. Let $w$ be supported on $A$ and $L_w$ have Hilbert--Schmidt distance at most $\delta$ from rank at most $l=2s_0$. There exists $\mathcal E\subseteq\mathcal U$ such that, for $w_U=P_Uw$,
+\[
+ |\mathcal E|\Le(16l^2s_0+64\beta_0 l)/\sigma_0,\qquad
+ \sum_{U\notin\mathcal E}\norm{w_U}^2\Le4(l+2)\delta^2/\sigma_0.
+\]
+\end{lemma}
+
+\begin{proof}
+First right multiply the approximating matrix by $P_{B_0}$ and take the range $Z$ of its adjoint. Then $Z$ lies in the coordinate space of $B_0$, $\dim Z\Le l$ and $\|L_wP_{B_0}(I-P_Z)\|_2\Le\delta$. For different $U$ the classes $C(i,j)$ with $i\in U$, $j\in B_0$ are disjoint. As $P$ preserves classes, the ranges of $L_{w_U}P_{B_0}$ are mutually orthogonal. Thus
+\[
+ \sum_U\|L_{w_U}P_{B_0}(I-P_Z)\|_2^2\Le\delta^2.
+\]
+Put $c_U=\sum_{i\in U}\norm{L_i^0P_Z}_2^2$. By \eqref{eq:column-sums}, $\sum_U c_U\Le\beta_0l$. Cauchy--Schwarz and \eqref{eq:coordinate-error} give $\norm{L_{w_U}P_Z}_2\Le(\sqrt{c_U}+\epsilon_6)\norm{w_U}$. For $c_U\Le\sigma_0/64$ its square is at most $(\sigma_0/16)\norm{w_U}^2$.
+
+Now apply Lemma~\ref{lem:97-original-columns} to $L_wP_J$. Each selected nonzero column has the form $\sum_{i\in A}w_i p_{ij}$ for $j\in J$ and is supported on at most $s_0$ classes by the degree bound. For coordinate projections $\Pi_C$ onto classes enlarge the selected span $W$ to $W'=\bigoplus_C\Pi_C W$. At most $ls_0$ classes occur, so $\dim W'\Le l^2s_0$. For each fixed $j$ the class supports of $L_{w_U}e_j$ for different $U$ are disjoint. As $P_{W'}$ preserves each class,
+\[
+ \sum_U\|(I-P_{W'})L_{w_U}P_J\|_2^2
+ =\|(I-P_{W'})L_wP_J\|_2^2\Le(l+1)\delta^2.
+\]
+Put $b_U=\sum_{i\in U}\norm{P_{W'}L_i}_2^2$. By \eqref{eq:column-sums} we have $\sum_U b_U\Le l^2s_0$, and $\norm{P_{W'}L_{w_U}P_J}_2^2\Le b_U\norm{w_U}^2$.
+
+Take all $U$ with $b_U>\sigma_0/16$ or $c_U>\sigma_0/64$ for $\mathcal E$. The two sums bound its size. Split $\norm{L_{w_U}}_2^2$ over $B_0,J$ and use Lemma~\ref{lem:96-records} on the remaining sets. This gives
+\[
+ (\sigma_0/2-\sigma_0/8)\sum_{U\notin\mathcal E}\norm{w_U}^2\Le(l+2)\delta^2 .
+\]
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/7_sparsity.md#9_commuting/7_sparsity::lem::two_bases
+\begin{lemma}\label{lem:97-two-bases}
+Apply Lemmas~\ref{lem:96-pair-projection} and~\ref{lem:96-records} to two families with the same tensor average and cuts. Use primes for the output data. For $x,y\in B_*'$ and $Y\in\mathcal Y$ put
+\[
+ V=(D'_x-D'_y)Y P_A.
+\]
+In the input and output bases one can approximate $V$ within $\epsilon\sqrt d$ in Hilbert--Schmidt norm by retaining at most $\exp(k^{.1035})$ entries per column and setting the rest to zero.
+\end{lemma}
+
+\begin{proof}
+For $U=D'_xY$ or $D'_yY$, \eqref{eq:tensor-projections} and \eqref{eq:pair-projection} give $\|P'U^{\otimes2}-U^{\otimes2}P\|_2\Le\epsilon_6\sqrt d$, by comparing both projections with $R$. Evaluate on the basis $e_i\otimes U^*e_j$ to get
+\[
+ \sum_i\|L'_{Ue_i}-U^{\otimes2}L_i U^*\|_2^2\Le\epsilon_6^2 d.
+\]
+For $i\in A$ we have $\operatorname{rank}L_i\Le s_0$. Taking differences gives approximations to $L'_{Ve_i}$ of rank at most $2s_0$ with sum of squared errors at most $4\epsilon_6^2d$.
+
+Put $N=(I-P_{A'})V$. Since $P_A\Le E_0$, \eqref{eq:phase-changes} and \eqref{eq:tensor-projections} give $\|(I-E_0')YP_A\|_2\Le3\epsilon_3\sqrt d$. The output diagonal matrices commute with $E_0'$. On $E_0'-P_{A'}$ use \eqref{eq:phase-records}. Thus $\norm N_2\Le2\epsilon_7\sqrt d$ and $\norm N\Le2$. By \eqref{eq:partial-tensor},
+\[
+ \Bigl(\sum_{i\in A}\|L'_{Ne_i}\|_2^2\Bigr)^{1/2}
+ =\|P'(N\otimes I)\|_2
+ \Le\sqrt{\beta_0}\norm N_2+\norm{P'-R}_2\norm N\Le\epsilon_8\sqrt d.
+\]
+For $w_i=P_{A'}Ve_i$ the distances $\delta_i$ of $L'_{w_i}$ to rank at most $2s_0$ therefore satisfy $\sum_{i\in A}\delta_i^2\Le\epsilon_9^2d$. Apply Lemma~\ref{lem:97-sparse-vector} in the output basis, retaining entries only in its exceptional sets. For $l=2s_0$ the number per column is at most
+\[
+ r_0(16l^2s_0+64\beta_0 l)/\sigma_0=\Lambda^{O(1)}\Le\exp(k^{.1035}).
+\]
+The total error including $N$ is at most $(2\epsilon_7+2\sqrt{(l+2)/\sigma_0}\,\epsilon_9)\sqrt d\Le\epsilon\sqrt d$.
+\end{proof}
+
+\subsection{The first and last column sets}\label{sec:98}
+
+% PP Pseudo-Proofs/9_commuting/8_samples.md#9_commuting/8_samples::def::sample
+\leavevmode\phantomsection\label{def:98-sample}%
+For $M\Ge f/(2k^{.07})$ put $b_0=M/k^{.014}$. We use a commuting $B_*\subseteq V_1$ stable with loss $b_0/2$ and $\log|B_*|\Ge(1-o(1))M$. Put $\Omega=B_*^{-1}B_*$. In an input basis take diagonal unitaries $D_x$ and an index set $\mathcal I$ such that for $x\in B_*$ and $a\in\Omega$,
+\begin{equation}\label{eq:sample-columns}
+ \norm{\pi(x)-D_x}_2\Le2\epsilon\sqrt d,\qquad
+ \|(\pi(a)-I_d)(I_d-P_{\mathcal I})\|_2\Le(2\kappa+o(1))\sqrt d.
+\end{equation}
+Starting at $\mathcal I$ take $I_i,J_i,s$ from Lemma~\ref{lem:94-path} and $F_i,K_i$ from \eqref{eq:short-sets}.
+
+For each nonempty commuting $Y\subseteq V_{\rho/2}$ require a subset $Y_*\subseteq Y$ of loss at most $\log2+d\Lambda^{-8}$ and an output basis with diagonal unitaries $D'_y$ within $2\epsilon\sqrt d$ of $\pi(y)$ in Hilbert--Schmidt norm for $y\in Y_*$. For all $y,z\in Y_*$ and $g\in V_\rho$ consider the matrix
+\begin{equation}\label{eq:sample-sparse}
+ (D'_y-D'_z)\pi(g)P_{\mathcal I}.
+\end{equation}
+In these bases we require that one can retain at most $\exp(k^{.1035})$ entries per column and set the rest to zero with Hilbert--Schmidt error at most $\epsilon\sqrt d$.
+
+% PP Pseudo-Proofs/9_commuting/8_samples.md#9_commuting/8_samples::lem::selection
+\begin{lemma}\label{lem:98-selection}
+If $A_0\subseteq V_1$ is pairwise commuting with $M=\log|A_0|\Ge f/(2k^{.07})$, all these choices exist with $B_*\subseteq A_0$.
+\end{lemma}
+
+\begin{proof}
+Since $M\Ge f/k^{.1}$ eventually, Lemma~\ref{lem:92-restriction} gives $B\subseteq A_0$ stable with loss $b_0$ and $\log|B|\Ge(1-o(1))M$. Take the simultaneous approximation of Lemma~\ref{lem:91-simultaneous}. As $b_0\Ge f/(2k^{.084})$, Lemma~\ref{lem:95-concentration} supplies the tensor average, its cuts and a subset of loss at most $b_0/4$ from $B$.
+
+Apply Lemmas~\ref{lem:96-pair-projection} and~\ref{lem:96-records} to this subset. Take their $A$ for $\mathcal I$ and their final subset for $B_*$. The additional loss is at most $\log2+d\Lambda^{-8}=o(m)<b_0/4$, so stability holds as required. The first estimate in \eqref{eq:sample-columns} follows by adding approximation errors. On $I_d-E_0$ the difference $\pi(y)-\pi(x)$ for $x,y\in B_*$ has Hilbert--Schmidt norm at most $(2\kappa+o(1))\sqrt d$ by \eqref{eq:lower-space} and \eqref{eq:phase-changes}. On $E_0-P_{\mathcal I}$ it has norm $o(\sqrt d)$ by \eqref{eq:phase-records}. Multiply by $\pi(x)^*$ on the left and apply local multiplication to get the second estimate. Choose the sequence by Lemma~\ref{lem:94-path}.
+
+For any $Y$ take its own simultaneous approximation, which belongs to $\mathcal Y$. Repeat the two choices of coordinates with the same tensor average and cuts. Lemma~\ref{lem:97-two-bases} gives the approximation to \eqref{eq:sample-sparse} without changing the input basis or $\mathcal I$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/8_samples.md#9_commuting/8_samples::lem::initial
+\begin{lemma}\label{lem:98-initial}
+The set $F_0$ centralizes $\Omega$.
+\end{lemma}
+
+\begin{proof}
+For $a\in\Omega$, $u\in F_0$ take $P=P_{\mathcal I}$, $A=\pi(a)-I_d$, $B=\pi(u)-I_d$. By normality, $\norm{A(I_d-P)}_2=\norm{(I_d-P)A}_2$ and $\norm{BP}_2=\norm{PB}_2$. Hence $\norm{A-PAP}_2\Le(4\kappa+o(1))\sqrt d$ and $\norm{BP}_2\Le s$. Since $\norm A,\norm B\Le2$,
+\[
+ \norm{AB-BA}_2\Le4s+(16\kappa+o(1))\sqrt d<\sqrt{2\alpha d}/2 .
+\]
+The displacement of $\pi([a,u])$ differs by at most $3D^{-100}\sqrt d$. The trace gap forces $[a,u]=1$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/8_samples.md#9_commuting/8_samples::lem::ordinary
+\begin{lemma}\label{lem:98-ordinary}
+Fix $i<\ell$. Give a letter $a=x^{-1}y\in\Omega$ the diagonal value $D_x^*D_y$ for one such choice of $x,y\in B_*$. Give letters of $F_{i+1}$ value $I_d$ and formal inverses the adjoint values. Specify the role of each occurrence if there is a choice. For a word $W$ of length $l=O(k)$ in these letters with formal diagonal product $D(W)$,
+\[
+ \|(\pi(W)-D(W))P_{J_i}\|_2\Le l(s+7\epsilon\sqrt d).
+\]
+If $D(W)=I_d$, the displacement condition of Lemma~\ref{lem:94-overlap} holds.
+\end{lemma}
+
+\begin{proof}
+All letters lie in $V_2$ and all partial products in $V_v$. On $J_i=I_{i+1}$ a letter of $F_{i+1}$ costs at most $s$ and a letter of $\Omega$ costs at most $(4\epsilon+D^{-100})\sqrt d$. The adjoints satisfy the same bounds. Replace letters from right to left so the replaced suffix is diagonal and unitary. Local multiplication costs at most $lD^{-100}\sqrt d$ more. Use $\epsilon\sqrt d=o(s)$ from \eqref{eq:delete-threshold}.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/8_samples.md#9_commuting/8_samples::lem::last_columns
+\begin{lemma}\label{lem:98-last-columns}
+Let $Y\subseteq V_{v/20}$ be nonempty and commuting. In a word $W_y$ allow at most four variable occurrences $y^{\pm1}$ and otherwise fixed letters of $T$, with total radius at most $v/4$.
+\begin{enumerate}
+\item Some $Y''\subseteq Y$ of loss at most $2m$ satisfies $W_x^{-1}W_y\in K_\ell$ for all $x,y\in Y''$.
+\item If the words have at least $e^{2m}$ distinct values, some pair satisfies $1\ne W_x^{-1}W_y\in F_\ell$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the output basis for $Y$ at loss $\log2+d\Lambda^{-8}=o(m)$. Fix $y_0\in Y_*$ and replace the occurrences of $y$ by $y_0$ from left to right. At any one step the prefix $a$ is fixed and the suffix $g_y$ may vary. Grouping intervening fixed strings into single letters, the difference of the model matrices on $I_\ell$ is, up to Hilbert--Schmidt error $O(\epsilon\sqrt d)$,
+\[
+ \pi(a)\bigl((D'_y)^{\pm1}-(D'_{y_0})^{\pm1}\bigr)\pi(g_y)P_{I_\ell}.
+\]
+The suffix belongs to $V_\rho$. By \eqref{eq:sample-sparse} the matrix after the fixed prefix can be approximated by retaining at most $\exp(k^{.1035})$ entries per column, since $I_\ell\subseteq\mathcal I$. Inversion of the phases leaves the moduli of the entries unchanged.
+
+Record their positions and round real and imaginary parts to accuracy $\epsilon$. Since $|I_\ell|\Le\eta d$ and the entries have modulus at most two, the log number of records per step is
+\[
+ O\bigl(d\eta\exp(k^{.1035})(\log(2d)+k^{.335})\bigr)=o(m),
+\]
+by \eqref{eq:short-dimension}. The rounding error is $O(\epsilon\sqrt{d\eta\exp(k^{.1035})})$. Including the original errors this is $o(s)$ by \eqref{eq:delete-threshold}. In a largest class of the combined records the at most four differences therefore give
+\[
+ \|(\pi(W_y)-\pi(W_z))P_{I_\ell}\|_2=o(s),
+\]
+for all remaining pairs, at total loss $o(m)$.
+
+Fix $z$ in the class. The elements $W_z^{-1}W_y\in V_v$ have displacement $o(s)$ on $J_\ell=I_\ell$ by local multiplication. By Lemma~\ref{lem:94-overlap} they occupy at most $e^m$ left cosets of $K_\ell$. Retain the labels of a most frequent one, giving part~(1) since the reference cancels in the quotient. For part~(2) start with one label per distinct value before forming the records. At least $\exp(2m-o(m))$ distinct values remain. Normalize at $z$ again and apply the $x^{-1}y$ assertion of Lemma~\ref{lem:94-overlap}.
+\end{proof}
+
+\subsection{A short central element}\label{sec:99}
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::as::extension
+\leavevmode\phantomsection\label{hyp:99-extension}%
+Keep the preceding choices. Suppose $T$ is a nonabelian simple normal subgroup of $L$. Let $(W_t)$ be increasing balls in $L$ with $1\in S=S^{-1}\subseteq W_1$ generating $L$. Put $C_t=T\cap W_t$ and take an integer $X\Ge\log|T|$ with
+\[
+ k\Le\log X,\qquad V_t=C_{a_0t},\qquad 1\Le a_0\Le\exp(k^{.359}).
+\]
+Suppose that for some integer $n_0\Ge1$, $n_0=O(k)$, there are no $x_i,y_i\in C_{X^4}$ with
+\begin{equation}\label{eq:chain-tests}
+ [x_i,y_i]\ne1,\qquad [x_j,y_i]=1\quad(j<i),\qquad 1\Le i\Le n_0.
+\end{equation}
+We only use the model on elements of $T$.
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::def::steps
+\leavevmode\phantomsection\label{def:99-steps}%
+For $0\Le i\Le\ell$ put $H_i=\langle\Omega,F_i\rangle$ and $N_i=\langle\Omega^{H_i}\rangle$. Both sequences increase. At a step $i<\ell$ take $\Sigma=\Omega\cup F_{i+1}$ and $H'=H_{i+1}$. At $i=\ell$ take $\Sigma=S$ and $H'=L$. In either case $\Sigma$ is symmetric, contains $1$, generates $H'$ and lies in $W_{2a_0}$. We will maintain at the start of each step
+\begin{equation}\label{eq:central-induction}
+ 1\ne p_i\in P_i\Le N_i,\qquad P_i\triangleleft H_i,\qquad
+ P_i\text{ abelian},\qquad p_i\in\Omega\cup F_i.
+\end{equation}
+Here $P_i$ is a subgroup. Coordinate projections carry an index set as subscript.
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::lem::truncation
+\begin{lemma}\label{lem:99-truncation}
+For $Z\subseteq V_{k^2}$ and $x\in V_{k^3}$, centralizing $Z^{\Sigma^{n_0}}$ is equivalent to centralizing $\langle Z^{H'}\rangle$.
+\end{lemma}
+
+\begin{proof}
+Consider $C_{X^3}\cap C_T(Z^{\Sigma^j})$ for $0\Le j\Le n_0$. The tests lie in $C_{X^4}$ since $T$ is normal and their $W$-radii are at most $a_0(k^2+4n_0)$. If all inclusions were strict, a lost witness and a failed new test at each step would give \eqref{eq:chain-tests}. Thus the sets at $j,j+1$ agree for some $j<n_0$.
+
+An element passing the tests at $j$ also passes at $j+1$ in this ball. Hence each conjugate by $\Sigma$ passes at $j$ provided it remains in the ball. Starting from $x$ passing the tests at $n_0$, we can iterate for $\lceil2X\rceil$ letters, since $a_0k^3+4a_0\lceil2X\rceil<X^3$. All these conjugates centralize $Z$. They generate the $H'$-normal closure of $x$ by the doubling argument of Lemma~\ref{lem:11-normal-generation}, since all subgroups in that argument lie in $T$. Conjugating back proves the assertion.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::lem::returns
+\begin{lemma}\label{lem:99-returns}
+Assume \eqref{eq:central-induction} at $i$. Suppose $w\in\Sigma^{n_0}$ and $p_i$ does not centralize $\Omega^w$.
+\begin{enumerate}
+\item There is $B_w\subseteq B_*$ of loss at most $2m$ with $(B_w^{-1}B_w)^w\subseteq H_i$. For $x_1\in B_w$ we have
+\[
+ A'=\{[p_i,(x_1^{-1}x)^w]:x\in B_w\}\subseteq P_i\cap V_{k^2},
+\]
+and $M'=\log|A'|\Ge b_0/2-2m\Ge f/(5k^{.084})$.
+\item For each $u\in\Sigma^{2n_0}$ and nonempty $A''\subseteq A'$ there is a subset $A'''\subseteq A''$ of loss at most $2m$ with $((A''')^{-1}A''')^u\subseteq H_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} For $i<\ell$ fix $x_0\in B_*$ and put $b_x=x_0^{-1}x\in\Omega$. Each $b_x^w b_x^{-1}$ is a word of length $O(k)$ in $\Omega\cup F_{i+1}$ with diagonal product one, pairing the same choices for letters and inverses. By Lemmas~\ref{lem:98-ordinary} and~\ref{lem:94-overlap} these words occupy at most $e^m$ left cosets of $K_i$. Keep the labels in a most frequent coset. Since $b_x\in H_i$ and $K_i\Le H_i$, the $b_x^w$ then lie in a single left coset of $H_i$, giving the inclusion. At $i=\ell$ apply part~(1) of Lemma~\ref{lem:98-last-columns} to $Y=B_*^w$ and $W_y=y$. Even for $w$ outside $T$ we have $B_*^w\subseteq V_{1+4n_0}$ by normality.
+
+In either case normality of $P_i$ in $H_i$ puts $A'$ in $P_i$. Its elements have radius $O(1+n_0)<k^2$. The element $z=w^{-1}p_iw\in V_\rho$ does not centralize $\Omega$. Equality of the commutators indexed by $x,y$ gives $[z,y^{-1}x]=1$ by cancellation. Stability of $B_*$ bounds each fiber by $e^{-b_0/2}|B_*|$. The size bound follows since $b_0\Ge f/(2k^{.084})$.
+
+\noindent\textup{(2)} For $i<\ell$ each element of $(A'')^u$ has an expression of length $O(k)$ with diagonal product one. Indeed $p_i$ is a single letter, and conjugation preserves the diagonal product of the commutator. Use Lemmas~\ref{lem:98-ordinary} and~\ref{lem:94-overlap} again and keep a largest class in a left coset of $K_i$. At $i=\ell$ the set $A''$ commutes since $A''\subseteq P_i$. Its conjugate lies in $V_{k^2+8n_0}\subseteq V_{v/20}$. Apply part~(1) of Lemma~\ref{lem:98-last-columns} with $W_y=y$ and pull back by conjugation.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::lem::nilpotent
+\begin{lemma}\label{lem:99-nilpotent}
+Under the hypotheses of Lemma~\ref{lem:99-returns} there is a nontrivial normal subgroup $Q$ of $H'$ contained in $\langle\Omega^{H'}\rangle\Le T$. There are $t$ sets $X_j\subseteq V_{k^2}$ of pairwise commuting elements, where $1\Le t\Le\lceil k^{.105}\rceil$ and $|X_j|>e^{2m}$. The group $\Gamma=\langle X_1,\ldots,X_t\rangle\Le Q$ has nilpotency class at most $t$ and
+\begin{equation}\label{eq:central-agree}
+ C_T(\Gamma)\cap V_{k^3}=C_T(Q)\cap V_{k^3}.
+\end{equation}
+If $z\in V_2$ does not centralize $X_j$, then $|\{[z,x]:x\in X_j\}|>e^{2m}$. For $i<\ell$ each element of each $X_j$ has an expression of length $O(k)$ in $\Omega\cup F_{i+1}$ with diagonal product one.
+\end{lemma}
+
+\begin{proof}
+The set $A'$ in Lemma~\ref{lem:99-returns} is commuting, with $M'\Ge f/(5k^{.084})\Ge f/k^{.1}$ for large $k$. Its elements have radius $O(1+n_0)$. Take $B'\subseteq A'$ by Lemma~\ref{lem:92-restriction}, stable with loss $b'=M'/k^{.014}$ and $\log|B'|\Ge(1-o(1))M'$. Write
+\[
+ \Omega'=(B')^{-1}B',\qquad Q=\langle(\Omega')^{H'}\rangle,\qquad
+ t_*=\lceil k^{.105}\rceil .
+\]
+Since $A'\subseteq P_i\Le N_i$, we have $1\ne Q\Le\langle\Omega^{H'}\rangle\Le T$. Also $\Omega'\subseteq V_{k^2}$ and
+\[
+ b'\Ge f/(5k^{.098}),\qquad t_*b'>2Cf,\qquad 2t_*m=o(b').
+\]
+
+By Lemma~\ref{lem:99-truncation} we can test centralization of $Q$ in $V_{k^3}$ with the families $(\Omega')^g$, $g\in\Sigma^{n_0}$. Select a family whenever it decreases the common centralizer there. At selection $j$ denote the conjugator by $g_j$ and choose $z_j\in V_{k^3}$ centralizing the earlier families but not this one.
+
+For fixed $b_*\in B'$ the set $(b_*^{-1}B')^{g_j}$ occupies at least $e^{b'}$ right cosets of $C_T(z_j)$. Indeed $g_j^{-1}z_jg_j\in V_{k^3+4n_0}\subseteq V_\rho$ does not centralize $\Omega'$. Apply stability, using commutation in $B'$ to cancel $b_*$ in quotients. The product of the earlier selected sets of this form lies in $C_T(z_j)$. Multiplying it on the right by one representative per occupied right coset gives disjoint translates, increasing the log size by at least $b'$. Up to $t_*$ factors the products have radius $O(t_*(1+n_0))<k^3$ and log size at most $Cf$ by \eqref{eq:short-volumes}. Thus fewer than $t_*$ selections suffice. If none is needed take $g_1=1$.
+
+For each $j$ start with $B'$ and successively use part~(2) of Lemma~\ref{lem:99-returns} for $u=g_h^{-1}g_j$, $1\Le h\Le t$. Write $B'_j$ for the result, of loss at most $2tm<b'$. Restrictions preserve earlier inclusions, so
+\[
+ X_j=((B'_j)^{-1}B'_j)^{g_j}\subseteq P_i^{g_j}\cap\bigcap_{h=1}^t H_i^{g_h}.
+\]
+Here $(x^{g_h^{-1}g_j})^{g_h}=x^{g_j}$. Each $X_j$ lies in $Q$, is internally commuting and has radius $O(1+n_0)<k^2$. Also $|X_j|\Ge|B'_j|\Ge |B'|e^{-2tm}>e^{2m}$. At $i<\ell$ the expressions are quotients of the commutators defining $A'$ followed by one conjugation. They have the asserted length and diagonal product.
+
+For $z\in V_{k^3}$ we have $g_j^{-1}zg_j\in V_\rho$, so stability makes centralization of $X_j$ equivalent to that of $(\Omega')^{g_j}$. This proves \eqref{eq:central-agree}. If $z\in V_2$ fails this test, fix $b_j\in B'_j$ and use $x\in(b_j^{-1}B'_j)^{g_j}$. Equal commutators force the labels into a common coset of $C_T(g_j^{-1}zg_j)$. Each fiber has size at most $e^{-b'}|B'|$, giving at least $\exp(b'-2tm)>e^{2m}$ values.
+
+Finally $N_j^*=\Gamma\cap P_i^{g_j}$ is abelian and normal in $\Gamma$ since $\Gamma\Le H_i^{g_j}$. It contains $X_j$, so $\Gamma$ is the product of these subgroups. Write $\gamma_1\Gamma=\Gamma$, $\gamma_{a+1}\Gamma=[\gamma_a\Gamma,\Gamma]$. Then $\gamma_a\Gamma$ lies in the product of intersections of $a$ distinct $N_j^*$. Indeed an intersection commutes with each included factor and commutators with another factor lie in the enlarged intersection by normality. Modulo the product of the enlarged intersections this gives the induction. Hence $\gamma_{t+1}\Gamma=1$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::lem::short_center
+\begin{lemma}\label{lem:99-short-center}
+With the choices of Lemma~\ref{lem:99-nilpotent} we have $F_i\cap Z(Q)\ne\{1\}$.
+\end{lemma}
+
+\begin{proof}
+First take $1\ne z_1\in F_i\cap\Gamma$. For $i<\ell$ this follows by applying Lemmas~\ref{lem:98-ordinary} and~\ref{lem:94-overlap} to $X_1$. For $i=\ell$ use part~(2) of Lemma~\ref{lem:98-last-columns} on $X_1$ with $W_y=y$.
+
+Suppose $1\ne z_a\in F_i\cap\gamma_a\Gamma$ is not central in $\Gamma$. For some $X_j$ this gives more than $e^{2m}$ values $[z_a,y]$ in $\gamma_{a+1}\Gamma$ for $y\in X_j$. For $i<\ell$ use $z_a$ as one letter of $F_i\subseteq F_{i+1}$. The commutators have length $O(k)$ and diagonal product one, so the same two lemmas give $1\ne z_{a+1}\in F_i\cap\gamma_{a+1}\Gamma$. At $i=\ell$ apply part~(2) of Lemma~\ref{lem:98-last-columns} with $W_y=[z_a,y]$, since $4+2k^2<v/4$.
+
+As $\gamma_{t+1}\Gamma=1$ we reach a nonidentity central element in at most $t$ steps. It belongs to $\Gamma\Le Q$ and to $V_2$, so \eqref{eq:central-agree} puts it in $Z(Q)$. Each quotient has returned to $F_i$ independently of the length used at the preceding step.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/9_reset.md#9_commuting/9_reset::prop::contradiction
+\begin{proposition}\label{prop:99-contradiction}
+The hypotheses of this subsection are incompatible for sufficiently large $k$.
+\end{proposition}
+
+\begin{proof}
+Take $P_0=\langle\Omega\rangle$ and any $1\ne p_0\in\Omega$, possible by the size of $B_*$. Lemma~\ref{lem:98-initial} gives \eqref{eq:central-induction} since $F_0$ centralizes $\Omega$.
+
+Suppose \eqref{eq:central-induction} holds at $i$. Let $N'=\langle\Omega^{H'}\rangle\Ge N_i$. If $p_i$ centralizes $\Omega^{\Sigma^{n_0}}$, then $p_i\in Z(N')$ by Lemma~\ref{lem:99-truncation}. For $i<\ell$ take $P_{i+1}=Z(N')$, $p_{i+1}=p_i$, since $N'=N_{i+1}$, its center is characteristic and the $F_i$ increase. At $i=\ell$ we have $N'=T$ by simplicity, which contradicts $p_i\ne1$.
+
+Otherwise some $w\in\Sigma^{n_0}$ satisfies the hypothesis of Lemma~\ref{lem:99-returns}. Lemmas~\ref{lem:99-nilpotent} and~\ref{lem:99-short-center} give $1\ne z\in F_i\cap Z(Q)$ with $Q\triangleleft H'$ contained in $N'$. For $i<\ell$ take $P_{i+1}=Z(Q)$ and $p_{i+1}=z$. At $i=\ell$ the nontrivial $L$-normal subgroup $Q$ of $T$ equals $T$, again impossible. This includes $\ell=0$.
+\end{proof}
+
+\subsection{Bounds in an extension of a simple group}\label{sec:910}
+
+% PP Pseudo-Proofs/9_commuting/10_exclusion.md#9_commuting/10_exclusion::def::chain_bound
+\leavevmode\phantomsection\label{def:910-chain-bound}%
+For increasing balls $C_t$ in $T$ say that the centralizer chains at radius $X^4$ have length $O(k)$ if some integer $n_0\Ge1$ of size $O(k)$ excludes tests and witnesses in $C_{X^4}$ satisfying \eqref{eq:chain-tests}.
+
+% PP Pseudo-Proofs/9_commuting/10_exclusion.md#9_commuting/10_exclusion::lem::longer_model
+\begin{lemma}\label{lem:910-longer-model}
+Let $k\to\infty$, $k\Le\log X$. If a model on $C_{X^5}$ has fixed trace gap $\gamma>0$, error at most $X^{-100}$ and dimension $d'$ with $\log(2d')=O(k)$, centralizer chains in $C_{X^4}$ have length $O(k)$.
+\end{lemma}
+
+\begin{proof}
+Decrease $\gamma$ below one if needed. In Lemma~\ref{lem:73-short-chain} take $u=v=X^4$ and test the first $n_0=\lceil10^4\gamma^{-2}\log(2d')\rceil$ strict decreases, since $10(1+n_0)X^4\Le X^5$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/10_exclusion.md#9_commuting/10_exclusion::thm::short_commuting
+\begin{proposition}\label{prop:910-short-commuting}
+Let $T$ be a nonabelian simple normal subgroup of $L$ with $\log|T|\Le X$. Suppose $W_t$ are increasing balls in $L$ with $W_1$ containing a symmetric generating set of $L$ containing $1$. Take $C_t=T\cap W_t$, $k\to\infty$, $k\Le\log X$ and $C>0$ fixed. Assume
+\begin{equation}\label{eq:short-commuting}
+ f\Ge\exp(k^{.41}),\qquad \log|C_{\exp(k^{.359})}|\Le Cf,\qquad \log[L:T]=o(f/k^{.07}).
+\end{equation}
+Suppose the centralizer chains at radius $X^4$ have length $O(k)$ and a model on $C_X$ has error at most $X^{-100}$, fixed trace gap $\alpha>0$ and dimension $d\Le\min(e^{3k},f\exp(k^{.013}))$. For large $k$, every nonempty commuting set satisfies
+\[
+ A\subseteq W_{\exp(k^{.34})}\quad\Longrightarrow\quad \log|A|<f/k^{.07}.
+\]
+For $A\subseteq T$ the index hypothesis can be omitted. The model in Lemma~\ref{lem:910-longer-model} may be different from the one on $C_X$.
+\end{proposition}
+
+\begin{proof}
+Take $\alpha\Le1$. If the conclusion fails along a sequence satisfying \eqref{eq:short-commuting}, retain a largest portion of $A$ in one coset of $T$ and left multiply by the inverse of a member. Since $A$ commutes, so does the resulting set $A_0$. If $A\subseteq T$ take $A_0=A$. In both cases
+\[
+ A_0\subseteq C_{2\exp(k^{.34})},\qquad M=\log|A_0|\Ge f/(2k^{.07}).
+\]
+Products and differences of two members belong to $C_X$. Since $X^{-100}\Le D^{-100}$ for $D=e^k$, Corollary~\ref{cor:91-packing} gives $M\ll_\alpha d$, hence $d\Ge\exp(k^{.39})$.
+
+Use \eqref{eq:short-scales} and take $b_j=2\exp(k^{.34})(2v)^j$ for $0\Le j\Le\lceil k^{.315}\rceil$. For every such $j$,
+\[
+ \log(b_jR_{\rm av}^2)\Le\log2+k^{.34}+O(k^{.315}\log k)+2k^{.352}<k^{.359}.
+\]
+Some adjacent pair gives an increment of at most $Cf/k^{.315}=o(m)$ in $\log|C_{b_j}|$. With $a_0$ the smaller radius of this pair, $V_t=C_{a_0t}$ contains $A_0$ at $t=1$ and satisfies \eqref{eq:short-volumes} and \eqref{eq:short-dimension}, since $a_0R_{\rm av}^2<X$. Lemma~\ref{lem:98-selection} gives the data excluded by Proposition~\ref{prop:99-contradiction}.
+\end{proof}
+
+% PP Pseudo-Proofs/9_commuting/10_exclusion.md#9_commuting/10_exclusion::cor::coordinate
+\begin{corollary}\label{cor:910-coordinate}
+Retain the group, balls, model error, trace gap and chain hypotheses of Proposition~\ref{prop:910-short-commuting} with $k\to\infty$, $k\Le\log X$. For $b>0$ suppose
+\[
+ \begin{gathered}
+ k_b=\min(k,\log b)\sim k,\qquad
+ \log[L:T]=o(b/k^{.07}),\qquad \log|C_{\exp(k^{.359})}|\Le Cb,\\
+ d\Le e^{2k},\qquad \log(d/b)\Le2k^{.012}.
+ \end{gathered}
+\]
+Every nonempty commuting subset of $W_{\exp(k^{.339})}$ has log size at most $(1+o(1))b/k^{.07}$.
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{prop:910-short-commuting} at $f=b$ and $k_b$ in place of $k$. We have $b\Ge e^{k_b}$, $2k\Le3k_b$ and $2k^{.012}\Le k_b^{.013}$ eventually. The chain bound remains $O(k_b)$ and the required volume radius only decreases. Finally $k^{.339}\Le k_b^{.34}$ eventually and $k_b^{.07}\sim k^{.07}$.
+\end{proof}

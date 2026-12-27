@@ -260,12 +260,10 @@ Otherwise some $\theta_E(y)$ changes a generating column in \eqref{eq:5-columns}
 % PP Pseudo-Proofs/4_sections/3_columns.md#4_sections/3_columns::lem::few_column_tests
 \Needspace{8\baselineskip}
 \begin{lemma}\label{lem:43-few-column-tests}
-There are $l=O(\log X)$ elements $c_1,\dots,c_l\in D\cap V_{sX^{62}}$ such that for each $y\in\mathcal W$
+There are $l=O(\log X)$ elements $c_1,\dots,c_l\in D\cap V_{sX^{62}}$ such that for every $y\in\mathcal W$, $\theta(y)$ is determined by the tuple
 \[
-[yc_i y^{-1},c_j]\in C\cap V_{sX^{70}}
-                        \qquad(1\Le i,j\Le l),
+ \bigl([yc_i y^{-1},c_j]\bigr)_{1\Le i,j\Le l}\in(C\cap V_{sX^{70}})^{l^2}.
 \]
-determine $\theta(y)$.
 \end{lemma}
 
 \begin{proof}
@@ -624,7 +622,7 @@ Suppose $q:J\to P=\prod_{i=1}^b T_i$ has soluble kernel and each element of $P$ 
 \end{proposition}
 
 \begin{proof}
-\noindent\textup{(1)}\enspace Split $P$ by Lemma~\ref{lem:45-three-actions}. Lemmas~\ref{lem:47-permutation-weights}, \ref{lem:47-column-weights} and~\ref{lem:47-central-weights} give three lists of labels of total weight $3d$. Summing \eqref{eq:5-weights} over the lists gives
+\noindent\textup{(1)}\enspace If $d=1$, two elements of $J\cap V_s$ commute since their commutator maps within $3X^{-1000}$ of $I$ and \eqref{eq:5-separation} holds. Thus $P=1$. For $d\Ge2$ we have $\kappa\Ge1$. Split $P$ by Lemma~\ref{lem:45-three-actions}. Lemmas~\ref{lem:47-permutation-weights}, \ref{lem:47-column-weights} and~\ref{lem:47-central-weights} give three lists of labels of total weight $3d$. Summing \eqref{eq:5-weights} over the lists gives
 \begin{equation}\label{eq:5-total}
 b\kappa\ll\sum_i w_i
          =\sum_E n_E\,\#\{i:E\in\mathcal E_i\}

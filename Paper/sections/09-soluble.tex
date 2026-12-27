@@ -1,0 +1,244 @@
+\section{Commuting elements in soluble subgroups}\label{sec:soluble}
+
+Proposition~\ref{prop:44-soluble-count} counts short elements of a soluble subgroup. Here we need to find many commuting elements which are themselves short words in the given set. The radii used to test commutation may be much larger than the lengths of the words we retain.
+
+\subsection{Restricting the derived length}\label{sec:81}
+
+% PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::as::sample
+\leavevmode\phantomsection\label{hyp:81-sample}%
+Let $\log|G|\Le X$ and $s\Ge1$. On $V_{sX^{400}}$ suppose there is a model of dimension $d$, error at most $X^{-1000}$ and fixed trace gap $0<\gamma<1/4$. Let $Y\subseteq V_s$ generate a soluble group $H_0$ and put $S_0=Y\cup Y^{-1}\cup\{1\}$. Let $k\to\infty$ and suppose
+\begin{equation}\label{eq:soluble-sample}
+ k\Le\log X,\qquad d\Le\min(X^3,e^{3k}),\quad
+ b=\log|Y|\Ge k^5,\quad L=\log\bigl(k^4(2+d/b)\bigr)=o(k).
+\end{equation}
+Write $\operatorname{dl}(H)$ for the least $j$ with $H^{(j)}=1$ when $H$ is soluble. Constants may depend on $\gamma$.
+
+% PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::lem::trace_blocks
+\begin{lemma}\label{lem:81-trace-blocks}
+The central layers, block permutations, phases and column actions of Sections~\ref{sec:41}--\ref{sec:43} apply at base radius $s$ or $2s$.
+\end{lemma}
+
+\begin{proof}
+On the model domain, $d\|\pi(x)-I\|^2\Ge\|\pi(x)-I\|_2^2\Ge2\gamma d$ for $x\ne1$. In these constructions \eqref{eq:5-separation} is used only to deduce that a commutator with image within $O(X^{-70})$ of $I$ is trivial. The fixed lower bound $\sqrt{2\gamma}$ suffices and $2sX^{300}\Le sX^{400}$.
+\end{proof}
+
+% PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::lem::local_solubility
+\begin{lemma}\label{lem:81-local-solubility}
+Let $Q$ be a symmetric generating set containing $1$ in a soluble group $J$ of log order at most $X$. Suppose $\phi:Q^{\lfloor X^{20}\rfloor}\to F$ respects products whenever both inputs and the product belong to the domain, with $\log|F|\Le X^6$. Then $\langle\phi(Q)\rangle$ is soluble for large $X$.
+\end{lemma}
+
+\begin{proof}
+Local multiplication gives the identity and inverse rules. For $\ell$ in \eqref{eq:5-derived-length} we have $J^{(\ell)}=1$. Apply Lemma~\ref{lem:41-derived-words} to $\langle\phi(Q)\rangle$ with size bound $X^6$. Its $\ell$-th derived group has generators of length $O(4^\ell X^6)=O(X^{14})$. These expressions, formed by conjugations and iterated commutators, lie in $J^{(\ell)}$ on the corresponding letters of $Q$. All prefixes lie in the domain, so the images are trivial.
+\end{proof}
+
+% PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::lem::permutation_blocks
+\begin{lemma}\label{lem:81-permutation-blocks}
+Let $P$ be a soluble permutation group on $n\Ge1$ points. Then $\operatorname{dl}(P)\ll\log(2n)$. For each integer $r\Ge2$ some subgroup $P_0$ has all orbits of size at most $r$ and satisfies
+\[
+ \log[P:P_0]\ll(n/r)\log^2(2n).
+\]
+On $m$ specified distinct points, $1\Le m\Le n$, there are at most $\binom nm e^{4m}$ ordered lists of images.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:44-soluble-permutations} and the derived length bound of Glasby \citep[p.~9]{EMST} give the first assertion. Fix the image set. Relative to one permutation giving it, the other choices come from the action of the setwise stabilizer on the $m$ points. Lemma~\ref{lem:44-soluble-permutations} bounds its order by $e^{4m}$.
+
+For the subgroup assertion, form a rooted tree on each orbit. Partition each nonsingleton node into blocks for its setwise stabilizer, choosing a maximal proper block system and allowing singletons. The action on the children is primitive. Transport each partition by $P$ to the nodes in its orbit. This is well defined by invariance under the stabilizer. Each child's stabilizer is transitive on the child, so we can continue to singletons. On $a$ children the primitive soluble action has order at most $a^{1+\log_2 a}$ by the affine group argument of Lemma~\ref{lem:44-soluble-permutations}.
+
+Have $P_0$ fix setwise every child of every node of size greater than $r$. Each point lies in a fixed set of size at most $r$. To specify a coset record the images of the indicated children, processing parents first. Given a parent image the log cost of the child images is $O(\log^2(2n))$ by the primitive action bound. There are at most $2n/r$ such parents. Indeed assign $1/a$ to each point of a parent of size $a$. Along a path towards the root sizes at least double, since siblings have equal size. Each point receives at most $2/r$ in total.
+\end{proof}
+
+% PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::lem::derived_sample
+\begin{lemma}\label{lem:81-derived-sample}
+Under \eqref{eq:soluble-sample} there exists $Y'\subseteq Y$ such that for $S=(Y')^{-1}Y'$ and $H=\langle S\rangle$,
+\[
+ \log|S|\Ge\log|Y'|\Ge(1-O(k^{-2}))b,\qquad \operatorname{dl}(H)\ll L.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:81-trace-blocks} apply Lemma~\ref{lem:41-central-layers} to $J=U=H_0$. Write $D_0$ for its normal subgroup, $\mathcal D_0$ for the generators and $J_*=C_{H_0}(D_0)$. Thus $D_0'\Le Z(D_0)$ and $J_*\cap V_{sX^{30}}\subseteq Z(J_*)$. Use the block action $\sigma$ for $Z(D_0)$. The group $P=\langle\sigma(S_0)\rangle$ is soluble by Lemma~\ref{lem:81-local-solubility}, since the target has log order at most $d\log d\Le X^6$ and $S_0^{\lfloor X^{20}\rfloor}$ lies in the domain of Lemma~\ref{lem:42-block-action}.
+
+Use Lemma~\ref{lem:81-permutation-blocks} with $r=\lceil k^4(2+d/b)\rceil$ and take a largest class $Y'$ with common coset $\sigma(y)P_0$. As $\log(2d)=O(k)$,
+\[
+ \log[P:P_0]\ll(d/r)\log^2(2d)\ll b/k^2.
+\]
+This gives the size bound by translation. Moreover $\sigma(S)\subseteq P_0$. The group $P_0$ embeds in the product of its orbit actions, so $\ell_0=\operatorname{dl}(P_0)\ll\log(2r)\ll L$.
+
+Take symmetric generators $S_1$ containing $1$ for $H^{(\ell_0)}$ by Lemma~\ref{lem:41-derived-words}. Their $S$-lengths are $O(4^{\ell_0}X)$. As $S\subseteq V_{2s}$ and $\ell_0=o(\log X)$, all prefixes lie in $V_{sX^3}$. Their block permutations evaluate as derived words in $P_0$, so $\sigma(S_1)=1$. All products of at most $\lfloor X^{20}\rfloor$ such generators lie in $V_{sX^{23}}$ and fix the blocks. Thus they belong to $\mathcal W$ in \eqref{eq:5-tests} for $H_0,D_0,\mathcal D_0$.
+
+For each block $E$, Lemma~\ref{lem:43-column-action} gives $\theta_E$ with $\log|\operatorname{Aut}(F_E)|\ll\log^2(2d)\ll k^2$. Lemma~\ref{lem:81-local-solubility} applies to each $\langle\theta_E(S_1)\rangle$ separately. Glasby's bound now gives a common upper bound $\ell_1=O(\log(2k))$ on their derived lengths. Apply Lemma~\ref{lem:41-derived-words} in $S_1$ to get symmetric generators $S_2$ containing $1$ for $H^{(\ell_0+\ell_1)}$. The $S_1$-lengths are $O(4^{\ell_1}X)$, so all prefixes lie in $V_{sX^6}$ and fix the blocks. Hence $\theta_E(S_2)=1$ for every $E$.
+
+For $c\in\mathcal D_0$ and $u\in S_2$, Lemma~\ref{lem:43-phase-witness} gives $[u,c]\in Z(D_0)\cap C_{H_0}(S_2)$. The identity $[uv,c]=u[v,c]u^{-1}[u,c]$ extends $u\mapsto[u,c]$ to a homomorphism on $\langle S_2\rangle$ into this abelian subgroup. Varying $c$ gives $H^{(\ell_0+\ell_1+1)}\Le J_*$. One more application of Lemma~\ref{lem:41-derived-words} gives generators in $V_{sX^9}$, hence in $Z(J_*)$. Thus $\operatorname{dl}(H)\Le\ell_0+\ell_1+2$.
+\end{proof}
+
+\subsection{Short tests for commutation}\label{sec:82}
+
+Write $A^B=\{gag^{-1}:a\in A,\ g\in B\}$. To test commutation with a normal subgroup, we can restrict the conjugating words by using the centralizer chains of Section~\ref{sec:73}.
+
+% PP Pseudo-Proofs/8_soluble/2_short.md#8_soluble/2_short::lem::conjugate_tests
+\begin{lemma}\label{lem:82-conjugate-tests}
+Let $1\in S=S^{-1}\subseteq V_{2s}$ and $H=\langle S\rangle$. Suppose $W\triangleleft H$ and $W=\langle W\cap V_{sX^4}\rangle$. Let $B$ be $1$ or $Z(W)$. A single integer $q\ll_\gamma k$ works for all such choices and all
+\[
+ A\subseteq W\cap S^{\lfloor X\rfloor},\qquad z\in W\cap V_{sX^4}.
+\]
+If $z$ commutes modulo $B$ with $A^{S^q}$, it commutes modulo $B$ with $A^H$.
+\end{lemma}
+
+\begin{proof}
+Put $u=sX^6$, $q=\lceil10^7\gamma^{-2}\log(2d)\rceil$ and
+\[
+ E_j=\{y\in W\cap V_u:[y,a]\in B\text{ for all }a\in A^{S^j}\}.
+\]
+The tests for $j\Le q$ have radius at most $2s(\lfloor X\rfloor+2q)\Le u$. At each drop a witness passes all earlier tests but fails a new one. Since $100qu<sX^{400}$, Lemma~\ref{lem:73-short-chain} for $B=1$ and Lemma~\ref{lem:73-central-chain} for $B=Z(W)$ give $E_j=E_{j+1}$ for some $j<q$. Here $W\cap V_u$ generates $W$.
+
+Now $z\in E_j$. If $y\in E_j$ and $g\in S$ with $gyg^{-1}\in V_u$, then $gyg^{-1}\in E_j$, since $y\in E_{j+1}$ and $W,B$ are normal in $H$. The conjugates of $z$ by words of length at most $\lceil2X\rceil$ have radius at most $sX^4+4s\lceil2X\rceil\Le u$, so all belong to $E_j$. Moving conjugations back, $z$ commutes modulo $B$ with $A^{S^{\lceil2X\rceil}}$. This set generates the normal closure by Lemma~\ref{lem:11-normal-generation}.
+\end{proof}
+
+% PP Pseudo-Proofs/8_soluble/2_short.md#8_soluble/2_short::lem::short_tests
+\begin{lemma}\label{lem:82-short-tests}
+With $H,S$ as above suppose $\operatorname{dl}(H)\Le C L$ for fixed $C$. There exist an integer $1\Le p\Le\exp(O_{\gamma,C}(L))$, a subgroup $D\triangleleft H$ with $D'\Le Z(D)$ and a set $T\subseteq D\cap S^p$ such that
+\begin{equation}\label{eq:commuting-tests}
+ C_H(T)\cap V_{sX^4}=C_H(D)\cap V_{sX^4}.
+\end{equation}
+The elements of $C_H(D)\cap S^8$ commute pairwise.
+\end{lemma}
+
+\begin{proof}
+Start with $H_1=H$. At stage $i$ we have pairwise commuting normal subgroups $D_1,\ldots,D_{i-1}$ of $H$ and $H_i=C_H(D_1\cdots D_{i-1})$. Take $A_0=H_i\cap S^8$ and $W=\langle A_0^H\rangle\Le H_i$. By Lemma~\ref{lem:11-normal-generation} this normal subgroup is generated in radius $2s(8+2\lceil2X\rceil)\Le sX^4$. Stop if $W$ is abelian. Otherwise $A_0\not\subseteq Z(W)$ since $Z(W)$ is normal in $H$.
+
+With $q$ from Lemma~\ref{lem:82-conjugate-tests} put
+\[
+ A_{j+1}=\{[x,y]:x\in A_j,\ y\in A_j^{S^q}\}.
+\]
+By normality $A_j\subseteq W^{(j)}$. The length bound changes from $a$ to $4a+4q$, so the words in $A_j$ have length at most $8\cdot4^j+4q(4^j-1)/3$. Take the last $j$ with $A_j\not\subseteq Z(W)$. Then $j<\operatorname{dl}(W)\Le CL$. Even with $2q$ added the bound is $\exp(O_{\gamma,C}(L))=X^{o(1)}$ since $\log(2k)=O(L)$.
+
+Each $x\in A_j$ commutes with $A_j^{S^q}$ modulo $Z(W)$. By Lemma~\ref{lem:82-conjugate-tests} the same holds against $A_j^H$. Conjugate also the first input to obtain
+\[
+ D_i=\langle A_j^H\rangle\triangleleft H,\qquad D_i'\Le D_i\cap Z(W)\Le Z(D_i).
+\]
+For $T_i=A_j^{S^q}$ apply the same lemma with $W$ replaced by $H$ and $B=1$. On $H\cap V_{sX^4}$, centralizing $T_i$ is equivalent to centralizing $D_i$.
+
+We have $D_i\Le W\Le H_i$, so $D_i$ commutes with all preceding subgroups. Since $D_i$ contains an element outside $Z(W)$, $H_{i+1}=H_i\cap C_H(D_i)$ is proper in $H_i$. At termination take $D$ to be the product of the $D_i$ and $T$ the union of the $T_i$, allowing the empty product and union. This gives \eqref{eq:commuting-tests}. The final $H_i\cap S^8$ lies in the abelian group $W$ of the last stage. Each stage starts with words in $S^8$, so the bound on the tests is independent of the number of stages.
+\end{proof}
+
+\subsection{Extracting commuting elements}\label{sec:83}
+
+A test may permute some blocks. We need the phase calculation on one fixed block.
+
+% PP Pseudo-Proofs/8_soluble/3_commuting.md#8_soluble/3_commuting::lem::single_block
+\begin{lemma}\label{lem:83-single-block}
+Let $D\triangleleft H\Le G$ with $D'\Le C=Z(D)$. Use the block action of Lemma~\ref{lem:42-block-action} at radius $2s$ and fix a block $E$ of dimension $n_E$. Define the phases in part~\textup{(1)} and the columns in part~\textup{(2)} for inputs in $H\cap V_{sX^{30}}$. For the conjugation identity in part~\textup{(1)} and the generators in part~\textup{(3)} restrict the original inputs to $H\cap V_{sX^{20}}$.
+\begin{enumerate}
+\item If $u,t$ preserve $E$ and $[u,t]\in C$, there is a unique $n_E$-th root of unity $\chi_E(u,t)$ with
+\[
+ \|[U_E(u),U_E(t)]-\chi_E(u,t)I_E\|\Le X^{-70}.
+\]
+Here $U_E$ denotes restriction to $E$. For $c,t\in D$ and $u$ preserving $E$ we have $\chi_E(ucu^{-1},t)=\chi_E(c,u^{-1}tu)$.
+\item For two families of inputs $u$ and $t$ as in part~\textup{(1)}, there are at most $2n_E^2$ different columns $(\chi_E(u,t))_t$.
+\item For sets $J_1,J_2\subseteq D$ of such short inputs, the group $F_E(J_1,J_2)$ generated under coordinatewise multiplication by the columns $(\chi_E(c,t))_{t\in J_2}$, $c\in J_1$, has order at most $2n_E^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} By Lemma~\ref{lem:81-trace-blocks} we may use the block approximation. Elements of $D$ fix all blocks. On $E$ the commutator agrees within $O(X^{-80})$ with the compression of $\pi([u,t])$, itself within $X^{-75}$ of a unit scalar. The determinant argument of Lemma~\ref{lem:42-phase-rules} gives the unique root. The same reasoning applies to the conjugated inputs since their radii are at most $3sX^{20}$. Conjugation by $U_E(u)$ takes the commutator for $c,u^{-1}tu$ to within $O(X^{-80})$ of that for $ucu^{-1},t$. The roots agree by their separation of at least $2/n_E$.
+
+\noindent\textup{(2)} Choose one $u$ per column. For distinct columns some $t$ distinguishes them. Conjugation by $U_E(t)$ takes each $U_E(u)$ within $X^{-70}$ of its multiple by the inverse phase. Invariance of the Hilbert--Schmidt inner product bounds the inner product of the normalized matrices $U_E(u)/\sqrt{n_E}$ in modulus by $O(n_EX^{-70})\Le X^{-30}$. The Gram matrix of $z$ such vectors has rank at most $n_E^2$ and trace $z$, so $z^2\Le n_E^2(z+z^2 X^{-60})$. This proves the assertion.
+
+\noindent\textup{(3)} If the group had larger order, its ball of radius $2n_E^2$ would already have more than $2n_E^2$ elements. Products realizing this ball have radius at most $2n_E^2 sX^{20}\Le sX^{30}$. Since the inputs lie in $D$, Lemma~\ref{lem:42-phase-rules} gives the column product rule along every prefix. This contradicts part~\textup{(2)}.
+\end{proof}
+
+% PP Pseudo-Proofs/8_soluble/3_commuting.md#8_soluble/3_commuting::thm::commuting_sample
+\begin{proposition}\label{prop:83-commuting-sample}
+Under \eqref{eq:soluble-sample} there is a pairwise commuting set $A$ such that
+\begin{equation}\label{eq:commuting-extract}
+ A\subseteq S_0^{\lceil\exp(C_\gamma L)\rceil},\qquad
+ \log|A|\gg_\gamma b/\log^2(2+d/b).
+\end{equation}
+Here $C_\gamma$ depends only on the fixed trace gap.
+\end{proposition}
+
+\begin{proof}
+For $Y',S,H$ from Lemma~\ref{lem:81-derived-sample}, $S\subseteq S_0^2$, $\log|S|\Ge(1-o(1))b$ and $\operatorname{dl}(H)=O(L)$. Use $p,D,T$ from Lemma~\ref{lem:82-short-tests} and $C=Z(D)$. If $T$ is empty, $S$ centralizes $D$, so take $A=S$. Otherwise put
+\[
+ a=\max\{\log|B|:B\subseteq S^{100(p+1)},\ B\text{ pairwise commuting}\}.
+\]
+We have $a\Ge\log2$. Since $p=X^{o(1)}$, this whole power lies in $V_{sX^{20}}$.
+
+\emph{Choosing the blocks.} At radius $2s$ use the block action for $H,D,C$. For $z\in C\cap S^{100(p+1)}$ take unit scalars $\lambda_E(z)$ with
+\[
+ \Bigl\|\pi(z)-\bigoplus_E\lambda_E(z)I_E\Bigr\|\Le X^{-75}.
+\]
+There are at most $e^a$ such $z$. For $z\ne1$ the trace gap gives
+\[
+ \sum_E(n_E/d)|1-\lambda_E(z)|^2\Ge2\gamma-O(X^{-75}).
+\]
+A block chosen with probabilities $n_E/d$ has $|1-\lambda_E(z)|\Ge\sqrt{\gamma/2}$ with probability at least $\gamma/4$, since the squared distance is at most four. In $\lceil4(a+1)/\gamma\rceil$ independent draws the chance of missing any such $z\ne1$ is at most $e^a e^{-(a+1)}$. Discard repetitions to obtain a set $\mathcal M$ of $1\Le m\Le d$ blocks with $m\ll_\gamma a$. For $z,z'$ and $(z')^{-1}z$ in the indicated set, local multiplication gives
+\begin{equation}\label{eq:detect-center}
+ \max_{E\in\mathcal M}|\lambda_E(z)-\lambda_E(z')|\Le X^{-60}
+ \quad\Longrightarrow\quad z=z'.
+\end{equation}
+Indeed the selected scalars for the difference would all be within $X^{-60}+O(X^{-75})$ of one.
+
+\emph{The action on the tests.} For $u\in S$ record $(\sigma(u)^{-1}E)_{E\in\mathcal M}$. The group generated by $\sigma(S)$ is soluble by Lemma~\ref{lem:81-local-solubility}. By Lemma~\ref{lem:81-permutation-blocks} and $\binom dm\Le(\mathrm e d/m)^m$, the log number of records is $O(m\log(\mathrm e d/m))$. For each nonempty class $U_0$ choose $u_0\in U_0$ and put $U_1=U_0u_0^{-1}\subseteq S^2$. Recording preimages makes every member of $U_1$ fix each selected block.
+
+For $u\in U_1$ record $(\chi_E(ucu^{-1},t))_{c,t\in T}$ on each selected $E$. To count the possibilities on one block form the two groups
+\[
+ F=F_E(T,\{u^{-1}tu:u\in U_1,\ t\in T\}),\qquad
+ F'=F_E(\{ucu^{-1}:u\in U_1,\ c\in T\},T).
+\]
+For fixed $u$, read a column of $F$ at $u^{-1}tu$ for $t\in T$. By Lemma~\ref{lem:83-single-block} the column of $c$ goes to that of $ucu^{-1}$. This gives a homomorphism $F\to F'$ determining the record. Both groups have order at most $2n_E^2$ and $F$ needs at most $\log_2(2n_E^2)$ generators. Thus the log number of choices is $O(\log^2(2n_E))$, independently of $|T|$.
+
+In a nonempty class $W\subseteq U_1$ of this record take $v\in W$ and put $U_2=v^{-1}W\subseteq S^4$. For $u\in W$, $c,t\in T$, the two commutators $[ucu^{-1},t]$ and $[vcv^{-1},t]$ lie in $C$ and have $S$-length at most $4p+8$. Their selected scalars differ by $O(X^{-70})$, so \eqref{eq:detect-center} makes the commutators equal. As $h\mapsto[h,t]$ on $D$ is a homomorphism into $C$, the element $(vcv^{-1})^{-1}ucu^{-1}$ centralizes $T$. Its length is at most $2p+8$, so \eqref{eq:commuting-tests} puts it in $C$. Conjugation by $v^{-1}$ and normality of $C$ give
+\[
+ [w,c]\in C\qquad(w\in U_2,\ c\in T).
+\]
+
+\emph{The remaining phases.} On each selected block record $(\chi_E(w,c))_{c\in T}$. Lemma~\ref{lem:83-single-block} gives at most $2n_E^2$ columns even though $w$ may lie outside $D$. For $w,w'$ with equal records, $[w,c]^{-1}[w',c]$ has length at most $4p+16$. By \eqref{eq:detect-center} the two commutators agree for every $c\in T$, giving
+\[
+ (w')^{-1}w\in S^8\cap C_H(T)=S^8\cap C_H(D).
+\]
+The last set commutes pairwise by Lemma~\ref{lem:82-short-tests}. Translating each class by the inverse of one member therefore bounds its size by $e^a$.
+
+All translations were injective within their classes. Combining the counts gives
+\[
+ (1-o(1))b\Le\log|S|\Le a+O\Bigl(m\log(\mathrm e d/m)+\sum_{E\in\mathcal M}\log^2(2n_E)\Bigr)
+ \Le a+O\bigl(m\log^2(\mathrm e d/m)\bigr).
+\]
+Here $x\mapsto\log^2(\mathrm e x)$ is concave for $x\Ge1$ and $\sum_{E\in\mathcal M}n_E\Le d$. The function $x\mapsto x\log^2(\mathrm e^2d/x)$ increases on $(0,d]$. Substituting $\min(d,C_\gamma' a)$ for $m$ in this larger expression gives $b\ll_\gamma a\log^2(2+d/a)$. If $u=b/a>1$ then
+\[
+ u\ll_\gamma\log^2(2+d/b)+\log^2 u.
+\]
+Absorb the last term for large $u$. The same conclusion holds for bounded $u$, giving the size in \eqref{eq:commuting-extract}. A maximizing set for $a$ uses at most $200(p+1)$ letters of $S_0$ per word, as required.
+\end{proof}
+
+% PP Pseudo-Proofs/8_soluble/3_commuting.md#8_soluble/3_commuting::cor::auxiliary_scale
+\begin{corollary}\label{cor:83-auxiliary-scale}
+Retain the hypotheses on $G,V_t,\pi,Y$ preceding \eqref{eq:soluble-sample}. Put $\lambda=\log\log X$. If $d\Le X^3$, $\log(2d)\ll\lambda^{110}$ and $b=\log|Y|\Ge\lambda^{575}$, then there is a pairwise commuting set $A$ of $S_0$-length at most $\exp(O(\lambda^{110}))$ per element, with $\log|A|\gg b/\lambda^{220}$. Constants may depend on $\gamma$ and the bound for $\log(2d)/\lambda^{110}$.
+\end{corollary}
+
+\begin{proof}
+Use $k=\lambda^{115}$ in Proposition~\ref{prop:83-commuting-sample}. Then $k\Le\log X$, $d\Le e^{3k}$, $b\Ge k^5$ and $L\Le4\log k+\log(2+d)=O(\lambda^{110})=o(k)$.
+\end{proof}
+
+\subsection{Simple factors with short lifts}\label{sec:84}
+
+% PP Pseudo-Proofs/8_soluble/4_visible.md#8_soluble/4_visible::lem::visible_size
+\begin{lemma}\label{lem:84-visible-size}
+Assume the \hyperref[hyp:41-local-data]{model hypotheses of Section~\ref{sec:41}} and a fixed trace gap $0<\gamma<1$ on $V_{sX^{200}}$. If $P=\prod_{i\in I}T_i$ has lifts in $V_s$ as in Definition~\ref{def:41-section}, then
+\[
+ |I|\ll_\gamma\log^2(2d),\qquad
+ \log|P|+\log(|I|!)\ll_\gamma\log^4(2d).
+\]
+\end{lemma}
+
+\begin{proof}
+Take the direct sum of $r=\lceil(2\gamma d)^{-1}\rceil$ copies of the model. The new dimension $d'=rd$ is $O_\gamma(1)$ if $r>1$, so still at most $X^3$ for large $X$. The error and separation bounds persist and $\log(2d')\ll_\gamma\log(2d)$. The trace gap gives \eqref{eq:5-displacement} with $\kappa=2\gamma d'\Ge1$. Splitting by Lemma~\ref{lem:45-three-actions} and summing the dimension bounds as in \eqref{eq:5-total} gives
+\[
+ \gamma d'|I|\ll\sum_E n_E\,\#\{i:E\in\mathcal E_i\}
+ \ll3d'\log^2(2d').
+\]
+This proves the first assertion.
+
+Replace each alternating factor $A_m$ by the product of $\lfloor m/5\rfloor$ copies of $A_5$ on disjoint sets of five letters. Restrict the quotient map to the preimage of this new product, keeping the other factors. The kernel is unchanged and the given lifts still apply. Counting again and using $\lfloor m/5\rfloor\Ge m/10$ bounds the sum of the alternating degrees by $O_\gamma(\log^2(2d))$. They contribute $O_\gamma(\log^2(2d)\log\log(4d))$ to $\log|P|$. Each remaining factor contributes $O(\log^2(2d))$ by Proposition~\ref{prop:46-simple-section}. Finally $\log(|I|!)\Le |I|\log(2|I|)$ for $I\ne\varnothing$.
+\end{proof}

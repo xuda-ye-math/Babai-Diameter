@@ -34,7 +34,7 @@ F_\gamma(x)=\langle\gamma,\pi(x)\gamma\rangle,\qquad
 t(\gamma)=\max_{x\in\mathcal X}|F_\gamma(x)| ,
 $$
 
-using zero for an empty maximum. For any probability $\sigma$ on a fixed $C_p$ let $\gamma^\sigma$ be the horizontal concatenation of the matrices $\sqrt{\sigma(k)}\pi(k)\gamma$ over $k$. This operation preserves norms and is linear for fixed $\sigma$. Local multiplication twice gives
+using zero for an empty maximum. For any probability $\sigma$ on a fixed $C_p$ let $\gamma^\sigma$ be the horizontal concatenation of the matrices $\sqrt{\sigma(k)}\pi(k)\gamma$ over $k$. This operation preserves norms and is linear for fixed $\sigma$. For a unit matrix vector $\gamma$, local multiplication twice gives
 
 $$
 \left| F_{\gamma^\sigma}(x)-\mathbb E_{k\sim\sigma} F_\gamma(k^{-1}xk)\right|

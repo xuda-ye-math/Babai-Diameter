@@ -1,0 +1,283 @@
+\section{The extremal group for the sharper bound}\label{sec:extremum}
+
+We work under Assumption~\ref{as:alternating} for the rest of the proof. Proposition~\ref{prop:preliminary} lets us take sections at polynomial cost. We first use it to place the natural dimension of a possible counterexample in the range needed for Section~\ref{sec:coordinates}.
+
+\subsection{A bound in terms of the natural dimension}\label{sec:141}
+
+% PP Pseudo-Proofs/14_extremum/1_dimension.md#14_extremum/1_dimension::lem::polynomial_sections
+\begin{lemma}\label{lem:141-polynomial-sections}
+There is an absolute $C_0\Ge10000$ such that $Q=X^{C_0}$ satisfies the hypotheses on $Q$ in Section~\ref{sec:63} for all sufficiently large $X$.
+\end{lemma}
+
+\begin{proof}
+For $T$ simple nonabelian with $b=\log|T|\Le C_*(\log X)^2$, Proposition~\ref{prop:preliminary} gives
+\[
+ \log\Delta(T)\ll\log^2(2b)\ll(\log\log X)^2.
+\]
+Assumption~\ref{as:alternating} and the bounded rank estimate \citep[Theorem~2]{PyberSzabo} treat the remaining small factors up to a finite list. Thus their diameters are polynomial in $X$. The direct product estimate \citep[Theorem~5.5]{EMST} adds a polynomial factor as in Lemma~\ref{lem:61-small}.
+
+For transitive groups of degree at most $X$ apply the bounds \citep[Corollary~1.5 and Lemma~7.2]{EMST} as in that lemma. Alternating factors have bounded ratio of log diameter to log minimum permutation degree. For nonalternating factors Lemma~\ref{lem:13-degree} gives
+\[
+ \frac{\log\Delta(T)}{\log\mu(T)}\ll\frac{\log^2(2b)}{\sqrt b}=O(1).
+\]
+The transitive group therefore also has polynomial diameter. Take $C_0$ at least one hundred times a common exponent.
+\end{proof}
+
+% PP Pseudo-Proofs/14_extremum/1_dimension.md#14_extremum/1_dimension::lem::dimension
+\begin{lemma}\label{lem:141-dimension}
+For a nonabelian finite classical simple group $T$ of natural dimension $a$ with $\log|T|\Le X$, put $K=\log X$, $\lambda=\log K$. For large $X$,
+\[
+ \log\Delta(T)\ll K\big(\log(2a)+K/\lambda\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose the ratio tends to infinity with values $M$. Put $u=K\min\{K,\sqrt M\}$ and $Q=e^u$. Then $K=o(u)$, $u\Le K^2$ and $u=o(MK)$. Small factors have log diameter $O(K)$ by Lemma~\ref{lem:141-polynomial-sections}. For a large group $U$ of log order $b\Le X$ and natural dimension $a_U$ and a symmetric generating set $J$ containing $1$, replace \eqref{eq:budget} by
+\[
+ F(U,J)=10^{18}u(1+\log a_U)+\frac{10^5u}{\lambda}\log\frac b{\log|J|}.
+\]
+Some large group violates $D_0(J)\Le e^{F(U,J)}$ by Lemma~\ref{lem:12-comparison}, since the budget at $T$ is $O(u(\log(2a)+K/\lambda))$. Take a violating group $P$ of least order. Use the extremal set $S$ of Section~\ref{sec:12} on $P$, with $B=\log|P|$, $h=\log|S|$ and $D=\lfloor e^{F(P,S)}\rfloor$.
+
+We verify the inputs that replace the record in Section~\ref{sec:diameter}. Lemma~\ref{lem:12-growth} gives \eqref{eq:extremal-growth}. We have $D\Ge Q^{10^{18}}/2$ and $\log D_+=O(uK)$. Together with Lemmas~\ref{lem:12-comparison} and~\ref{lem:12-movement} these are the inputs to the proof of Lemma~\ref{lem:62-models}. In particular Proposition~\ref{prop:27-local-model} applies at $Q^{40}$ and $DQ^{-1000}$. The short dimension satisfies $d\ll1+hK^{290/10^5}/u$ and packing $V_Q$ gives $d^2\gg\max(u,h)$. Thus
+\[
+ d\ll h K^{.01}/u,\qquad h\gg u^2 K^{-.02},\qquad K\lambda=o(h).
+\]
+Both models have dimension at most $X^3$ and error at most $Q^{-9}$.
+
+The only smaller-order comparison in Lemma~\ref{lem:64-transfer} occurs inside a centralizer of an element of large support. By Lemma~\ref{lem:121-central-dimension} each large socle factor $U$ there has $a_U\Le(1-\delta)a_P$, with $\delta=2^{-32}$. Its order is smaller since $P$ is centerless. For $\log|J|/b\Ge h/(K^6B)$, minimality and Lemma~\ref{lem:12-comparison} give
+\[
+ \log\Delta(U,J)\Le F(P,S)-10^{18}u\log(1/(1-\delta))+6\cdot10^5u+O(K)\Le\log D-2000u.
+\]
+Small factors have diameter $Q^{o(1)}$ and $Q$ satisfies the hypotheses of Section~\ref{sec:63}. For large factors below the density threshold the inner generating sets have log sizes summing to at most $h/K^6$. On the remaining support, Lemma~\ref{lem:63-isolate} gives lifts at radius at most $Q^{30}Q^2 DQ^{-2000}\Le DQ^{-1500}$, so Proposition~\ref{prop:46-simple-section} applies to the long model. This proves the estimate of Lemma~\ref{lem:64-transfer} with the same radical and product terms.
+
+No further order comparison enters. The proof of Lemma~\ref{lem:64-first} bounds log centralizer sizes for large support by $O(h/K^6+d)=o(h/\lambda)$. It excludes small support since $\log|V_{Q^{21}}|\Le hK^{21/10^5}$. Its state bound uses $X^{10k_0}\Le Q$ for a fixed $k_0$, which follows from $K=o(u)$.
+
+The proof of Lemma~\ref{lem:65-improve} now applies at $W=1+12\lambda$, since \eqref{eq:extremal-growth} holds and $u/\lambda^2\to\infty$. Thus $T(V_{Q^{10}})\Le K^{-12}$ for the short model. Lemma~\ref{lem:65-floor} gives $d^{-2}\Le e^{-h}+(K^{-12}+Q^{-9})^2$, so $h\gg d\gg K^{12}$. The count of Lemma~\ref{lem:64-second} bounds log centralizer sizes at radius $K^6$ by
+\[
+ O\big(h/K^6+K^6(1+dK^{-24})\big)=O(h/K^6).
+\]
+Since $\log|V_{K^6}|\Le h\exp(6\lambda^2/(10^5u))=h+o(h)$, Proposition~\ref{prop:55-local-obstruction} at $W=1+4K$ gives $T(V_2)<X^{-4}$. Lemma~\ref{lem:65-floor} gives $T(V_2)\Ge1/(2d)>X^{-4}$, a contradiction.
+\end{proof}
+
+\subsection{Weighting the order and the size of the generating set}\label{sec:142}
+
+% PP Pseudo-Proofs/14_extremum/2_budget.md#14_extremum/2_budget::def::weight
+\leavevmode\phantomsection\label{def:142-weight}%
+Keep a common $X$ and write $K=\log X$, $\lambda=\log K$. For $u\Ge0$ and $1\Le t\Le b\Le X$ put
+\begin{equation}\label{eq:weight}
+ L(u)=\lambda\log\lambda+(1+u)^{.0101},\qquad
+ F(b,t)=\frac{aK}{\lambda}(K+\log b)+K\int_{\log t}^{K}\frac{\D u}{L(u)}.
+\end{equation}
+Here $a$ is a sufficiently large fixed constant. We take $b=\log|T|$ for a large group and $t=\log|J|$ for a symmetric generating set containing $1$. The upper limit of integration is independent of $T$. Integrating $(1+u)^{-.0101}$ gives uniformly
+\begin{equation}\label{eq:weight-total}
+ aK^2/\lambda\Le F(b,t)\Le2aK^2/\lambda+O(K^{1.9899}).
+\end{equation}
+
+% PP Pseudo-Proofs/14_extremum/2_budget.md#14_extremum/2_budget::as::counterexample
+\leavevmode\phantomsection\label{hyp:142-counterexample}%
+Suppose at arbitrarily large integer scales $X$ some large $T$ with $\log|T|\Le X$ has $D_J>\exp F(\log|T|,\log|J|)$, using \eqref{eq:word-data}. Take a violating group $P$ of least order and write $n$ for its natural dimension. On $P$ choose $S$ maximizing
+\[
+ D_0(S)\exp(-F(B,\log|S|)),\qquad B=\log|P|.
+\]
+Take the displacement balls $V_s$ for $S$ as in Section~\ref{sec:74}. Put
+\begin{equation}\label{eq:weighted-extremum}
+ H(s)=\log|V_s|,\qquad h=\log|S|,\qquad k=\log h,\qquad L_k=L(k),\qquad D=D_0(S)>e^{F(B,h)}.
+\end{equation}
+In particular $D$ is now the inverse displacement constant itself. For $0<c<10^{-6}$, to be fixed sufficiently small before choosing $a$, set
+\begin{equation}\label{eq:weighted-thresholds}
+ w=c\lambda,\qquad \xi=e^{-w},\qquad\eta=e^{-2w},\qquad h_{\flat}=he^{-L_k}.
+\end{equation}
+All estimates are along this sequence for sufficiently large $X$. Constants may depend on fixed exponents. We specify where independence of $a,c$ is needed.
+
+% PP Pseudo-Proofs/14_extremum/2_budget.md#14_extremum/2_budget::lem::geometry
+\begin{lemma}\label{lem:142-geometry}
+For $a$ sufficiently large, $\log n\gg K/\lambda$ and $\log B\gg K/\lambda$. Condition \eqref{eq:selected-threshold} holds. In every subgroup of $P$ the selected factors satisfy
+\[
+ m\Le K^c,\qquad n_i\Ge e^{-2w}n,\qquad \sum_i n_i\Le n,\qquad \log|T_i|\Ge\exp(\lambda^{111}).
+\]
+\end{lemma}
+
+\begin{proof}
+Lemmas~\ref{lem:12-comparison} and~\ref{lem:141-dimension} give
+\[
+ aK^2/\lambda\Le\log D<\log\Delta(P)\Le CK(\log(2n)+K/\lambda).
+\]
+Take $a>3C$. The order estimate $n^2\ll B$ now gives the second bound. In particular $n\xi^2\to\infty$ and $\xi B/\exp(\lambda^{111})\to\infty$. Apply Lemmas~\ref{lem:122-stabilize} and~\ref{lem:122-natural}, since $c_0\xi\Ge\xi^2$ eventually.
+\end{proof}
+
+% PP Pseudo-Proofs/14_extremum/2_budget.md#14_extremum/2_budget::lem::compare
+\begin{lemma}\label{lem:142-compare}
+Let $T$ be large with $b=\log|T|<B$ or let $T$ be isomorphic to $P$. For a symmetric generating set $J$ of $T$ containing $1$ put $t=\log|J|$.
+\begin{enumerate}
+\item We have
+\begin{equation}\label{eq:comparison-weight}
+ \log(D_J/D)\Le F(b,t)-F(B,h)=-\frac{aK}{\lambda}\log(B/b)+K\int_{\log t}^{k}\frac{\D u}{L(u)}.
+\end{equation}
+\item Given $R>0$ fixed, for $a$ sufficiently large depending on $R,c$,
+\[
+ b<\xi B,\qquad t/b\Ge h_{\flat}/B\quad\Longrightarrow\quad\Delta(T,J)\Le DX^{-3R}.
+\]
+\item Suppose $D_J\Ge DX^{-r}$ for fixed $r\Ge0$. For the log sizes $H'(s)$ of the displacement balls for $J$,
+\begin{equation}\label{eq:weighted-growth}
+ \int_k^{\log H'(s)}\frac{\D u}{L(u)}\Le r+\frac{\log s}{K}\qquad(s\Ge1).
+\end{equation}
+In particular $\log H'(X^{b_0})\Le k+O_{b_0,r}(L_k)$ for fixed $b_0\Ge0$. For $J=S$ we have $V_1=S$ and
+\begin{equation}\label{eq:small-growth}
+ \log H(s)\Le k+3L_k(\log s)/K\qquad(s\Ge1,\ \log s=o(K)).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} At smaller order minimality gives $D_J\Le e^{F(b,t)}$. For a copy of $P$ use maximality under the isomorphism.
+
+\noindent\textup{(2)} Put $z=\log(B/b)>w$. If $\log t<k$ then $k-\log t\Le z+L_k$. The average of $1/L(u)$ over $[\log t,k]$ is at most its average over $[0,k]$ by monotonicity. The latter is $O(1/L_k)$ since it is bounded by both $1/(\lambda\log\lambda)$ and the average of $(1+u)^{-.0101}$. For $\log t\Ge k$ the integral is nonpositive. Thus
+\[
+ K^{-1}\log(D_J/D)\Le-az/\lambda+O(1+z/L_k)\Le-ac/2,
+\]
+for $a$ sufficiently large, with an absolute implied constant. Use $\Delta(T,J)\Le200XD_J$ and choose $ac/2>3R+2$.
+
+\noindent\textup{(3)} The displacement ball of radius $s$ contains $J$. Testing with its defining unit vector bounds the inverse displacement constant for the ball below by $D_J/s$. Apply \eqref{eq:comparison-weight} to the ball and omit the nonpositive order term to get \eqref{eq:weighted-growth}.
+
+For every fixed $A>0$ and $k\Le u\Le k+A L_k$, subadditivity of the fractional power gives $L(u)\Le(1+A^{.0101})L_k$ for large $X$. Since $A/(1+A^{.0101})$ is unbounded, this proves the fixed power estimate. For $S$ take $r=0$. At $s=1$, equality of sizes and $S\subseteq V_1$ give equality of sets. For $\log s=o(K)$ take $A=1$ to get \eqref{eq:small-growth}.
+\end{proof}
+
+\subsection{Models at two scales}\label{sec:143}
+
+% PP Pseudo-Proofs/14_extremum/3_models.md#14_extremum/3_models::def::scales
+\leavevmode\phantomsection\label{def:143-scales}%
+Take $Q=X^{C_0}$ from Lemma~\ref{lem:141-polynomial-sections} and the exponent $C_L$ of Lemma~\ref{lem:74-large-window} for $E=1000$. Fix an integer $R$ and three lengths as follows.
+\begin{equation}\label{eq:diameter-levels}
+ R>10(C_0+C_L+10^4),\qquad D_*=DX^{-R},\qquad v_*=DX^{-2R},\qquad D_1=DX^{-3R}.
+\end{equation}
+Choose $a$ large enough for Lemma~\ref{lem:142-geometry} and part~(2) of Lemma~\ref{lem:142-compare} at this $R$. Each length dominates every fixed power of $X$. In the remainder of the proof a separated model has error at most $X^{-1000}$, dimension at most $X^3$ and, for $x\ne1$ in its domain,
+\[
+ \|\pi(x)-I\|\Ge10^{-5},\qquad d^{-1}|\operatorname{tr}\pi(x)|\Le1-\gamma,\qquad
+ \gamma=10^{-36}/4.
+\]
+
+% PP Pseudo-Proofs/14_extremum/3_models.md#14_extremum/3_models::lem::models
+\begin{lemma}\label{lem:143-models}
+Let $T,J$ be as in Lemma~\ref{lem:142-compare}, with $D_J\Ge D_* X^{-4}$. For fixed $b\Ge1$, $H'(X^b)\Le h\exp(O_b(L_k))$. The word and displacement balls of radius $X^b$ both have separated models with
+\[
+ d\ll1+h\exp(O_b(L_k))/K,\qquad \log(2d)=O_b(1+k+L_k).
+\]
+For $k>\lambda^{110}$ we have $d\Le h\exp(k^{.012})$ and $\log(2d)=O_b(k)$. There is also a separated model on the word ball of radius $v_*X^{4000}$. On $P$ all these assertions hold for $J=S$, and there is a separated model on $V_{DX^{-C_L}}$.
+\end{lemma}
+
+\begin{proof}
+Use part~(3) of Lemma~\ref{lem:142-compare} with $r=R+4$ at $b$ and $b+C_L$. Apply Lemma~\ref{lem:74-large-window} to both systems of balls, since word balls lie in displacement balls and $D_J X^{-C_L}\Ge v_*X^{4000}$. For $k>\lambda^{110}$ we have $\lambda\log\lambda=o(k^{.0101})$ uniformly, so $L_k=(1+o(1))k^{.0101}$. For $P$ use $D_S=D$ from \eqref{eq:weighted-extremum}.
+\end{proof}
+
+% PP Pseudo-Proofs/14_extremum/3_models.md#14_extremum/3_models::def::small_scale
+\leavevmode\phantomsection\label{def:143-small-scale}%
+When $k\Le\lambda^{110}$ put
+\begin{equation}\label{eq:smaller-scale}
+ K_0=K/\lambda^{1/5},\qquad X_0=\lceil e^{K_0}\rceil,\qquad L_0=\lceil\exp(\lambda^{112})\rceil.
+\end{equation}
+In particular $\log L_0=o(K^\epsilon)$ for each fixed $\epsilon>0$. We use $X_0$ for a word model and its packing bounds. The order parameter in the section and representation arguments remains $X$.
+
+% PP Pseudo-Proofs/14_extremum/3_models.md#14_extremum/3_models::lem::small_models
+\begin{lemma}\label{lem:143-small-models}
+Let $k\Le\lambda^{110}$. Let $T$ be a large simple section of $P$ with $\log|T|\Ge\xi B$. Suppose a symmetric generating set $J$ containing $1$ satisfies $H_J(X^b)\Le H(X^{b+4})$ for every fixed $b\Ge1$. In case of equal order assume $J\subseteq V_{X^3}$ under the section isomorphism.
+\begin{enumerate}
+\item For fixed $b\Ge1$ the $J$-ball of radius $X^b$ admits a separated model with $\log(2d)=O_b(k+L_k)=O_b(\lambda^{110})$.
+\item For fixed $b\Ge1$ there is a fixed $C_b>b$ such that the $J$-ball of radius $X_0^b$ admits a model of error at most $X_0^{-1000}$, with operator distance at least $10^{-5}$ from $I$ away from $1$, and
+\[
+ d_{\rm loc}\ll1+H_J(X_0^{C_b})/K_0.
+\]
+In particular $H_J(X_0^{C_3})\gg K_0^{3/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} By Lemma~\ref{lem:143-models} on $P$, $\log H_J(X^b)=O_b(k+L_k)=O_b(\lambda^{110})$. On the other hand $\log|T|\Ge\exp(\lambda^{111})$ by Lemma~\ref{lem:142-geometry} and its proof. Thus $\Delta(T,J)$ exceeds every fixed power of $X$ eventually. Apply Corollary~\ref{cor:74-large-model} using the volume bound also at $b+C_L$.
+
+\noindent\textup{(2)} If $|T|<|P|$, minimality and \eqref{eq:weight-total} give $\log D_T^+\Le F(\log|T|,1)=O_a(K^2/\lambda)=o(K_0^2)$. Since $D_J\Ge1/2$, the same upper bound holds for $\log(D_T^+/D_J)$ up to an additive $\log2$. At equal order the section map is an isomorphism from $P$ and Lemma~\ref{lem:74-ratio} gives
+\[
+ \log(D_T^+/D_J)\Le3K+F(B,1)-F(B,h)\Le3K+Kk=o(K_0^2).
+\]
+Thus the log ratio is at most $K_0^2$ eventually, with constant one independent of $a,c$. Apply Corollary~\ref{cor:74-small-environment} with this common constant.
+\end{proof}
+
+% PP Pseudo-Proofs/14_extremum/3_models.md#14_extremum/3_models::cor::initial
+\begin{corollary}\label{cor:143-initial}
+In both ranges $k>1.9\lambda$ eventually.
+\end{corollary}
+
+\begin{proof}
+Otherwise $h\Le K^{1.9}$ along a subsequence. Use Lemma~\ref{lem:143-small-models} on $P,S$. Since now $L_k=O(\lambda\log\lambda)$ and $K_0/K=\lambda^{-1/5}$, \eqref{eq:small-growth} gives
+\[
+ H_S(X_0^{C_3})\Le H(X_0^{C_3})\Le h\exp(O(\lambda^{4/5}\log\lambda))=hK^{o(1)}.
+\]
+The volume lower bound implies $h\to\infty$. In the smaller model distinct images of elements of $S$ have distance at least $10^{-5}/2$ by applying the error bound at their differences. Packing in real dimension $2d_{\rm loc}^2$ gives
+\[
+ \sqrt h\ll d_{\rm loc}\ll1+hK^{-1+o(1)}.
+\]
+This implies $h\Ge K^{2-o(1)}$, a contradiction.
+\end{proof}
+
+\subsection{Fibers over coordinates of large diameter}\label{sec:144}
+
+% PP Pseudo-Proofs/14_extremum/4_records.md#14_extremum/4_records::def::action
+\begin{definition}\label{def:144-action}
+Call $(\Gamma,Y)$ a current pair if $\Gamma\Le P$ is stable and $Y\subseteq V_X$ is a symmetric generating set of $\Gamma$ containing $1$. For its selected action put
+\[
+ \Sigma=\alpha(Y),\qquad f=\log|\Sigma|,\qquad C_s=A_0\cap\Sigma^{\lfloor s\rfloor}.
+\]
+A selected coordinate $i$ is slow if $\Delta(L_i,\alpha_i(Y))\Ge D_*$. Write $\pi$ for the projection from $A$ onto the slow coordinate actions, chosen anew whenever $\Gamma$ or $Y$ changes. For each selected $i$ put
+\[
+ J_i=T_i\cap(\alpha_i(Y))^{2[L_i:T_i]+1},\qquad B_{i,s}=J_i^{\lfloor s\rfloor}.
+\]
+We continue to round real product lengths down. Write
+\[
+ E_0=h_{\flat}+(k+L_k)^4,\qquad d_0=\lceil K^c\rceil!,\qquad E_1=K^{1+c}.
+\]
+By Lemmas~\ref{lem:122-stabilize} and~\ref{lem:142-geometry} the stabilizing index is at most $d_0$, with $\log d_0=O(K^c\lambda)$, and $\log[A:A_0]=O(E_1)$.
+\end{definition}
+
+% PP Pseudo-Proofs/14_extremum/4_records.md#14_extremum/4_records::lem::slow
+\begin{lemma}\label{lem:144-slow}
+For every selected factor, $J_i$ generates $T_i$ and $T_i\cap(\alpha_i(Y))^{\lfloor s\rfloor}\subseteq B_{i,s}$ for $s\Ge0$. For a slow factor we also have $D_{J_i}\Ge D_*X^{-4}$, so Lemma~\ref{lem:143-models} applies.
+\end{lemma}
+
+\begin{proof}
+Take representatives of $L_i/T_i$ of length at most $[L_i:T_i]-1$. In a word representing an element of $T_i$ insert the representatives of its successive prefixes and their inverses as in Lemma~\ref{lem:63-schreier}. This gives at most the original number of letters from $J_i$. Conversely the length of every element of $L_i$ in $\alpha_i(Y)$ is at most
+\[
+ [L_i:T_i]+(2[L_i:T_i]+1)\Delta(T_i,J_i).
+\]
+Since $[L_i:T_i]=O(X)$ by Kohl \citep[Theorem~1]{Kohl}, slowness and Lemma~\ref{lem:12-comparison} give the stated bound. A section of order $|P|$ is isomorphic to $P$.
+\end{proof}
+
+% PP Pseudo-Proofs/14_extremum/4_records.md#14_extremum/4_records::lem::record
+\begin{lemma}\label{lem:144-record}
+Let $T=P$ with balls $\mathcal B_s=V_s$, or take a slow $T_i$ with $\mathcal B_s=B_{i,s}$. Let a symmetric set $Z\subseteq\mathcal B_{X^{12}}$ containing $1$ generate $H\Le T$. Use Section~\ref{sec:63} for $H,Z,Q$, writing $U_i$ for the socle factors modulo the radical, $S_i$ for the inner generating sets there and $h_i=\log|S_i|$.
+
+For $\varnothing\ne W\subseteq Z^{\lfloor Q^{1/5}\rfloor}$ either $\log|q_H(W)|\Le C E_0$, or some word $x$ of $Z$-length at most $Q^{1/4}$ has $q_H(x)$ in the socle with the following properties.
+\begin{enumerate}
+\item Its support contains a large factor. Each large factor there satisfies $h_i/\log|U_i|\Ge h_{\flat}/B$.
+\item It omits each source factor on which all members of $W$ induce the same isomorphism to the same destination.
+\end{enumerate}
+In the second alternative some factor in the support has diameter in its $S_i$ greater than $D_*$ for the balls on $P$, or greater than $D_1$ for the word balls on a slow factor.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:143-models} and~\ref{lem:144-slow} we have a separated model on $\mathcal B_{X^{312}Q}$ with $\log(2d)=O(k+L_k)$. The product on $M$ in Lemma~\ref{lem:63-visible} has lifts in $\mathcal B_{X^{12}Q}$ with soluble kernel. By Lemma~\ref{lem:84-visible-size} the logarithm of its order plus $\log(|M|!)$ is $O((k+L_k)^4)$. Recording the permutation and full isomorphisms on these factors costs the same order, since $|\operatorname{Out}U_i|\ll\log|U_i|$ \citep[Theorem~1]{Kohl}.
+
+For each large factor with $h_i/\log|U_i|<h_{\flat}/B$ also record the full action. The destination and isomorphism modulo inner automorphisms cost $O(K)$. Quotients within a class have length at most $2Q^{1/5}$ and induce elements of $S_i$, so one more label of log cost $h_i$ suffices. Since $h_i\Ge K$ and $\sum_i\log|U_i|\Le B$, these records cost $O(h_{\flat})$ in total.
+
+If the bound on $q_H(W)$ fails, choose $w_1,w_2$ with equal records but distinct images modulo the radical. Their quotient $z=w_1^{-1}w_2$ centralizes every recorded source factor and every source factor with common action. The whole socle has trivial centralizer in the radical quotient, so by Lemma~\ref{lem:63-base} some $y\in\mathcal C$ has $q_H([z,y])\ne1$. Take $x=[z,y]$. Its length is at most $4Q^{1/5}+2Q^{1/10}\Le Q^{1/4}$ and its image in the socle omits all these factors. If its support contained only small factors they would belong to $M$, a contradiction.
+
+If all diameters on the support met the respective upper bound, Lemma~\ref{lem:63-isolate} would give every element of one large factor a lift over a soluble kernel in $\mathcal B_s$, with $s=X^{12}Q^2D_*$ or $X^{12}Q^2D_1$, respectively. In the first case $sX^{300}\Le DX^{-C_L}$ and in the second $sX^{300}\Le v_*$. The long models of Lemma~\ref{lem:143-models} allow Proposition~\ref{prop:46-simple-section} at these radii, contradicting largeness.
+\end{proof}
+
+% PP Pseudo-Proofs/14_extremum/4_records.md#14_extremum/4_records::cor::fibers
+\begin{corollary}\label{cor:144-fibers}
+In $Y^{\lfloor Q^{1/5}\rfloor}$ each fiber of $\pi\alpha$ has at most $\exp(C E_0)$ distinct images under $q_\Gamma$. In $\Sigma^{\lfloor Q^{1/5}\rfloor}$ each fiber of $\pi$ has size at most $\exp(C E_0)$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:144-record} with $T=P$, $Z=Y$ and $W$ a fiber. The proposed support avoids all slow coordinates. Small factors have diameter at most $Q^{1/100}$ by Lemma~\ref{lem:141-polynomial-sections}. Each unselected large factor on the support has log order less than $\xi B$ and meets the density condition, so Lemma~\ref{lem:142-compare} bounds its diameter by $D_1$.
+
+On a remaining selected coordinate the action has diameter less than $D_*$ by definition. Its inner letters $S_i$ contain $T_i\cap(\alpha_i(Y))^{2[L_i:T_i]+1}$ since $Q$ exceeds this length. Rewriting as in Lemma~\ref{lem:144-slow} therefore bounds the diameter in $S_i$ by $D_*$. This excludes the second alternative. The last assertion follows since $\alpha$ factors through $q_\Gamma$.
+\end{proof}

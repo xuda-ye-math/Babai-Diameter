@@ -5,7 +5,7 @@ imports: []
 
 # Word metrics, scales and local unitary models
 
-All groups in the diameter argument are finite. Logarithms are natural. Write $1$ for the group identity and $I$ for the identity operator. We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
+All groups in the diameter argument are finite. Logarithms are natural unless a base is indicated. We write $N\triangleleft H$ for a normal subgroup, allowing $N=H$. Write $1$ for the group identity and $I$ for the identity operator. We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
 
 ---
 
@@ -27,7 +27,7 @@ Left translation identifies paths from $x$ to $y$ in the undirected Cayley graph
 <a id="1_foundations/1_notation::def::scale"></a>`def::scale`
 
 **Definition (Ambient scale).**
-We use an integer $X\ge\log |G|$. A subgroup, quotient or section of $G$ keeps the same ambient upper bound $X$. Asymptotic statements are along sequences with $X\to\infty$. When the additional parameter $u$ is used in a scale comparison it satisfies
+We use an integer $X\ge\log |G|$. A subgroup, quotient or section of $G$ keeps the same ambient upper bound $X$. Asymptotic statements are along sequences with $X\to\infty$. When the additional parameter $u>0$ is used in a scale comparison it satisfies
 
 $$
                \log X=o(u),\qquad u\le (\log X)^3,\qquad Q=e^u .

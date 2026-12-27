@@ -1,0 +1,510 @@
+\section{Trace estimates and short centralizer chains}\label{sec:traces}
+
+In Proposition~\ref{prop:33-movement} a state separates all the letters from the scalars. We need the normalized trace to do this on a subspace which is itself nearly invariant. We give the estimates for the spectral cut of Section~\ref{sec:33} with arbitrary increasing balls and with the distance measured from any unit scalar.
+
+\subsection{Averages of conjugates}\label{sec:71}
+
+% PP Pseudo-Proofs/7_local/1_averages.md#7_local/1_averages::as::averaging
+\leavevmode\phantomsection\label{hyp:71-averaging}%
+Take $X$ sufficiently large with $\log|G|\Le X$. Let $\pi$ be a local unitary model on $V_R$ of dimension $d\Le X^3$ and error at most $X^{-1000}$. For this subsection and the next take $s\Ge1$ and
+\begin{equation}\label{eq:trace-window}
+ k=10^{12},\qquad \eta=1/k,\qquad J=10^{90},\qquad
+ l=\lceil sX^{4k+10}\rceil,\qquad R\Ge sX^{10k}.
+\end{equation}
+
+% PP Pseudo-Proofs/7_local/1_averages.md#7_local/1_averages::lem::short_average
+\begin{lemma}\label{lem:71-short-average}
+For an integer $v$ with $l\Le v\Le lX^{1500}$ put
+\[
+ \mathcal M(B)=|V_v|^{-1}\sum_{g\in V_v}\pi(g)B\pi(g)^*.
+\]
+We may choose $v$ so that $\|[\pi(u),\mathcal M(B)]_{\mathrm{add}}\|\Le4X^{-1000}\norm B$ for $u\in V_l$. The average is positive, preserves trace and contracts both matrix norms.
+\end{lemma}
+
+\begin{proof}
+For some $1\Le i\Le\lfloor X^{1500}\rfloor$ we have $|V_{(i+1)l}|\Le(1+X^{-1000})|V_{il}|$, since otherwise $\log|G|\Ge\lfloor X^{1500}\rfloor\log(1+X^{-1000})>X$. Take $v=il$. The symmetric difference of $V_v$ and $uV_v$ has size at most $2X^{-1000}|V_v|$. In conjugating the average by $\pi(u)$, replacing $\pi(u)\pi(g)$ by $\pi(ug)$ and doing the same for the adjoints costs $2X^{-1000}\norm B$ since $v+l\Le R$. The change of set costs at most as much. The other assertions hold for each summand.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/1_averages.md#7_local/1_averages::lem::interleaved_average
+\begin{lemma}\label{lem:71-interleaved-average}
+Fix $v$ as above, a unitary $W$ and a matrix $0\Le B\Le4I$ with trace $r$. There is a random product $L$ of at most $J$ matrices $\pi(g)$ with $g\in V_v$ and at most $J$ copies of $W$ such that $M=\mathbb E LBL^*$ satisfies
+\[
+ \max_{u\in V_l}\|[\pi(u),M]_{\mathrm{add}}\|\Le16X^{-1000},
+ \qquad \|[M,W]_{\mathrm{add}}\|_2^2\Le16r/J.
+\]
+If $W=\pi(w)$ with $w\in V_t$ and $J(v+t)\Le R$, the corresponding word $g_L$ lies in $V_{J(v+t)}$ and $\|L-\pi(g_L)\|\Le2JX^{-1000}$.
+\end{lemma}
+
+\begin{proof}
+Start with $M_0=\mathcal M(B)$ and put $M_{j+1}=\mathcal M((M_j+WM_jW^*)/2)$. All these averages have trace $r$ and lie between $0$ and $4I$. Lemma~\ref{lem:71-short-average} gives the first bound. As in Lemma~\ref{lem:33-cut}, the parallelogram identity gives
+\[
+ \norm{M_{j+1}}_2^2\Le\norm{M_j}_2^2-\tfrac14\|[M_j,W]_{\mathrm{add}}\|_2^2.
+\]
+Since $\norm{M_0}_2^2\Le4r$, some $j<J$ gives the second bound. Expand $M_j$ and apply the product estimate of Definition~\ref{def:11-model} to the resulting words.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/1_averages.md#7_local/1_averages::lem::spectral_block
+\begin{lemma}\label{lem:71-spectral-block}
+For $M$ as in Lemma~\ref{lem:71-interleaved-average} there is a spectral projection $P$ such that, with $F=I-P$,
+\[
+ \operatorname{rank}P\Le r/\eta,\quad FMF\Le2\eta F,\quad
+ \|[P,W]_{\mathrm{add}}\|_2^2\Le10^{-20}r,\quad
+ \max_{u\in V_l}\|[P,\pi(u)]_{\mathrm{add}}\|\Le X^{-980}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $\eta\Le b\Le2\eta$ project onto eigenvalues of $M$ greater than $b$. These projections $P_b$ satisfy the first two bounds. In the integral estimate of Lemma~\ref{lem:33-cut}, only rows or columns meeting the threshold $\eta$ contribute, at most $r/\eta$ of each. Thus
+\[
+ \int_\eta^{2\eta}\|[P_b,W]_{\mathrm{add}}\|_2^2\,\D b
+ \Le \sqrt{2r/\eta}\,\|[M,W]_{\mathrm{add}}\|_2
+ \Le4r\sqrt{2/(\eta J)}.
+\]
+Discard the points within $X^{-10}$ of the spectrum, of total length at most $2dX^{-10}$. At some remaining point the integrand is at most $8r\sqrt{2/(\eta^3J)}\Le10^{-20}r$. Across this cut the entries of $\pi(u)$ have modulus at most $16X^{-990}$ by the commutator bound for $M$. Multiply by $d$ for the last estimate.
+\end{proof}
+
+\subsection{A trace gap on a subspace}\label{sec:72}
+
+% PP Pseudo-Proofs/7_local/2_trace.md#7_local/2_trace::def::trace_gap
+\begin{definition}\label{def:72-gap-definition}
+A model $\sigma$ of dimension $p$ on $\Omega$ has a \emph{trace gap} $\gamma>0$ if
+\[
+ p^{-1}\operatorname{Re}\operatorname{tr}\sigma(x)\Le1-\gamma
+ \qquad(1\ne x\in\Omega).
+\]
+We call the corresponding bound for $p^{-1}|\operatorname{tr}\sigma(x)|$ an absolute trace gap.
+\end{definition}
+
+% PP Pseudo-Proofs/7_local/2_trace.md#7_local/2_trace::as::classical_window
+\leavevmode\phantomsection\label{hyp:72-classical-window}%
+In addition to \eqref{eq:trace-window}, suppose $G$ is a classical simple group of sufficiently large natural dimension $a$, $V_1$ generates $G$ and $\|\pi(x)-I\|\Ge10^{-5}$ for $1\ne x\in V_R$. We have $a\Le X$ for large $X$. Use $v$ from Lemma~\ref{lem:71-short-average} and fix
+\begin{equation}\label{eq:trace-letter}
+ 1\ne w\in V_t,\quad t\Ge1,\quad 20J(t+v)\Le R,\quad
+ W=\pi(w),\quad D=W-\lambda I,\quad |\lambda|=1,\quad r=\norm D_2^2.
+\end{equation}
+
+% PP Pseudo-Proofs/7_local/2_trace.md#7_local/2_trace::lem::failed_cut
+\begin{lemma}\label{lem:72-failed-cut}
+We have $r\Ge10^{-12}$. Let $P$ be an orthogonal projection of rank $p\Le r/\eta$ satisfying the two commutator bounds of Lemma~\ref{lem:71-spectral-block}. Suppose $p=0$ or
+\[
+ |\operatorname{tr}(P\pi(y_0))|>(1-10^{-36})p
+ \qquad\text{for some }1\ne y_0\in V_s.
+\]
+Then some $1\ne z\in V_{2t+2l}$ satisfies, for every $h\in V_l$ and $U=\pi(h)(\pi(z)-I)\pi(h)^*$,
+\[
+ \norm U\Le2,\qquad \norm U_2^2\Le4r+X^{-900},\qquad
+ \norm{UP}_2^2=\norm{PU}_2^2\Le10^{-14}r.
+\]
+\end{lemma}
+
+\begin{proof}
+Some $b\in V_1$ does not commute with $w$. Thus
+\[
+ 10^{-5}\Le\|\pi([w,b])-I\|\Le\|D\pi(b)-\pi(b)D\|+3X^{-1000}
+ \Le 2\sqrt r+3X^{-1000}.
+\]
+When $p=0$ take any $1\ne y_0\in V_1$. Choosing the phase $\alpha$ of the trace, arbitrarily for zero trace, gives
+\[
+ \|(\pi(y_0)-\alpha I)P\|_2^2=2p-2|\operatorname{tr}(P\pi(y_0))|
+ \Le10^{-35}p\Le10^{-23}r.
+\]
+By Lemma~\ref{lem:11-normal-generation} take $g\in V_{\lceil2X\rceil}$ with $y=y_0^g\in V_l$ and $z=[w,y]\ne1$. Set $V=\bar\alpha\pi(y)$ and $Z=\pi(z)-I$. Moving $P$ past $\pi(g)^*$ gives
+\[
+ \|(V-I)P\|_2\Le10^{-23/2}\sqrt r+2\sqrt d\,(X^{-980}+X^{-1000})
+ \Le10^{-11}\sqrt r.
+\]
+Up to operator norm error $3X^{-1000}$ we have
+\[
+ Z=(DV-VD)W^*V^*=W(V-I)W^*V^*+(V^*-I).
+\]
+The first expression gives $\norm Z_2\Le2\sqrt r+3\sqrt d X^{-1000}$. In the second multiply by $P$ on the right, replace $V^*P$ by $P$ in the first term and commute $P$ past $W^*$. This gives
+\[
+ \norm{ZP}_2\Le 4\|(V-I)P\|_2+2\|[P,W]_{\mathrm{add}}\|_2+3\sqrt d X^{-1000}.
+\]
+Passing $P$ through $\pi(h)^*$ costs at most $2\sqrt d X^{-980}$ more, giving $\norm{UP}_2\Le10^{-7}\sqrt r$. Normality gives equality of the two norms, and $r\Le4d$ gives the stated bound on $\norm U_2^2$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/2_trace.md#7_local/2_trace::lem::displacement_step
+\begin{lemma}\label{lem:72-displacement-step}
+Under \eqref{eq:trace-letter} either there is a nonzero orthogonal projection $P$ of rank $p\Le r/\eta$ with
+\begin{equation}\label{eq:trace-projection}
+ \max_{g\in V_l}\|[P,\pi(g)]_{\mathrm{add}}\|\Le X^{-980},\qquad
+ |\operatorname{tr}(P\pi(y))|\Le(1-10^{-36})p\quad(1\ne y\in V_s),
+\end{equation}
+or some $1\ne w'\in V_{20J(t+v)}$ satisfies $\|\pi(w')-I\|_2^2\Le r/2$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemmas~\ref{lem:71-interleaved-average} and~\ref{lem:71-spectral-block} to $B=DD^*$. If the first alternative fails, Lemma~\ref{lem:72-failed-cut} gives $z$. For independent copies $L_1,\ldots,L_k$ of $L$ and corresponding words $g_i$ put
+\[
+ D_i=L_iDL_i^*,\qquad B_i=FD_iD_i^*F,\qquad S=\sum_{i=1}^k B_i.
+\]
+Here $F=I-P$. Each $B_i$ lies between $0$ and $4I$, has trace at most $r$ and expectation at most $2\eta I$. By independence,
+\[
+ \mathbb E\operatorname{tr} S^2\Le4kr+2\eta k(k-1)r\Le6kr.
+\]
+Fix a realization with $\norm S_2^2\Le6kr$. By Lemma~\ref{lem:13-simultaneous} some $h$ of $V_1$-length at most $a^{4k}\Le l$ makes at least $k/3$ commutators $[w^{g_i},z^h]$ nonidentity. For this $h$ use $U$ of Lemma~\ref{lem:72-failed-cut}.
+
+In $D_iU$ split $U=FU+PU$, and in $UD_i$ split $U=UF+UP$. As $D_i$ is normal, the estimates of Lemma~\ref{lem:33-shrink} give
+\[
+ \max\Bigl\{\sum_i\norm{D_iU}_2^2,\sum_i\norm{UD_i}_2^2\Bigr\}
+ \Le 2\norm S_2\norm U\norm U_2+8k\norm{PU}_2^2
+ \Le 20\sqrt k\,r+8\cdot10^{-14}kr.
+\]
+Thus $\sum_i\norm{D_iU-UD_i}_2^2<10^{-4}kr$. For some $i$ giving a nonidentity commutator $w'$ the squared norm is at most $3\cdot10^{-4}r$.
+
+The matrices $D_i+\lambda I$ and $U+I$ are unitary. Their multiplicative commutator minus $I$ has Hilbert--Schmidt norm $\norm{D_iU-UD_i}_2$. The total radius of the group word is at most $2(t+2J(t+v))+2(2t+4l)\Le20J(t+v)$. Replacing four occurrences of $L_i$ or its adjoint and multiplying the remaining factors gives
+\[
+ \|\pi(w')-I\|_2\Le\sqrt{3\cdot10^{-4}r}+(8J+12)\sqrt d X^{-1000}\Le\sqrt{r/2}.
+\]
+Here we used $r\Ge10^{-12}$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/2_trace.md#7_local/2_trace::thm::trace_gap
+\begin{proposition}\label{prop:72-trace-gap}
+Under the hypotheses of this subsection put
+\[
+ m_*=\min_{1\ne x\in V_s,\ |\lambda|=1}\|\pi(x)-\lambda I\|_2^2.
+\]
+There is a projection satisfying \eqref{eq:trace-projection} with $1\Le p\Le\min(d,10^{12}m_*)$. The unitary polar factors of the compressions to its range form a model on $V_s$ of dimension $p$, error at most $10X^{-1000}$ and absolute trace gap $10^{-36}/2$.
+\end{proposition}
+
+\begin{proof}
+Start with a minimizing pair, which exists by compactness. Apply Lemma~\ref{lem:72-displacement-step} with $t=s$, then with phase one after each halving. Each new radius satisfies $t'+v\Le40J(t+v)$. For $m=\lceil30\log(2X)\rceil$ the total radius needed is at most
+\[
+ (40J)^m(s+v)\Le X^{7000}(s+v)\Le sX^{5k}<R.
+\]
+Indeed $30\log(40J)<6400$ and $v\Le lX^{1500}$. After $m$ halvings the squared displacement would be at most $4d\,2^{-m}<10^{-10}$, contradicting separation. The projection obtained has rank at most $m_*/\eta$.
+
+On its range put $T_y=P\pi(y)P$. Off-diagonal norms are at most $X^{-980}$. Thus for $y,z,yz\in V_s$,
+\[
+ 0\Le I-T_y^*T_y\Le X^{-1960}I,\qquad
+ \norm{T_{yz}-T_yT_z}\Le X^{-1000}+X^{-1960}.
+\]
+The polar factor differs from $T_y$ by at most $X^{-1960}$, by the singular value bound. Uniqueness preserves adjoints and the identity. Three replacements give the model error, and one changes the normalized trace by at most $X^{-1960}$.
+\end{proof}
+
+\subsection{Centralizers and quotients by the center}\label{sec:73}
+
+Here $G$ is arbitrary. A strict decrease of a common centralizer supplies a pair of elements which do not commute. We use these pairs to encode a string of signs by a single product.
+
+% PP Pseudo-Proofs/7_local/3_chains.md#7_local/3_chains::lem::binary_tests
+\begin{lemma}\label{lem:73-binary-tests}
+For each prefix $b_{<i}=(b_1,\ldots,b_{i-1})$ of a sign sequence of length $m$ let $T_{b_{<i}}$ be a Hermitian contraction on $\mathbb C^D$. Suppose every $b\in\{-1,1\}^m$ admits a unit vector $v_b$ with
+\[
+ b_i\langle v_b,T_{b_{<i}}v_b\rangle\Ge\delta>0\qquad(1\Le i\Le m).
+\]
+Then $m\Le2\delta^{-2}\log D$.
+\end{lemma}
+
+\begin{proof}
+For $A$ Hermitian and $T$ a Hermitian contraction write $B=A+tT$ and $F(t)=\operatorname{tr}e^B$. Differentiating the series and using cyclicity gives
+\[
+ F'(t)=\operatorname{tr}(Te^B),\qquad
+ F''(t)=\int_0^1\operatorname{tr}(Te^{(1-u)B}Te^{uB})\,\D u.
+\]
+Indeed the coefficient of $B^aTB^b$ in the integral for the derivative of $e^B$ is $1/(a+b+1)!$ by the beta integral. In an eigenbasis of $B$ with eigenvalues $\beta_i$ the integrand is
+\[
+ \sum_{i,j}|T_{ij}|^2 e^{u\beta_i+(1-u)\beta_j}
+ \Le\sum_{i,j}|T_{ij}|^2(ue^{\beta_i}+(1-u)e^{\beta_j})\Le F(t),
+\]
+since each row and column of $T$ has norm at most one. For $G(t)=(F(t)+F(-t))/2$ we have $G''\Le G$ and $G'(0)=0$. Integration by parts gives, for $t\Ge0$,
+\[
+ G(t)=G(0)\cosh t+\int_0^t\sinh(t-s)(G''(s)-G(s))\,\D s\Le F(0)e^{t^2/2}.
+\]
+For independent uniform signs set $S_i=\sum_{j\Le i} b_j T_{b_{<j}}$. Condition on $b_{<i}$ and use this estimate at $A=\delta S_{i-1}$ and $t=\delta$ with $T=T_{b_{<i}}$. Iterating gives $\mathbb E\operatorname{tr} e^{\delta S_m}\Le D e^{m\delta^2/2}$. Testing $S_m$ on $v_b$ bounds the trace below by $e^{m\delta^2}$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/3_chains.md#7_local/3_chains::lem::short_chain
+\begin{lemma}\label{lem:73-short-chain}
+Suppose a model on $V_R$ has dimension $d$, trace gap $0<\gamma<1$ and error $\omega\Le\gamma/100$. Starting with any subset of $V_v$, intersect successively with $C_G(x_i)$ for $x_i\in V_u$, where $u,v\Ge1$. If there are $m$ strict decreases and $R\Ge2u+4mv$, then $m\Le256\gamma^{-2}\log d$.
+\end{lemma}
+
+\begin{proof}
+Keep just the tests giving strict decreases. Choose $y_i\in V_v$ not commuting with $x_i$ but commuting with each $x_j$ for $j<i$. For $e_i=(1+b_i)/2$ put
+\[
+ w_b=y_m^{e_m}\cdots y_1^{e_1},\qquad a_i=y_{i-1}^{e_{i-1}}\cdots y_1^{e_1},\qquad
+ v_b=d^{-1/2}\pi(w_b).
+\]
+The empty product is one. Then $z=w_ba_i^{-1}$ commutes with $x_i$ exactly when $b_i=-1$. On the Hilbert--Schmidt space of dimension $d^2$ use
+\[
+ L_i(A)=\tfrac12(\pi(x_i)A-A\pi(x_i)),\qquad R_i(A)=A\pi(a_i)^*,\qquad
+ T_{b_{<i}}=R_i^*L_i^*L_iR_i-(\gamma/4)I.
+\]
+The last operator is a Hermitian contraction. Replacing $R_i v_b$ by $\pi(z)/\sqrt d$ costs at most $\omega$. Multiply the additive commutator on the right by $\pi(x_i)^*\pi(z)^*$ and use the product rule, at further cost at most $3\omega/2$ after normalization. All words used lie in $V_{2u+4mv}$. Squaring norms at most one gives
+\[
+ \Bigl|\norm{L_iR_i v_b}_2^2-\tfrac12\bigl(1-d^{-1}\operatorname{Re}\operatorname{tr}\pi([x_i,z])\bigr)\Bigr|\Le5\omega.
+\]
+The parenthesis is $0$ for $b_i=-1$ and at least $\gamma$ otherwise. Apply Lemma~\ref{lem:73-binary-tests} with $\delta=\gamma/8$.
+\end{proof}
+
+We next pass to the quotient by the center while retaining a trace gap. We use a local form of the diagonal approximation in Section~\ref{sec:42}.
+
+% PP Pseudo-Proofs/7_local/3_chains.md#7_local/3_chains::lem::local_diagonal
+\begin{lemma}\label{lem:73-local-diagonal}
+For sufficiently large $X$, let a model on $V_{2R}$ have dimension $d\Le X^3$ and error at most $X^{-1000}$. For pairwise commuting $A\subseteq V_R$ there are diagonal unitaries $D(a)$ in one orthonormal basis with $\|\pi(a)-D(a)\|\Le X^{-340}$ for all $a\in A$.
+\end{lemma}
+
+\begin{proof}
+Both products of each pair lie in $V_{2R}$, giving additive commutator norms at most $2X^{-1000}$. The proof of Lemma~\ref{lem:42-diagonal-approximation} now uses only this and $d\Le X^3$, with no restriction on $|G|$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/3_chains.md#7_local/3_chains::lem::center_model
+\begin{lemma}\label{lem:73-center-model}
+Fix $0<\gamma<1$ and take $X$ sufficiently large. Suppose $\pi$ on $V_{10R}$, $R\Ge1$, has dimension $d\Le X^3$, trace gap $\gamma$ and error at most $X^{-1000}$. Let $H=\langle H\cap V_R,Z(H)\rangle$ and write $q:H\to H/Z(H)$. On $q(H\cap V_R)$ there is a model of dimension at most $2d^2$, error at most $X^{-150}$ and trace gap $\gamma/20$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:73-local-diagonal} to $Z(H)\cap V_{4R}$. Join indices whose entries differ by at most $X^{-170}$ for every $D(z)$. On each connected component $E$ of size $n_E$, each $D(z)$ varies by at most $dX^{-170}$. Thus $\pi(z)$ lies within $2X^{-167}$ of a direct sum of unit scalars on these blocks.
+
+For $u\in H\cap V_R$ we have $\|[\pi(u),D(z)]_{\mathrm{add}}\|\Le3X^{-340}$. For each pair of indices in distinct blocks some $D(z)$ separates the entries by more than $X^{-170}$. Hence the corresponding entry of $\pi(u)$ is at most $3X^{-170}$ in modulus. Deleting these entries and taking the unitary polar factor gives a block diagonal $U(u)$ with
+\[
+ \|U(u)-\pi(u)\|\Le6dX^{-170}\Le X^{-160}.
+\]
+Indeed the deletion costs at most $3dX^{-170}$ and changes all singular values by at most this amount. The construction preserves identity and adjoints.
+
+Choose representatives $u\in H\cap V_R$ of the cosets $\bar u$ in the domain, taking $1$ at the identity and inverse representatives for distinct inverse cosets. Write $\operatorname{Ad}(A)B=ABA^*$ for unitary $A$. On copies of the spaces $\operatorname{End}(E)$ set
+\[
+ m_E=\lceil d/n_E\rceil,\qquad
+ \sigma_0(\bar u)=\bigoplus_E\operatorname{Ad}(U(u)|_E)^{\oplus m_E},\qquad
+ d^2\Le D=\sum_E m_E n_E^2\Le2d^2.
+\]
+For representatives $u,v,w$ of $\bar u,\bar v,\bar u\bar v$, the element $z=uvw^{-1}$ lies in $Z(H)\cap V_{3R}$. Thus $U(u)U(v)$ differs from $\pi(z)U(w)$ by at most $3X^{-160}+2X^{-1000}$. Replacing $\pi(z)$ by block scalars costs at most $2X^{-167}$ more. These scalars disappear in conjugation, which changes by at most twice the change of unitary in operator norm. This gives multiplication error at most $X^{-155}$. On cosets of order two replace each eigenvalue by the nearer sign. Its square differs from one by at most $X^{-155}$, so the change is at most $X^{-155}$. This gives exact inversion and the required error.
+
+If $\bar u\ne1$, some $v\in H\cap V_R$ fails to commute with $u$. The commutator lies in $V_{4R}$. Comparing its model image with the product of the four block unitaries costs at most $(4X^{-160}+3X^{-1000})\sqrt d$ in Hilbert--Schmidt norm. Put $r_E=|\operatorname{tr}(U(u)|_E)|/n_E$. Subtracting from $U(u)$ its nearest unitary block scalar in that norm gives
+\[
+ (2\gamma-o(1))d\Le\norm{U(u)U(v)-U(v)U(u)}_2^2\Le8\sum_E n_E(1-r_E).
+\]
+In an eigenbasis, the matrix units give trace $|\operatorname{tr}A|^2$ for conjugation by a unitary $A$. Thus
+\[
+ D-\operatorname{tr}\sigma_0(\bar u)
+ =\sum_E m_E n_E^2(1-r_E^2)\Ge\gamma d^2/5\Ge\gamma D/10.
+\]
+The sign correction changes normalized trace by at most $X^{-155}$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/3_chains.md#7_local/3_chains::lem::central_chain
+\begin{lemma}\label{lem:73-central-chain}
+Let $\pi$ on $V_R$ have dimension $d\Le X^3$, fixed trace gap $0<\gamma<1$ and error at most $X^{-1000}$. For large $X$ take
+\[
+ m=\lceil10^6\gamma^{-2}\log(2d)\rceil,\qquad u\Ge1,\qquad R\Ge100mu.
+\]
+If $H=\langle H\cap V_u,Z(H)\rangle$ and $a_i\in H\cap V_u$, then there are fewer than $m$ strict decreases in the sequence
+\[
+ \{w\in H\cap V_u:[a_i,w]\in Z(H)\text{ for }1\Le i\Le j\}\qquad(j\Ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:73-center-model} at radius $R/10$ and use the balls $q(H\cap V_t)$. Each strict decrease survives in the quotient. Since $R/10\Ge2u+4mu$, Lemma~\ref{lem:73-short-chain} applied to the first $m$ decreases would give
+\[
+ m\Le256(20/\gamma)^2\log(2d^2)\Le204800\gamma^{-2}\log(2d)<m.
+\]
+\end{proof}
+
+\subsection{Models from the size of a word ball}\label{sec:74}
+
+We can replace the order bound in Section~\ref{sec:models} by a bound on the number of short products. This permits a smaller parameter even when the group order stays fixed.
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::lem::short_closure
+\begin{lemma}\label{lem:74-short-closure}
+Let $L\Ge1$ be an integer, $t,r>0$ and $A\subseteq V_t$.
+\begin{enumerate}
+\item If $\log|V_{Lt}|<L\log2$, a subset of fewer than $L$ elements of $A$ generates $\langle A\rangle$.
+\item Suppose $A\subseteq H=\langle B\rangle$ with $1\in B=B^{-1}\subseteq V_r$. If $\log|V_{L(t+2Lr)}|<L\log2$, the conjugates $a^g$ with $a\in A$ and $g\in B^L$ generate the normal closure of $A$ in $H$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $a_i\notin\langle a_1,\ldots,a_{i-1}\rangle$ for $1\Le i\Le L$, the $2^L$ products $a_1^{e_1}\cdots a_L^{e_L}$ with $e_i=0,1$ are distinct. In an equality, cancel the suffix following the last difference to see this. Choosing successively from $A$ gives the first assertion.
+
+For the second, let $H_i$ be generated using conjugators in $B^i$. Equality $H_i=H_{i+1}$ implies normality in $H$. Otherwise, for $1\Le i\Le L$ choose a generating conjugate in $H_i\setminus H_{i-1}$. Its radius is at most $t+2Lr$. The same $2^L$ products contradict the second volume bound.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::def::word_data
+\leavevmode\phantomsection\label{def:74-word-data}%
+Let $J$ be a symmetric generating set containing $1$ in a nonabelian simple group $T$. Put
+\begin{equation}\label{eq:word-data}
+ B_t=J^{\lfloor t\rfloor},\qquad H_J(t)=\log|B_t|,\qquad
+ D_J=D_0(J),\qquad D_T^+=\max_A D_0(A),
+\end{equation}
+where $A$ ranges over such generating sets. Multiply a minimizing unit vector in Definition~\ref{def:12-inverse-gap} by $D_J$ and use its displacement balls $V_t$. Then $\norm v=D_J$, $J\subseteq V_1$ and $B_t\subseteq V_t$.
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::as::local_scale
+\leavevmode\phantomsection\label{hyp:74-local-scale}%
+Let $M$ be an integer tending to infinity. Suppose $\log M=o(u)$, $0<u\Le(\log M)^3$ and $Q=e^u$. Take $R\Ge1$ and a symmetric set $J\subseteq W\subseteq V_R$ such that
+\begin{equation}\label{eq:word-local}
+ RQ^{1000}\Le D_J\Le e^M,\quad
+ \log R+\log(D_T^+/D_J)=O(u\log M),\quad
+ h_W=\log|W^{\lceil Q^{250}\rceil}|\Le M.
+\end{equation}
+We allow $\log|T|>M$.
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::lem::local_window
+\begin{lemma}\label{lem:74-local-window}
+Under \eqref{eq:word-local}, for large $M$ there is a model on $W$ of error at most $Q^{-9}$ with
+\[
+ d\Le 10^5+1+2\cdot10^5 h_W/u,\qquad
+ \min_{|\alpha|=1}\|\pi(x)-\alpha I\|\Ge5\cdot10^{-5}\quad(1\ne x\in W).
+\]
+\end{lemma}
+
+\begin{proof}
+We give the changes to the proof of Proposition~\ref{prop:27-local-model} with $M$ in place of $X$. Put $L=2M$ and use the balls $W^{\lfloor t\rfloor}$ in Lemma~\ref{lem:74-short-closure}. For any symmetric generating subset $J'\subseteq J$ containing $1$ and $1\ne x\in W^{\lfloor Q^2\rfloor}$, the conjugates $x^g$ with $g\in(J')^L$ generate $T$. Indeed $L(Q^2+2L)\Le Q^{250}$ and $M<L\log2$. In particular some conjugate fails to commute with any given nonidentity element.
+
+Set $D'=RQ^{1000}$ and $D_+'=D'D_T^+/D_J$. These satisfy \eqref{eq:3-window} with $M$ in place of $X$. Adjoin inverses and $1$ to the family of conjugates to form $Y$. For $\norm z\Le\norm v/4$ we have
+\[
+ \max_{g\in(J')^L}\|(U_{x^g}-I)(v+z)\|
+ \Ge\frac{\|v+z\|}{D_0(Y)}\Ge\frac{3D_J}{4D_T^+}=\frac{3D'}{4D_+'}.
+\]
+This gives \eqref{eq:3-conjugates} for the short elements just specified.
+
+Part~(1) of Lemma~\ref{lem:74-short-closure} supplies $J'$ of size at most $2L+1$ after adjoining inverses and $1$. Starting with $C=J'$ in Lemma~\ref{lem:21-covering}, choose each new letter in $W\setminus C^{2j}$. Since $|C^j|\Ge2^{j-1}$, reaching $j=L+1$ contradicts \eqref{eq:word-local}. Thus we obtain
+\[
+ J'\subseteq\mathcal A\subseteq W,\qquad |\mathcal A|\Le20M,\qquad W\subseteq\mathcal A^{4M}.
+\]
+Each letter has displacement at most $R$.
+
+Use Definition~\ref{def:21-projections} on $W$ in place of $V_R$ with
+\[
+ r=\max\{10^5,\lceil2\cdot10^5 h_W/u\rceil\}\Le M^2,\qquad
+ I_0=\lceil\sqrt{u\log M}\rceil .
+\]
+Suppose there is no separating admissible projection. In Lemma~\ref{lem:21-witnesses} a word of length at most $Q^2$ still has commutator norm at most $Q^{-4}$ with each admissible projection. The list of projections and words stops before $L$ entries. Otherwise the $2^L$ subproducts are distinct by testing the projection at the first difference, since $2LQ^{-2}<Q^{-1}$. All lie in $W^{\lceil Q^{250}\rceil}$ as $LQ^2\Le Q^{250}$.
+
+On each listed projection failure of separation supplies a nonidentity word of length at most $4M$ with compression within $10^{-4}$ of a scalar unitary. The quadratic commutator estimate in the same proof reduces movement to $Q^{-3}$ in $O(\log u)$ steps. The balanced tree of depth at most $\lceil\log_2 L\rceil$ then gives movement at most $Q^{-2}$ on the list. For an empty list take a nonidentity letter in $J'$. At every step we can ensure a nonidentity output by the conjugation argument above. Indeed the length changes from $a$ to at most $4a+4L$, so even after $I_0$ further steps it is at most $4^{I_0}M^{O(1)}<Q^2$. The stopping rule and the quadratic estimate now give the full sequence of Lemma~\ref{lem:21-witnesses} with $|h_i|_{\mathcal A}\Le L$.
+
+For the walk of \eqref{eq:3-geometric}, $n=Q^{200}$, Lemma~\ref{lem:22-walk-bounds} uses only $|\mathcal A|\Le20M$ and the length bound $L$. In particular each required conjugator has mass at least $e^{-M^2}$. The lower energy estimate in Lemma~\ref{lem:22-range} follows from the bound for $Y$. For the upper estimate, at zero translation a path of length at most $nM^{12}$ gives displacement at most $R(2nM^{12}+Q^2)$. The exceptional probability under any density in \eqref{eq:3-energies} is at most $\exp(M^8-M^{12}/2)$ and there the displacement is at most $2e^M$. Thus the minima lie between $(D'/(2D_+'))^2$ and $(RQ^{205})^2$ with logarithmic range $O(u\log M)$. Translation by $h_i$ costs at most $e^{M^2}$. The selection and convex separation in Lemmas~\ref{lem:22-selection} and~\ref{lem:22-uniform-laws} therefore apply, since $\log M=o(I_0)$ and $u\log M=o(M^5)$.
+
+Use $N$ for the path length in \eqref{eq:3-occupation}. The density and tail comparisons of Section~\ref{sec:23} are unchanged. For the translated minimum and drift use
+\[
+ RnM^{12}/\norm v\Le M^{12}Q^{-800},\qquad
+ M^{12}RQ^{205}/\norm v\Le M^{12}Q^{-795}.
+\]
+The first two displacement moments for a geometric walk of parameter $a$ are bounded by $aR$ and $2a^2R^2$ from its length. The two averages and the spectral cut of Section~\ref{sec:24} use these bounds, the trace estimate and $r\Le M^2$. In particular Lemma~\ref{lem:24-projection-bounds} gives a projection $E$ of rank at most $r/2$ with letter commutators of Hilbert--Schmidt norm at most $e=M^{10}Q^{-98}$. On $W$ the operator norm is at most $4Me\Le Q^{-6}$, so $E$ is zero or admissible.
+
+The entropy comparison in Lemma~\ref{lem:25-endpoint} needs a restriction on path lengths. For $f,b(g)$ in \eqref{eq:3-angle}, Lemmas~\ref{lem:25-path-angle} and~\ref{lem:25-trace-change} still give
+\[
+ \mathbb E_{\omega_\tau} b(g)^2\Le Q^{-7},\qquad
+ |f(sg)-f(g)|\Le 2e b(g)+2e^2\quad(s\in\mathcal A).
+\]
+Sum \eqref{eq:3-reversal} only over lengths $k\Le nM^{12}$, with their original probabilities. The law $p_k$ is supported on $W^k$, so $H(p_k)\Le h_W\Le M$. By Lemma~\ref{lem:23-occupation} the forward relative entropies contribute at most $b+2M^2$, as discarded conditional entropies are nonnegative. The reverse sum is at most $b+2M^2+M$. The full occupation measure dominates the restricted sums in both orientations. Hence the second moments of the increments for the edge and product measures sum, after weighting, to at most
+\[
+ O\bigl(e^2nM^{12}(\mathbb E_{\omega_\tau} b(g)^2+e^2)\bigr).
+\]
+As $b(g)\Le2\sqrt r$, the endpoint term costs $O(e\sqrt r+e^2)$. Cauchy--Schwarz as in Lemma~\ref{lem:25-endpoint} bounds the retained contribution to $\mathbb E_\tau(f(g_N)-f(1))$ in absolute value by
+\[
+ O\Bigl(e\sqrt r+e^2+\sqrt{(b+2M^2+M)nM^{12}}\,e\sqrt{Q^{-7}+e^2}\Bigr)
+ =O(e\sqrt r+e^2+M^{20}Q^{-3/2})=o(Q^{-1}).
+\]
+The omitted probability is at most $2\exp(b+M^2-M^{12}/2)$, with $b\Le M^8/2$, and $|f|\Le r\Le M^2$.
+
+This gives the endpoint estimate. The same tail and smoothing bounds give Lemma~\ref{lem:25-spectral-mass}. At each scale $l=10^{16j}Q^{20}\Le Q^{30}$, $j\Ge0$, Lemma~\ref{lem:26-separated} with $M^{10}$ segments gives at least $e^{r/2000}$ representatives of length at most $M^{10}lQ^{205}$. Their centers agree and successive displacement scales have ratio $10^8$. The distinct products in Lemma~\ref{lem:26-volume} have length $O(uM^{10}Q^{235})<Q^{250}$. Hence
+\[
+ h_W\Ge\Bigl(\Bigl\lfloor\frac{10u}{16\log10}\Bigr\rfloor+1\Bigr)\frac r{2000}\Ge10^{-5}ru,
+\]
+contrary to the choice of $r$. We have a separating projection of positive rank less than $r$. Lemma~\ref{lem:27-compression} only uses the two off-diagonal bounds and products $x,y,xy$ in the domain, so applies on $W$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::lem::fixed_power
+\begin{lemma}\label{lem:74-fixed-power}
+Fix $C_0,E>0$. For every sufficiently large fixed integer $c$ the following holds for all sufficiently large integers $M$. Let $J\subseteq W\subseteq V_R$ with $W$ symmetric and $R\Ge1$. Suppose
+\[
+ RM^{1000c}\Le D_J\Le e^M,\quad
+ \log R+\log(D_T^+/D_J)\Le C_0(\log M)^2,\quad
+ h_c=\log|W^{M^{250c}}|\Le M .
+\]
+Then $W$ has a model with error at most $M^{-E}$, dimension at most $10^5+1+2\cdot10^5h_c/\log M$ and the scalar separation of Lemma~\ref{lem:74-local-window}.
+\end{lemma}
+
+\begin{proof}
+Otherwise choose strictly increasing $c$ with failures at arbitrarily large $M$. Choose one failure for each with $M$ increasing and $\log M\Ge c^2$. Then $u=c\log M$ satisfies $\log M=o(u)$ and $u\Le(\log M)^3$. Lemma~\ref{lem:74-local-window} with $Q=M^c$ and $h_W=h_c$ gives the required dimension and $Q^{-9}\Le M^{-E}$ eventually.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::thm::word_model
+\begin{proposition}\label{prop:74-word-model}
+For fixed $A\Ge1$, $E,C_0>0$ there is an integer $C_A>A$ with the following property. If $M$ is large and
+\[
+ M^{C_A}\Le D_J\Le e^M,\qquad \log(D_T^+/D_J)\Le C_0(\log M)^2,\qquad H_J(M^{C_A})\Le M,
+\]
+then there is a model on $B_{M^A}$ of error at most $M^{-E}$ with
+\[
+ d\ll1+H_J(M^{C_A})/\log M,\qquad
+ \min_{|\alpha|=1}\|\pi(x)-\alpha I\|\Ge5\cdot10^{-5}\quad(1\ne x\in B_{M^A}).
+\]
+The dimension constant is absolute.
+\end{proposition}
+
+\begin{proof}
+Choose $c$ in Lemma~\ref{lem:74-fixed-power} for $C_0+1,E$ and take $C_A=\lceil A+1000c\rceil$. For $R=M^A$ and $W=B_R$ we have $\log R\Le(\log M)^2$ and $W^{M^{250c}}\subseteq B_{M^{C_A}}$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::lem::ratio
+\begin{lemma}\label{lem:74-ratio}
+Let $F$ be nonincreasing on $[1,\log|T|]$. Suppose $S$ maximizes $D_0(A)e^{-F(\log|A|)}$ over the generating sets in \eqref{eq:word-data}. Write $h=\log|S|$. If $J$ lies in the radius $b\Ge1$ displacement ball for $S$,
+\[
+ D_J\Ge D_0(S)/b,\qquad \log(D_T^+/D_J)\Le F(1)-F(h)+\log b.
+\]
+\end{lemma}
+
+\begin{proof}
+Test the minimum for $J$ on the unit vector for $S$. Every generating set considered has size at least three. Hence $D_0(A)\Le D_0(S)\exp(F(1)-F(h))$ by maximality.
+\end{proof}
+
+We use Assumption~\ref{as:alternating} for the two choices of parameter that follow.
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::cor::small_environment
+\begin{corollary}\label{cor:74-small-environment}
+Write $K_0=\log X/(\log\log X)^{1/5}$ and $M=\lceil e^{K_0}\rceil$. Suppose
+\[
+ \exp((\log\log X)^{111})\Le\log|T|\Le X,\quad
+ \log H_J(X^a)=O_a((\log\log X)^{110}),\quad \log(D_T^+/D_J)=O(K_0^2),
+\]
+where the middle bound holds for every fixed $a\Ge1$. For fixed $A\Ge1,E>0$, the conclusion of Proposition~\ref{prop:74-word-model} holds for a fixed $C_A>A$. In particular $H_J(M^{C_3})\gg K_0^{3/2}$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:preliminary} and Lemma~\ref{lem:12-comparison}, $\log D_J\ll(\log X)^2$, so $D_J\Le e^M$. Each $B_{X^a}$ is proper eventually, giving $D_J>X^{a-1}/200$. Thus $D_J\Ge M^C$ for every fixed $C$ eventually and $H_J(M^C)\Le H_J(X)=o(M)$. This proves the first assertion. The ratio condition holds in particular if $\log D_T^+=O((\log X)^2/\log\log X)$, or by Lemma~\ref{lem:74-ratio} if $b\Le X^{O(1)}$ and $F(1)-F(h)=O((\log X)(1+(\log\log X)^{110}))$.
+
+For $A=3$ a geodesic gives $|B_M|\Ge M+1$. Distinct $x,y\in B_M$ have $\|\pi(x)-\pi(y)\|\Ge10^{-5}$ since $x^{-1}y\in B_{M^3}$. Packing as in Lemma~\ref{lem:62-models} gives $K_0\ll d^2$, whence the lower bound on $H_J(M^{C_3})$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::lem::large_window
+\begin{lemma}\label{lem:74-large-window}
+Suppose $T$ is classical of sufficiently large natural dimension and $\log|T|\Le X$. Let $(A_t)$ be increasing balls with $J\subseteq A_1$ and $A_t\subseteq V_t$ for $t\Ge1$. For fixed $E\Ge1000$ there is an integer $B$ such that, for large $X$ and $1\Le R\Le D_JX^{-B}$, $A_R$ has a model of error at most $X^{-E}$ with
+\begin{equation}\label{eq:fixed-model}
+ \begin{gathered}
+ d\ll1+\log|A_{RX^B}|/\log X,\qquad d\Le X^3,\\
+ \min_{|\alpha|=1}\|\pi(x)-\alpha I\|\Ge5\cdot10^{-5},\qquad
+ d^{-1}|\operatorname{tr}\pi(x)|\Le1-10^{-36}/4\quad(1\ne x\in A_R).
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{prop:preliminary} gives $\log D_T^+\Le C(\log X)^2$ by Lemma~\ref{lem:12-comparison}. Take $a=\lceil E/1000\rceil+1$, $X'=X^a$ and $b=10^{13}a$. Choose $c$ in Lemma~\ref{lem:74-fixed-power} for $2C+1,1000a$, and put $B=b+1000c$. Use $M=X$, $R'=RX^b$ and $W=A_{R'}$. Then $R'X^{1000c}\Le D_J\Le e^X$, $\log R'+\log(D_T^+/D_J)\Le2C(\log X)^2$ and $W^{X^{250c}}\subseteq A_{RX^B}$. Hence $W$ has a model $\pi_0$ with scalar separation, error at most $(X')^{-1000}$ and dimension $d_0\ll1+\log|A_{RX^B}|/\log X$.
+
+Since $d_0\Le X^2$ and $A_1$ generates $T$, Proposition~\ref{prop:72-trace-gap} applies with parameter $X'$ and inner radius $R$. The outer radius is $R(X')^{10^{13}}=R'$. For the resulting model $\sigma$ of dimension $p\Le d_0$ on $A_R$ take
+\[
+ \pi=\pi_0|_{A_R}\oplus\sigma^{\oplus\lceil d_0/p\rceil}.
+\]
+The first summand gives scalar separation. The copies of $\sigma$ occupy at least half the dimension, which is at most $3d_0$. The absolute trace gap follows by the triangle inequality and the error is at most $10(X')^{-1000}\Le X^{-E}$.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::cor::large_model
+\begin{corollary}\label{cor:74-large-model}
+Under the group hypotheses of Lemma~\ref{lem:74-large-window} the word ball $B_R$ admits the same model bounds with $\log|A_{RX^B}|$ replaced by $H_J(RX^B)$. For fixed $A\Ge1$ one may take $R=X^A$ if $\Delta(T,J)\Ge X^{A+B+2}$.
+\end{corollary}
+
+\begin{proof}
+Take $A_t=B_t$ in \eqref{eq:fixed-model}. In the last assertion $D_J\Ge X^{A+B+1}/200$ by Lemma~\ref{lem:12-comparison}.
+\end{proof}
+
+% PP Pseudo-Proofs/7_local/4_balls.md#7_local/4_balls::cor::displacement_model
+\begin{corollary}\label{cor:74-displacement-model}
+The same hypotheses give \eqref{eq:fixed-model} for $A_t=V_t$. In particular $R=D_JX^{-B}$ is allowed if $D_J\Ge X^B$, and $R=X^A$ if $D_J\Ge X^{A+B}$.
+\end{corollary}
+
+\begin{proof}
+The displacement balls satisfy $J\subseteq V_1$ and the product condition.
+\end{proof}

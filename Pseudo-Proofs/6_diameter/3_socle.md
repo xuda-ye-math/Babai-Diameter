@@ -9,7 +9,7 @@ imports:
 
 ---
 
-<a id="6_diameter/3_socle::def::socle"></a>`def::socle` << [6_diameter/1_record::as::record](1_record.md#6_diameter/1_record::as::record), [6_diameter/1_record::def::large](1_record.md#6_diameter/1_record::def::large), [1_foundations/1_notation::def::diameter](../1_foundations/1_notation.md#1_foundations/1_notation::def::diameter)
+<a id="6_diameter/3_socle::def::socle"></a>`def::socle` << [6_diameter/1_record::def::large](1_record.md#6_diameter/1_record::def::large), [1_foundations/1_notation::def::diameter](../1_foundations/1_notation.md#1_foundations/1_notation::def::diameter)
 
 **Definition (Socle and coordinates).**
 Let $\Gamma$ have $\log|\Gamma|\le X$ and symmetric generating set $Y$ containing $1$. Use $Y$-length in this module. With $\mathcal R$ the largest soluble normal subgroup, write
@@ -35,21 +35,30 @@ Choose representatives of length at most $m$, using $1$ for the identity coset. 
 
 ---
 
-<a id="6_diameter/3_socle::lem::base"></a>`lem::base` << [def::socle](#6_diameter/3_socle::def::socle)
+<a id="6_diameter/3_socle::as::range"></a>`as::range` << [def::socle](#6_diameter/3_socle::def::socle), [6_diameter/1_record::def::large](1_record.md#6_diameter/1_record::def::large)
+
+**Assumption (Length available for taking sections).**
+In this module take $Q\ge X^{10000}$ so that the maximum diameters of transitive permutation groups of degree at most $X$ and direct products of small factors of total log order at most $X$ are at most $Q^{1/100}$. The parameter $Q$ is local to the construction.
+
+At an unbounded record<sup>[record](1_record.md#6_diameter/1_record::as::record)</sup> these inequalities hold with its given $Q$ by [small](1_record.md#6_diameter/1_record::lem::small).
+
+---
+
+<a id="6_diameter/3_socle::lem::base"></a>`lem::base` << [as::range](#6_diameter/3_socle::as::range), [def::socle](#6_diameter/3_socle::def::socle)
 
 **Lemma (Generating the socle).**
 There is a symmetric $\mathcal C\subseteq q^{-1}(A)$ containing $1$, of $Y$-length at most $Q^{1/10}$ per element, such that $q(\mathcal C)$ generates $A$.
 
 **Proof.**
-If $A=1$ take $\mathcal C=\{1\}$. Otherwise, for each orbit on the factors take the kernel of the permutation action of $\Gamma$ on that orbit. Each kernel has image containing $A$. The permutation group is transitive of degree at most $X$, so by [small](1_record.md#6_diameter/1_record::lem::small) and [schreier](#6_diameter/3_socle::lem::schreier) the kernel has generators of length $Q^{o(1)}$.
+If $A=1$ take $\mathcal C=\{1\}$. Otherwise, for each orbit on the factors take the kernel of the permutation action of $\Gamma$ on that orbit. Each kernel has image containing $A$. The permutation group is transitive of degree at most $X$, so by [range](#6_diameter/3_socle::as::range) and [schreier](#6_diameter/3_socle::lem::schreier) the kernel has generators of length at most $3Q^{1/100}$.
 
 Combine the kernels in a balanced binary tree by replacing two normal subgroups $N_1,N_2$ with $[N_1,N_2]$. This is contained in their intersection and its image still contains $[A,A]=A$. It is the normal closure in $\Gamma$ of the pairwise commutators of the two generating sets, since the two subgroups commute after killing these commutators. By [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) each level changes the length bound $t$ to at most $4t+2\lceil2X\rceil$. There are at most $\lceil\log_2 X\rceil$ levels.
 
-The root image contains $A$ and fixes each factor setwise. Modulo $A$ it embeds in $\prod_i\operatorname{Out}(T_i)$ since $C_Z(A)=1$. Its third derived group is therefore exactly $A$ by [NikolovSegal](../references.md#references::ref::NikolovSegal) and perfectness of $A$. Take three derived groups of the root subgroup using the same commutator construction. The total length remains $Q^{o(1)}$ since the additional multiplier and additive cost are polynomial in $X$. $\blacksquare$
+The root image contains $A$ and fixes each factor setwise. Modulo $A$ it embeds in $\prod_i\operatorname{Out}(T_i)$ since $C_Z(A)=1$. Its third derived group is therefore exactly $A$ by [NikolovSegal](../references.md#references::ref::NikolovSegal) and perfectness of $A$. Take three derived groups of the root subgroup using the same commutator construction. Each path uses at most $\lceil\log_2 X\rceil+3$ steps. The total length is $O(X^2(Q^{1/100}+X))\le Q^{1/10}$. $\blacksquare$
 
 ---
 
-<a id="6_diameter/3_socle::def::coordinates"></a>`def::coordinates` << [def::socle](#6_diameter/3_socle::def::socle)
+<a id="6_diameter/3_socle::def::coordinates"></a>`def::coordinates` << [as::range](#6_diameter/3_socle::as::range), [def::socle](#6_diameter/3_socle::def::socle)
 
 **Definition (Inner actions).**
 Use $\mathcal C$ from [base](#6_diameter/3_socle::lem::base). Let $\Gamma_i$ be the subgroup of elements of $\Gamma$ acting on $T_i$ by an inner automorphism. The acting element of $T_i$ is unique, giving a homomorphism $\chi_i:\Gamma_i\to T_i$. On $q^{-1}(A)$ this is just coordinate $i$ of $q$. Put
@@ -71,7 +80,7 @@ Let $M$ be the union of the $\Gamma$-orbits meeting the support of some $q(g)\in
 Every element of $\prod_{i\in M}T_i$ has a lift of length at most $Q$ in its preimage under $q$.
 
 **Proof.**
-The images of the words defining $M$ normally generate that product in $Z$. Indeed the normal closure stays inside it, and commutators with individual factors give a nontrivial intersection with each factor in the original supports. Those intersections are normal, and conjugation gives the rest of each orbit. By [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) generators of the product lift with length at most $Q^{1/4}+2\lceil2X\rceil$. Apply the direct product part of [small](1_record.md#6_diameter/1_record::lem::small). $\blacksquare$
+The images of the words defining $M$ normally generate that product in $Z$. Indeed the normal closure stays inside it, and commutators with individual factors give a nontrivial intersection with each factor in the original supports. Those intersections are normal, and conjugation gives the rest of each orbit. By [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) generators of the product lift with length at most $Q^{1/4}+2\lceil2X\rceil$. The product part of [range](#6_diameter/3_socle::as::range) gives a lift of each element in length at most $(Q^{1/4}+2\lceil2X\rceil)Q^{1/100}\le Q$. $\blacksquare$
 
 ---
 
@@ -92,7 +101,30 @@ For each $y\in Y$ and $i\in I$ record the destination of $T_i$ and the induced i
 
 On the invariant set $M$ record the permutation and full isomorphisms. The log cost is at most $\log(|M|!)+O(\sum_{j\in M}\log |T_j|)$, again by the outer automorphism bound. Each fiber of $q$ in $Y$ has size at most $|\mathcal R\cap B_2(\Gamma,Y)|$ by translation.
 
-If the first alternative fails, two elements with the same records have distinct images under $q$. Their quotient $z$ centralizes the factors in $I\cup M$ under conjugation and $q(z)\ne1$. Since $C_Z(A)=1$, some $c\in\mathcal C$ has $q([z,c])\ne1$. This commutator lies over $A$, has length at most $4+2Q^{1/10}\le Q^{1/4}$ and vanishes on $I\cup M$ in the quotient. If it had only small support indices they would lie in $M$ by definition. This gives the second alternative. $\blacksquare$
+If the first alternative fails, two elements $y_1,y_2$ with the same records have distinct images under $q$. Their quotient $z=y_1^{-1}y_2$ centralizes the factors in $I\cup M$ under conjugation and $q(z)\ne1$. Since $C_Z(A)=1$, some $c\in\mathcal C$ has $q([z,c])\ne1$. This commutator lies over $A$, has length at most $4+2Q^{1/10}\le Q^{1/4}$ and vanishes on $I\cup M$ in the quotient. If it had only small support indices they would lie in $M$ by definition. This gives the second alternative. $\blacksquare$
+
+---
+
+<a id="6_diameter/3_socle::lem::remove"></a>`lem::remove` << [def::coordinates](#6_diameter/3_socle::def::coordinates)
+
+**Lemma (Removing specified coordinates).**
+Suppose $|x|_Y\le Q^{1/4}$ and $q(x)\in A$ has support $J$ containing $i$. Let $J_0\subseteq J\setminus\{i\}$ satisfy $\Delta(T_j,S_j)\le m$ for every $j\in J_0$, with $m\ge1$. There is a word of length $O(QmX^3)$ whose image in $A$ is nontrivial at $i$ and supported in $J\setminus J_0$.
+
+**Proof.**
+Fix $j\in J_0$. The kernel of $\chi_j$ on $\langle\mathcal A_j\rangle$ maps under $q$ onto a subgroup containing $T_i$, since $q(\mathcal C)$ generates $A$. By [schreier](#6_diameter/3_socle::lem::schreier) that kernel has generators of $Y$-length at most $Q(2m+1)$. Some generator $k$ fails to centralize $T_i$ in the quotient. This includes the possibility that $k$ moves $T_i$ to another factor.
+
+Some $c\in\mathcal C$ gives a commutator $w_j=[k,c]$ whose image in $A$ is nontrivial at $i$. Indeed the two homomorphisms on $A$ given by
+
+$$
+       a\mapsto\operatorname{pr}_i(q(k)a q(k)^{-1}),
+                   \qquad a\mapsto\operatorname{pr}_i(a)
+$$
+
+differ on $T_i$ and thus on some element of $q(\mathcal C)$. At $j$ the commutator has trivial coordinate because $k\in\ker\chi_j$. Its length is at most $8Qm$.
+
+Combine $x$ and all the $w_j$ by a balanced binary tree. For two inputs $v,w$ with nontrivial coordinate $i$, use $[v,gwg^{-1}]$ where $g$ has $\mathcal C$-length at most $\lceil2X\rceil$ and preserves nontriviality at $i$ by [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) applied in $T_i$. Conjugation by $g$ fixes all coordinates setwise. Hence the support of each output lies in the intersection of the input supports.
+
+There are at most $X$ leaves. Each level replaces a length bound $t$ by at most $4t+4Q^{1/10}\lceil2X\rceil$, so the root has length $O(QmX^3)$ and has the required support. The empty case uses $x$ itself. $\blacksquare$
 
 ---
 
@@ -106,17 +138,4 @@ $$
 $$
 
 **Proof.**
-Fix $j\in J\setminus\{i\}$. The kernel of $\chi_j$ on $\langle\mathcal A_j\rangle$ maps under $q$ onto a subgroup containing $T_i$, since $q(\mathcal C)$ generates $A$. By [schreier](#6_diameter/3_socle::lem::schreier) that kernel has generators of $Y$-length at most $Q(2m+1)$. Some generator $k$ fails to centralize $T_i$ in the quotient. This includes the possibility that $k$ moves $T_i$ to another factor.
-
-Some $c\in\mathcal C$ gives a commutator $w_j=[k,c]$ whose image in $A$ is nontrivial at $i$. Indeed the two homomorphisms on $A$ given by
-
-$$
-       a\mapsto\operatorname{pr}_i(q(k)a q(k)^{-1}),
-                   \qquad a\mapsto\operatorname{pr}_i(a)
-$$
-
-differ on $T_i$ and thus on some element of $q(\mathcal C)$. At $j$ the commutator has trivial coordinate because $k\in\ker\chi_j$. Its length is at most $8Qm$.
-
-Combine $x$ and all the $w_j$ by a balanced binary tree. For two inputs $v,w$ with nontrivial coordinate $i$, use $[v,gwg^{-1}]$ where $g$ has $\mathcal C$-length at most $\lceil2X\rceil$ and preserves nontriviality at $i$ by [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) applied in $T_i$. Conjugation by $g$ fixes all coordinates setwise. Hence the support of each output lies in the intersection of the input supports.
-
-There are at most $X$ leaves. Each level replaces a length bound $t$ by at most $4t+4Q^{1/10}\lceil2X\rceil$, so the root has length $O(QmX^3)$ and projects to a nonidentity element of $T_i$ alone. Every conjugate in $T_i$ has a lift of the same length order, since the required inner action uses at most $m$ letters from $\mathcal A_i$. Those letters normalize $T_i$ in the quotient. The class, its inverse and the identity cover $T_i$ in $O(X)$ products by [LiebeckShalev](../references.md#references::ref::LiebeckShalev). Since $X^4=o(Q)$ the claimed bound follows. $\blacksquare$
+Use [remove](#6_diameter/3_socle::lem::remove) with $J_0=J\setminus\{i\}$. This gives a lift of a nonidentity element of $T_i$ alone in length $O(QmX^3)$. Every conjugate in $T_i$ has a lift of the same length order, since the required inner action uses at most $m$ letters from $\mathcal A_i$. Those letters normalize $T_i$ in the quotient. The class, its inverse and the identity cover $T_i$ in $O(X)$ products by [LiebeckShalev](../references.md#references::ref::LiebeckShalev). Since $X^4=o(Q)$ the claimed bound follows. $\blacksquare$
