@@ -1,0 +1,6 @@
+# https://github.com/leanprover-community/LeanSearchClient @ 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+name = "LeanSearchClient"
+defaultTargets = ["LeanSearchClient"]
+
+[[lean_lib]]
+name = "LeanSearchClient"

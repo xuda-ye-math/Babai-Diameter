@@ -1,0 +1,12 @@
+# https://github.com/seaneberhard/finitary-gromov-lean @ 859b0cb530eb8241285ecf86e438d71b28d38e0a
+name = "powergap"
+defaultTargets = ["PowerGap"]
+moreLeanArgs = ["-s262144", "-DmaxRecDepth=32768", "-DmaxHeartbeats=1500000"]
+
+[[require]]
+name = "growthgap"
+path = "../growthgap"
+
+[[lean_lib]]
+name = "PowerGap"
+globs = ["PowerGap.+"]

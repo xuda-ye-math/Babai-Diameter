@@ -1,0 +1,50 @@
+/- Lean proofs for the group growth gap, 18 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.GapSpan
+public import PowerGap.CommonGuard
+
+/-! The excess block dimension finances the more accurate comparison of the two word balls. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule TensorProduct
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {P Q : Submodule ℝ E} {J K : E →L[ℝ] E}
+  {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
+  {r s δ ε : ℝ} {L l k t e j m n : ℕ}
+
+set_option exponentiation.threshold 25000000
+
+variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
+  {a b c D : Finset (Rot E)}
+
+variable {b₀ r₀ z w : ℕ}
+
+def gapCharge (i : ℕ) := 1577499-(i+i+i)
+
+theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557)
+    (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
+    1577979+(l+l) ≤ e+1 := by
+  let := Ready.nontrivial p
+  have arc : ArcScale t e (finrank ℝ E) :=
+    ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
+  refine SafeFamily.gap_rank (Ready.gap_relatives p q)
+    (Ready.common_family p (L := 2*orbitLength t q n) le_rfl
+      (by unfold orbitLength; positivity)) big arc p.units b fit ?_
+  refine lt_of_lt_of_le ?_ p.bits
+  exact Nat.pow_lt_pow_right (by decide) (Nat.mul_lt_mul_of_pos_left
+    (Nat.pow_lt_pow_right (by omega) (by decide)) finrank_pos)
+
+end Sketch
+end BGT.Gap.Power.Rotations

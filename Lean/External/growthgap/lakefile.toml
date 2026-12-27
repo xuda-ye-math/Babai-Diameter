@@ -1,0 +1,12 @@
+# https://github.com/agupta/math @ 2e68fdef246ac4b50fc6c8b9e72a158409d532f5
+name = "growthgap"
+defaultTargets = ["GrowthGap"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "GrowthGap"
+globs = ["GrowthGap.+"]

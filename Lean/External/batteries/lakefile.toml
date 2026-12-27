@@ -1,0 +1,10 @@
+# https://github.com/leanprover-community/batteries @ b4b25a3886a16daacaf6615c2eea7170a6e8f458
+name = "batteries"
+defaultTargets = ["Batteries"]
+
+[leanOptions]
+linter.missingDocs = true
+
+[[lean_lib]]
+name = "Batteries"
+globs = ["Batteries.+"]

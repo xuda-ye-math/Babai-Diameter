@@ -1,0 +1,7 @@
+# https://github.com/leanprover-community/ProofWidgets4 @ 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+name = "proofwidgets"
+defaultTargets = ["ProofWidgets"]
+
+[[lean_lib]]
+name = "ProofWidgets"
+globs = ["ProofWidgets.+"]

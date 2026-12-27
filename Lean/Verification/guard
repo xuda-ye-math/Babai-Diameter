@@ -1,0 +1,552 @@
+#!/usr/bin/env python3
+"""Verify the closed Babai diameter build, or validate explicit development reuse."""
+import collections, concurrent.futures as futures, fcntl, graphlib, hashlib
+import json, os, re, signal, subprocess as sp, sys, time, tomllib
+from pathlib import Path as P
+
+root = P(__file__).resolve().parents[1]
+os.chdir(root)
+driver = P('Verification/guard')
+log = P('Build.log')
+math = P('.lake/packages/mathlib')
+out = P('.lake/build/lib/lean')
+cache = math/out
+target = 'Verification.GlobalAudit'
+expected = dict(Cli=3, batteries=187, Qq=14, aesop=132, proofwidgets=16, plausible=13,
+                importGraph=38, LeanSearchClient=4, growthgap=247, powergap=2180,
+                diameter=333, MarotiOrdersOfPrimitiveGroups=18, cfsg=1854, **{'tau-ceti':1181}, BabaiDiameter=875, Verification=1)
+math_count = 8713
+audit_count = 11
+inventory = P('.lake/build/inventory.json')
+def package_dir(key):
+    return 'tau-ceti' if key == 'TauCeti' else key
+
+total = sum(expected.values())
+mathrev = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+leanrev = '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
+sources_sha = 'be602a18360af9d4595b2928a351bed7aebcf9d10050031bc14185f833fd8276'
+cache_sha = 'e1ea14ab587cb7433f965c330cda5e69ba97a214a73d5f1c55c1e1b051691a6c'
+gib = 1024**3
+env = {k:v for k,v in os.environ.items() if not k.startswith(('LEAN','ELAN_','LAKE','LD_'))}
+env.update(LEAN_NUM_THREADS='2', MALLOC_ARENA_MAX='2', LAKE_ARTIFACT_CACHE='false',
+           MATHLIB_NO_CACHE_ON_UPDATE='1', ELAN_NO_UPDATE_CHECK='1')
+suffixes = ['.olean','.ilean','.ir','.olean.private','.olean.server','.ir.sig']
+
+def require(b,msg):
+    if not b: raise RuntimeError(msg)
+
+def run(*args, **kwargs):
+    return sp.check_output(args,env=env,text=True,**kwargs).strip()
+
+def now():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+
+def available():
+    return int(re.search(r'MemAvailable:\s+(\d+)',P('/proc/meminfo').read_text())[1])*1024
+
+def digest(paths):
+    h = hashlib.sha256()
+    for p in sorted(paths):
+        with p.open('rb') as f:
+            h.update(str(p).encode()+b'\0'+hashlib.file_digest(f,'sha256').digest())
+    return h.hexdigest()
+
+def files(path):
+    require(path.is_dir() and not path.is_symlink(),f'Missing or linked {path}')
+    result = set()
+    for f in path.rglob('*'):
+        require(not f.is_symlink() and (f.is_file() or f.is_dir()),f'Bad path {f}')
+        require(f.name != '.git',f'Nested checkout {f}')
+        if f.is_file(): result.add(f)
+    return result
+
+def closure(graph,heads):
+    todo = list(heads)
+    seen = set()
+    while todo:
+        n = todo.pop()
+        if n in seen: continue
+        seen.add(n)
+        todo.extend(graph[n])
+    return seen
+
+def readinfo(p,n):
+    data = p.read_bytes()
+    start = data.index(b'"directImports":')+16
+    stop = data.index(b'],"module":',start)+1
+    require(data[stop:].startswith(b',"module":"'+n.encode()+b'"'),f'Wrong module identity in {p}')
+    return {r[0] for r in json.loads(data[start:stop])}
+
+def header(txt):
+    # An independent header scan, checked against Lean --deps-json below.
+    pos = 0
+    names = set()
+    while pos < len(txt):
+        t = re.compile(r'\s+|--[^\n]*|(?:module|prelude)\b').match(txt,pos)
+        if t:
+            pos = t.end()
+        elif txt.startswith('/-',pos):
+            depth = 1
+            for t in re.compile(r'/-|-/').finditer(txt,pos+2):
+                depth += 1 if t[0]=='/-' else -1
+                if depth == 0:
+                    pos = t.end()
+                    break
+            else: raise ValueError('Unterminated comment')
+        else:
+            t = re.compile(r"(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?([\w.'«»]+)").match(txt,pos)
+            if not t: break
+            names.add(t[1].replace('«','').replace('»',''))
+            pos = t.end()
+    return names
+
+def check(clean):
+    require(P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.36.0','Toolchain pin')
+    prefix = P(run('elan','which','lean')).parent.parent
+    lean = prefix/'bin/lean'
+    std = prefix/'lib/lean'
+    require(run(lean,'--githash')==leanrev,'Compiler identity')
+    require(set(P('.lake').iterdir())==({math.parent} if clean else {math.parent,out.parents[1]})
+            and set(math.parent.iterdir())=={math},'Extra caches or previous output')
+    require(not any(p.is_symlink() for p in math.parents),'Linked cache parent')
+    visible = {P(p) for p in run('git','ls-files','-z','--cached','--others',
+               '--exclude-standard','--','.').split('\0') if p}
+    metadata = {P(p) for p in ('lean-toolchain','lakefile.toml','lake-manifest.json','.gitignore')}
+    for d in ('External','BabaiDiameter','Verification'): metadata |= files(P(d))
+    require(metadata <= visible, f'Files missing from Git: {list(metadata-visible)[:3]}')
+    require(all(not p.is_symlink() and not any(s.startswith('.') for s in p.parts)
+                for p in metadata-{P('.gitignore')}),'Hidden or linked source file')
+    require({p for p in visible if p.suffix=='.lean'}=={p for p in metadata if p.suffix=='.lean'},
+            'Unexpected source outside the project')
+    require(set(P('.').iterdir()) - {math.parents[1],log} ==
+            {P(p) for p in ('.gitignore','lean-toolchain','lakefile.toml','lake-manifest.json',
+            'External','BabaiDiameter','Verification')}, 'Hidden or undeclared project input')
+    require(all(p.suffix not in ('.olean','.ir','.ilean','.so','.a','.o','.dll','.dylib')
+                for p in metadata),'Unexpected prebuilt file in sources')
+    sha = digest(metadata-{driver})
+    onlymath = files(math)
+    mc = digest(onlymath)
+    print('Sources and configuration SHA-256',sha,'Mathlib SHA-256',mc,flush=True)
+    require(sha==sources_sha and mc==cache_sha,'Input integrity failure')
+    cfg = tomllib.loads(P('lakefile.toml').read_text())
+    pins = json.loads(P('lake-manifest.json').read_text())['packages']
+    loc = {a['name']:a for a in cfg['require']}
+    require(len(loc)==len(cfg['require'])==len(pins) and set(loc)=={p['name'] for p in pins},
+            'Dependency manifest mismatch')
+    libs = {l['name']:(P('.'),[]) for l in cfg['lean_lib']}
+    for row in pins:
+        k = row['name']
+        if k=='mathlib':
+            require(row['type']=='git' and row['rev']==loc[k]['rev']==mathrev,'Mathlib revision')
+            continue
+        base = P('External')/package_dir(k)
+        require(row['type']=='path' and row['dir']==loc[k]['path']==str(base),'Nonlocal '+k)
+        conf = tomllib.loads((base/'lakefile.toml').read_text())
+        require(conf['name']==k,'Wrong package '+k)
+        for dep in conf.get('require',[]):
+            key = dep['name']
+            require(key in loc and (dep.get('rev')==mathrev if key=='mathlib' else
+                    (base/dep['path']).resolve()==(root/'External'/package_dir(key))), 'Bad dependency '+key)
+        for lib in conf['lean_lib']:
+            ns = lib['name']
+            require(ns not in libs,'Duplicate library '+ns)
+            libs[ns] = base,lib.get('moreLeanArgs',[])
+    src,packages,graph,modular = {},{}, {},set()
+    actual = set()
+    for f in sorted(metadata|onlymath):
+        if f.suffix!='.lean' or f==math/'lakefile.lean': continue
+        if f in onlymath: base,k = math,'mathlib'
+        elif f.parts[0]=='External': base,k = P(*f.parts[:2]),f.parts[1]
+        else: base,k = P('.'),f.parts[0]
+        n = '.'.join(f.relative_to(base).with_suffix('').parts)
+        ns = n.split('.')[0]
+        require(n not in src and ((ns=='Mathlib' and base==math) or
+                (ns in libs and libs[ns][0]==base)),f'Duplicate or undeclared {f}')
+        src[n],packages[n] = f,k
+        graph[n] = header(f.read_text())
+        if k=='mathlib':
+            stem = n.replace('.','/')
+            actual.update(cache/(stem+s) for s in suffixes)
+            require(readinfo(cache/(stem+'.ilean'),n)==graph[n],'Mathlib imports '+n)
+    require(actual==files(cache),'Unexpected or missing Mathlib products')
+    counts = collections.Counter(packages.values())
+    require(counts==dict(expected,mathlib=math_count),f'Unexpected inventory {counts}')
+    raw = run(lean,'--deps-json','--stdin',input=''.join(str(f)+'\n' for f in src.values()))
+    other = {}
+    for n,r in zip(src,json.loads(raw)['imports'],strict=True):
+        require(not r['errors'],r['errors'])
+        if r['result']['isModule']: modular.add(n)
+        imports = {v['module'] for v in r['result']['imports']}-{'Init'}
+        require(imports==graph[n]-{'Init'},f'Header disagreement {n}')
+        for item in graph[n]-src.keys():
+            require(item.split('.')[0] in ('Init','Lean','Lake','Std') and
+                    (std/(item.replace('.','/')+'.olean')).is_file(),'Unexpected import '+item)
+        other[n] = imports & src.keys()
+    require(closure(other,[target])==set(src),'Unreachable modules')
+    require(closure(other,['Cli']).isdisjoint(closure(other,['BabaiDiameter.Main'])),'Unexpected Cli import')
+    require(closure(other,['BabaiDiameter.Main','Cli'])==set(src)-{target},
+            'A source is outside the theorem and prerequisite import graphs')
+    names = {n for n in src if packages[n]!='mathlib'}
+    order = list(graphlib.TopologicalSorter(other).static_order())
+    require(set(order)==set(src) and len(names)==total,'Invalid topological order')
+    prereqs = {n for n in names if packages[n] not in ('diameter','powergap','growthgap','tau-ceti','cfsg','MarotiOrdersOfPrimitiveGroups','BabaiDiameter','Verification')}
+    require(closure(other,prereqs)==prereqs and len(prereqs)==407,'Prerequisite mismatch')
+    for k in expected:
+        path = P('External')/k/'lakefile.toml'
+        print('Source',k,counts[k],path.read_text().splitlines()[0] if path.exists() else 'local')
+    print('Compiler',run(lean,'--version'))
+    print('PowerGap: -s262144 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000. PowerGap proof sources unchanged.')
+    print('Pinned Mathlib cache:',mathrev,counts['mathlib'],'modules. The classification is an explicit proposition.')
+    print('Checked both import graphs. Cli is checked with the other prerequisites and stays outside the theorem imports.',flush=True)
+    for n in src:
+        require(n.split('.')[0] not in ('GI','GITheory','Equivalence','Certificates') and
+                n not in ('CFSG','CFSG.Statement','CFSGWithCertificates') and not n.startswith('CFSG.Certified.'),
+            'Disallowed import '+n)
+    for n in names:
+        if packages[n] in ('cfsg','MarotiOrdersOfPrimitiveGroups'):
+            require(not re.search(r'(?m)^\s*(?:private\s+)?axiom\s|\b(sorryAx|native_decide|implemented_by)\b|\bCFSG\.classification_finite_simple_groups\b',src[n].read_text()),
+                    'Unverified proof input '+n)
+        if packages[n] in ('BabaiDiameter','Verification'):
+            require(not re.search(r'(?m)^\s*(?:private\s+)?axiom\s|\b(sorry|sorryAx|admit|native_decide|unsafe|extern|implemented_by)\b',
+                     src[n].read_text()),'Inspect forbidden construct in '+n)
+    require('TauCeti.GroupTheory.SpecificGroups.CFSG.Classification' in closure(other,[target]),
+            'Missing classification statement')
+    return lean,libs,src,graph,modular,names,prereqs,order
+
+def options(ns,base,extra):
+    flags = []
+    if ns=='PowerGap':
+        flags += ['-s262144','-DmaxRecDepth=32768','-DmaxHeartbeats=1500000']
+    else:
+        flags += ['-s65536']
+    if ns=='TauCeti':
+        flags += ['-DwarningAsError=true','-Dweak.linter.mathlibStandardSet=true',
+                  '-Dweak.linter.unusedVariables.analyzeTactics=true','-Dweak.linter.style.longFile=1500',
+                  '-Dweak.linter.style.longFileDefValue=1500','-Dweak.linter.style.header=true']
+    if ns=='Maroti': flags += ['-Dpp.unicode.fun=true']
+    if ns in ('CFSG','Maroti'):
+        flags += ['-DautoImplicit=false','-DrelaxedAutoImplicit=false']
+    if ns=='Verification': flags += ['-DmaxRecDepth=32768','-DmaxHeartbeats=80000000']
+    if base==P('.'): flags += ['-DwarningAsError=true']
+    if ns=='Cli': flags += ['-Dexperimental.module=true']
+    if ns=='Batteries': flags += ['-Dlinter.missingDocs=true']
+    if base==P('External/diameter'):
+        flags += ['-DmaxRecDepth=32768','-DmaxHeartbeats=1500000']+extra
+    return flags
+
+def artifacts(n,modular):
+    return [out/(n.replace('.','/')+s) for s in (suffixes if n in modular else suffixes[:2])]
+
+def identities(info):
+    lean,libs,src,graph,modular,names,prereqs,order=info
+    keys={}
+    for n in order:
+        stem=n.replace('.','/')
+        if n not in names:
+            fileset=[src[n]]+[cache/(stem+s) for s in suffixes]
+            base,flags=math,[mathrev]
+        else:
+            ns=n.split('.')[0]
+            base,extra=libs[ns]
+            flags=options(ns,base,extra)
+            fileset=[src[n]]
+        if n=='CFSG.Blueprint.NativeSporadic':
+            datafiles=files(base/'CFSG/Blueprint/Data')
+            incl = set(re.findall(r'include_str "Data"/"([^"]+)"',src[n].read_text()))
+            require(len(incl)==38 and datafiles=={base/'CFSG/Blueprint/Data'/x for x in incl},'CFSG data files')
+            fileset.extend(datafiles)
+        deps=[(i,keys[i]) for i in sorted(graph[n]&src.keys())]
+        data=[leanrev,n,str(base),flags,digest(fileset),deps]
+        keys[n]=hashlib.sha256(json.dumps(data).encode()).hexdigest()
+    return keys
+
+def read_reuse(seal,info,keys):
+    _,_,_,graph,modular,names,_,order=info
+    require(seal==hashlib.sha256(inventory.read_bytes()).hexdigest(),'Untrusted development inventory')
+    book=json.loads(inventory.read_text())
+    require(book['compiler']==leanrev,'Development toolchain mismatch')
+    saved=book['modules']
+    require(set(saved)<=names and target not in saved,'Unidentified cache or cached audit')
+    inputs=files(out.parents[1])
+    require(inputs=={inventory}|{f for n in saved for f in artifacts(n,modular)},'Unknown development products')
+    products={}
+    for n in order:
+        if n not in saved: continue
+        arts=artifacts(n,modular)
+        require((graph[n]&names)<=products.keys(),'Cached module lacks a dependency '+n)
+        require(readinfo(arts[1],n)==graph[n] and all(p.stat().st_size for p in arts),'Cached graph '+n)
+        sha=digest(arts)
+        require(saved[n]==[keys[n],sha],'Stale module '+n)
+        products[n]=(arts,sha)
+    print('Explicit development reuse SHA-256',seal,'validated modules',len(products),
+          'fresh modules',total-len(products),flush=True)
+    return products
+
+def seal_products(products,keys):
+    data=dict(compiler=leanrev,modules={n:[keys[n],v[1]] for n,v in products.items()})
+    inventory.write_text(json.dumps(data,sort_keys=True))
+    return hashlib.sha256(inventory.read_bytes()).hexdigest()
+
+def audit_message(t):
+    local = expected['BabaiDiameter']
+    external = total-local-1
+    require(f'Global dependency audit passed for {audit_count} named theorems.' in t and
+            t.count('depends on axioms')==audit_count and
+            f'Module coverage {local} local {external} external {math_count} Mathlib' in t and
+            'Logical declarations ' in t and
+            'BabaiDiameter.main depends on axioms' in t and
+            'BabaiDiameter.diameter depends on axioms' in t and
+            'BabaiDiameter.words depends on axioms' in t and
+            'BabaiDiameter.explicit_diameter depends on axioms' in t,
+            'Incomplete axiom or module audit')
+
+def worker(jobs,seal):
+    leaf = P('/sys/fs/cgroup')/P('/proc/self/cgroup').read_text().strip().split('::')[1].lstrip('/')
+    cg = leaf.parent
+    require(leaf.name=='driver' and (cg/'memory.max').is_file(),'No memory control')
+    (cg/'cgroup.subtree_control').write_text('+memory')
+    (leaf/'memory.max').write_text(str(12*gib))
+    for i in range(jobs):
+        d = cg/f'lean{i}'
+        d.mkdir()
+        (d/'memory.max').write_text(str(12*gib))
+        (d/'memory.high').write_text(str(10*gib))
+    stamp = digest([driver])
+    print('Driver SHA-256',stamp,flush=True)
+    info=check(not seal)
+    lean,libs,src,graph,modular,names,prereqs,order=info
+    keys=identities(info)
+    if seal:
+        reuse=read_reuse(seal,info,keys)
+    else:
+        reuse={}
+        out.mkdir(parents=True,exist_ok=False)
+    print('Validated cached module count',len(reuse),'rebuild count',len(names)-len(reuse),flush=True)
+    env['LEAN_PATH'] = os.pathsep.join(str(p.resolve()) for p in (out,cache))
+    depth = dict.fromkeys(order,0)
+    for n in reversed(order):
+        for dep in graph[n]&names: depth[dep] = max(depth[dep],depth[n]+1)
+    done = set()
+    products = {}
+    def compile_one(n,slot,threads):
+        start = time.monotonic()
+        ns = n.split('.')[0]
+        base,extra = libs[ns]
+        flags = ['-j'+str(threads)] + options(ns,base,extra)
+        stem = n.replace('.','/')
+        arts = artifacts(n,modular)
+        arts[0].parent.mkdir(exist_ok=True,parents=True)
+        require(not any(f.exists() for f in arts),'Previous output '+n)
+        cmd = ['/bin/bash','-ec','echo "$$" > "$1"; shift; exec "$@"','guard',
+               cg/f'lean{slot}/cgroup.procs',lean,*flags,'-R',base,
+               '-o',arts[0],'-i',arts[1],src[n]]
+        r = sp.run(cmd,env=env,text=True,errors='replace',stdout=sp.PIPE,stderr=sp.STDOUT)
+        t = r.stdout.rstrip()
+        require(not r.returncode and not re.search(r'declaration uses .sorry.|sorryAx|: error:|\x1b',t),
+                f'{n} exited {r.returncode}\n{t}')
+        require(all(f.is_file() and f.stat().st_size for f in arts),'Missing product '+n)
+        require(readinfo(arts[1],n)==graph[n],f'Compiled imports differ for {n}')
+        if n==target:
+            audit_message(t)
+        return t,arts,digest(arts),time.monotonic()-start
+    def stage(group):
+        dag = graphlib.TopologicalSorter({n:(graph[n]&names)-done for n in group})
+        dag.prepare()
+        slots = list(range(jobs))
+        ready,active = [],{}
+        pool = futures.ThreadPoolExecutor(jobs)
+        try:
+            while dag.is_active():
+                ready.extend(dag.get_ready())
+                ready.sort(key=lambda n:(n in ('Reduction.Balls','BabaiDiameter.Basic'),depth[n],n))
+                while ready and slots:
+                    threads = min(8,max(2,24//(len(ready)+len(active))))
+                    n,slot = ready.pop(),slots.pop()
+                    require(n in group and n not in done,'Wrong stage '+n)
+                    active[pool.submit(compile_one,n,slot,threads)] = n,slot
+                require(active,'Empty queue')
+                for future in futures.wait(active,return_when=futures.FIRST_COMPLETED).done:
+                    n,slot = active.pop(future)
+                    msg,arts,sha,elapsed = future.result()
+                    if msg: print(msg,flush=True)
+                    products[n] = arts,sha
+                    done.add(n)
+                    print(now(),f'[{len(done)}/{total}] OK {n} ({elapsed:.2f}s)',flush=True)
+                    dag.done(n)
+                    slots.append(slot)
+        except BaseException:
+            for i in range(jobs):
+                (cg/f'lean{i}/cgroup.kill').write_text('1')
+            raise
+        finally:
+            pool.shutdown(cancel_futures=True)
+    try:
+        for group in (prereqs,names-prereqs):
+            for n in reuse:
+                if n not in group: continue
+                require((graph[n]&names)<=done,'Invalid cache order '+n)
+                products[n]=reuse[n]
+                done.add(n)
+                print(now(),f'[{len(done)}/{total}] REUSED {n}',flush=True)
+            stage(group-done)
+    except BaseException:
+        # Discard all results of this attempt. Only the sealed input inventory survives.
+        raise
+    require(done==names==set(products),'Coverage mismatch')
+    require(files(out)=={p for arts,_ in products.values() for p in arts},'Product inventory')
+    for n,(arts,sha) in products.items():
+        require(digest(arts)==sha and readinfo(arts[1],n)==graph[n],'Product integrity '+n)
+    require(check(False)[5]==names and digest([driver])==stamp,'Verification tree changed')
+    data = log.read_bytes()
+    rows = re.findall(r'^\S+ \[(\d+)/(\d+)\] (?:OK|REUSED) (\S+)',data.decode(),re.M)
+    recorded=re.findall(r'^\S+ \[\d+/\d+\] REUSED (\S+)',data.decode(),re.M)
+    require(set(recorded)==set(reuse),'Reuse record mismatch')
+    require(len(rows)==total and {n for _,_,n in rows}==names and
+            all((int(i),int(t))==(j,total) for j,(i,t,_) in enumerate(rows,1)) and
+            f'[0/{total}] START' in data.splitlines()[0].decode() and
+            b'\x1b' not in data and b'\r' not in data,'Module record mismatch')
+    print('Upstream diagnostics',sum(line.startswith('External/') and ': warning:' in line
+        for line in data.decode().splitlines()),'warnings. Local sources treat warnings as errors.')
+    print(now(),'Products SHA-256',digest(files(out)))
+    print(now(),'Verified all declared modules, source identities, imports, products and audit results.')
+    print('Development inventory SHA-256',seal_products(products,keys))
+    require(files(out.parents[1])==files(out)|{inventory},'Unexpected file outside module paths')
+    print('Results',len(products)-len(reuse),'compiled',len(reuse),'reused',flush=True)
+    print('The diameter and word bounds take TauCeti.ClassificationStatement.{0} as their sole mathematical premise.')
+
+def launch(seal):
+    jobs = 6
+    cap = min(26,available()//gib-13)
+    require(cap>=14,'Memory reserve')
+    unit = 'babai-diameter-'+str(os.getpid())
+    cmd = ['systemd-run','--user','--quiet','--wait','--pipe','--collect','--unit='+unit,
+           '--working-directory='+str(root),'--setenv=PATH='+env['PATH'],
+           '-p','Delegate=yes','-p','DelegateSubgroup=driver','-p','MemorySwapMax=0',
+           '-p',f'MemoryMax={cap}G','-p',f'MemoryHigh={cap-2}G','-p','TasksMax=1024',
+           '-p','TimeoutStopSec=10','-p','LimitSTACK=infinity',
+           '--',sys.executable,'-u',str(driver.resolve()),'--worker',str(jobs),seal]
+    with driver.open() as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        require(P('.lake/build').exists()==bool(seal) and not log.exists(),'Preserve previous run first')
+        def stop(sig,frame): raise InterruptedError(signal.Signals(sig).name)
+        for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP): signal.signal(sig,stop)
+        started = time.monotonic()
+        proc = None
+        code = 1
+        with log.open('x',buffering=1) as f:
+            print(now(),f'[0/{total}] START', 'incremental development' if seal else 'clean build',
+                  ' '.join(f'{k}={v}' for k,v in expected.items()),file=f)
+            print('Systemd unit',unit,'limits',jobs,'slots, 12 GiB each,',cap,'GiB total, 12 GiB host reserve.',file=f)
+            try:
+                proc = sp.Popen(cmd,stdout=f,stderr=sp.STDOUT)
+                while proc.poll() is None:
+                    require(available()>=12*gib,'Host memory reserve at risk')
+                    time.sleep(.4)
+                code = proc.returncode
+            except BaseException as e:
+                print('Stopped:',e,file=f)
+            finally:
+                if proc and proc.poll() is None:
+                    sp.call(['systemctl','--user','stop',unit+'.service'],stdout=f,stderr=sp.STDOUT)
+                    proc.wait()
+                print(now(),'Exit code:',code,'elapsed seconds:',round(time.monotonic()-started,1),file=f)
+                f.flush()
+                os.fsync(f.fileno())
+        if code:
+            print(log.read_text()[-6000:],file=sys.stderr)
+            if out.is_dir() and seal:
+                # Preserve only completed, sealed development modules from the checked subset.
+                import shutil
+                saved=P('../.work/lean')/unit
+                saved.mkdir(exist_ok=False,parents=True)
+                book=json.loads(inventory.read_text())
+                for n,(key,sha) in book['modules'].items():
+                    stem=n.replace('.','/')
+                    arts=[out/(stem+s) for s in suffixes if (out/(stem+s)).is_file()]
+                    if len(arts) not in (2,6) or digest(arts)!=sha: continue
+                    for art in arts:
+                        dst=saved/art.relative_to(out.parents[1])
+                        dst.parent.mkdir(parents=True,exist_ok=True)
+                        art.rename(dst)
+                inventory.rename(saved/inventory.name)
+                print('Private validated development products',saved)
+                shutil.rmtree(out.parents[1])
+            elif out.is_dir():
+                import shutil
+                shutil.rmtree(out.parents[1])
+            log.unlink()
+        return code
+
+def verify_record():
+    """Independently match a saved run against the current source and product inventories."""
+    with driver.open() as lock:
+        fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)
+        info = check(not out.exists())
+        if not out.exists() and not log.exists():
+            print('Source preflight complete. No build results present.')
+            return
+        require(log.is_file() and not log.is_symlink(),'Missing build record')
+        raw = log.read_bytes()
+        require(b'\x1b' not in raw and b'\r' not in raw, 'Control codes in log')
+        t = raw.decode()
+        rows = re.findall(r'^(\S+) \[(\d+)/(\d+)\] (OK|REUSED) (\S+)', t, re.M)
+        _,_,src,graph,modular,names,prereqs,order = info
+        first, last = t.splitlines()[0], t.splitlines()[-1]
+        require(f'[0/{total}] START ' in first and not re.search(
+            r'(?m)(: error(?:\([^)]*\))?:|^Traceback |^Stopped:|\bsorryAx\b)', t),'Invalid record')
+        warnings = [line for line in t.splitlines() if ': warning:' in line]
+        require(all(line.startswith('External/') for line in warnings),'Unexpected local warning')
+        print('Reported upstream warnings',len(warnings))
+        require(len(rows)==total and all((int(i),int(d))==(j,total)
+            for j,(_,i,d,_,_) in enumerate(rows,1)),'Progress record mismatch')
+        require({n for *_,n in rows}==names, 'Recorded module set differs from source graph')
+        completed = set()
+        for _,_,_,mode,n in rows:
+            require((graph[n]&names)<=completed and
+                    (n in prereqs or prereqs<=completed),'Bad build order '+n)
+            completed.add(n)
+        reuse = sum(mode=='REUSED' for _,_,_,mode,_ in rows)
+        require(f'Results {total-reuse} compiled {reuse} reused' in t and
+                (('START clean build' in first and reuse==0) or
+                ('START incremental development' in first and 'Explicit development reuse' in t)),
+                'Incorrect cache accounting')
+        require(rows[-1][-1]==target and rows[-1][-2]=='OK' and
+                re.fullmatch(r'\S+ Exit code: 0 elapsed seconds: [0-9]+\.[0-9]+',last),
+                'Unsuccessful or incomplete result')
+        audit_message(t)
+        require('Driver SHA-256 '+digest([driver]) in t and
+                'Sources and configuration SHA-256 '+sources_sha+' Mathlib SHA-256 '+cache_sha in t,
+                'Source identity differs from recorded build')
+        if not out.exists():
+            print('Saved log validated against the source graph. Compiled products are absent.')
+            return
+        require('Development inventory SHA-256 '+hashlib.sha256(inventory.read_bytes()).hexdigest() in t,
+                'Inventory digest mismatch')
+        book=json.loads(inventory.read_text())
+        require(book['compiler']==leanrev and set(book['modules'])==names,'Inventory coverage mismatch')
+        require(files(out.parents[1])=={inventory}|{f for n in names for f in artifacts(n,modular)},
+                'Unexpected or missing products')
+        keys=identities(info)
+        for n in order:
+            if n not in names: continue
+            paths=artifacts(n,modular)
+            require(book['modules'][n]==[keys[n],digest(paths)] and
+                    readinfo(paths[1],n)==graph[n], 'Product or import mismatch '+n)
+        require('Products SHA-256 '+digest(files(out)) in t,'Product digest differs from record')
+        print('Verified',len(names),'modules, driver, source and product identities, audit and log.')
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--audit']:
+        verify_record()
+    elif len(sys.argv)==4 and sys.argv[1]=='--worker':
+        worker(int(sys.argv[2]),sys.argv[3])
+    elif len(sys.argv)==3 and sys.argv[1]=='--preflight':
+        info=check(False)
+        read_reuse(sys.argv[2],info,identities(info))
+    elif len(sys.argv)==3 and sys.argv[1]=='--incremental':
+        require(re.fullmatch('[a-f0-9]{64}',sys.argv[2]),'Invalid inventory seal')
+        sys.exit(launch(sys.argv[2]))
+    elif len(sys.argv)==1:
+        sys.exit(launch(''))
+    else:
+        sys.exit('Usage: Verification/guard [--audit | --preflight SHA | --incremental SHA]')

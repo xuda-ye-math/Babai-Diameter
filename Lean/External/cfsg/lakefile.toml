@@ -1,0 +1,21 @@
+# https://github.com/AxiomMath/CFSG @ b78a4e29973b8eaa19bd9f951f597338d80ff356
+name = "cfsg"
+defaultTargets = ["CFSG"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "TauCeti"
+path = "../tau-ceti"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "CFSG"
+globs = ["CFSG.+"]
+requiresModuleSystem = true

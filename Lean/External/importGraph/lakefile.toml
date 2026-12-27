@@ -1,0 +1,11 @@
+# https://github.com/leanprover-community/import-graph @ 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+name = "importGraph"
+defaultTargets = ["ImportGraph"]
+
+[[require]]
+name = "Cli"
+path = "../Cli"
+
+[[lean_lib]]
+name = "ImportGraph"
+globs = ["ImportGraph.+"]

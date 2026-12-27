@@ -1,0 +1,9 @@
+# https://github.com/leanprover/lean4-cli @ 50810f72af7618bee62fe9800dc26e806c188703
+name = "Cli"
+defaultTargets = ["Cli"]
+
+[leanOptions]
+experimental.module = true
+
+[[lean_lib]]
+name = "Cli"

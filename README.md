@@ -2,7 +2,7 @@
 
 **Xuda Ye** · Department of Mathematics, Purdue University
 
-[Manuscript](Paper/main.pdf) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [BibTeX](citation.bib) · [中文](#中文)
+[Manuscript](Paper/main.pdf) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Lean formalization](#lean-formalization) · [BibTeX](citation.bib) · [中文](#中文)
 
 ## English
 
@@ -21,12 +21,21 @@ Here $\Delta(G,S)$ is the maximum, over all elements of $G$, of the shortest wor
 | Result | Upper bound for the diameter |
 | --- | --- |
 | [Eberhard, 26 December 2026](https://github.com/seaneberhard/finitary-gromov-lean/blob/f707bada76d75802e905ea557ca57d7bdc76d298/powergap/PowerGap/Main.lean#L19-L34) | $\exp(O(X^{2511/7511}))$ |
+| [Proposition 7.1, verified in Lean assuming CFSG](Lean/BabaiDiameter/Main.lean#L13-L18) | $X^{O(\log X)}$ |
 | [Theorem 1 under Assumption 1](Paper/main.pdf#page=2) | $X^{O(\log X/\log\log X)}$ |
 | [Babai’s conjecture](https://www.sciencedirect.com/science/article/pii/0097316588900337) | $X^{O(1)}$ |
 
 For example, take the invertible $n\times n$ matrices over the field of two elements, with $n\ge 3$. With elementary row additions as generators, Gaussian elimination takes $O(n^2)$ steps. With arbitrary generators, Theorem 1 gives $n^{O(\log n/\log\log n)}$ since $X=\Theta(n^2)$. Babai’s conjecture would give $n^{O(1)}$.
 
-**Draft for review, 27 December 2026.** The [references](Pseudo-Proofs/references.md) list both sources for the alternating group bound and their verification status. The argument has not been formally verified.
+### Lean formalization
+
+**Verified in Lean 4.36.0.** The formalization proves the bound in [Proposition 7.1](Paper/main.pdf#page=56). [`BabaiDiameter.diameter`](Lean/BabaiDiameter/Main.lean#L13-L18) gives a single constant $C>0$ such that $\Delta(G,S)\le\exp(C(\log X)^2)$ for every nonabelian finite simple group $G$ and every generating set $S$. [`BabaiDiameter.words`](Lean/BabaiDiameter/Main.lean#L24-L28) gives the equivalent word-length bound.
+
+The only external mathematical hypothesis is the [classification of finite simple groups (CFSG)](Lean/BabaiDiameter/Classification/Statement.lean#L16-L18). The formalization [derives Assumption 1](Lean/BabaiDiameter/Alternating.lean#L20-L38) from the [Thomas–Eberhard bound for alternating groups](Lean/External/diameter/Improved/Main.lean#L101-L106).
+
+**Gap to Theorem 1.** The 27 December 2026 draft improves the exponent from $O(\log X)$ to $O(\log X/\log\log X)$. The argument in [Sections 8–17](Paper/main.pdf#page=64), including the [descent through several simple factors](Paper/main.pdf#page=133), has not yet been formalized.
+
+[References](Pseudo-Proofs/references.md) · [Lean dependencies](Lean/External/DEPENDENCIES.md) · [Axiom audit](Lean/Verification/GlobalAudit.lean) · [Build log](Lean/Build.log#L7303-L7318)
 
 ### Reading the proof
 
@@ -66,12 +75,21 @@ $$
 | 结果 | 直径上界 |
 | --- | --- |
 | [Eberhard，2026 年 12 月 26 日版](https://github.com/seaneberhard/finitary-gromov-lean/blob/f707bada76d75802e905ea557ca57d7bdc76d298/powergap/PowerGap/Main.lean#L19-L34) | $\exp(O(X^{2511/7511}))$ |
+| [命题 7.1（以 CFSG 为前提，Lean 已验证）](Lean/BabaiDiameter/Main.lean#L13-L18) | $X^{O(\log X)}$ |
 | [假设 1 下的定理 1](Paper/main.pdf#page=2) | $X^{O(\log X/\log\log X)}$ |
 | [Babai 猜想](https://www.sciencedirect.com/science/article/pii/0097316588900337) | $X^{O(1)}$ |
 
 以二元域上的 $n$ 阶可逆矩阵群为例，其中 $n\ge 3$。若允许把一行加到另一行，高斯消元只需 $O(n^2)$ 步。换成任意生成集后，由于 $X=\Theta(n^2)$，定理 1 给出 $n^{O(\log n/\log\log n)}$ 的上界。Babai 猜想要求把它进一步降至 $n^{O(1)}$。
 
-**2026 年 12 月 27 日审阅稿。** [参考文献](Pseudo-Proofs/references.md)列出交错群多项式直径界的两个来源及其核验情况。本文的证明尚未经过形式化验证。
+### Lean 形式化
+
+**Lean 4.36.0 已验证[命题 7.1](Paper/main.pdf#page=56) 的初步界。** [`BabaiDiameter.diameter`](Lean/BabaiDiameter/Main.lean#L13-L18) 证明，存在统一常数 $C>0$，使任意非阿贝尔有限单群 $G$ 和任意生成集 $S$ 都满足 $\Delta(G,S)\le\exp(C(\log X)^2)$。[`BabaiDiameter.words`](Lean/BabaiDiameter/Main.lean#L24-L28) 给出等价的词长界。
+
+唯一的外部数学前提是[有限单群分类定理（CFSG）](Lean/BabaiDiameter/Classification/Statement.lean#L16-L18)。[假设 1](Lean/BabaiDiameter/Alternating.lean#L20-L38) 已在 Lean 中由 [Thomas–Eberhard 的交错群直径界](Lean/External/diameter/Improved/Main.lean#L101-L106)推出。
+
+**与论文主定理的差距。** 2026 年 12 月 27 日审阅稿的定理 1 将指数从 $O(\log X)$ 进一步降至 $O(\log X/\log\log X)$。[第 8–17 节](Paper/main.pdf#page=64)给出这一改进的证明，其中包括[同时跟踪多个单因子的下降论证](Paper/main.pdf#page=133)。这部分尚未形式化。
+
+[参考文献](Pseudo-Proofs/references.md) · [Lean 依赖](Lean/External/DEPENDENCIES.md) · [公理审计](Lean/Verification/GlobalAudit.lean) · [构建日志](Lean/Build.log#L7303-L7318)
 
 ### 阅读路线
 
