@@ -4,7 +4,7 @@
 
 [Manuscript source](main.tex) · [Outline](overview.tex) · [Section map](PROOF-MAP.md) · [Writing plan](WRITING-PLAN.md) · [Proof sources](../Pseudo-Proofs/README.md)
 
-The [318-page manuscript](main.pdf) has 36 chapters in 13 parts. [Section 1.1](main.pdf#page=17) states the known polynomial bound for alternating groups and then Theorem 1 with the fixed exponent $3/2$. The proof ends in [Section 36.4](main.pdf#page=305).
+The [313-page manuscript](main.pdf) has 36 chapters in 13 parts. [Section 1.1](main.pdf#page=17) states the known polynomial bound for alternating groups and then Theorem 1 with the fixed exponent $3/2$. The proof ends in [Section 36.4](main.pdf#page=300).
 
 The [offline reader](../Pseudo-Proofs/dependencies.html) links each proof item to the corresponding [printed pages](pages.json). Add 16 to a printed page number to find its position in the PDF. Keep `Paper/` and `Pseudo-Proofs/` side by side for these links to work locally.
 

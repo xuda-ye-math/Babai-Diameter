@@ -68,7 +68,7 @@ On all blocks combined the distance for distinct $v,w\in A_*$ is at least $\sqrt
 \emph{Using the long model on the remaining differences.}
 Apply Lemmas~\ref{lem:81-trace-blocks} and~\ref{lem:42-block-action} at base radius $2$ to $H,D,A$. Write $\sigma$ for the permutation of the long blocks and $\lambda_E^+(v)$ for their phases on $A_*$. Each nonidentity $v\in J$ is detected on a random long block, drawn proportionally to dimension, with probability at least $\gamma_+/4$ at threshold $|\lambda_E^+(v)-1|\Ge\sqrt{\gamma_+/2}$. Indeed the expected squared distance is at least $2\gamma_+-O(X^{-75})$ and the maximum is four. Independent sampling and a union bound with $\lceil4(1+h(J))/\gamma_+\rceil$ draws give a set $\mathcal N$ detecting all of them.
 
-On $Y_1$ record $\sigma(y)^{-1}E$ for every $E\in\mathcal N$. Take a largest class and right multiply by the inverse of a fixed member, obtaining $1\in W'\subseteq S^2$. By \eqref{eq:22-centralization} it centralizes $A_*$, and it fixes each selected long block by local multiplication. This record, and each subsequent record of log cost $O(K^2)$ per selected long block, cost at most
+On $Y_1$ record $\sigma(y)^{-1}E$ for every $E\in\mathcal N$. Multiply a largest class on the right by a fixed member's inverse to get $1\in W'\subseteq S^2$. By \eqref{eq:22-centralization} it centralizes $A_*$, and it fixes each selected long block by local multiplication. This record, and each subsequent record of log cost $O(K^2)$ per selected long block, cost at most
 \[
  O_{\gamma_0,\gamma_+}\bigl(K^2(1+p_0/R_*)\bigr)=o(F/K^{10}).
 \]
@@ -77,7 +77,7 @@ The first type is for $y\in W'$ and uses all entries
 \[
  z_y(c,t)=[ycy^{-1},t]\qquad(c,t\in\mathcal T).
 \]
-The second is for any fixed nonempty $W''\subseteq (W')^{-1}W'$ with $[W'',\mathcal T]\subseteq A$, using $z_w(t)=[w,t]$ for $w\in W''$. All entries and differences $v^{-1}w$ of two corresponding entries $v,w$ belong to $A_*$, by normality and $D'\Le A$ in the first case and the hypothesis in the second. Their $S$-lengths are at most $8u+16$. The letters from $\mathcal T$ preserve every short block and fix each selected long block, since $D$ centralizes $A$ and Lemma~\ref{lem:42-block-action} gives the identity permutation on $D$ within its domain. The letters from $W'$ and $(W')^{-1}W'$ have these properties by construction.
+The second is for any fixed nonempty $W''\subseteq (W')^{-1}W'$ with $[W'',\mathcal T]\subseteq A$, using $z_w(t)=[w,t]$ for $w\in W''$. All entries and differences $v^{-1}w$ of corresponding entries $v,w$ lie in $A_*$, by normality and $D'\Le A$ in the first case and the hypothesis in the second. Their $S$-lengths are at most $8u+16$. The letters from $\mathcal T$ preserve every short block and fix each selected long block, since $D$ centralizes $A$ and Lemma~\ref{lem:42-block-action} gives the identity permutation on $D$ within its domain. Letters from $W'$ and $(W')^{-1}W'$ do so by construction.
 
 On a selected long block, substitute the restrictions of the block-permuting approximants for the letters, using adjoints for inverses. The resulting commutator is within $O(X^{-75})$ in operator norm of its long scalar, by local multiplication and the approximations. By Lemma~\ref{lem:83-single-block} with $\eta=X^{-70}$ the log number of possible arrays of rounded values is $O(\log^2(2d_+))=O(K^2)$, using part~2 for the first type and part~1 for the second. Equality of these records puts all corresponding long scalars within $O(X^{-70})$.
 
@@ -186,7 +186,7 @@ By Lemma~\ref{lem:23-1-initial} the element $p_0$ centralizes $F_0$, as $s_c=o(\
 \emph{One more block.}
 Let $j<\ell$ with $\mathcal U_j\ne\varnothing$ and $\Sigma=\mathcal D\cup F_{j+1}$. Test $u\in\mathcal U_j$ for commutation with every $gp_0g^{-1}$ for $g\in\Sigma^{n_0}$. Conjugation by a letter increases the radius by at most $4R$. A passing element therefore centralizes $N_{j+1}$ by Lemma~\ref{lem:23-5-truncate}. It lies in $N_j\Le N_{j+1}$ and in $\{p_0\}\cup F_{j+1}$, so belongs to $\mathcal U_{j+1}$.
 
-For a failing $u$ fix a witnessing word $g$. Then $z=g^{-1}ug$ fails to commute with $p_0$ and has radius at most $(4n_0+2)R<e(.47)$ since $n_0=O_{\gamma_+}(K)$ and $R\Le e(.4608)$. Fix $x_*\in U$. For each $x\in U$ put $c_x=x_*^{-1}x\in\mathcal D$. Designate each letter of $g$ as coming from one of the two sets in $\Sigma$ and remove those from $F_{j+1}$ to form $g^\circ$. Put
+For a failing $u$ fix a witness $g$. Then $z=g^{-1}ug$ fails to commute with $p_0$ and has radius at most $(4n_0+2)R<e(.47)$ since $n_0=O_{\gamma_+}(K)$ and $R\Le e(.4608)$. Fix $x_*\in U$. For each $x\in U$ put $c_x=x_*^{-1}x\in\mathcal D$. Assign each letter of $g$ to one of the two sets in $\Sigma$ and remove those from $F_{j+1}$ to form $g^\circ$. Put
 \begin{equation}\label{eq:22-deleted}
  w_x=(g c_x g^{-1})(g^\circ c_x(g^\circ)^{-1})^{-1}.
 \end{equation}
@@ -211,7 +211,7 @@ Now $J_\ell=J_\ell^+=0$ and $F_\ell=V_{2R}$. Test $u\in\mathcal U_\ell$ for comm
 
 As above the log size of the resulting set is at least $a-h_*$. All lie in $V_{R+2n_0}\subseteq F_\ell$, so their left differences lie in $H_\ell$. The displacement requirement is automatic on $J_\ell^+=0$. Apply Lemma~\ref{lem:23-6-reset} once more.
 
-A passing element $u$ centralizes $N=\langle\omega(p_0):\omega\in\langle\Omega\rangle\rangle$ by Lemma~\ref{lem:23-5-truncate}. This subgroup is normal in $T$ because the action includes all inner automorphisms. In particular $N_\ell\Le N$. Thus $1\ne u\in Z(N)$, a nontrivial abelian normal subgroup of $T$, a contradiction. This final argument also applies when $V_{2R}$ generates a proper subgroup.
+A passing element $u$ centralizes $N=\langle\omega(p_0):\omega\in\langle\Omega\rangle\rangle$ by Lemma~\ref{lem:23-5-truncate}. This subgroup is normal in $T$ since the action includes all inner automorphisms. In particular $N_\ell\Le N$. Thus $1\ne u\in Z(N)$, a nontrivial abelian normal subgroup of $T$, a contradiction. This also applies when $V_{2R}$ generates a proper subgroup.
 \end{proof}
 \fi
 

@@ -13,12 +13,12 @@ All logarithms are natural unless a base is indicated. For the alternating group
 
 % PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::prop::alternating
 \begin{mainproposition}[Thomas and Eberhard]\label{prop:alternating}
-There is an absolute constant $c$ such that $\Delta(A_n)\Le n^c$ for every $n\Ge5$.
+For some absolute constant $c$, $\Delta(A_n)\Le n^c$ for all $n\Ge5$.
 \end{mainproposition}
 
 % PP Pseudo-Proofs/34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main
 \begin{maintheorem}\label{thm:uniform}
-Let $G$ be a nonabelian finite simple group and $S$ any generating set of $G$. Put $X=\lceil\log |G|\rceil$. Then
+Let $G$ be a nonabelian finite simple group and $S$ any set generating $G$. For $X=\lceil\log |G|\rceil$,
 \[
   \Delta(G,S)\Le X^{O((\log X)^{1/2})}.
 \]
@@ -47,7 +47,7 @@ the final section of the chapter on the diameter bound in the full manuscript.
 
 \section{Comparison with earlier bounds}\label{sec:earlier}
 \ifoutline\else
-Babai, Kantor and Lubotzky \citep[Theorem 1.1]{BKL} showed that each nonabelian finite simple group $G$ has a set of at most seven generators giving diameter $O(\log |G|)$. Liebeck and Shalev \citep[Theorem 1.1]{LiebeckShalev} obtained a bound of order $\log |G|/\log |S|$ for conjugation-invariant generating sets $S$. In bounded Lie rank, Pyber and Szab\'o \citep[Theorems 2 and 4]{PyberSzabo} used a product theorem to obtain a polynomial bound in $X$ for arbitrary generating sets.
+Babai, Kantor and Lubotzky \citep[Theorem 1.1]{BKL} found for each nonabelian finite simple group $G$ a set of at most seven generators giving diameter $O(\log |G|)$. Liebeck and Shalev \citep[Theorem 1.1]{LiebeckShalev} gave a bound of order $\log |G|/\log |S|$ for conjugation-invariant generating sets $S$. In bounded Lie rank the product theorem of Pyber and Szab\'o \citep[Theorems 2 and 4]{PyberSzabo} gives a polynomial bound in $X$ for all generating sets.
 
 For $A_n$, Helfgott and Seress \citep{HelfgottSeress} obtained $\exp(O((\log n)^4\log\log n))$. Eberhard's formalization of an argument of Thomas \citep{ThomasEberhard} gives $O(n^{18})$. Buci\'c, He and Ku\v{c}er\'ak \citep[Theorem 1]{BHK} also state a polynomial bound. In the note to version~2 they say that they have yet to check the new arguments in detail. We use Eberhard's formalization. The alternating row in Table~\ref{tab:comparison} follows from $|A_n|=n!/2$.
 
@@ -67,7 +67,7 @@ Following Eberhard \citep{Eberhard}, we use a symmetric walk and a spectral proj
 
 To see the point of this choice, enlarge the generating set to a ball of radius $r\Ge1$ for the rescaled vector. The original unit vector still witnesses a small displacement, with a loss of at most a factor $r$. We maximize the inverse of the least possible generator displacement after dividing by a weight. The weight decreases as the generating set grows. Thus a large increase in volume would improve the maximum. A second term in the weight allows us to pass to simple sections of smaller natural dimension.
 
-The classification, Proposition~\ref{prop:alternating} and the bounded rank theorem leave a classical group. The projective support of an element is the least codimension of an eigenspace of a lift over the algebraic closure. A local model on a large ball separates nonidentity elements from scalars in normalized trace. This puts a lower bound on the support of each nonidentity element in a smaller ball. We seek an element contradicting that bound.
+The classification, Proposition~\ref{prop:alternating} and the bounded rank theorem leave a classical group. The projective support of an element is the least codimension of an eigenspace of a lift over the algebraic closure. A local model on a large ball separates nonidentity elements from scalars in normalized trace. We seek a nonidentity element in a smaller ball violating the resulting lower bound on support.
 \fi
 
 \section{Rank on a flag and rank on the whole space}\label{sec:proposed}
@@ -76,7 +76,7 @@ On the sum of two copies of an $m$-dimensional space, consider the matrix
 \[
   \begin{pmatrix} I & I \\ 0 & I \end{pmatrix}.
 \]
-It acts trivially on the first summand and on the quotient by it. Its difference from the identity has rank $m$. Thus even perfect control of ranks on the layers of an invariant flag can leave a large error on the original space.
+It acts trivially on the first summand and the quotient by it. Its difference from the identity has rank $m$. Knowing all ranks on the layers of an invariant flag can still leave a large error on the whole space.
 
 We restrict to subgroups and pass to subquotients to reduce the ranks we have to consider. At a change of spaces we start the return with an element of a specified perfect subgroup. If its rank on the new spaces and its displacement are small, we can replace it by an element of small rank on the old spaces. The replacement preserves nontriviality modulo the soluble radical and increases the displacement by a controlled amount. Figure~\ref{fig:return} shows where we use these replacements.
 

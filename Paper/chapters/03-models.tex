@@ -96,12 +96,12 @@ one has $\norm{(U_{x_i}-I)E}\Le2Q^{-1}$ throughout the current segment.
 \begin{proof}
 In constructing the first term use the initial alphabet. For each admissible $E$, a word of length at most $Q^2$ has commutator norm with $E$ at most $Q^{-4}$ by telescoping.
 
-\emph{Choosing a list.} Starting with the empty list, append an admissible $E_j$ if there is a $w_j$ of length at most $Q^2$ satisfying
+\emph{Choosing a list.} Start with no entries. Add an admissible $E_j$ if some $w_j$ of length at most $Q^2$ satisfies
 \[
  \norm{(U_{w_j}-I)E_k}\Le Q^{-2}\quad(k<j),
      \qquad \norm{(U_{w_j}-I)E_j}>Q^{-1}.
 \]
-The list has fewer than $\lceil2X\rceil$ entries. Indeed, form all products of the first $\lceil2X\rceil$ witnesses taken or omitted in increasing order. Cancel a common prefix of two different choices. At the first differing index $j$, the displacement on $E_j$ exceeds $Q^{-1}$. The two suffixes together change the comparison by at most $2\lceil2X\rceil Q^{-2}$, using
+The list has fewer than $\lceil2X\rceil$ entries. Form all products of the first $\lceil2X\rceil$ witnesses taken or omitted in increasing order. Cancel a common prefix of two different choices. At the first differing index $j$, the displacement on $E_j$ exceeds $Q^{-1}$. The suffixes together change the comparison by at most $2\lceil2X\rceil Q^{-2}$, using
 \[
  \norm{(U_{ab}-I)E}\Le\norm{(U_a-I)E}+\norm{(U_b-I)E}.
 \]
@@ -114,7 +114,7 @@ For each admissible $E$ put $a(g)=\min_{|\lambda|=1}\norm{(U_g-\lambda I)E}$. Fo
  a(x^g)\Le a(x)+2Q^{-4},\qquad
  \norm{(U_{[x,y]}-I)E}\Le2a(x)a(y)+O(Q^{-4}).
 \]
-The first inequality moves $E$ past $U_g^*$. For the second write $U_{[x,y]}-I=(U_xU_y-U_yU_x)U_x^*U_y^*$. Move $E$ past the last two factors. Subtract a minimizing scalar from each operator in the additive commutator. In either product, inserting $E$ between the factors costs at most $2Q^{-4}$ since the off-diagonal blocks have norm at most $Q^{-4}$.
+The first inequality moves $E$ past $U_g^*$. For the second use $U_{[x,y]}-I=(U_xU_y-U_yU_x)U_x^*U_y^*$. Move $E$ past the last two factors and subtract a minimizing scalar from each operator in the additive commutator. Inserting $E$ between the factors in either product costs at most $2Q^{-4}$ as the off-diagonal norms are at most $Q^{-4}$.
 
 The witness for $E$ has $a(x)\Le2\cdot10^{-4}$ by the same off-diagonal bound. Repeated commutation with a short conjugate thus gives full displacement at most $Q^{-3}$ in $O(\log u)$ steps. Indeed, with $b_0=2\cdot10^{-4}$ and $b_j$ the displacement after $j\Ge1$ steps, induction gives
 \[
@@ -211,7 +211,7 @@ A drop means $F_{I_0}(b_q^-,2X^{-100})<Q^{-1000}B_q$.
 
 % PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::range
 \begin{lemma}\label{lem:22-range}
-The entry estimates hold at stage zero. At any stage satisfying them, throughout the parameter ranges,
+The entry estimates hold at stage zero. At any stage where they hold, for all allowed parameters,
 \[
  e^{-3X}\Le F_j(b,c),\qquad
  F_i(b,c)\Le G_i(b,c,\lambda)
@@ -240,7 +240,7 @@ Work at a stage satisfying the entry estimates. Take $N=X^4$ and grid points
  b(j)=b_q^-+jX^3,\qquad c(j)=2X^{-100}-j\delta,\qquad
  \delta=X^{-106},\qquad 0\Le j\Le N+1.
 \]
-Thus $b(j)+(I_0+1)X^2\Le b_q^+$ and $c(j)\Ge X^{-100}$. Choose $1\Le i\Le I_0$, an index $0\Le j<N$ and $Q^{-1/100}\Le\lambda\Le1$. Write
+Thus $b(j)+(I_0+1)X^2\Le b_q^+$ and $c(j)\Ge X^{-100}$. Fix $1\Le i\Le I_0$, $0\Le j<N$ and $Q^{-1/100}\Le\lambda\Le1$. Write
 \[
  b=b(j),\quad c=c(j),\quad b'=b+X^3,\quad
  G=G_i(b,c,\lambda),\quad G'=G_i(b',c-\delta,\lambda).
@@ -265,7 +265,7 @@ At any minimizer $z'$ for $G'$, halving $\lambda$ saves at least $\lambda A_{i-1
 \[
  \frac{\lambda A_{i-1}(b',z')}{2G'}\Le1-G''/G'\Le\log(G'/G'').
 \]
-At fixed $i,j$ the last logarithm telescopes in $\lambda$. Write $F_i[j]=F_i(b(j),c(j))$. By Lemma~\ref{lem:22-range}, the average is at most
+At fixed $i,j$ the logarithm telescopes in $\lambda$. Put $F_i[j]=F_i(b(j),c(j))$. By Lemma~\ref{lem:22-range}, the average is at most
 \[
  \frac{\log 17+\log F_{i-1}[j+2]-\log F_i[j+1]}
     {\lfloor u/100\rfloor}.
@@ -275,7 +275,7 @@ Indeed $b(j+2)\Ge b'+X^2$ and $c(j+2)\Le c-\delta$. Replacing $j+2$ by $j+1$ in 
  \mathbb E\log(G'/G'')\Le
    \frac{\log17+O(X/N)+1000u/I_0}{\lfloor u/100\rfloor}=o(1).
 \]
-Choose a triple with the sum of the two nonnegative logarithms at most its mean. This works for all minimizers.
+Take a triple with the sum of the nonnegative logs at most its mean. It works for all minimizers.
 \end{proof}
 
 % PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::uniform_laws
@@ -299,7 +299,7 @@ Within a stage with the entry estimates and no drop, keep a successful selection
 
 % PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::def::paths
 \leavevmode\phantomsection\label{def:23-paths}%
-With $b,i$ as in the successful selection \eqref{eq:3-selection}, set $x=x_{i-1}$ and $\tau_\pm=\nu_n*\rho_\pm$. Let $\mathcal L$ denote the list of two laws $\tau_+$ and $\tau_+*\delta_{h_{i-1}}$, counting both even if equal. For each $\tau$ in this list define a path measure $\mathbb P_\tau$ as follows. Start with the geometric walk for $\nu=\nu_{2n}$, with length $J$ and independent letters $s_j$ of law $\sigma$, and use left increments
+With $b,i$ as in the successful selection \eqref{eq:3-selection}, set $x=x_{i-1}$ and $\tau_\pm=\nu_n*\rho_\pm$. Let $\mathcal L$ list the laws $\tau_+$ and $\tau_+*\delta_{h_{i-1}}$, counting both even if equal. For each $\tau$ in the list define the path measure $\mathbb P_\tau$ as follows. Start with the geometric walk for $\nu=\nu_{2n}$, with length $J$ and independent letters $s_j$ of law $\sigma$, and use left increments
 \[
  g_0=1,\qquad g_{j+1}=s_{j+1}g_j.
 \]
@@ -331,7 +331,7 @@ Using the path density bound and adding the remaining mass shows that $\omega_\t
 
 % PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::def::step_law
 \leavevmode\phantomsection\label{def:23-step-law}%
-For a law $\rho$ write $L_j(\rho)$ for the law of $x_j^g$ or its inverse, chosen with equal probability after sampling $g\sim\rho$. Put
+For a law $\rho$ let $L_j(\rho)$ denote the law of $x_j^g$ or its inverse, equally likely after sampling $g\sim\rho$. Put
 \begin{equation}\label{eq:3-steps}
  \begin{aligned}
  \alpha&=Q^{-1/20},\qquad Z=1+\lambda+4\alpha,\\
@@ -341,7 +341,7 @@ For a law $\rho$ write $L_j(\rho)$ for the law of $x_j^g$ or its inverse, chosen
  A(z)&=\mathbb E_{y\sim\mu}\norm{\beta_z(y)}^2.
  \end{aligned}
 \end{equation}
-Call the first term of $Z\mu$ the principal term. Contributions to expectations include each term's coefficient divided by $Z$.
+Call the first term of $Z\mu$ the principal term. In expectations divide each coefficient by $Z$.
 
 % PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::domination
 \begin{lemma}\label{lem:23-domination}
@@ -396,7 +396,7 @@ There is a number $t\Ge0$ satisfying
 \]
 \end{lemma}
 \begin{proof}
-The comparison of $F$ and $G$ follows from Lemma~\ref{lem:23-translated-minimum} and $1\Le Z\Le2+o(1)$. The gradient at $z$ is $2Bw$. Minimizing on the ball gives $Bw=-tz$ with $t\Ge0$, taking $t=0$ in the interior. Expanding the quadratic gives
+To compare $F$ and $G$, use Lemma~\ref{lem:23-translated-minimum} and $1\Le Z\Le2+o(1)$. The gradient at $z$ is $2Bw$. Minimizing on the ball gives $Bw=-tz$ with $t\Ge0$, taking $t=0$ in the interior. Expansion gives
 \[
  o(F)=A(z')-A(z)=2t\langle z,z-z'\rangle+
                   \mathbb E_\mu\norm{(U_y-I)(z'-z)}^2.
@@ -486,7 +486,7 @@ Now $U_db_y-b_{dyd^{-1}}=U_d(U_y-I)(w-U_d^*w)$. Averaging its squared norm over 
 \[
  \norm{pp^*-qq^*}_1\Le(\norm{p}+\norm{q})\norm{p-q},
 \]
-Cauchy--Schwarz shows that $C'=\mathbb E_{d,y}b_{dyd^{-1}}b_{dyd^{-1}}^*$ is within $O(X^{-50})F$ in trace norm of $\mathbb E_d\mathcal T_d C$. Its trace is consequently $F+O(X^{-50})F$. Also $C'\preceq(1-a/n)^{-1}C$ by Lemma~\ref{lem:23-domination}. The trace norm of their positive difference equals the trace difference, giving $\norm{C'-C}_1\ll X^{-50}F$. The triangle inequality concludes the proof.
+Cauchy--Schwarz shows that $C'=\mathbb E_{d,y}b_{dyd^{-1}}b_{dyd^{-1}}^*$ is within $O(X^{-50})F$ in trace norm of $\mathbb E_d\mathcal T_d C$. Its trace is thus $F+O(X^{-50})F$. Also $C'\preceq(1-a/n)^{-1}C$ by Lemma~\ref{lem:23-domination}. The trace norm of their positive difference equals the trace difference, giving $\norm{C'-C}_1\ll X^{-50}F$. The triangle inequality finishes the proof.
 \end{proof}
 
 % PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::lem::smoothing
@@ -516,7 +516,7 @@ Evaluate $\mathcal J$ on $\mathcal T_d V^{(0)}$ and average under $\nu_a$. The f
 \[
  \mathbb E_d\norm{\mathcal T_d V^{(0)}-V^{(0)}}_2^2\ll X^{-50}F^2.
 \]
-Jensen's inequality gives the first claim. Pairing the resolvent equation for $V^{(1)}$ with $V^{(1)}$ gives the second, as in the first resolvent computation. For the third, apply Jensen to the average defining $V^{(1)}$ and use the same conjugation bound on the mean square commutator of $V^{(0)}$. This comparison introduces no factor $l$ in the linear term.
+Jensen's inequality gives the first claim. Pairing the resolvent equation for $V^{(1)}$ with $V^{(1)}$ gives the second, as before. For the third, apply Jensen to the average defining $V^{(1)}$ and use the same conjugation bound on the mean square commutator of $V^{(0)}$. This introduces no factor $l$ in the linear term.
 \end{proof}
 
 % PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::def::spectral_cut
@@ -828,7 +828,7 @@ by Lemma~\ref{lem:23-drift}. The cocycle identity \eqref{eq:3-cocycle} identifie
 
 Every conjugating law is dominated by $10e^{b+X^2}\nu$ by Lemma~\ref{lem:23-domination}. By the geometric tail in \eqref{eq:3-geometric} and $b\Le X^{700}$, with probability $1-o(1)$ every conjugator can be written with at most $nX^{705}$ letters. Indeed the union bound costs only $M l$ times $10\exp(b+X^2-X^{705}/2)$. Hence each step has length at most $2nX^{705}+Q^2\Le Q^{205}$ by Lemma~\ref{lem:21-witnesses}.
 
-Since $\mathbb E\norm{Z_l}^2=Ms^2\Le R_l^2$, Markov's inequality and the error estimates give probability at least $1/2$ for the joint event
+Since $\mathbb E\norm{Z_l}^2=Ms^2\Le R_l^2$, Markov's inequality and the error bounds give, with probability at least $1/2$,
 \[
  \begin{gathered}
     |H_M|_{\mathcal A}\Le M l Q^{205},\qquad
@@ -918,7 +918,7 @@ It follows that $x^G$ is a product of at most $2k+1$ terms. Each prefix index $j
 \]
 Here $d$ is independent. Discard $k>N_*=nX^{705}$ at cost at most $16e^{-X^{704}}$ for the original left side, using $\norm{v_{q+1}}\Le\norm{w_*}\Le2$ and the geometric tail with density $e^{b_{q+1}^+}$. In each inner average discard lengths $l>nX^{510}$ of $d$ at cost at most $16e^{-X^9}$ since $a_*=nX^{500}$.
 
-Fix $j$ and a retained $l$. Work first \emph{before reweighting}, keeping the event $k\Ge j$. Write $\theta=1-1/(2n)$. Conditional on this event, the number of old slots in the first $j$ steps is binomial. Given this number $s\Le j$, the law of $d^{-1}\bar G_j$ is $\sigma^{*(s+l)}$ by symmetry and independence. Including the probability of the event gives the bound
+Fix $j$ and a retained $l$. Work first \emph{before reweighting}, keeping the event $k\Ge j$. Write $\theta=1-1/(2n)$. On this event, the number of old slots in the first $j$ steps is binomial. Given this number $s\Le j$, the law of $d^{-1}\bar G_j$ is $\sigma^{*(s+l)}$ by symmetry and independence. Including the event probability gives
 \[
  \theta^j\sigma^{*(s+l)}
     \Le 2n\theta^{j-s-l}\nu_{2n}
@@ -957,7 +957,7 @@ Lemma~\ref{lem:2-7-prefix} applied with the energy in \eqref{eq:3-energies} give
  d_{q+1}\Le d_q+4X^{-100}+\sqrt{a_*}\,Q^{-1600}
                    \Le d_q+10X^{-100}.
 \]
-Summing the center increments through any prefix of at most $X$ stages costs $O(X^{-98})<X^{-90}$. This proves by induction the entry estimates up to $q=X$, starting at Lemma~\ref{lem:22-range}. Every step in the induction uses Lemma~\ref{lem:26-volume} with uniform errors. But $B_X\Le Q^{-590X} B_0<e^{-3X}$, contradicting the lower bound of Lemma~\ref{lem:22-range}.
+Summing the center increments through any prefix of at most $X$ stages costs $O(X^{-98})<X^{-90}$. This proves by induction the entry estimates up to $q=X$, starting at Lemma~\ref{lem:22-range}. Each step uses Lemma~\ref{lem:26-volume} with uniform errors. But $B_X\Le Q^{-590X} B_0<e^{-3X}$, contradicting the lower bound in Lemma~\ref{lem:22-range}.
 \end{proof}
 
 % PP Pseudo-Proofs/2_models/7_compression.md#2_models/7_compression::thm::local_model

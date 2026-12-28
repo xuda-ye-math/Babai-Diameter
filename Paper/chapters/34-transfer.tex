@@ -1,13 +1,13 @@
 \chapter{Centralizers and restrictions}\label{ch:transfer}
 \ifoutline\else
-We now seek a step of Definition~\ref{def:26-7-step} whenever the two volume tests \eqref{eq:31-passing} hold. We first show that on a single orbit there must be a centralizer which is large in one of two senses. Either the centralizer has many elements in a short ball, or it has many distinct images modulo the soluble radical of the subgroup they generate.
+We now seek a step of Definition~\ref{def:26-7-step} whenever the two volume tests \eqref{eq:31-passing} hold. We first find on one orbit a centralizer large in one of two senses. Either the centralizer has many elements in a short ball, or it has many distinct images modulo the soluble radical of the subgroup they generate.
 
 To use this conclusion for the group $\Gamma$ we need to count the labels retained under restriction. We do this by partitioning a set of generators and taking differences within the parts. In the absence of a step, the bounds on these partitions restrict both the conjugacy classes of high labels and the products of low labels.
 \fi
 
 \section{Two centralizer bounds on one orbit}\label{sec:pp-31-1}
 \ifoutline\else
-The long model forces a large intersection with a centralizer. If the radical quotient accounts for few elements of the intersection, we can extract many commuting elements. After choosing these elements we use the short model to make them simultaneously diagonal. A second application of the moment estimate then contradicts their number.
+The long model forces a large intersection with a centralizer. If the radical quotient accounts for few elements of the intersection, we can extract many commuting elements. We use the short model to diagonalize them simultaneously. Applying the moment estimate again contradicts their number.
 
 % PP Pseudo-Proofs/31_screen/1_obstruction.md#31_screen/1_obstruction::lem::obstruction
 \begin{lemma}\label{lem:31-1-obstruction}
@@ -46,7 +46,7 @@ This uses the first bound in \eqref{eq:34-centralizers}. All words of length at 
  \log K=o(W),\qquad W=o(\log b),\qquad
  \log(2+d_+/b)=O(L+\log K)=o(W).
 \]
-The log length is $O(W^{2/3}\log^{1/3}(2+W)+\log(2K))=o(K^{.35})$. Hence there is a pairwise commuting set $A$ satisfying
+The log length is $O(W^{2/3}\log^{1/3}(2+W)+\log(2K))=o(K^{.35})$. Thus some pairwise commuting set $A$ satisfies
 \begin{equation}\label{eq:34-commuting}
  A\subseteq V'_{r_A},\qquad r_A=2u_0e(.35),\qquad
  h(A)\gg b/\log^2(2+d_+/b)\gg f/K^4.
@@ -123,7 +123,7 @@ Within each fiber the labels lie in one coset of $\alpha_\Gamma(\operatorname{Ra
 
 % PP Pseudo-Proofs/32_progress/1_transfer.md#32_progress/1_transfer::lem::retention
 \begin{lemma}\label{lem:32-1-retention}
-For this assertion take any nonempty $B'\subseteq Y$, and now put $Z'=(B')^{-1}B'\cup Y_N$ and $H=\langle Z'\rangle$. Then
+Take any nonempty $B'\subseteq Y$ and put $Z'=(B')^{-1}B'\cup Y_N$ and $H=\langle Z'\rangle$. Then
 \[
  h(\alpha_H Z')\Ge h(\alpha_\Gamma B')-f/K^{.119}-O(E).
 \]
@@ -193,9 +193,9 @@ With no low step, $h(\alpha_H Z')<fK^{-20}$. By \eqref{eq:34-partition},
 \Needspace{16\baselineskip}
 \noindent\textup{(2)}\enspace \emph{Multiplication.} If $x_1x_2$ were high, choose a lift $x$ of this product in $Y^{L'}$. For $y\in\Sigma$ record $(x_1^y,x_2^y)$. Both entries are in $\mathcal D$ by conjugacy invariance and the length bound. Thus the record has log size $o(f)$. In a largest fiber $C$ we have $h(C)\Ge f-o(f)$. Every element of $C^{-1}C$ centralizes $x_1x_2$.
 
-Lift the fiber to $Y$, with one lift per label, and take all left differences of the lifts together with $Y_N$ as $A$. This gives $b_x(A)=0$ and $h(\alpha_\Gamma A)\Ge h(C)$. The second inequality of \eqref{eq:34-high} bounds this same log size by $o(f)$, a contradiction.
+Lift the fiber to $Y$ once per label and take all left differences of the lifts together with $Y_N$ as $A$. This gives $b_x(A)=0$ and $h(\alpha_\Gamma A)\Ge h(C)$. The second inequality of \eqref{eq:34-high} bounds this log size by $o(f)$, a contradiction.
 
-\noindent\textup{(3)}\enspace \emph{The shorter interval.} Let $B'$ be a set of lifts in $Y^{e(.482)}$ of all labels in the assertion, one per label. Use the one-part construction of part~1 with this $B'$. In a product of at most $M$ conjugated differences all the contributing labels from $B'$ and their inverses are low. Conjugation preserves rank, and each conjugated difference is low by part~2, since the two conjugated letters and their product have length at most $(2+2b_0)e(.482)$ in $\Sigma$. Each additional kernel letter has label one. All intermediate products have length at most
+\noindent\textup{(3)}\enspace \emph{The shorter interval.} Form $B'$ by taking one lift in $Y^{e(.482)}$ per label in the assertion. Use the one-part construction of part~1 with this $B'$. In a product of at most $M$ conjugated differences all contributing labels from $B'$ and their inverses are low. Conjugation preserves rank, and each conjugated difference is low by part~2, since the two conjugated letters and their product have length at most $(2+2b_0)e(.482)$ in $\Sigma$. Each additional kernel letter has label one. All intermediate products have length at most
 \[
  M(2+2b_0)e(.482)<L'-2.
 \]

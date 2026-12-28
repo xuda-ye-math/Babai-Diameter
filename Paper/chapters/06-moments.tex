@@ -11,7 +11,7 @@ The spaces in this section are finite dimensional. For a scalar random variable 
 \leavevmode\phantomsection\label{def:51-slot-projection}%
 Let $E$ be a complex Hilbert space and $m$ a positive integer. For a unit vector $w\in E$ put $P_w=ww^*$. Fix $0<\delta<1$. In $E^{\otimes m}$ let $\Pi_w$ be the sum of all tensor products of $m$ factors $P_w$ or $I-P_w$ with at most $\delta m$ occurrences of $I-P_w$. This is an orthogonal projection since the summands have mutually orthogonal ranges.
 
-On two copies of $E^{\otimes m}$ let $S_i$ exchange their $i$th slots. The commuting orthogonal projections $(I+S_i)/2$ have product
+On two copies of $E^{\otimes m}$ let $S_i$ swap slot $i$. The commuting orthogonal projections $(I+S_i)/2$ have product
 \[
 \mathcal S=\prod_{i=1}^m \frac{I+S_i}{2}.
 \]
@@ -39,7 +39,7 @@ Conditionally on $\mathcal F_i$, the last factor is a convex combination of inde
 \mathbb E(Q_{i+1}^2\mid\mathcal F_i)=Q_i^2(1+\operatorname{tr}D_i^2),
 \qquad \mathbb E Q_i^3\Le 6^i.
 \end{equation}
-Set $a_i=2^{-i}\mathbb E Q_i^2$. These numbers are nonincreasing from one since $\operatorname{tr}D_i^2\Le1$. For a single Gaussian vector $g$, the matrix $\mathbb E(gg^*)^{\otimes 2}$ equals $I+S$ with $S$ the swap. Its entry at row $(p,q)$ and column $(s,t)$ is $\delta_{ps}\delta_{qt}+\delta_{pt}\delta_{qs}$ by independence, circular symmetry and the fourth absolute moment two. Applying this identity in every slot gives
+Set $a_i=2^{-i}\mathbb E Q_i^2$. These numbers are nonincreasing from one since $\operatorname{tr}D_i^2\Le1$. For a Gaussian vector $g$, $\mathbb E(gg^*)^{\otimes 2}$ equals $I+S$ with $S$ the swap. Its entry at row $(p,q)$ and column $(s,t)$ is $\delta_{ps}\delta_{qt}+\delta_{pt}\delta_{qs}$ by independence, circular symmetry and the fourth absolute moment two. Applying this in each slot gives
 \[
 a_m=\langle\psi\otimes\psi,\mathcal S(\psi\otimes\psi)\rangle
        =\norm{\mathcal S(\psi\otimes\psi)}^2.
@@ -79,7 +79,7 @@ Integrating all but one slot contributes an identity operator in each integrated
        \Ge \frac{\delta}{8e}\mathbb P(E_r)\Ge e^{-o(m)}.
 \end{equation}
 
-Let $\mathbb P_{\mathrm{tail}}$ denote the law of the last $n$ coordinates under $\mathbb P$. For fixed $w$, the integral matrices for success and failure are $(I+P_w)/e$ and $I-(I+P_w)/e$. Both are diagonal on $\mathbb Cw\oplus w^\perp$. Expand their tensor product for each sequence of outcomes, putting $I$ on the first $r$ slots. This gives the following sampling rule. Choose a pattern of the two subspaces in all $m$ slots with probability the squared norm of the corresponding projection of $\psi$. Given the pattern, the last $n$ tests are independent with success probabilities $2/e$ on $\mathbb Cw$ and $1/e$ on $w^\perp$.
+Let $\mathbb P_{\mathrm{tail}}$ denote the law of the last $n$ coordinates under $\mathbb P$. For fixed $w$, the integral matrices for success and failure are $(I+P_w)/e$ and $I-(I+P_w)/e$. Both are diagonal on $\mathbb Cw\oplus w^\perp$. Expand their tensor product for each sequence of outcomes, putting $I$ on the first $r$ slots. This gives a sampling rule. Choose a pattern of the two subspaces in all $m$ slots with probability the squared norm of the corresponding projection of $\psi$. Given the pattern, the last $n$ tests are independent with success probabilities $2/e$ on $\mathbb Cw$ and $1/e$ on $w^\perp$.
 
 If fewer than $\delta n/2$ of the last $n$ slots lie in $w^\perp$, the total number of such slots is at most $r+\delta n/2\Le\delta m$ for large $m$. These patterns have combined probability at most $\norm{\Pi_w\psi}^2$. For every remaining pattern the conditional mean of $T_w$ is at most $(2-\delta/2)/e$, so reaching $b_0$ requires an upward deviation of at least $\delta/(4e)$.
 
@@ -182,7 +182,7 @@ N(a,a)=|F|/|A|,\qquad N(a,a')\Le M e^\Gamma\quad (a\ne a').
 \[
 \langle v_s,v_t\rangle=|A\cap At^{-1}s|/|A|=p(s^{-1}t).
 \]
-For each fixed $g\in B$ the vectors $v_{ag}$ are supported in $F$. Their projections on the unit vector $|F|^{-1/2}\mathbf1_F$ have coefficient $\sqrt{|A|/|F|}$. Subtracting these projections leaves a positive semidefinite Gram matrix. Sum over $g$ and multiply by $M/|A|$. The removed Gram matrix becomes $\mathbf1\mathbf1^\top$, and the diagonal before removal is $M|B|/|A|$.
+For fixed $g\in B$ the vectors $v_{ag}$ are supported in $F$. Their projections on the unit vector $|F|^{-1/2}\mathbf1_F$ have coefficient $\sqrt{|A|/|F|}$. Removing these projections leaves a positive semidefinite Gram matrix. Sum over $g$ and multiply by $M/|A|$. The removed Gram matrix becomes $\mathbf1\mathbf1^\top$, and the original diagonal is $M|B|/|A|$.
 
 If $g^{-1}xg=(g')^{-1}xg'$ for $g,g'\in B$, then $gg'^{-1}\in C_G(x)\cap BB^{-1}$. Fixing one $g'$ in each fiber shows that for $x\ne1$ in $A^{-1}A$ every conjugate occurs at most $e^\Gamma$ times. Thus $\sum_{g\in B}p(g^{-1}xg)\Le e^\Gamma |A|$. This proves the off-diagonal bound.
 
@@ -191,6 +191,6 @@ If $g^{-1}xg=(g')^{-1}xg'$ for $g,g'\in B$, then $gg'^{-1}\in C_G(x)\cap BB^{-1}
 \sum_{k\in J}\sum_{\substack{g\in B\\ gk\in E}}p(g^{-1}xg)
    =|E|\sum_{g\in B}p(g^{-1}xg)\Ge |E||A|/(2M).
 \]
-Choose $k$ with inner sum at least $|E||A|/(2M M'|D|)$. Keeping one term for each distinct value $y=g^{-1}xg$ costs a factor of at most $e^\Gamma$. All the retained values satisfy $k^{-1}yk=(gk)^{-1}x(gk)$ with $gk\in E$. For $Y=Uk$ and $Y'=U'k$ the probability of $Y^{-1}Y'=k^{-1}yk$ is $p(y)/|A|$. Summing over the retained values proves the claim.
+Choose $k$ with inner sum at least $|E||A|/(2M M'|D|)$. Keeping one term for each distinct value $y=g^{-1}xg$ costs a factor of at most $e^\Gamma$. Each retained value satisfies $k^{-1}yk=(gk)^{-1}x(gk)$ with $gk\in E$. For $Y=Uk$ and $Y'=U'k$ the probability of $Y^{-1}Y'=k^{-1}yk$ is $p(y)/|A|$. Summing over these values proves the claim.
 \end{proof}
 \fi

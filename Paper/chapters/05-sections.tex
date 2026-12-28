@@ -221,7 +221,7 @@ Let $\mathcal D$ be a symmetric generating set for $D$ in $V_{sX^{40}}$ containi
                        \qquad 0\Le j\Le\lceil X^5\rceil.
 \end{aligned}
 \end{equation}
-Here $\mathcal W^0=\{1\}$. The sets $\mathcal A_j$ are increasing and symmetric. They lie in $D\cap V_{sX^{56}}$ by normality and the bound on $j$.
+Here $\mathcal W^0=\{1\}$. The increasing symmetric sets $\mathcal A_j$ lie in $D\cap V_{sX^{56}}$ by normality and the bound on $j$.
 
 % PP Pseudo-Proofs/4_sections/3_columns.md#4_sections/3_columns::lem::column_action
 \begin{lemma}\label{lem:43-column-action}
@@ -306,7 +306,7 @@ Let $q:J\to P$ be as in Definition~\ref{def:41-section}. Let $S\subseteq J$ be s
 \[
 \psi:S^{X^{40}}\to\Lambda,\qquad \log|\Lambda|\Le X^{10},
 \]
-to a finite group multiplies exactly whenever both inputs and their product are in its domain. Put $L=\langle\psi(S)\rangle$ and take $\ell$ from \eqref{eq:5-derived-length}. Then there is a normal subgroup $N$ of $L$ with $N^{(\ell)}=1$ and a surjection $\beta:P\to L/N$ such that
+to a finite group preserves each product whose factors and value lie in its domain. Put $L=\langle\psi(S)\rangle$ and take $\ell$ from \eqref{eq:5-derived-length}. There are a normal subgroup $N$ of $L$ with $N^{(\ell)}=1$ and a surjection $\beta:P\to L/N$ satisfying
 \begin{equation}\label{eq:5-quotient}
 \beta(q(a))=\psi(a)N\qquad(a\in S).
 \end{equation}
@@ -354,7 +354,7 @@ Suppose $q:J\to P$ has central kernel and a symmetric set $Y\subseteq J\cap V_{4
 \end{lemma}
 
 \begin{proof}
-Since $T_i$ is perfect, $q(M_i)=T_i$ and $E_i=M_i\ker q$. Centrality then gives $M_i=E_i'=M_i'$. Its center is exactly its intersection with the kernel, since $T_i$ is centerless. For $i\ne j$, the commutators of $E_i$ and $E_j$ lie in the central kernel. Thus for fixed $y\in E_j$ the map $x\mapsto[x,y]$ on $E_i$ is a homomorphism to the kernel and vanishes on $M_i$.
+Since $T_i$ is perfect, $q(M_i)=T_i$ and $E_i=M_i\ker q$. Centrality then gives $M_i=E_i'=M_i'$. Its center is its intersection with the kernel since $T_i$ is centerless. For $i\ne j$, the commutators of $E_i$ and $E_j$ lie in the central kernel. For fixed $y\in E_j$, $x\mapsto[x,y]$ on $E_i$ is thus a homomorphism to the kernel, vanishing on $M_i$.
 
 Every element of a finite quasisimple group is a product of at most two commutators \citep[Propositions 1.19 and 1.21]{NikolovSegal}. Replace each input by a member of $Y$ with the same projection. This multiplies each input by a central element and leaves the commutator unchanged. Hence $M_i\subseteq V_{32sX^{20}}$. Since $\log|P|\Le X$ and each factor has order at least three, there are at most $X$ factors. This gives the asserted radius for their product, to which we apply Lemma~\ref{lem:45-unitary-correction}.
 \end{proof}
@@ -407,7 +407,7 @@ Let $J\Le G$ map onto a nonabelian simple group $T$ with soluble kernel and with
 \[
 \log|T|\ll\log^2(2d),\qquad \log|T|\Le C_* (\log X)^2,
 \]
-with $C_*$ as in Lemma~\ref{lem:13-degree}. The conclusions apply separately to every factor of a product with such lifts and soluble kernel.
+with $C_*$ as in Lemma~\ref{lem:13-degree}. This applies to each factor of a product with such lifts and soluble kernel.
 \end{proposition}
 
 \begin{proof}

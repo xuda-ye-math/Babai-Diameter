@@ -58,7 +58,7 @@ $$
 - 每一章写完后均由独立审查者对照证明源和上游引理审读，修订后再按章组复核。跨章复核另查位移与词长、两个模型的定义域、秩与体积估计的适用范围以及逆向提升。两份附录及三个索引分别核对。这些是稿件审读记录，不能代替机器核验。
 - [逐节对照](PROOF-MAP.md) 从主定理反向追踪到全部 554 个数学条目。其中有 390 个带证明的结果、141 个定义和 23 项局部设定。局部设定在对应的引理或章节内使用。证明内的一处带编号不等式随其所属引理计入阅读器，12 个文献条目另列。
 - 独立预览在 `build/preview-fixed/` 中。正文、总纲、前两编阅读本分别是 `manuscript.pdf`、`outline.pdf` 和 `preliminary.pdf`。同目录的 `reader.html` 以本版 `pages.json` 定位正文。
-- [318 页正文](main.pdf)、[页码表](pages.json)和[离线阅读器](../Pseudo-Proofs/dependencies.html)使用同一套章号和页码。正文印刷页码加 16 即为 PDF 页序。
+- [313 页正文](main.pdf)、[页码表](pages.json)和[离线阅读器](../Pseudo-Proofs/dependencies.html)使用同一套章号和页码。正文印刷页码加 16 即为 PDF 页序。
 - [446 页旧稿](archive/446-pages/Paper/main.pdf)、[旧页码表](archive/446-pages/Paper/pages.json)和[原版阅读器](archive/446-pages/Pseudo-Proofs/dependencies.html)已配套归档，可用[当时的源码](https://github.com/xuda-ye-math/Babai-Diameter/tree/2da0f8bb68d7fd2f18e6f1eae083da06eb02daab)重现。
 
 ## 历史版本

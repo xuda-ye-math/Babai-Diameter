@@ -1,6 +1,6 @@
 \chapter{Characters and translates}\label{ch:shifts}
 \ifoutline\else
-Let a soluble group act on a finite abelian group. We want to express a given element as a short sum of translates of a prescribed set. Failure gives a character whose values on these translates lie close to zero in $\mathbb R/\mathbb Z$. On a ball of translates we can then lift its values to rational numbers without losing short additive relations.
+Let a soluble group act on a finite abelian group. We seek to express a given element as a short sum of translates of a prescribed set. Failure gives a character whose values on these translates lie close to zero in $\mathbb R/\mathbb Z$. On a ball of translates we can lift its values to rationals while preserving short additive relations.
 
 Translation on the lifted rows gives rational matrices. We will use integral polynomials in these matrices to isolate common eigenspaces. The estimates have to control the values of the polynomials on the rows, since the coefficients of the polynomials themselves may be large. We begin with two bounds for the permutation groups that will act on the abelian groups.
 \fi
@@ -11,7 +11,7 @@ Write $\exp G$ for the least common multiple of the element orders of a finite g
 
 % PP Pseudo-Proofs/14_shifts/1_soluble.md#14_shifts/1_soluble::lem::linear_order
 \begin{lemma}\label{lem:17-1-linear-order}
-If $P\Le\operatorname{GL}_n(q)$ is soluble and irreducible over $\mathbb F_q$, then $\log|P|\Le Cn\log q$ with an absolute constant $C$.
+If $P\Le\operatorname{GL}_n(q)$ is soluble and irreducible over $\mathbb F_q$, $\log|P|\Le Cn\log q$ for an absolute $C$.
 \end{lemma}
 \begin{proof}
 \textup{(1)}\enspace \emph{Reduction to primitive groups.} Choose a direct sum decomposition into nonzero spaces permuted by $P$, maximizing the number $r$ of summands. Irreducibility gives transitivity. The stabilizer of one summand acts irreducibly on it, since a proper nonzero invariant subspace could be transported to all summands and their sum would contradict irreducibility. Its induced action is primitive as a linear group, since a further permuted direct sum decomposition could likewise be transported.
@@ -42,7 +42,7 @@ Conjugation embeds $C_0/A$ into the automorphisms of $E$ fixing $A$ pointwise. T
 
 % PP Pseudo-Proofs/14_shifts/1_soluble.md#14_shifts/1_soluble::lem::primitive_order
 \begin{lemma}\label{lem:17-1-primitive-order}
-A soluble primitive permutation group $G$ of degree $n$ satisfies $|G|\Le n^C$ with an absolute constant $C$.
+A soluble primitive permutation group $G$ of degree $n$ has $|G|\Le n^C$ for an absolute $C$.
 \end{lemma}
 \begin{proof}
 For $n=1$ the assertion is immediate. Otherwise a minimal nontrivial normal subgroup $V$ is elementary abelian, by solubility and minimality. Its orbits form an invariant partition. They cannot all be singletons by faithfulness, so $V$ is transitive. An abelian transitive permutation group acts regularly, since all point stabilizers coincide and the action is faithful.
@@ -133,7 +133,7 @@ For each integer $j\Le N/2$ form the matrix
 \]
 Its rational rank is at most $2X$. Indeed choose a maximal subset of the $xu$ having distinct subset sums. As in Lemma~\ref{lem:17-2-short-sums}, every $xu$ is an integral combination of at most $2X$ selected elements with coefficients of absolute value at most one. After applying $z$ and then $\chi$, the discrepancy in the lifted equality is an integer bounded in absolute value by $(2X+1)\sigma<1$. Thus these are row relations over $\mathbb Q$.
 
-The ranks are nondecreasing. Starting at $\lceil2X\rceil$, more than $2X$ disjoint successive steps of size $4L$ fit before $N/2$. Choose one starting at $r$ where the rank stays constant. Take $V$ to be the row space at $r+4L$, writing $v_{x,u}$ for a row and $v_x=v_{x,1}$. Equality of the two ranks gives both the spanning and separation assertions.
+The ranks are nondecreasing. Starting at $\lceil2X\rceil$, more than $2X$ disjoint successive steps of size $4L$ fit before $N/2$. Choose a step starting at $r$ with no rank increase. Let $V$ be the row space at $r+4L$, writing $v_{x,u}$ for a row and $v_x=v_{x,1}$. Equal ranks give both spanning and separation.
 
 For a letter or its inverse $s$, the rule $v_{x,u}T_s=v_{x,us}$ for $|u|<r+4L$ respects all linear relations. At the separating coordinates $(z,\chi)$ the values on the right are those of $v_{x,u}$ at $(sz,\chi)$. The rule thus gives an operator, with inverse $T_{s^{-1}}$ as checked on the spanning rows. This defines a representation, and iteration from $v_x$ gives the first coordinate formula. For every row $v$ the identity $(vT_s)_{z,\chi}=v_{sz,\chi}$ holds whenever $|z|<r+4L$, by checking the spanning rows. Iterating this identity gives the second formula.
 
@@ -213,7 +213,7 @@ Put $M=\max_\zeta\norm{P_\zeta}_\infty$. At each integer $i$ in the range, choos
 \[
  |P_\zeta(i)|\Le\delta+O\bigl((D^4 X/H+D^5/X)M\bigr).
 \]
-Passing from integer to real arguments costs a further $O(D^3 M/H)$. All three coefficients of $M$ tend to zero. Thus $M\Le 2\delta$ for large $X$. Iterating the derivative bound with $CD^3/H<X^{-5}$ and evaluating at zero proves the claim.
+Passing to real arguments costs another $O(D^3 M/H)$. All three coefficients of $M$ tend to zero. Thus $M\Le 2\delta$ for large $X$. Iterating the derivative bound with $CD^3/H<X^{-5}$ and evaluating at zero proves the claim.
 \end{proof}
 
 % PP Pseudo-Proofs/14_shifts/3_frequencies.md#14_shifts/3_frequencies::lem::short_relation
@@ -221,14 +221,14 @@ Passing from integer to real arguments costs a further $O(D^3 M/H)$. All three c
 For all sufficiently large $R$, there exists a nonzero $f\in\mathbb Z[T]$ of degree less than $D=\lceil R^4\rceil$, with coefficients in $\{0,1,-1\}$ and leading coefficient one, divisible by every $T^a-1$ for $1\Le a\Le R$.
 \end{lemma}
 \begin{proof}
-Consider the $2^D$ choices of coefficients zero or one at degrees from zero through $D-1$. The remainder modulo $T^a-1$ has coefficients between zero and $D$. The list of all remainders thus takes at most $(D+1)^{\sum_{a\Le R}a}<2^D$ values. Subtract two choices with the same list, choosing the sign to make the leading coefficient one.
+Consider the $2^D$ choices of coefficients zero or one in degrees zero through $D-1$. The remainder modulo $T^a-1$ has coefficients between zero and $D$. The list of remainders takes at most $(D+1)^{\sum_{a\Le R}a}<2^D$ values. Subtract two choices with the same list, choosing the sign to make the leading coefficient one.
 \end{proof}
 
 % PP Pseudo-Proofs/14_shifts/3_frequencies.md#14_shifts/3_frequencies::lem::joint_witness
 \begin{lemma}\label{lem:17-3-joint-witness}
 Let a finite family of commuting invertible matrices on a nonzero complex vector space of dimension at most $2X$ be marked as generators, with word length allowing inverses. The group they generate may be infinite. For every word of length at most $X^5$ suppose its eigenvalues have order at most $2D^2$ and its Jordan blocks have size at most $D$, where $2\Le D\Le X^{1/1000}$ and $X$ is sufficiently large.
 
-Decompose the space into simultaneous generalized eigenspaces. On one such space, denote the eigencharacter by $\chi$ and write the action of $g$ as $\chi(g)\exp N_g$. Let $n$ be the order of $\chi$, and let $h$ be the least positive integer for which every product of $h$ of the $N_g$ is zero. Then $n\Le2D^2$, $h\Le D$, and a word $b$ of length at most $D^{10}$ satisfies
+Decompose the space into simultaneous generalized eigenspaces. On one such space write the eigencharacter as $\chi$ and the action of $g$ as $\chi(g)\exp N_g$. Let $n$ be the order of $\chi$ and $h$ the least positive integer such that each product of $h$ of the $N_g$ is zero. Then $n\Le2D^2$, $h\Le D$, and a word $b$ of length at most $D^{10}$ satisfies
 \[
  \operatorname{ord}\chi(b)=n,\qquad N_b^{h-1}\ne0.
 \]
@@ -236,7 +236,7 @@ Decompose the space into simultaneous generalized eigenspaces. On one such space
 \begin{proof}
 Decompose successively into generalized eigenspaces of each generator. All earlier spaces are preserved by each later generator. On a resulting space the scalar eigenvalues multiply, since the unipotent parts commute. Their logarithms are finite series in commuting nilpotents, and $N_{gu}=N_g+N_u$ by the exponential and logarithm identities. The nilpotents can be made simultaneously strictly upper triangular. Indeed their kernels have a common nonzero vector by intersecting successively in invariant spaces, and one can proceed in the quotient. In particular $h\Le2X$.
 
-The finite scalar image has order the least common multiple of the orders of the scalars $\chi(s)$ for the generators $s$. For each prime dividing it take a generator realizing the highest power of that prime, and raise it to the complementary part of its scalar order. This gives a product with scalar order $n$ of length at most $4D^4$, since there are at most $2D^2$ primes to consider and each exponent is at most $2D^2$. The word hypothesis gives $n\Le2D^2$.
+The order of the finite scalar image is the least common multiple of the orders of $\chi(s)$ over generators $s$. For each prime dividing it take a generator realizing the highest power of that prime, and raise it to the complementary part of its scalar order. This gives a product with scalar order $n$ of length at most $4D^4$, since there are at most $2D^2$ such primes and each exponent is at most $2D^2$. The word hypothesis gives $n\Le2D^2$.
 
 Call this product $b_0$. If $h>1$, select generators $s_1,\ldots,s_{h-1}$, allowing repetitions, whose logarithms have nonzero product, using additivity of $N_g$. Introduce variables $a_i$ and consider the matrix polynomial
 \[
@@ -248,7 +248,7 @@ It has a nonzero coefficient at $\prod_i a_i$, by commutativity and characterist
 
 \section{Integral polynomials on Jordan blocks}\label{sec:pp-14-4}
 \ifoutline\else
-On a Jordan block of size $h$ with eigenvalue $\zeta$ we want to apply $(A-\zeta I)^{h-1}$. We use its image, the eigenline of the block. For $h>1$ this operator has square zero. An integral polynomial extracting that power can have large coefficients. To estimate its value on a bounded sequence, we control the multiplier of the highest power directly.
+On a Jordan block of size $h$ with eigenvalue $\zeta$ we apply $(A-\zeta I)^{h-1}$. Its image is the eigenline of the block. For $h>1$ the operator has square zero. An integral polynomial extracting that power can have large coefficients. To estimate its value on a bounded sequence, we control the multiplier of the highest power directly.
 
 % PP Pseudo-Proofs/14_shifts/4_cyclotomic.md#14_shifts/4_cyclotomic::lem::integral_projection
 \begin{lemma}\label{lem:17-4-integral-projection}
@@ -278,7 +278,7 @@ using the factorial valuations and $\lfloor J/p^j\rfloor\Ge J/(2p^j)$.
 
 If $n=ap^j$, then $\Phi_a(\zeta)$ divides $1-\xi$ with $\xi=\zeta^a$ of order $p^j$. The power $(1-\xi)^{\varphi(p^j)}$ divides the product of $1-\xi^i$ over the invertible residues $i$ modulo $p^j$, since $1-\xi$ divides each term. This product is $\Phi_{p^j}(1)=p$. As $k_a\Le p^j h\Le2h\varphi(p^j)$, we may take $p^{2h}$ for this factor. These logarithms sum to at most $2h\log n$.
 
-Each remaining $\Phi_a(\zeta)$ is a unit. Otherwise take a maximal ideal containing it. The residue field has prime characteristic, since multiplication by the nonzero element $\Phi_a(\zeta)$ on the finite rank free abelian group $\mathbb Z[\zeta]$ has nonzero determinant, which belongs to the ideal by the adjugate identity. In characteristic $p$, a common root of $\Phi_n$ and $\Phi_a$ forces equality of the prime-to-$p$ parts by Lemma~\ref{lem:17-3-root-facts}. This puts $a$ in one of the two cases already treated.
+Each remaining $\Phi_a(\zeta)$ is a unit. Otherwise take a maximal ideal containing it. The residue characteristic is prime since multiplication by the nonzero $\Phi_a(\zeta)$ on the finite rank free abelian group $\mathbb Z[\zeta]$ has nonzero determinant, which belongs to the ideal by the adjugate identity. In characteristic $p$, a common root of $\Phi_n$ and $\Phi_a$ forces equality of the prime-to-$p$ parts by Lemma~\ref{lem:17-3-root-facts}. Thus $a$ lies in one of the two earlier cases.
 
 Combining the multiples gives $c$ with $\log c\Le 3h\log n+2h\log J\Le30h\log D$. Represent the quotient of $c$ by the displayed product as $Q(\zeta)$ with $Q\in\mathbb Z[T]$ of degree less than $\varphi(n)$, by monic division. Set
 \[
@@ -309,7 +309,7 @@ On the generalized eigenspace of $\zeta$, expand $(\zeta I+(A-\zeta I))^i$ by th
  v(A-\zeta I)^{h-1}w_\zeta
     =\zeta^{h-1}(h-1)![t^{h-1}]P_\zeta(t).
 \]
-Apply \eqref{eq:frequency-coefficients} and sum over the at most $D$ retained eigenvalues. The last estimates use $(h-1)!\Le D^{h-1}$ and $D\Le X^{1/1000}$.
+Sum \eqref{eq:frequency-coefficients} over the at most $D$ retained eigenvalues. Use $(h-1)!\Le D^{h-1}$ and $D\Le X^{1/1000}$.
 \end{proof}
 
 % PP Pseudo-Proofs/14_shifts/4_cyclotomic.md#14_shifts/4_cyclotomic::lem::joint_projection

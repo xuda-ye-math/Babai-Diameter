@@ -59,7 +59,7 @@ We also have $h(V'_{i,z})\Ge f_*-h(\mathcal N)$, so $h(\Omega_i)\Ge f/2$ and $i$
 Suppose there is no step. For $i,z,w$ as in Lemma~\ref{lem:33-1-isolate}, put $q=\lfloor w/100\rfloor$. Every $x\in Y^\circ_q$ with $\Theta_i(x)\ne1$ is high.
 \end{lemma}
 \begin{proof}
-Let $H_i$ stabilize the support class $C_i$. By Lemma~\ref{lem:29-1-classes} its index is $O(K)$. Take a symmetric generating set $B_i$ of $H_i$ including $1$ in $Y^{O(K)}$. Indeed the right cosets have representatives of length less than the index, and inserting the corresponding representative and its inverse between consecutive letters of a word in $H_i$ gives such generators. Write $\Theta_i^+$ for the action of $H_i$ on all sources of $C_i$. On $\Gamma^\circ$ it restricts on the orbit $O_i$ to $\Theta_i$.
+Let $H_i$ stabilize the support class $C_i$. By Lemma~\ref{lem:29-1-classes} its index is $O(K)$. Take a symmetric generating set $B_i$ of $H_i$ including $1$ in $Y^{O(K)}$. The right cosets have representatives shorter than the index. Inserting each corresponding representative and its inverse between consecutive letters of a word in $H_i$ gives such generators. Write $\Theta_i^+$ for the action of $H_i$ on all sources of $C_i$. On $\Gamma^\circ$ it restricts on the orbit $O_i$ to $\Theta_i$.
 
 Fix $x$ as in the assertion. Take $m=\lceil10^4\gamma_+^{-2}\log(2d_+)\rceil=O(K)$ with the long model data in \eqref{eq:31-model}. On the candidate set $Y^\circ_{X^2}$ test commutation with $x^{B_i^j}$ for $0\Le j\Le m$ in the action $\Theta_i^+$. The test elements remain in $\Gamma^\circ$ by normality and have length at most $q+O(K^2)<X$. Every commutator used has length at most $2X^2+2X<Q^{.15}$. Thus by Lemma~\ref{lem:29-1-classes} it is trivial in $\Theta_i^+$ exactly when trivial in $\Theta_i$.
 
@@ -77,7 +77,7 @@ Choose one lift $c\in Y^\circ_z$ per element of $V'_{i,z}$. The records
 \]
 distinguish the chosen lifts. Indeed equal records for $c,c'$ say that $(c')^{-1}c$ passes every retained test in $\Theta_i$, hence also in $\Theta_i^+$. The preceding implication gives $\Theta_i(c')=\Theta_i(c)$. Here the $g_l$ may lie outside $\Gamma^\circ$, while the full conjugates belong to it.
 
-If $x$ were low, all these conjugates would be low by invariance of the ranks. Each has length at most $q+O(K^2)+2z<w$. Their joint records would therefore belong to the exceptional set in the proof of Lemma~\ref{lem:33-1-isolate}. The log number of tuples would be at most $O(K)(f/K^8+O(E))=o(f)$, contradicting $h(V'_{i,z})\Ge f/2$.
+If $x$ were low, rank invariance would make all these conjugates low. Each has length at most $q+O(K^2)+2z<w$. Their joint records would lie in the exceptional set in the proof of Lemma~\ref{lem:33-1-isolate}. The log number of tuples would be at most $O(K)(f/K^8+O(E))=o(f)$, contradicting $h(V'_{i,z})\Ge f/2$.
 \end{proof}
 
 % PP Pseudo-Proofs/33_coordinates/1_coordinate.md#33_coordinates/1_coordinate::prop::progress
@@ -87,7 +87,7 @@ Every passing trial in the sense of Definition~\ref{def:32-1-tables} admits a st
 \begin{proof}
 Suppose otherwise along a sequence of passing trials. Use $i,z,w$ from Lemma~\ref{lem:33-1-isolate} and $q$ from Lemma~\ref{lem:33-1-detect}. Put $q'=\lfloor q/K^{12}\rfloor$, so $ze(.4)\Le q'\Le e(.48)$. We show that $V'_s=V'_{i,s}$ satisfies both incompatible centralizer bounds in \eqref{eq:34-centralizers}.
 
-Take $1\ne y\in V'_{q'}$ and put $C=C_{L_i}(y)\cap V'_{q'}$. Lift $y$ to $x\in Y^\circ_{q'}$. Lift each member of $C$ in the same domain. Adjoin inverse lifts, $1$ and $Y_N$ to the latter lifts to obtain $A=A^{-1}\subseteq Y^\circ_{q'}$. The kernel letters are killed by $\Theta_i$, so $\Theta_i(A)=C$.
+Take $1\ne y\in V'_{q'}$ and put $C=C_{L_i}(y)\cap V'_{q'}$. Lift $y$ to $x\in Y^\circ_{q'}$ and lift each member of $C$ there. To the latter lifts add their inverses, $1$ and $Y_N$ to get $A=A^{-1}\subseteq Y^\circ_{q'}$. Kernel letters vanish under $\Theta_i$, so $\Theta_i(A)=C$.
 
 Here $x$ is high by Lemma~\ref{lem:33-1-detect}. For the integer $m_H=O(K)$ in Lemma~\ref{lem:32-2-high}, every conjugate in $x^{A^{m_H+1}}$ maps to $y$ under $\Theta_i$ and has length at most $(2m_H+3)q'<w/4$. Hence the old labels of these conjugates have log size at most $f/K^8+O(E)$ by \eqref{eq:35-fiber}.
 
@@ -124,7 +124,7 @@ Pass to a subsequence with $\log n\Le20a$. Use the original letters $Y=S$ and th
  h(q_H C)=O(E)=o(h/K^2),\qquad
  h(C)\Le h(q_H C)+h/K^{.119}<h/K^{.116}.
 \end{equation}
-The second estimate uses \eqref{eq:33-coset} on each radical fiber, since $s^5<e(.492)$. The error estimate follows from Lemma~\ref{lem:29-1-cost}.
+The second bound uses \eqref{eq:33-coset} on each radical fiber, since $s^5<e(.492)$. The error is bounded by Lemma~\ref{lem:29-1-cost}.
 
 \noindent\textup{(2)}\enspace \emph{Amplifying a small support.} Suppose $S^{s^2}$ contains some $1\ne y$ with $p(y)\Le\delta n$. In the notation of Section~\ref{hyp:31-natural} the walk length is $t_0=40(2n^2+1)n^2$. We have $n(1+2t_0)<s$ because $\log n\Le20K^{.20}$. Apply Lemma~\ref{lem:31-amplify} with alphabet $S^{s^2}$ to obtain an $x\in S^{s^3}$ with
 \[
@@ -141,6 +141,6 @@ For $g\in S^{s^3}$ the commutator $[x,g]$ lies in $S^{4s^3}$ and has support at 
 \]
 A largest fiber has log size at least $h/5$ because $S^{s^3}$ contains $S$. Its left differences centralize $x$ and have length at most $2s^3\Le s^5$, contradicting \eqref{eq:35-support}.
 
-\noindent\textup{(3)}\enspace \emph{Applying the two moments.} Now every nonidentity element of $S^{s^2}$ has large support. Set $V'_b=S^{\lfloor b\rfloor}$, so $V'_b\subseteq\Omega_1^{\lfloor b\rfloor}$ by Definition~\ref{def:29-1-classes}. With $z=1$ and $q'=s$ we have $h(V'_b)\sim h$ uniformly for $1\Le b\Le e(.4)$, by the same growth bound. Apply \eqref{eq:35-support} with $C=C_P(x)\cap V'_s$ for each $1\ne x\in V'_s$. This contradicts Lemma~\ref{lem:31-1-obstruction}.
+\noindent\textup{(3)}\enspace \emph{Applying the two moments.} Every nonidentity element of $S^{s^2}$ has large support. Set $V'_b=S^{\lfloor b\rfloor}$, so $V'_b\subseteq\Omega_1^{\lfloor b\rfloor}$ by Definition~\ref{def:29-1-classes}. For $z=1$ and $q'=s$, $h(V'_b)\sim h$ uniformly for $1\Le b\Le e(.4)$, by the growth bound. Apply \eqref{eq:35-support} with $C=C_P(x)\cap V'_s$ for each $1\ne x\in V'_s$. This contradicts Lemma~\ref{lem:31-1-obstruction}.
 \end{proof}
 \fi

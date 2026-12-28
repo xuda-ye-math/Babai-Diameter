@@ -47,14 +47,14 @@ We use the rank condition on the whole group. At level zero the natural module o
 
 % PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::lem::modules
 \begin{lemma}\label{lem:26-1-modules}
-For each side of each space we have $\dim A_s\Le n^2$. Every nontrivial simple constituent for $\theta_s$ has dimension at least $n e^{-u}$. The family requirements persist under restriction of groups, duality and passage to subquotients invariant under all three actions. A flag invariant under $R$ and one side is invariant under both.
+On each side of each space, $\dim A_s\Le n^2$. Every nontrivial simple constituent for $\theta_s$ has dimension at least $n e^{-u}$. The family requirements persist under group restriction, duality and passage to subquotients invariant under all three actions. A flag invariant under $R$ and one side is invariant under both.
 
 On the space $A_s$, with group action $T_y$, the independent actions
 \[
  b\mapsto\theta_s(g)b,\qquad b\mapsto b\theta_s(g)^{-1}
                \qquad (g\in\widehat P_\Gamma),
 \]
-again satisfy the family requirements. This also holds on each invariant quotient of two invariant two-sided ideals.
+satisfy the same requirements, also on invariant quotients of two invariant two-sided ideals.
 \end{lemma}
 \begin{proof}
 For copies of $V$ the group algebra acts through its image on $V$ alone, of dimension at most $n^2$. Its kernel still acts as zero on subquotients. The same is true for $V^*$ and the trivial representation.
@@ -94,7 +94,7 @@ The direct sum map given by addition is independent of these choices and respect
 
 % PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::lem::equality
 \begin{lemma}\label{lem:26-1-equality}
-In a current action, for $y,y'\in\Gamma$ of parent displacements at most $DX^{-7\mathscr R}/2$ and with $\alpha_\Gamma(y)=\alpha_\Gamma(y')$, the operators $T_y,T_{y'}$ agree on each current algebra and all its invariant quotients. If $x\in\Gamma$ centralizes $\widehat P_{H}$ by conjugation of lifts, where $H\Le\Gamma$, then $T_x$ fixes the image algebras for the two sides of $H$ pointwise.
+In a current action, for $y,y'\in\Gamma$ of parent displacements at most $DX^{-7\mathscr R}/2$ with $\alpha_\Gamma(y)=\alpha_\Gamma(y')$, $T_y,T_{y'}$ agree on each current algebra and all its invariant quotients. If $x\in\Gamma$ centralizes $\widehat P_{H}$ by conjugation of lifts, where $H\Le\Gamma$, then $T_x$ fixes the image algebras for the two sides of $H$ pointwise.
 \end{lemma}
 \begin{proof}
 By symmetry and subadditivity $\ell_P(y^{-1}y')\Le DX^{-7\mathscr R}$. The difference $y^{-1}y'$ centralizes $\widehat P_\Gamma$ on lifting by Lemma~\ref{lem:25-5-kernel}. Apply the equivariance in Definition~\ref{def:26-1-family} on each spanning set. The second assertion follows identically from equivariance, using Lemma~\ref{lem:25-5-normal} to restrict the actions.
@@ -157,7 +157,7 @@ For $B\Le A$ define $m_A(B)=\lambda_E^{-1}\sum_{l:b_l\in B}2^{-u_l}$ using a bas
 \end{equation}
 \end{lemma}
 \begin{proof}
-The weights on $B$ are determined with multiplicities by $\dim(B\cap A_{\Ge c})$. Increasing all matrix and row weights together by $h$ preserves feasibility. The right derivative is nonnegative and $g'\Le1.1$, proving the first bound.
+The weights on $B$ are determined with multiplicities by $\dim(B\cap A_{\Ge c})$. Raising all matrix and row weights by $h$ preserves feasibility. The right derivative is nonnegative and $g'\Le1.1$, proving the first bound.
 
 Choose $b\in B$ of maximum rank $r$. Then $B\ker b\subseteq\operatorname{im} b$. Indeed in bases putting $b$ in rank normal form, for each $c\in B$ the coefficient of $z$ in the minor of $b+zc$ extending the identity block by any one row and column is the corresponding lower right entry of $c$. These minors vanish identically since the field is infinite.
 
@@ -218,7 +218,7 @@ Lift the matrix basis of $A_G$, truncating its weights from above at $H$, and co
 
 \section{Recovering ranks on layers}\label{sec:pp-26-3}
 \ifoutline\else
-We next use the ideal quotients $M_j$ of \eqref{eq:27-measured} to recover ranks on layers of $F$. The matrix quotients have width two because applying a matrix on a layer of width one can move a nonzero row past the next integer threshold.
+We use the ideal quotients $M_j$ of \eqref{eq:27-measured} to recover ranks on layers of $F$. The matrix quotients have width two since a matrix acting on a layer of width one can move a nonzero row past the next integer threshold.
 
 % PP Pseudo-Proofs/26_ranks/3_layers.md#26_ranks/3_layers::lem::multiplication
 \begin{lemma}\label{lem:26-3-multiplication}
@@ -255,7 +255,7 @@ Decrease all marked row weights and all positive exceptional matrix weights by t
 
 % PP Pseudo-Proofs/26_ranks/3_layers.md#26_ranks/3_layers::lem::layers
 \begin{lemma}\label{lem:26-3-layers}
-There is a flag on $F$ of length $O(u)$ invariant under the group and both sides such that, over its layers $G$,
+Some flag on $F$ of length $O(u)$ invariant under the group and both sides has layers $G$ with
 \[
  \sum_G s_{A_G}(y)
        \Le4L_A(y)+4d_E e^{-7u}\qquad(y\in\Gamma).
@@ -438,7 +438,7 @@ On replacing $D$ by a larger random subspace $D_1$, the change in objective is i
 
 Write $C=C(D)$ and $\bar D=(D+C)/C$. For any fixed $F\Le V/C$, comparison of its preimage with $C$ gives $\mathbb E\dim(F\cap\bar D)\Le\dim F/4$.
 
-In the tensor product of the two deterministic quotients, removing the further spaces $\bar D,\bar D'$ costs at most the dimensions of their intersections with the fixed column and row spaces, added together. Indeed, each quotient reduces the rank by its intersection dimension on the corresponding support, and taking a quotient on one side only shrinks the other support. In expectation this costs at most half the initial rank. The final tensor is a quotient of the one modulo $D,D'$, so the inequality holds without any independence assumption.
+In the tensor product of the two deterministic quotients, removing the further spaces $\bar D,\bar D'$ costs at most the sum of their intersection dimensions with the fixed column and row spaces. Indeed, each quotient reduces the rank by its intersection dimension on the corresponding support, and taking a quotient on one side only shrinks the other support. In expectation this costs at most half the initial rank. The final tensor is a quotient of the one modulo $D,D'$, so no independence is needed.
 \end{proof}
 \fi
 
@@ -481,7 +481,7 @@ When the group is equipped with a current action, these operators at small paren
 \begin{proof}
 Each realized prefix is closed under independent multiplication by the current side by Lemma~\ref{lem:26-4-total}. The distribution of the whole prefix is invariant under conjugation by the current group because $\Gamma_i\Le\Delta_l$ for each $l<i$ and these earlier conjugators were chosen independently. Thus Lemmas~\ref{lem:26-5-cover} and~\ref{lem:26-5-deterministic} give invariance under the group and the chosen side. Use Lemma~\ref{lem:26-1-modules} for the other side. The same two lemmas give monotonicity and the bound $4\cdot8\cdot2\rho$ by \eqref{eq:prefix-rank}.
 
-For each side the sum of the three maxima $s_{A_{i,F}}(y)$ is bounded by the maximum on the initial space for this side, by the simultaneous minor argument in Lemma~\ref{lem:26-1-flags} and inclusion of algebras. Now use \eqref{eq:27-ranks} and \eqref{eq:rank-input}. Each measured rank comes from an invariant ideal quotient with scalar kernel acting trivially by Lemma~\ref{lem:26-1-modules}. The dimension sum is at most $7$ times the weighted dimension for each of two sides, proving the last bound.
+For each side the sum of the three maxima $s_{A_{i,F}}(y)$ is at most the maximum on the initial space, by the simultaneous minor argument in Lemma~\ref{lem:26-1-flags} and inclusion of algebras. Use \eqref{eq:27-ranks} and \eqref{eq:rank-input}. Each measured rank comes from an invariant ideal quotient with scalar kernel acting trivially by Lemma~\ref{lem:26-1-modules}. The dimension sum is at most $7$ times the weighted dimension per side, proving the last bound.
 \end{proof}
 
 % PP Pseudo-Proofs/26_ranks/6_charge.md#26_ranks/6_charge::prop::sum
@@ -516,7 +516,7 @@ The sum of all potential increases is at most a constant times
 \[
  q_*(1+u)+\sum_{i,E,s,F}a_E q\log(d_E/q).
 \]
-Ignoring zero terms and applying concavity with weights $a_E q/q_*$ bounds the sum with the logarithm by $q_*\log(4mn/q_*)$ when $q_*>0$. This is $O(\rho(1+\log(2+mn/\rho)))$ by setting $z=q_*/\rho$ and bounding $z\log(1/z)$ above for $0<z\Le64$. The potential stays nonnegative. Together with steps~1 and 2 this proves the first assertion.
+Ignoring zero terms and applying concavity with weights $a_E q/q_*$ bounds the logarithmic sum by $q_*\log(4mn/q_*)$ when $q_*>0$. This is $O(\rho(1+\log(2+mn/\rho)))$ by setting $z=q_*/\rho$ and bounding $z\log(1/z)$ above for $0<z\Le64$. The potential stays nonnegative. With steps~1 and 2 this proves the first assertion.
 
 \noindent\textup{(4)}\enspace \emph{Number of charges.} For $m\Le\lceil K^2\rceil$ the logarithm in the result is $O(\log K)=o(u)$ since $\rho\Ge nK^{-3}$. Thus $m\ll u/\sigma=o(K^2)$ if every charge is above the threshold. Applying this to prefixes rules out reaching the cutoff. To get the displayed power use $u=O(K^{.5001})$ and $\sigma=K^{-.4t}$ with $t=10^{-6}$.
 \end{proof}
@@ -577,7 +577,7 @@ The independent actions on an ideal quotient are the left and right multiplicati
 
 % PP Pseudo-Proofs/26_ranks/7_trials.md#26_ranks/7_trials::lem::reduce
 \begin{lemma}\label{lem:26-7-reduce}
-For the actual test $\ell_i$, a high step can be charged as in Definition~\ref{def:26-4-history}. After a low step, either the restriction can be charged with $\ell_i(x_i)>\sigma\rho$ or there is a reduction. In the reduction the operators on all $D_\nu$ for elements of $H$ are determined by $\alpha_H$ at parent displacement at most $DX^{-7\mathscr R}/2$. The induced representation of $H$ on each $D_\nu$ factors through $H/N_H$ for any soluble normal subgroup $N_H$ of $H$ generated in $V_{X^{25}}$.
+For the test $\ell_i$, a high step can be charged as in Definition~\ref{def:26-4-history}. After a low step, either the restriction admits a charge with $\ell_i(x_i)>\sigma\rho$ or there is a reduction. In a reduction the operators on all $D_\nu$ for elements of $H$ are determined by $\alpha_H$ at parent displacement at most $DX^{-7\mathscr R}/2$. The action of $H$ on each $D_\nu$ factors through $H/N_H$ for any soluble normal subgroup $N_H$ of $H$ generated in $V_{X^{25}}$.
 \end{lemma}
 \begin{proof}
 For a high step use Corollary~\ref{cor:25-5-commute}. If $\ell_i(x_i)>\sigma\rho$ for any $x_i\in\mathcal C$ in a low step, charge it. Every lift centralizes $\widehat P_H$ by perfectness as in Lemma~\ref{lem:25-5-kernel}. The element is used only for the charge and may have arbitrary length. This argument requires no high step with this witness.
@@ -597,7 +597,7 @@ For $F'\Le D^*$ shrink $U$ to the inverse image of $(F')^\circ$. Restriction of 
  \mathbb E_g\operatorname{rank}(b_g-b_c)
       \Ge\mathbb E_g\operatorname{rank}b_g+\tfrac34\operatorname{rank} b_c.
 \]
-Left multiplication by $T_c^{-1}$ makes the left side the expected rank of $b_{c^{-1}g}$, so $b_c=0$. Thus $\mathcal C$ acts trivially on every $D_\nu$.
+Multiplying on the left by $T_c^{-1}$ gives the expected rank of $b_{c^{-1}g}$, so $b_c=0$. Thus $\mathcal C$ acts trivially on each $D_\nu$.
 
 Elements with equal labels in the stated range have difference of displacement at most $DX^{-7\mathscr R}$. This difference lies in $\mathcal C$ by Lemma~\ref{lem:25-5-kernel} applied to $H$ with its generators $Z'\subseteq V_{X^{26}}$. The specified generators of $N_H$ have identity label since $N_H\Le\operatorname{Rad}H$. Each is therefore trivial on every $D_\nu$, as is $N_H$ itself. No such triviality on the full $M_\nu$ is needed.
 \end{proof}

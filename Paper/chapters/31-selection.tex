@@ -114,7 +114,7 @@ The lower bound follows from Lemma~\ref{lem:29-1-classes}, the definition of har
 
 The product of the inner factors has trivial centralizer, since the group on which $L_i$ acts has trivial center and conjugation on its inner automorphisms recovers this action. A nontrivial normal subgroup therefore meets it nontrivially by commutation. The intersection is a product of simple factors invariant under a transitive permutation group, and hence the entire product. If that product were covered, every inner action at the source could be lifted with $Y$-length at most $e(.51)Q^{.8}<Q$. Then $J=U$, contrary to hardness.
 
-The action on cosets kills each inner factor, since $|U|>m!$. Thus $H$ contains them all. The intersection of $\langle x^H\rangle$ with the product of inner factors is normal in that product. At each source, $x$ acts nontrivially by Lemma~\ref{lem:29-1-classes}. Commuting it with an element supported at this source gives a commutator nontrivial there, also when $x$ moves the source. The intersection therefore projects nontrivially to every factor, proving the claim.
+The action on cosets kills each inner factor, since $|U|>m!$. Thus $H$ contains them all. The intersection of $\langle x^H\rangle$ with the product of inner factors is normal in that product. At each source, $x$ acts nontrivially by Lemma~\ref{lem:29-1-classes}. A suitable element supported at this source gives a commutator nontrivial there, even when $x$ moves the source. Thus the intersection projects nontrivially to every factor, proving the claim.
 \end{proof}
 
 % PP Pseudo-Proofs/29_support/2_models.md#29_support/2_models::lem::orbit
@@ -148,7 +148,7 @@ Let $D_0$ be a finite group of log order at most $X$ with symmetric generating s
 \[
  \ell=\lceil10^6\gamma^{-2}(1+K)\rceil.
 \]
-For sufficiently large $X$, for any family of tests in $\mathcal V_{X^{50}}$ on any subset of $\mathcal V_{X^{50}}$, fewer than $\ell$ strict drops of the common centralizer are possible. For $u,v\in\mathcal V_{X^{10}}$ and $1\in Z=Z^{-1}\subseteq\mathcal V_{X}$, centralizing all $v^{Z^\ell}$ implies that $u$ centralizes $v^{\langle Z\rangle}$. If $C_{D_0}(\langle v^{D_0}\rangle)=1$, at most $\ell$ tests from $v^{\mathcal S^\ell}$ suffice to detect every nonidentity $u$ in the stated ball.
+For sufficiently large $X$, any tests in $\mathcal V_{X^{50}}$ on any subset of $\mathcal V_{X^{50}}$ give fewer than $\ell$ strict drops of the common centralizer. For $u,v\in\mathcal V_{X^{10}}$ and $1\in Z=Z^{-1}\subseteq\mathcal V_{X}$, centralizing $v^{Z^\ell}$ implies that $u$ centralizes $v^{\langle Z\rangle}$. If $C_{D_0}(\langle v^{D_0}\rangle)=1$, at most $\ell$ tests from $v^{\mathcal S^\ell}$ suffice to detect every nonidentity $u$ in the stated ball.
 \end{lemma}
 \begin{proof}
 The first assertion follows from Lemma~\ref{lem:73-short-chain}, since $10(1+\ell)X^{50}\Le X^{51}$.
@@ -202,7 +202,7 @@ The leaves have $S_N$-length at most $3b$. The bound changes by $s\mapsto4s+4\el
 
 The right inclusion follows upon applying $\theta_i$ and Lemma~\ref{lem:29-2-source}. For the other one, take $x\in\mathcal A\cap\ker\theta_i$. In every class with $D_j=D_i$ one has $\theta_j(x)=1$. For the remaining classes and the visible action, $w$ is trivial. Hence for $g\in S_0^{\lceil2X\rceil}$ the commutator $[x^g,w]$ acts trivially in every class and at every visible source.
 
-The commutator has a lift of $Y$-length at most $X^{1+o(1)}$ and so has trivial radical image by Lemma~\ref{lem:29-1-classes}. Its $d_N$ displacement is at most $X^{1+o(1)}$, hence the commutator itself is trivial by Definition~\ref{def:29-1-passing}. These conjugates of $x$ generate its normal closure by Lemma~\ref{lem:11-normal-generation}. Equivalently $x$ centralizes the normal closure of $w$, as required.
+The commutator has a lift of $Y$-length at most $X^{1+o(1)}$ and has trivial radical image by Lemma~\ref{lem:29-1-classes}. Its $d_N$ displacement is at most $X^{1+o(1)}$, so the commutator is trivial by Definition~\ref{def:29-1-passing}. These conjugates of $x$ generate its normal closure by Lemma~\ref{lem:11-normal-generation}. Equivalently $x$ centralizes the normal closure of $w$.
 \end{proof}
 
 % PP Pseudo-Proofs/29_support/3_blocks.md#29_support/3_blocks::def::cover
@@ -247,7 +247,7 @@ Writing $\mathcal D(r)=\{z\in T_i^0:d_i(z)\Le r\}$, we have
 \end{equation}
 \end{lemma}
 \begin{proof}
-\textup{(1)}\enspace \emph{The quotient representation.} Write $U_0,v_0$ for the representation and vector giving $d_N$ on $G^\circ$. Use the square roots of the averaged rank-one operators from Lemma~\ref{lem:25-8-comparison}, now averaging over $M_i$, with the Gaussian kernel
+\textup{(1)}\enspace \emph{The quotient representation.} Let $U_0,v_0$ be the representation and vector giving $d_N$ on $G^\circ$. Use square roots of averaged rank-one operators as in Lemma~\ref{lem:25-8-comparison}, averaging over $M_i$, with the Gaussian kernel
 \[
  \langle\xi_g,\xi_{g'}\rangle=\exp(-d_N(g^{-1}g')^2/X^{1.6}),
 \]
@@ -297,7 +297,7 @@ Set $Q_s=X^{C_{\mathrm{soc}}}$. Each $Y'$ word of length at most $Q_s^2 D X^3$ h
 \]
 by Lemmas~\ref{lem:29-2-source} and~\ref{lem:25-1-size}. By Lemma~\ref{lem:74-large-window} there is a model on the source displacement ball of radius $sX^{300}$ as required by Section~\ref{hyp:41-local-data}, with fixed trace gap. Here $\log |U|\Le Z_b$, and $s\to\infty$.
 
-Use the socle coordinates of $H/\operatorname{Rad}H$ at $Q_s$. Record the visible small action at cost $O(K^3)$ as in Lemma~\ref{lem:29-1-classes}, using Lemmas~\ref{lem:63-visible} and~\ref{lem:84-visible-size} on this model. For each large coordinate $U'$ with inner alphabet $J'$ satisfying
+Use socle coordinates of $H/\operatorname{Rad}H$ at $Q_s$. Record the visible small action at cost $O(K^3)$ as in Lemma~\ref{lem:29-1-classes}, by Lemmas~\ref{lem:63-visible} and~\ref{lem:84-visible-size} on this model. For each large coordinate $U'$ with inner alphabet $J'$ satisfying
 \[
  \frac{h(J')}{\log |U'|}<\frac{h e^{-L}}{\log|P|},
 \]
@@ -305,7 +305,7 @@ record its destination and isomorphism modulo inner automorphisms, then its inne
 
 If two letters agree in all these records but differ in the radical quotient, their left difference has a nontrivial commutator there with some socle generator from Lemma~\ref{lem:63-base}. Its support omits the recorded sources. Its length is at most $4+2Q_s^{1/10}<Q_s^{1/4}$, so it must have nonempty large support by visibility. On every large factor of this support the alphabet $J'$ gives diameter at most $D X^3$. Indeed Lemma~\ref{lem:121-central-dimension} at the identity gives dimension at most that of $U$, itself at most $n$. The density comparison \eqref{eq:25-comparison} gives $D_{J'}\Le DX$, and Lemma~\ref{lem:12-comparison} gives the claimed diameter.
 
-The small factors satisfy this bound by Lemma~\ref{lem:61-small}. Now Lemma~\ref{lem:63-isolate} gives full lifts of one large factor in the displacement ball of radius $s$ over a soluble kernel, contradicting Proposition~\ref{prop:46-simple-section}. Thus the records suffice.
+Small factors satisfy the bound by Lemma~\ref{lem:61-small}. Lemma~\ref{lem:63-isolate} gives full lifts of one large factor in the displacement ball of radius $s$ over a soluble kernel, contradicting Proposition~\ref{prop:46-simple-section}. The records suffice.
 \end{proof}
 
 % PP Pseudo-Proofs/29_support/4_centers.md#29_support/4_centers::prop::center

@@ -30,7 +30,7 @@ In a trial suppose $f\to\infty$ and $\log|\Sigma^U|\Le2f$. Let $\varnothing\ne\m
          \bigl(\bigl((\mathcal D')^{-1}\mathcal D'\bigr)^{\Sigma^{\mathcal M}}\bigr)^{\mathcal M}
                        \Bigr).
 \]
-Each of the $\mathcal M$ factors may be conjugated independently by an element of $\Sigma^{\mathcal M}$. The estimate holds on all lifts in $Y^U$.
+One may conjugate the $\mathcal M$ factors independently by elements of $\Sigma^{\mathcal M}$. The estimate holds on all lifts in $Y^U$.
 \end{lemma}
 \begin{proof}
 Use Lemma~\ref{lem:27-1-integer} and put $p=N_{\mathrm{den}}\sigma\rho$, $r=N_{\mathrm{den}}\kappa\rho/8$. If $d\Le r$, take $\mathcal D'=\mathcal D$. Otherwise
@@ -73,7 +73,7 @@ There are $H$-invariant spaces $W\Le F$ and a nonempty $E'\subseteq E$ such that
 \begin{proof}
 \textup{(1)}\enspace \emph{Products.} Use the sets $\mathcal A_{q,r}$ of Section~\ref{def:103-products} for input $E$ and conjugators in $Z^r$. Set $r_q=a+(q-1)\lfloor a/l\rfloor$ and $b_q=\log|\mathcal A_{q,r_q}|$ for $1\Le q\Le l+1$. The sets are nested and $r_{l+1}\Le2a$, so some $q\Le l$ has $b_{q+1}-b_q\Le b_\circ/l$. All products in $\mathcal A_{q,r_{q+1}}$ have rank after subtraction of $I$ at most $P=(l+1)p$ by subadditivity and conjugation invariance. Left multiplication by a member of $E$ sends that set into $\mathcal A_{q+1,r_{q+1}}$.
 
-\noindent\textup{(2)}\enspace \emph{Exact invariance.} For each integer $r_q\Le r\Le r_{q+1}$ minimize the sum of the two energies of the image and row spaces of $T_y-I$ over laws of $y$ on $\mathcal A_{q,r}$ with atoms at most $e^{-b_q}$. The uniform law at $r_q$ is feasible throughout. These minima exist by Lemma~\ref{lem:101-energy-gap}, decrease weakly and belong to $[0,2d]$. Since $\lfloor a/l\rfloor\Ge a/(2l)$, increasing $r$ by one at a suitable radius decreases the sum by at most $4dl/a$. Use a minimizing law at the smaller radius.
+\noindent\textup{(2)}\enspace \emph{Exact invariance.} For each integer $r_q\Le r\Le r_{q+1}$ minimize the sum of the energies of the image and row spaces of $T_y-I$ over laws of $y$ on $\mathcal A_{q,r}$ with atoms at most $e^{-b_q}$. The uniform law at $r_q$ stays feasible. These minima exist by Lemma~\ref{lem:101-energy-gap}, decrease weakly and belong to $[0,2d]$. Since $\lfloor a/l\rfloor\Ge a/(2l)$, increasing some $r$ by one decreases the sum by at most $4dl/a$. Use a minimizing law at the smaller radius.
 
 Conjugating by a letter in $Z$ and averaging with the original law gives a feasible law at the larger radius. The two subspace laws transform exactly by the given and contragredient actions.
 
@@ -83,7 +83,7 @@ Denote the image threshold space by $W$ and the annihilator of the row threshold
 
 \noindent\textup{(3)}\enspace \emph{Recovery.} Draw $m$ independent samples $y_j$. Call a tuple good if for each of the two lists $C_{y_j},R_{y_j}$ the empirical mean intersection with every subspace of dimension at least $p/8$ is at most one quarter of that dimension. The failure probability is at most $1024(l+1)e^{-m/25}\Le2^{-i-5}$ by Lemma~\ref{lem:101-uniform-intersections}.
 
-Every tuple has probability at most $e^{-mb_q}$. For a good tuple and $x\in E$ record $(xy_j)_{j=1}^m$. There are at most $e^{mb_{q+1}}$ records, and in a fiber the tuple is determined by $x$. Thus a largest fiber gives a nonempty $E'$ of size at least $|E|(1-2^{-i-5})\exp(m(b_q-b_{q+1}))$. The asserted log bound follows from $\log(1-z)\Ge-2z$ for $0\Le z\Le1/2$.
+Every tuple has probability at most $e^{-mb_q}$. For a good tuple and $x\in E$ record $(xy_j)_{j=1}^m$. There are at most $e^{mb_{q+1}}$ records. Within a fiber the tuple is fixed by $x$. Thus a largest fiber gives a nonempty $E'$ of size at least $|E|(1-2^{-i-5})\exp(m(b_q-b_{q+1}))$. For the log bound use $\log(1-z)\Ge-2z$ for $0\Le z\Le1/2$.
 
 For $x,x'\in E'$ we have $T_{(x')^{-1}x}=T_{y'_j}T_{y_j}^{-1}$. Modulo $W$ on $A$, the difference from the identity is the sum of a map with image in $C_{y'_j}$ and one with row space in $R_{y_j}$, by expanding
 \[
@@ -115,7 +115,7 @@ Only the sample radius varies with $s$. The kernels, the representations and the
 
 % PP Pseudo-Proofs/27_compression/2_radius.md#27_compression/2_radius::lem::exact
 \begin{lemma}\label{lem:27-2-exact}
-In a flat interval let $\mathcal D\subseteq Y_H(3sr_H)$ consist of elements with distinct labels and $\log|\mathcal D|\Ge b/\lambda^2$. Suppose
+In a flat interval take $\mathcal D\subseteq Y_H(3sr_H)$ with distinct labels and $\log|\mathcal D|\Ge b/\lambda^2$. Suppose
 \[
  \sum_\nu\omega_\nu\operatorname{rank}_{D_\nu}(T_{\nu,y}-I)
              \Le\kappa\rho \qquad(y\in\mathcal D).
@@ -227,7 +227,7 @@ By Corollary~\ref{cor:25-5-commute} lifts of the probes also centralize $\wideha
  \operatorname{rank}\bigl((\mathcal T_x-I)|_W\bigr)
     +\operatorname{rank}\bigl(P_{U'}(\mathcal T_x-I)\bigr)\Le N_{\mathrm{den}}r.
 \]
-Indeed the first term is bounded by summing over the images of the probes. For the second take the dual and restrict to $(U')^\circ$. The row space of $\mathcal T_{d_a}-I$ is the image of $\mathcal T_{d_a}^{-\mathsf T}-I$, and $\mathcal T_x^{\mathsf T}-I$ and $\mathcal T_x^{-\mathsf T}-I$ have the same rank on any fixed domain by left multiplication. Thus both estimates follow from the corresponding parts of the list.
+Bound the first term by summing over probe images. For the second take the dual and restrict to $(U')^\circ$. The row space of $\mathcal T_{d_a}-I$ is the image of $\mathcal T_{d_a}^{-\mathsf T}-I$, and $\mathcal T_x^{\mathsf T}-I$ and $\mathcal T_x^{-\mathsf T}-I$ have the same rank on any fixed domain by left multiplication. The corresponding parts of the list give both bounds.
 
 In a basis for the flag, make the first block column and last block row of $\mathcal T_x$ those of the identity. The rank cost is at most $N_{\mathrm{den}}r$ by changing the column first, then the remaining part of the row. The result is block upper triangular with identity end blocks. Its nullity equals that of the middle block and is at most $N_{\mathrm{den}}r$, so repair that block to an invertible one at the same additional cost.
 
@@ -241,7 +241,7 @@ Divide by $N_{\mathrm{den}}$. On the two remaining layers of each $M_\nu$ we bou
 
 \section{The return to the original family}\label{sec:pp-27-4}
 \ifoutline\else
-We return to the family at the start of the level. We first refine the flags used by the last test. The algebras in the test are those immediately before the low step, even when the elements tested belong to the new subgroup.
+We return to the initial family at this level and refine the flags of the last test. The algebras in the test are those immediately before the low step, even when the elements tested belong to the new subgroup.
 
 % PP Pseudo-Proofs/27_compression/4_layers.md#27_compression/4_layers::lem::refined
 \begin{lemma}\label{lem:27-4-refined}
@@ -257,7 +257,7 @@ Here $H$ is the group after the step and $A_{s,V}$ is the image on $V$ of the si
 \]
 \end{lemma}
 \begin{proof}
-Fix $E$ and a side. On each of the at most three layers in Definition~\ref{def:26-6-test} take the flag of Lemma~\ref{lem:26-3-layers} and concatenate by full preimages. All of them are invariant under both sides by Lemma~\ref{lem:26-1-modules}. Combine the flags for the two sides on $E$ by Lemma~\ref{lem:26-1-flags}, omitting repeated spaces. This preserves the length bound and can only reduce the sum for either side. Adding the estimates with the original weights gives the first assertion since their weighted dimensions sum to at most $n$ and there are two sides and at most three layers each.
+Fix $E$ and a side. On each of the at most three layers in Definition~\ref{def:26-6-test} take the flag of Lemma~\ref{lem:26-3-layers} and concatenate by full preimages. All are invariant under both sides by Lemma~\ref{lem:26-1-modules}. Combine the flags for the two sides on $E$ by Lemma~\ref{lem:26-1-flags}, omitting repetitions. This preserves the length bound and can only reduce the sum for either side. Adding the estimates with the original weights gives the first assertion since their weighted dimensions sum to at most $n$ and there are two sides and at most three layers each.
 
 By Lemma~\ref{lem:25-5-normal} and equivariance, on each such layer
 \[

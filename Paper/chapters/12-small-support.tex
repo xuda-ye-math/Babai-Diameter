@@ -36,7 +36,7 @@ The map $v\mapsto(Av,Bv)$ has rank equal to the dimension of the sum of the row 
 
 % PP Pseudo-Proofs/11_support/1_counting.md#11_support/1_counting::lem::separated_count
 \begin{lemma}\label{lem:111-separated-count}
-Take $s\Ge1$, real $1\Le u\Le r$ and an integer $L\Ge2$ with $Lr\Le N/100$. Suppose $\varnothing\ne\mathcal A\subseteq B_s$ satisfies
+Take $s\Ge1$, real $1\Le u\Le r$ and an integer $L\Ge2$ with $Lr\Le N/100$. Let $\varnothing\ne\mathcal A\subseteq B_s$ satisfy
 \[
  p(x)\Le r\quad(x\in\mathcal A),\qquad
  p(y^{-1}x)\Ge u\quad(x,y\in\mathcal A,\ x\ne y).
@@ -81,7 +81,7 @@ hold for all subspaces on the corresponding side of dimension at least $u$. Taki
 \]
 By averaging over all inputs, fix the words so that at least half the inputs are good.
 
-Take two good inputs with the same records. If they differ, choose the first differing position $i$ and use tildes for the second input. Cancel the equal prefixes in the matrix products and undo the conjugation at $i$. This gives
+Take two good inputs with the same records. If they differ, let $i$ be the first differing index and mark the second input with tildes. Cancel the common matrix prefix and undo the conjugation at $i$. This gives
 \[
  X_iW_{j,i}=\widetilde X_i\widetilde W_{j,i},\qquad
  \widetilde W_{j,i}=A W_{j,i},\qquad A=\widetilde X_i^{-1}X_i.
@@ -176,7 +176,7 @@ In both cases $s\Ge t_0$ and $s X^4\Le R$ for all sufficiently large $X$. The ma
 \[
  H(t)\Le(t/s)^\tau H(s)\qquad(s\Le t\Le10N^2s).
 \]
-All conjugates of $x$ by words of length at most $\lceil2X\rceil$ belong to $B_s$. They generate $T$ by Lemma~\ref{lem:11-normal-generation}. Their common centralizer is trivial. Starting with no tests, choose a new conjugate whenever it strictly decreases the intersection of the current centralizer with $B_{2s}$. Unless this intersection is trivial, a further choice is possible.
+All conjugates of $x$ by words of length at most $\lceil2X\rceil$ belong to $B_s$. They generate $T$ by Lemma~\ref{lem:11-normal-generation}. Their common centralizer is trivial. Starting with no tests, add a conjugate whenever it strictly decreases the intersection of the current centralizer with $B_{2s}$. Such a choice exists until the intersection is trivial.
 
 At each strict decrease take a witness in $B_{2s}$ centralizing the previous tests but failing to centralize the new one. By Lemma~\ref{lem:73-short-chain} the process uses at most $O_\gamma(m)$ tests. Indeed both tests and witnesses have length at most $2s$, and the radius required for the forbidden chain is $O_\gamma((1+m)s)\Le sX^4$. The model error is $o(\gamma)$.
 
@@ -212,7 +212,7 @@ The same estimate holds below this value of $a$ by monotonicity on $(0,1/2]$. Th
 
 \section{A common flag from a short list of tests}\label{sec:113}
 \ifoutline\else
-A rank bound on products yields a single flag for an entire alphabet. We minimize a penalized rank at many nearby weights. Comparing these minima gives simultaneous control of the effect of conjugation and of left translation.
+A rank bound on products gives one flag for the whole alphabet. We minimize a penalized rank at many nearby weights. Comparing the minima controls conjugation and left translation simultaneously.
 
 % PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::def::rectangle
 \leavevmode\phantomsection\label{def:113-rectangle}%
@@ -221,7 +221,7 @@ For the moment let $V$ be of dimension $N$ over any field. As in Section~\ref{se
  c(a)=\dim W+\dim U,\qquad d(a,b)=c(a\vee b)-c(a\wedge b),\qquad
  r_a(g)=\partial(g-I;U,W).
 \]
-The distance $d$ is the sum of the two distances of Section~\ref{sec:101}, so is invariant under $x(W,U)=(xW,xU)$ for $x\in\mathrm{GL}(V)$.
+Since $d$ sums the distances in Section~\ref{sec:101}, it is invariant under $x(W,U)=(xW,xU)$ for $x\in\mathrm{GL}(V)$.
 
 % PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::def::weighted_rank
 \leavevmode\phantomsection\label{def:113-weighted-rank}%
@@ -266,7 +266,7 @@ The differences of $c$ sum to at most $4N$, as do the endpoint distances. Divide
 
 % PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::lem::uniform_pair
 \begin{lemma}\label{lem:113-uniform-pair}
-Let $\mathcal D\subseteq\mathrm{GL}(V)$ be finite and symmetric with $I\in\mathcal D$. For an integer $k\Ge10$ and $0\Le p\Le N$ suppose
+Take finite symmetric $\mathcal D\subseteq\mathrm{GL}(V)$ with $I\in\mathcal D$. For an integer $k\Ge10$ and $0\Le p\Le N$ assume
 \begin{equation}\label{eq:probe-rank}
  \operatorname{rank}(g-I)\Le p\qquad(g\in\mathcal D^{k^{16}}).
 \end{equation}
@@ -276,7 +276,7 @@ There are a law $\mu$ on $\mathcal D^{k^{16}}$ and a minimizer $a=(W,U)$ of one 
 \]
 \end{lemma}
 \begin{proof}
-Set $f(\mu)=\mathbb E_j f_j(\mu)$ and let $v_l$ be its maximum over laws on $\mathcal D^l$, attained by compactness. These maxima increase weakly and lie in $[0,N]$ by comparison with $(0,V)$. Summing $v_{l+2}-v_l$ for $1\Le l\Le k^{16}-2$ gives at most $2N$. Fix $l$ with $v_{l+2}-v_l\Le4Nk^{-16}=\delta$. Take $\mu$ attaining $v_l$ and minimizers $a_j=(W_j,U_j)$ as in Lemma~\ref{lem:113-stable-minima}. Comparison with $(0,V)$ gives $f_j(\mu)\Le p$, so $\dim W_j+\operatorname{codim}U_j\Le16p$ since both weights are at least $1/16$.
+Put $f(\mu)=\mathbb E_j f_j(\mu)$. By compactness it has a maximum $v_l$ over laws on $\mathcal D^l$. These maxima increase weakly and lie in $[0,N]$ by comparison with $(0,V)$. Summing $v_{l+2}-v_l$ for $1\Le l\Le k^{16}-2$ gives at most $2N$. Fix $l$ with $v_{l+2}-v_l\Le4Nk^{-16}=\delta$. Take $\mu$ attaining $v_l$ and minimizers $a_j=(W_j,U_j)$ from Lemma~\ref{lem:113-stable-minima}. Comparison with $(0,V)$ gives $f_j(\mu)\Le p$, so $\dim W_j+\operatorname{codim}U_j\Le16p$ as each weight is at least $1/16$.
 
 Fix $x\in\mathcal D$. For the law $\mu^x$ of $xgx^{-1}$ we have $F_j^{\mu^x}(b)=F_j^\mu(x^{-1}b)$. Take minimizers $b_j$ for the equal mixture of $\mu$ and $\mu^x$. Its support lies in $\mathcal D^{l+2}$, so
 \[
@@ -334,7 +334,7 @@ For $Z_0\Le Z$ put $L_g=\operatorname{row}(P_W(g-I))$. Enlarging $U$ to $Z_0^\ci
 \[
  \mathbb E_\mu\dim((F_g+Z_0)/Z_0)\Ge\tfrac1{16}\dim(Z/Z_0).
 \]
-Start at $W_0=Z_0=0$ and add $E_g,F_g$ to the two spaces at each step. Adding the estimates gives a common sample reducing the sum of codimensions by at least a sixteenth. After $b=\lceil64\log(2k)\rceil$ choices the sums $W',Z'$ satisfy
+Start at $W_0=Z_0=0$ and add $E_g,F_g$ respectively at each step. Summing the estimates gives a common sample reducing the sum of codimensions by at least a sixteenth. After $b=\lceil64\log(2k)\rceil$ steps $W',Z'$ satisfy
 \[
  \dim(W/W')+\dim(Z/Z')\Le2N(15/16)^b\Le N/k^2.
 \]
@@ -345,7 +345,7 @@ Set $U'=(Z')^\circ+W'$. Both containments and the dimension bound follow. Replac
 Apply the simultaneous bounds of Lemma~\ref{lem:113-uniform-pair}.
 \end{proof}
 
-For a flag $W\Le U$, small rank from $U$ to $V/W$ allows a change of small rank that makes the action on $U/W$ trivial.
+For $W\Le U$, small rank from $U$ to $V/W$ allows a low-rank change making $U/W$ fixed pointwise.
 
 % PP Pseudo-Proofs/11_support/3_probes.md#11_support/3_probes::lem::repair
 \begin{lemma}\label{lem:114-repair}
@@ -400,7 +400,7 @@ These are the natural module and, where needed, its dual. In even characteristic
 Let $J$ be a finite perfect group with soluble normal subgroup $R$ and $J/R$ a direct product of large factors at scale $X$. Work over an algebraic closure of a finite field. On each simple $J$-module of dimension at most $X$, the action of $R$ is scalar. Each such module is a tensor product of simple modules for commuting perfect central extensions of the factors that act nontrivially.
 \end{lemma}
 \begin{proof}
-Any action of $J$ on at most $X^2$ points is trivial. Indeed, a nontrivial image is perfect, and after quotienting by the image of $R$ it is still nontrivial. It then surjects onto one large factor, by the normal subgroup structure of a direct product of nonabelian simple groups. By Lemma~\ref{lem:46-permutation-quotient} the factor would have a nontrivial permutation action of degree at most $X^2$, hence a complex representation of this degree, contrary to Lemma~\ref{lem:13-degree}.
+Any action of $J$ on at most $X^2$ points is trivial. A nontrivial image is perfect and remains nontrivial modulo the image of $R$. It then surjects onto one large factor, by the normal subgroup structure of direct products of nonabelian simple groups. By Lemma~\ref{lem:46-permutation-quotient} the factor would have a nontrivial permutation action of degree at most $X^2$, hence a complex representation of this degree, contrary to Lemma~\ref{lem:13-degree}.
 
 Write $R_0$ for the image of $R$ on a simple module of dimension $s\Le X$. Any characteristic abelian subgroup of $R_0$ is scalar. Its common eigenspaces span a nonzero invariant subspace, hence the whole module. They form a direct sum and $J$ cannot permute them nontrivially. This argument also applies when the characteristic divides the group order.
 
@@ -408,7 +408,7 @@ If $R_0$ is nonscalar, let $E$ be its last nonscalar derived subgroup. Both $Z(E
 
 In the linear image of $J$ take the last, stable terms of the derived series of the inverse images of the surviving factors modulo scalars. They surject onto their factors. Pairwise commutators between distinct such groups are central, hence trivial by perfectness, and the product is the full image since the remaining quotient is abelian and perfect.
 
-For the tensor product assertion, restrict to one perfect group and choose a simple submodule. Its translates under the others are isomorphic simple modules, and their sum is invariant, hence is the full module. This sum is isotypic. Factoring off the first module leaves a simple multiplicity space for the remaining groups. Iterate.
+For the tensor product, choose a simple submodule for one perfect group. Its translates under the other groups are isomorphic simple modules. Their isotypic sum is invariant, hence the full module. Factoring off the chosen module leaves a simple multiplicity space for the remaining groups. Iterate.
 \end{proof}
 
 \Needspace{26\baselineskip}
@@ -419,7 +419,7 @@ Let $P$ be a large factor at scale $X$ with $\log|P|\Le X$, of natural dimension
 \begin{proof}
 Lift the preimage of $T$ to the natural cover of $P$ and take its stable derived subgroup $J$. It maps onto $T$ with soluble kernel. Since $J$ is perfect, its commutation up to scalars with a lift of $x$ implies actual commutation. Use the generalized eigenspaces of that lift and, on each, the kernels of successive powers after subtracting the eigenvalue. Each successive quotient embeds into the ordinary eigenspace by the previous power, so has dimension at most $n-p(x)$.
 
-Refine to a composition series for $J$. Some simple constituent is nontrivial, since a perfect subgroup acting trivially on all constituents would be upper unitriangular and thus trivial. By Lemma~\ref{lem:121-scalar-kernel} it gives a projective representation of $T$, nontrivial by perfectness. As $n\Le X$ for large $X$, Lemma~\ref{lem:121-projective-degree} gives the result.
+Refine to a composition series for $J$. Some simple constituent is nontrivial, since a perfect subgroup trivial on all constituents would be upper unitriangular, hence trivial. By Lemma~\ref{lem:121-scalar-kernel} it gives a projective representation of $T$, nontrivial by perfectness. As $n\Le X$ for large $X$, Lemma~\ref{lem:121-projective-degree} gives the result.
 \end{proof}
 
 % PP Pseudo-Proofs/12_coordinates/1_modules.md#12_coordinates/1_modules::lem::section

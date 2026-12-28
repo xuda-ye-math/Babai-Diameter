@@ -19,7 +19,7 @@ There is a distribution of words $g$ of length at most $t_0$ for which
 \[
 \mathbb E\dim(gU\cap W)\Le 2\dim U\dim W/a,
 \]
-for all subspaces $U,W$ of $V$. The same distribution works for the inverse action, the dual action and its inverse.
+for all subspaces $U,W$ of $V$. The same law works for the inverse action, the dual and its inverse.
 \end{lemma}
 
 \begin{proof}
@@ -49,7 +49,7 @@ M_j(c_i)-M_{j+1}(c_i)<\eta/(3m),
 \]
 every $t^{-1}W$, including $W$, is within $\eta/3$ of the maximum at step $j$. By irreducibility some $t^{-1}W$ differs from $W$. By \eqref{eq:intersection} their sum is within $2\eta/3$ of the maximum yet has larger dimension. This contradicts the choice of the grid point.
 
-Until the desired maximum vanishes, the sum over the grid therefore drops by at least $(a+1)d/(18ma^2)$ per step. It starts at most $(2a+1)d$, so $40ma^2$ steps suffice. The case $d=0$ is immediate. Take $t_0$ steps for every $U$. Taking annihilators shows that the dual list also acts irreducibly. Inversion preserves the walk law.
+Until the desired maximum vanishes, the sum over the grid drops by at least $(a+1)d/(18ma^2)$ per step. It starts at most $(2a+1)d$, so $40ma^2$ steps suffice. The case $d=0$ is immediate. Take $t_0$ steps for every $U$. Annihilators show that the dual list also acts irreducibly. Inversion preserves the walk law.
 \end{proof}
 
 % PP Pseudo-Proofs/3_support/1_subspaces.md#3_support/1_subspaces::lem::amplify
@@ -104,7 +104,7 @@ For depth $l\Ge0$ let $M_e(l,j)$ be the whole space for $j\Le0$ and zero for $j>
  N_e(l,j)=\sum_{f}T_{ef} M_f(l-1,j),\qquad
  M_e(l,j)=N_e(l,j)+(C_e\cap N_e(l,j-1))\qquad(1\Le j\Le l).
 \end{equation}
-The sum is over the two incoming edges. Each $M_f$ uses the incidences at the other end of $f$. We set $N_e(l,0)$ to the whole space. By induction the spaces decrease with $j$, and the recursion agrees with the endpoint conventions.
+Sum over the two incoming edges. Each $M_f$ uses incidences at the far end of $f$. We set $N_e(l,0)$ to the whole space. Inductively the spaces decrease with $j$ and the recursion respects the endpoint conventions.
 
 % PP Pseudo-Proofs/3_support/2_counting.md#3_support/2_counting::lem::recovery
 \begin{lemma}\label{lem:32-recovery}

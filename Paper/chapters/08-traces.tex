@@ -34,7 +34,7 @@ This map is positive, preserves the trace and satisfies
 It is a contraction in both matrix norms.
 \end{lemma}
 \begin{proof}
-Put $L=\lfloor X^{1500}\rfloor$. Since $(L+1)l\Le R$, if every ratio $|V_{(i+1)l}|/|V_{il}|$ for $1\Le i\Le L$ exceeded $1+X^{-1000}$, then
+Put $L=\lfloor X^{1500}\rfloor$. Since $(L+1)l\Le R$, if each ratio $|V_{(i+1)l}|/|V_{il}|$ for $1\Le i\Le L$ exceeded $1+X^{-1000}$,
 \[
  \log|V_R|\Ge\log|V_{(L+1)l}|>
        L\log(1+X^{-1000})\Ge \tfrac12 L X^{-1000}>X.
@@ -92,7 +92,7 @@ There is a spectral projection $P$ of $M$ such that, with $F=I-P$,
 \]
 \end{lemma}
 \begin{proof}
-In an eigenbasis of $M$ write $\alpha_i$ for the eigenvalues and $P_u$ for the projection onto those greater than $u$. For $\eta\Le u\Le2\eta$ the rank and complementary spectrum bounds hold. The squared difference of the two diagonal entries of $P_u$ at $i,j$ integrates to at most $|\alpha_i-\alpha_j|$, and vanishes when both eigenvalues are below $\eta$. Therefore
+In an eigenbasis of $M$ write $\alpha_i$ for the eigenvalues and $P_u$ for the projection onto those greater than $u$. For $\eta\Le u\Le2\eta$ the rank and complementary spectrum bounds hold. The squared difference of the diagonal entries of $P_u$ at $i,j$ integrates to at most $|\alpha_i-\alpha_j|$, and vanishes if both eigenvalues are below $\eta$. Thus
 \[
  \begin{aligned}
   \int_{\eta}^{2\eta}\norm{P_u W-WP_u}_2^2\,\D u
@@ -148,7 +148,7 @@ Then $r\Ge10^{-12}$. Suppose that $P$ is an orthogonal projection with
  \norm{PW-WP}_2^2\Le10^{-20}r,\qquad
  \max_{g\in V_l}\norm{\pi(g)P-P\pi(g)}\Le X^{-980}.
 \]
-If $p=0$ or some $1\ne y_0\in V_s$ has $|\operatorname{tr}(P\pi(y_0))|>(1-10^{-36})p$, then there exists $1\ne z\in V_{2t+2l}$ such that, for every $h\in V_l$,
+If $p=0$ or some $1\ne y_0\in V_s$ has $|\operatorname{tr}(P\pi(y_0))|>(1-10^{-36})p$, some $1\ne z\in V_{2t+2l}$ satisfies, for all $h\in V_l$,
 \[
  \begin{gathered}
      U=\pi(h)(\pi(z)-I)\pi(h)^*,\qquad
@@ -270,7 +270,7 @@ The first alternative in Lemma~\ref{lem:72-displacement-step} therefore gives a 
 \]
 Apply Lemma~\ref{lem:1-1-polar} on $V_s$ with commutator bound $X^{-980}$. The model $\sigma$ has error at most $X^{-1000}+4X^{-1960}$ and absolute trace gap at least $10^{-36}-X^{-1960}\Ge10^{-36}/2$, since the normalized trace changes by at most the operator norm error.
 
-Take the direct sum of $\pi$ restricted to $V_s$ and $\lceil d/p\rceil$ copies of $\sigma$. The first summand preserves the scalar separation. The compressed summands occupy at least half the dimension, giving the stated absolute gap by the triangle inequality. The total dimension is at most $3d$, and the product error is bounded by the largest summand error.
+Take the direct sum of $\pi$ restricted to $V_s$ and $\lceil d/p\rceil$ copies of $\sigma$. The first summand preserves scalar separation. The compressed summands occupy at least half the dimension, so the triangle inequality gives the absolute gap. The dimension is at most $3d$ and the product error at most the largest summand error.
 \end{proof}
 \fi
 
@@ -304,7 +304,7 @@ First take positive definite $A,B$ and delete zero projections. Write $a_i=\oper
  V^*\mathcal T V=\operatorname{diag}(b_i/a_i),
  \qquad V(\sqrt{a_i})_i=A^{1/2}.
 \]
-For $t\Ge0$ the upper left block of $(\mathcal T+tI)^{-1}$ in the decomposition by the image of $V$ is the inverse of a Schur complement. The complement subtracts a positive semidefinite term from the upper left block of $\mathcal T+tI$. Hence
+For $t\Ge0$ the upper left block of $(\mathcal T+tI)^{-1}$ in the splitting by the image of $V$ is the inverse of a Schur complement. It subtracts a positive semidefinite term from the upper left block of $\mathcal T+tI$. Hence
 \[
  (V^*\mathcal T V+tI)^{-1}\Le V^*(\mathcal T+tI)^{-1}V.
 \]
@@ -329,14 +329,14 @@ If $A,B$ are states and $M=(A+B)/2$, then
 \]
 \end{lemma}
 \begin{proof}
-First take any states $A,M$ with $\ker M\subseteq\ker A$. Let $u_j,w_k$ be orthonormal eigenbases of $A,M$ with eigenvalues $b_j,c_k$. Thus summands with $c_k=0$ can be omitted. The scalar inequality $-\log x\Ge 2(1-\sqrt x)$ gives
+Take states $A,M$ with $\ker M\subseteq\ker A$. Let $u_j,w_k$ be orthonormal eigenbases of $A,M$ with eigenvalues $b_j,c_k$. We may omit terms with $c_k=0$. The scalar inequality $-\log x\Ge 2(1-\sqrt x)$ gives
 \begin{equation}\label{eq:8-entropy-root}
  \operatorname{tr}A(\log A-\log M)
  =\sum_{b_j c_k>0} b_j|\langle u_j,w_k\rangle|^2\log(b_j/c_k)
  \Ge 2-2\operatorname{tr}(\sqrt A\sqrt M)
  =\norm{\sqrt A-\sqrt M}_2^2.
 \end{equation}
-Now set $M=(A+B)/2$. Add the bound with $B$ in place of $A$ and apply the squared triangle inequality through $\sqrt M$.
+Set $M=(A+B)/2$. Add the bound with $B$ in place of $A$ and use the squared triangle inequality via $\sqrt M$.
 \end{proof}
 
 % PP Pseudo-Proofs/1_foundations/4_spectral.md#1_foundations/4_spectral::def::truncation
@@ -370,7 +370,7 @@ For $c_k\Le\theta/2$ the integration includes $[r,2r]$ with $r=\max(a,c_k)$. The
    \Le18\mathcal D(A,B)\sum_{j,k}(b_j+c_k+a)|\langle u_j,Fw_k\rangle|^2
    \Le54\mathcal D(A,B).
 \]
-The two eigenvalue sums contribute at most one each by contractivity. The constant term contributes at most $a\norm{F}_2^2\Le1$. As $T-PTP=QT+PTQ$, the other term follows by taking adjoints and using the same estimate with $PF^*$. In dimension at most $1/a$ every contraction is allowed, so duality gives the trace norm bound.
+By contractivity each eigenvalue sum is at most one. The constant term contributes at most $a\norm{F}_2^2\Le1$. As $T-PTP=QT+PTQ$, take adjoints and bound the other term similarly with $PF^*$. In dimension at most $1/a$ every contraction is allowed, so duality gives the trace norm bound.
 \end{proof}
 \fi
 
@@ -477,18 +477,18 @@ the same list tests commutation with $A^{\langle S\rangle}$, even when $A$ is no
 \begin{proof}
 Put $E_j=C\cap C_G(A^{S^j})$, with $C_G$ denoting the pointwise centralizer. The $m$ transitions from $E_0$ through $E_m$ cannot all be strict, since each strict transition would supply a new test and a witness passing all earlier tests. Choose $j<m$ with $E_j=E_{j+1}$. Test the members of $A^{S^j}$ one at a time on $C$, keeping only those causing a strict drop. This gives the required list for membership in $E_j$ within $C$.
 
-If $z\in E_j$ and $s\in S$ with $z^s\in C$, then $z^s\in E_j$. Indeed $z\in E_{j+1}$ and $[z^s,a^g]=[z,a^{s^{-1}g}]^s$ for $a\in A$, $g\in S^j$. Thus every $y$ as above passing the list satisfies $y^{S^L}\subseteq E_j$. Moving the conjugations back proves the first assertion.
+If $z\in E_j$ and $s\in S$ with $z^s\in C$, then $z^s\in E_j$. Indeed $z\in E_{j+1}$ and $[z^s,a^g]=[z,a^{s^{-1}g}]^s$ for $a\in A$, $g\in S^j$. Thus each such $y$ passing the list satisfies $y^{S^L}\subseteq E_j$. Conjugating back proves the first assertion.
 
 If the subgroups $\langle A^{S^i}\rangle$ strictly increase through all $L$ steps, choose at each step one new generator outside the preceding subgroup. As in Lemma~\ref{lem:1-1-short-closure}, taking or omitting each in turn gives $2^L$ distinct products in the displayed set. Thus under the extra condition two consecutive subgroups agree. The common subgroup is invariant under $S$ and contains the full orbit.
 \end{proof}
 
 % PP Pseudo-Proofs/7_local/3_chains.md#7_local/3_chains::lem::radical_test
 \begin{lemma}\label{lem:7-3-radical-test}
-Let $H=\langle A\rangle$, $1\in A=A^{-1}$ and $h(H)\Le X$. Write $K=\log X$ with $X$ sufficiently large. Let $\beta$ be a homomorphism on $H$. Suppose that for some integer $1\Le m=O(K)$ every $w\in A^{X^{12}}$ with $\beta(w)\ne1$ satisfies
+Let $H=\langle A\rangle$, $1\in A=A^{-1}$ and $h(H)\Le X$. Put $K=\log X$ for sufficiently large $X$. Let $\beta$ be a homomorphism on $H$. Suppose for some integer $1\Le m=O(K)$ every $w\in A^{X^{12}}$ with $\beta(w)\ne1$ satisfies
 \[
  \beta([w,w^a])\ne1\qquad\text{for some }a\in A^m.
 \]
-For $J\Le H$, let $z\in A^{X^2}$ belong to a soluble normal subgroup of $J$. If $z^g\in J$ for every $g\in A^{\lceil K^9\rceil}$, then $\beta(z)=1$.
+For $J\Le H$, let $z\in A^{X^2}$ lie in a soluble normal subgroup of $J$. If $z^g\in J$ for all $g\in A^{\lceil K^9\rceil}$, $\beta(z)=1$.
 \end{lemma}
 \begin{proof}
 Put $d=\lceil4\log_2 X\rceil$, $r=dm$ and $U=\langle z^g:g\in A^r\rangle$. Write $R$ for the soluble normal subgroup. For each $g\in A^r$ we have $g^{-1}Ug\Le J$ since $2r\Le K^9$. Hence $z^g\in U\cap R^g$, a soluble normal subgroup of $U$. Their product is soluble by closure under extensions and contains all generators. Thus $U^{(d)}=1$ by Lemma~\ref{lem:41-derived-words}.

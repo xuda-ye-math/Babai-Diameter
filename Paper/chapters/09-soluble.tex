@@ -7,7 +7,7 @@ Let $Y$ be a set of short elements generating a soluble group. We seek a large c
 \ifoutline\else
 We measure the cost of restricting $Y$ by the decrease in its log size.
 
-For a group $J$ write $J^{(0)}=J$ and $J^{(a+1)}=[J^{(a)},J^{(a)}]$. For soluble $J$, let $\operatorname{dl}(J)$ be the least $a$ with $J^{(a)}=1$.
+For any group $J$ set $J^{(0)}=J$ and $J^{(a+1)}=[J^{(a)},J^{(a)}]$. For soluble $J$, $\operatorname{dl}(J)$ is the least $a$ with $J^{(a)}=1$.
 
 % PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::as::sample
 \leavevmode\phantomsection\label{hyp:81-sample}%
@@ -57,7 +57,7 @@ Local multiplication gives the identity and inverse rules. Apply Lemma~\ref{lem:
 \[
  O(4^\ell X^6)=O(X^{14})<X^{15}.
 \]
-Every such commutator and conjugation expression evaluated on corresponding letters of $Q$ lies in $J^{(\ell)}$. All prefixes lie in the domain. Applying $\phi$ along the prefixes shows that the expression in the image is the identity.
+Each such commutator and conjugation expression on corresponding letters of $Q$ lies in $J^{(\ell)}$. All prefixes lie in the domain. Applying $\phi$ along them shows that the image is the identity.
 \end{proof}
 
 % PP Pseudo-Proofs/8_soluble/1_extraction.md#8_soluble/1_extraction::lem::permutation_blocks
@@ -78,11 +78,11 @@ Let $P$ be a soluble permutation group on $n\Ge1$ points.
 \begin{proof}
 By Lemma~\ref{lem:44-soluble-permutations}, $\log |P|\Le4(n-1)$. The bound of Glasby in \citep[p.~9]{EMST}, also used in Lemma~\ref{lem:41-derived-words}, gives the result for nontrivial $P$. The trivial group has derived length zero.
 
-If $r\Ge n$, take $P_0=P$. Otherwise form a rooted tree on each orbit, with the individual points as leaves. At a node of size greater than one, its setwise stabilizer acts transitively on the node. Partition the node into a maximal proper system of blocks, allowing singletons. The induced action on the children is primitive. Transport each chosen partition to the other nodes in its orbit under $P$. This is well defined because the partition is invariant under the stabilizer. A child's stabilizer is transitive on the child, so the construction continues.
+If $r\Ge n$, take $P_0=P$. Otherwise form a rooted tree on each orbit, with points as leaves. At a node of size greater than one, its setwise stabilizer acts transitively on the node. Partition the node into a maximal proper system of blocks, allowing singletons. The induced action on the children is primitive. Transport each chosen partition to the other nodes in its orbit under $P$. This is well defined by invariance under the stabilizer. A child's stabilizer is transitive on the child, so the construction continues.
 
 A primitive soluble group of degree $a>1$ has log order $O(\log^2(2a))$. Indeed the proof of Lemma~\ref{lem:44-soluble-permutations} embeds it in the affine group on a vector space of size $a$, giving order at most $a^{1+\log_2 a}$.
 
-Require every child of each node of size greater than $r$ to be fixed setwise. Let $P_0$ be the resulting subgroup. Every leaf lies in a set of size at most $r$ fixed setwise, so its orbit under $P_0$ has size at most $r$. To specify a left coset of $P_0$, record the images of these children, processing parents first. Once the image of a parent is given, the choices on its children differ by the induced stabilizer action, giving log cost $O(\log^2(2n))$ per parent.
+For every node of size greater than $r$, fix each child setwise. Let $P_0$ be the resulting subgroup. Every leaf lies in a set of size at most $r$ fixed setwise, so its orbit under $P_0$ has size at most $r$. To specify a left coset of $P_0$, record the images of these children, processing parents first. Given a parent's image, the choices on its children differ by the induced stabilizer action, giving log cost $O(\log^2(2n))$ per parent.
 
 The number of such parents is at most $2n/r$. To count them, give each point of a node of size $a$ a charge of $1/a$. The sizes on the path from a leaf towards its root at least double at each step because all siblings have equal size. The total charge to a point from nodes larger than $r$ is at most $2/r$. This proves the index bound.
 
@@ -113,7 +113,7 @@ This gives the bound on $\log|Y'|$. Left multiplication by the inverse of a fixe
 
 The group $P_0$ embeds in the product of its orbit actions. By part~1 of Lemma~\ref{lem:81-permutation-blocks} its derived length $\ell_0$ is $O(\log(2r))=O(L)$. Choose symmetric generators $S_1$ containing $1$ for $H^{(\ell_0)}$ using Lemma~\ref{lem:81-trace-blocks} in the letters of $S$. Their lengths are $O(4^{\ell_0}X)$, and $\ell_0=o(\log X)$. As $S\subseteq V_{2s}$, all prefixes lie in $V_{sX^3}$. Thus these expressions evaluate in the block action as derived words in $P_0$, giving $\sigma(S_1)=1$.
 
-Use the domain $\mathcal W$ of Section~\ref{def:43-test-domain} for $H_0,D_0,\mathcal D_0$. All products of at most $\lfloor X^{20}\rfloor$ letters of $S_1$ lie in $V_{sX^{23}}$ and fix every block, so are in $\mathcal W$. For every block $E$, Lemma~\ref{lem:43-column-action} gives a locally multiplicative map $\theta_E$ into a group with
+Use $\mathcal W$ from Section~\ref{def:43-test-domain} for $H_0,D_0,\mathcal D_0$. Products of at most $\lfloor X^{20}\rfloor$ letters of $S_1$ lie in $V_{sX^{23}}$ and fix each block, so lie in $\mathcal W$. For each block $E$, Lemma~\ref{lem:43-column-action} gives a locally multiplicative map $\theta_E$ into a group with
 \[
  \log|\operatorname{Aut}(F_E)|\ll\log^2(2d)\ll k^2.
 \]
@@ -147,7 +147,7 @@ Let $S\subseteq V_{2s}$ be symmetric and contain $1$, and let $H=\langle S\rangl
 If $[z,a]\in B$ for every $a\in A^{S^q}$, then $[z,a]\in B$ for every $a\in A^H$.
 \end{lemma}
 \begin{proof}
-Put $u=sX^6$. Since $W$ is normal in $H$, so is $B$. Test the images of $A^{S^q}$ on the image of $W\cap V_u$ in $H/B$, where
+Put $u=sX^6$. As $W$ is normal in $H$, so is $B$. Test $A^{S^q}$ on $W\cap V_u$ after projection to $H/B$, where
 \[
  X'=\lceil e^k\rceil\Le 2X,\qquad
  q=\lceil10^6\gamma^{-2}\log X'\rceil=O_\gamma(k).
@@ -177,7 +177,7 @@ Begin with $H_1=H$. At stage $i$ the subgroups $D_1,\ldots,D_{i-1}$ already chos
 \[
  H_i=C_H(D_1\cdots D_{i-1})\triangleleft H.
 \]
-Let $A_0=H_i\cap S^8$ and $W=\langle A_0^H\rangle\Le H_i$. This subgroup is normal in $H$. By Lemma~\ref{lem:1-1-short-closure} it is generated in radius $2s(8+2\lceil2X\rceil)\Le sX^4$. If $W$ is abelian, stop. Otherwise $A_0$ is not contained in $Z(W)$, since the latter is normal in $H$.
+Let $A_0=H_i\cap S^8$ and $W=\langle A_0^H\rangle\Le H_i$. It is normal in $H$. Lemma~\ref{lem:1-1-short-closure} gives generators of radius $2s(8+2\lceil2X\rceil)\Le sX^4$. If $W$ is abelian, stop. Otherwise $A_0$ cannot lie in $Z(W)$, which is normal in $H$.
 
 Take the common $q$ from Lemma~\ref{lem:82-conjugate-tests} and form
 \[
@@ -217,7 +217,7 @@ Let $L_c,T_t,U_y$ be finite families of $n$-dimensional unitaries and $0<\eta n^
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Lift all eigenvalue arguments of the commutator to within $2\eta$ of an argument of the scalar. Their sum is a multiple of $2\pi$ by the determinant. Exponentiating $i$ times their mean gives the desired root, unique since different roots are separated by at least $2/n$. This also makes the choice independent of the approximating scalar.
+Lift all eigenvalue arguments of the commutator to within $2\eta$ of an argument of the scalar. Their sum is a multiple of $2\pi$ by the determinant. Exponentiating $i$ times their mean gives the desired root, unique since different roots are separated by at least $2/n$. The choice is thus independent of the approximating scalar.
 
 \noindent\textup{(1)}\enspace \emph{Small row group.} If this group had order greater than $2n^2$, words of length at most $2n^2$ in the rows and their inverses would already give $z=2n^2+1$ distinct rows. Balls increase strictly until they fill the group. Realize these words by products of the corresponding $U_y$ and inverses. Conjugation by any $T_t$ sends each product to within $6n^2\eta$ of its multiple by the inverse row entry, by telescoping.
 
@@ -235,7 +235,7 @@ The subgroup generated by the differences supplied by Lemma~\ref{lem:81-derived-
 
 % PP Pseudo-Proofs/8_soluble/3_commuting.md#8_soluble/3_commuting::thm::commuting_sample
 \begin{proposition}\label{prop:83-commuting-sample}
-Under the hypotheses of Section~\ref{hyp:81-sample}, suppose $S\subseteq S_0^2$ is symmetric with $1\in S$, $\log|S|\Ge(1-o(1))b$ and $\operatorname{dl}H\Le l=o(\log X)$ for $H=\langle S\rangle$. Then there exists a set $A$ of pairwise commuting elements such that
+In the setting of Section~\ref{hyp:81-sample}, suppose $S\subseteq S_0^2$ is symmetric with $1\in S$, $\log|S|\Ge(1-o(1))b$ and $\operatorname{dl}H\Le l=o(\log X)$ for $H=\langle S\rangle$. Then some set $A$ of pairwise commuting elements satisfies
 \[
  A\subseteq S_0^{\lceil\exp(C_\gamma(l+\log(2k)))\rceil},
   \qquad
@@ -289,7 +289,7 @@ In a nonempty class $W\subseteq U_1$ of this second record choose $v\in W$ and p
 \]
 lie in $C$ and have $S$-length at most $4p+8$. Their scalars on each selected block differ by $O(X^{-70})$ by the record and the phase approximation. The product $[vcv^{-1},t]^{-1}[ucu^{-1},t]$ has length at most $8p+16$. The detection property therefore makes the two group commutators equal.
 
-For fixed $t\in D$, the map $h\mapsto[h,t]$ on $D$ is a homomorphism into $C$ because $D'\Le C$. Consequently $(vcv^{-1})^{-1}ucu^{-1}$ centralizes $T$. This element lies in $D$ and has $S$-length at most $2p+8$, hence belongs to $V_{sX^4}$.
+For fixed $t\in D$, the map $h\mapsto[h,t]$ on $D$ is a homomorphism into $C$ because $D'\Le C$. Thus $(vcv^{-1})^{-1}ucu^{-1}$ centralizes $T$. It lies in $D$ and has $S$-length at most $2p+8$, hence belongs to $V_{sX^4}$.
 
 By Lemma~\ref{lem:82-short-tests} it centralizes $D$ and is in $C$. Conjugating by $v^{-1}$ gives $c^{-1}wcw^{-1}\in C$ for $w=v^{-1}u$. Since $C$ is normal in $H$, we have proved
 \[
@@ -346,7 +346,7 @@ Assume the lifting hypotheses of Section~\ref{hyp:41-local-data}, in particular 
 
 In the reduced product, still indexed by $i$, every factor admitting a nontrivial complex representation of degree $b$ satisfies $\log|T_i|\ll\log^2(2b)$ by Lemma~\ref{lem:13-degree} or the fixed order of $A_5$.
 
-\noindent\textup{(2)}\enspace \emph{Counting with weights.} Split this product using Lemma~\ref{lem:45-three-actions}. In each of its three parts we assign labels $E$ of weights $n_E\Ge1$ summing to $d$. A factor may have several labels, and several factors may share a label. We show that
+\noindent\textup{(2)}\enspace \emph{Counting with weights.} Split this product using Lemma~\ref{lem:45-three-actions}. In each part we assign labels $E$ of weights $n_E\Ge1$ summing to $d$. A factor may have several labels and a label may be shared. We show that
 \begin{equation}\label{eq:9-weights}
  \sum_{i\ \mathrm{at}\ E}\log |T_i|\ll\log^2(2n_E),
  \qquad w_i=\sum_{E\ \mathrm{at}\ i} n_E\gg\gamma d.

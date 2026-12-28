@@ -2,7 +2,7 @@
 \ifoutline\else
 We form a word by placing an independent label at each of $n$ positions and conjugating each resulting factor by a random product from the preceding chapter. The labels have total entropy much larger than the log size of the ball containing the word. Even if we reveal some additional records and noisy observations, the information available about the labels is still too small to recover all of them.
 
-We will estimate one label at a time, given the later labels. The information bound forces a large list of possible labels at some position. On a common set obtained from this list, the corresponding phases are close after a fixed measurement. A separate covering estimate controls the columns which the measurement leaves undetermined.
+We estimate each label given the later ones. The information bound forces a large list of possible labels at some position. On a common set obtained from this list, the corresponding phases are close after a fixed measurement. A separate covering estimate controls the columns left undetermined.
 \fi
 
 \section{One noisy observation}\label{sec:pp-21-1}
@@ -38,7 +38,7 @@ We have
 For $Q_M=\mathbb E M_G$ the decomposition of $M_G-Q_M$ from Lemma~\ref{lem:22-11-stopping} holds with the enlarged remainder bound. For any fixed contraction $J$ the conditional covariance of $H_1^* J A$ for fixed $G,D$ has norm at most $e^{O(W)}$, uniformly in $J$, independently of $C_\alpha$.
 \end{lemma}
 \begin{proof}
-The first inequality follows by moving $D,\xi$ and their inverses across $V'$ and $(V')^*$, using Lemma~\ref{lem:22-14-prepare} and $\norm{V'}\Le D_*$. The cost of omission there is at most $\tau^8 d$ in rank, so Lemma~\ref{lem:22-11-stopping} applies. For the covariance write
+The first inequality follows by moving $D,\xi$ and their inverses across $V'$ and $(V')^*$, using Lemma~\ref{lem:22-14-prepare} and $\norm{V'}\Le D_*$. The omission costs at most $\tau^8 d$ in rank, so Lemma~\ref{lem:22-11-stopping} applies. For the covariance write
 \[
  H_1^* J A
      =B_*^{-1}G V'\xi^*
@@ -94,7 +94,7 @@ Write $T_0=\sum_j|Y_j\rangle\langle Y_j|$ and use $\widetilde T_0$ of Lemma~\ref
  \mathbb E_G\operatorname{Tr}(L_1^*L_1 R_G)
     \Le2\theta\norm{L_1}_2^2+e^{O(W)}m_*\norm{L_1}^2,
 \]
-by Lemma~\ref{lem:22-11-tail}, also after the omission of blocks. All factors implicit in $e^{O(W)}$ below are independent of $C_\theta,C_\alpha$.
+by Lemma~\ref{lem:22-11-tail}, even after omitting blocks. The factors implicit in $e^{O(W)}$ below are independent of $C_\theta,C_\alpha$.
 
 \noindent\textup{(1)} Hold $G,\xi$ fixed. After averaging in $Z$ the rearranged map associated with $\mathscr N T_0\mathscr N^*$ is
 \[
@@ -108,7 +108,7 @@ For $\mathcal B=\mathcal E$ its squared Hilbert--Schmidt norm is
 \[
  (\sigma_n^4/B_*^4)\operatorname{Tr}(\Phi_{\widetilde T_0}^*\Phi_{\widetilde T_0}R_G^2).
 \]
-We have $R_G^2\Le e^{O(W)} R_G$ by Lemma~\ref{lem:22-11-convex}. Jensen's inequality in $\xi$, the preceding trace bound and Lemma~\ref{lem:22-15-rearrange} now give
+We have $R_G^2\Le e^{O(W)} R_G$ by Lemma~\ref{lem:22-11-convex}. Jensen's inequality in $\xi$, the trace bound and Lemma~\ref{lem:22-15-rearrange} give
 \[
  \mathbb E_G\norm{\mathbb E_{\xi,Z}\mathscr N T_0\mathscr N^*}_2^2
        \Le e^{O(W)}\bigl(\theta\norm{T_0}_2^2+m_*\mathfrak b(T_0)^2\bigr).
@@ -150,7 +150,7 @@ This uses the identity between a sum of squares over the blocks and the trace ag
 
 \section{Covariances of partial products}\label{sec:pp-21-2}
 \ifoutline\else
-Take an independent copy of the preceding experiment at each position. The label laws may vary with the position. We keep a finite record of the choices and estimate the conditional covariance of a product given this record.
+Repeat the preceding experiment independently at each position, allowing the label laws to vary. We keep a finite record of the choices and estimate the conditional covariance of a product given this record.
 
 % PP Pseudo-Proofs/21_decoding/2_covariance.md#21_decoding/2_covariance::lem::classify
 \begin{lemma}\label{lem:22-16-classify}
@@ -191,7 +191,7 @@ For every $i\Le n$ we have
 \]
 \end{lemma}
 \begin{proof}
-The record at the new step depends only on the previous record and $G_i,D_i$. Given $\mathcal C_i,G_i,D_i$, the past still has its original conditional law given $\mathcal C_{i-1}$, and the fresh phase and noise have their original independent laws. Expand
+The new record depends only on the previous one and $G_i,D_i$. Given $\mathcal C_i,G_i,D_i$, the past retains its conditional law given $\mathcal C_{i-1}$, and the fresh phase and noise have their original independent laws. Expand
 \begin{equation}\label{eq:prefix-error}
  W_{i+1}
     =Y_i+N_i^*(I-J_i)A_i
@@ -217,7 +217,7 @@ By Cauchy--Schwarz and the bound on $\norm{Z_{i+1}J_{i+1}}_2$,
  a_1\Le \tau d+O(\epsilon_1 d)+
                 \sqrt{a_1+O(\epsilon_1 d)}\sqrt{b_1}.
 \]
-Bounding the product by half the sum of the squares gives $a_1\Le b_1+O(\tau d)$. Replacing $\bar M_i$ by $Q_M$ in both traces costs $O(\tau^4d)$ in expectation. Sum the resulting inequalities from $J_1=0$ and use independence of $M_i$ from $J_i$.
+Bounding the product by half the sum of squares gives $a_1\Le b_1+O(\tau d)$. Replacing $\bar M_i$ by $Q_M$ in both traces costs $O(\tau^4d)$ in expectation. Sum from $J_1=0$ and use independence of $M_i$ from $J_i$.
 \end{proof}
 
 % PP Pseudo-Proofs/21_decoding/2_covariance.md#21_decoding/2_covariance::def::covariance
@@ -353,7 +353,7 @@ On $T_i^{(0)}$ move $D_i$ across $V'$ before estimating. For a second moment wit
 \[
  D_*^2\tau^{-2}e^{C_0W-2\mathcal L_{1.67}}d.
 \]
-Remove the rightmost $D_i$ by unitary invariance. The map now applies $L_i$ on the left, conjugates by $G_i^*$, then applies the fixed measurement $Y\mapsto\mathcal L'((V')^*F_i YV')$. By \eqref{eq:20-measurement} the averaged second moment before the fixed measurement is
+Remove the rightmost $D_i$ by unitary invariance. Now apply $L_i$ on the left, conjugate by $G_i^*$ and apply the fixed measurement $Y\mapsto\mathcal L'((V')^*F_i YV')$. By \eqref{eq:20-measurement} the averaged second moment before measurement is
 \[
  \mathbb E_{G_i}\widehat G_i^*R_i^0\widehat G_i
                 \Le 4\tau^{-2}e^{C_0W}\mathcal T_i,
@@ -382,7 +382,7 @@ The first two parts were estimated under the original law. Their error in estima
 
 % PP Pseudo-Proofs/21_decoding/3_decoding.md#21_decoding/3_decoding::lem::list
 \begin{lemma}\label{lem:22-17-list}
-There is a position $i$, a realization $H'$ of $H_i'$ with $\norm{H'-H_i^0}_2\Le s_0^2\sqrt d$, and $\mathcal A_0\subseteq\mathcal A_{1,i}$ such that
+For some position $i$, a realization $H'$ of $H_i'$ with $\norm{H'-H_i^0}_2\Le s_0^2\sqrt d$ and $\mathcal A_0\subseteq\mathcal A_{1,i}$ satisfy
 \[
  h(\mathcal A_0)\Ge(1-\eta)b_{\mathcal A},
 \]
@@ -476,9 +476,9 @@ For $Z=\sum_i g_iA_i$ and $p\Ge1$ integral, integration by parts against the Gau
          \mathbb E\operatorname{tr}(A_i Z^j A_i Z^{2p-2-j})
      \Le (2p-1)c\mathbb E\operatorname{tr} Z^{2p-2}.
 \]
-For the inequality expand in an eigenbasis of $Z$. For $p>1$ use the weighted arithmetic-geometric mean bound on $|\lambda_u|^j|\lambda_v|^{2p-2-j}$ with weights $j/(2p-2)$ and $1-j/(2p-2)$ applied to the two absolute powers of degree $2p-2$.
+Expand in an eigenbasis of $Z$. For $p>1$ use the arithmetic-geometric mean inequality on $|\lambda_u|^j|\lambda_v|^{2p-2-j}$ with weights $j/(2p-2)$ and $1-j/(2p-2)$ applied to the absolute powers of degree $2p-2$.
 
-The squared entries $|(A_i)_{uv}|^2$ are symmetric in the two indices, so summation gives the stated bound by $\sum_iA_i^2\Le cI$. For $p=1$ use this inequality directly. Hence $\mathbb E\norm{Z}\Le m^{1/(2p)}\sqrt{2pc}$ and one can take $p=\lceil\log(2m)\rceil$.
+The squared entries $|(A_i)_{uv}|^2$ are symmetric in the indices, so sum and use $\sum_iA_i^2\Le cI$. For $p=1$ use this inequality directly. Hence $\mathbb E\norm{Z}\Le m^{1/(2p)}\sqrt{2pc}$ and we may take $p=\lceil\log(2m)\rceil$.
 
 For the second bound let $X_i=\langle g,v_i\rangle$ and let $Y_i$ be independent centered Gaussians of variance $\epsilon^2/2$, independent of $X$. For $t>0$ put $F_t(x)=t^{-1}\log\sum_i e^{tx_i}$ and $p_i=e^{tx_i}/\sum_j e^{tx_j}$. The Hessian is $t(\operatorname{diag}(p)-pp^*)$. Differentiate $\mathbb E F_t(\sqrt u X+\sqrt{1-u}Y)$ for $0<u<1$. Integration by parts in each underlying Gaussian, using the displayed Hessian, gives the derivative
 \[
@@ -597,7 +597,7 @@ We have $\norm{M_\nu}_2=\norm{A_\nu}_2$ by rearranging entries, and for every un
  \norm{U M_\nu-M_\nu(U\otimes\widehat U)}_2
                         =\norm{[\widehat U,A_\nu]_{\mathrm{add}}}_2.
 \]
-Indeed, on $v\otimes z$ the difference is $((\widehat U A_\nu-A_\nu\widehat U)z)Uv$, so sum over orthonormal bases of $v$ and $z$. Truncation contracts the distance between $M_\nu$ and $U M_\nu(U\otimes\widehat U)^*$ in Hilbert--Schmidt norm. Apply the function $s\mapsto\max(-\lambda,\min(s,\lambda))$ to the self-adjoint dilations with the rectangular matrices in their upper right corners.
+On $v\otimes z$ the difference is $((\widehat U A_\nu-A_\nu\widehat U)z)Uv$, so sum over orthonormal bases of $v$ and $z$. Truncation contracts the distance between $M_\nu$ and $U M_\nu(U\otimes\widehat U)^*$ in Hilbert--Schmidt norm. Apply $s\mapsto\max(-\lambda,\min(s,\lambda))$ to the self-adjoint dilations with the rectangular matrices in their upper right corners.
 
 This gives the dilations of the truncated matrices by singular value decomposition. For any two self-adjoint matrices, summing the squared differences of their eigenvalues against the squared overlaps of their two eigenbases gives the squared Hilbert--Schmidt distance. A scalar function of Lipschitz constant one can only decrease that sum. This proves the commutator estimate.
 
@@ -689,13 +689,13 @@ On a basis vector of $P_aH$, the formula for $J_\nu$ gives at most $e^{O(W)}$ pu
 \]
 by the operator bounds for $N_\nu,J_\nu$. Removing the common unitary multiplier preserves the diameter.
 
-Perform these restrictions in succession for each $\nu$, with its own $g_0,z_0$. By Lemma~\ref{lem:22-11-stopping} and the choice of $C_h$, the total translation cost is $O(e^{8C_tW}(f e^{-C_hW}+1))=o(f/K^c)$ for every fixed $c>0$. Summing the diameter bounds in norm over at most $4e^{8C_t W}$ terms gives the claimed bound since $\mathcal L_{1.55}=o(\mathcal L_{1.56})$ and $\mathcal L_{1.47}=o(Z_*)$.
+Restrict successively for each $\nu$, with its own $g_0,z_0$. By Lemma~\ref{lem:22-11-stopping} and the choice of $C_h$, the total translation cost is $O(e^{8C_tW}(f e^{-C_hW}+1))=o(f/K^c)$ for every fixed $c>0$. Summing the diameter bounds in norm over at most $4e^{8C_t W}$ terms suffices since $\mathcal L_{1.55}=o(\mathcal L_{1.56})$ and $\mathcal L_{1.47}=o(Z_*)$.
 \end{proof}
 \fi
 
 \section{A single measurement for both sets}\label{sec:pp-21-6}
 \ifoutline\else
-There are two size requirements in the argument. The labels obtained by recovery need only have log size $(1-o(1))b$. To use the test of Section~\ref{sec:pp-19-1}, the log loss must instead be negligible compared with $a$. We retain a second set of labels for this purpose. Both sets will use the same derivative matrices and the same measurement.
+We need two size estimates. The recovered labels need only have log size $(1-o(1))b$. To use the test of Section~\ref{sec:pp-19-1}, the log loss must instead be negligible compared with $a$. We retain a second set of labels for this purpose. Both sets use the same derivative matrices and measurement.
 
 % PP Pseudo-Proofs/21_decoding/6_phases.md#21_decoding/6_phases::def::output
 \begin{definition}\label{def:22-20-output}

@@ -199,7 +199,7 @@ or there is a word $x$ of $Y'$-length at most $Q^{1/4}$ with $q_H(x)$ in the soc
 \end{itemize}
 \end{lemma}
 \begin{proof}
-Let $M'$ be the union of orbits of small factors visible in the sense of Section~\ref{def:63-coordinates}. Their product has lifts over the radical of length at most $Q$ in $Y'$ by Lemma~\ref{lem:63-visible}. Use Lemma~\ref{lem:25-2-windows} up to radius $X^{F+320}Q$ and apply Lemma~\ref{lem:84-visible-size} with $s=X^{F+20}Q$. Thus recording the permutation on $M'$ and the full isomorphisms there takes log cost
+Let $M'$ be the union of orbits of small factors visible as in Section~\ref{def:63-coordinates}. Their product has lifts over the radical of length at most $Q$ in $Y'$ by Lemma~\ref{lem:63-visible}. Use Lemma~\ref{lem:25-2-windows} up to radius $X^{F+320}Q$ and apply Lemma~\ref{lem:84-visible-size} with $s=X^{F+20}Q$. The permutation on $M'$ and full isomorphisms there have log cost
 \[
  O((k+L)^2\log(2+k+L)).
 \]
@@ -226,11 +226,11 @@ Apply Lemma~\ref{lem:25-3-record} to each fiber of $\alpha_\Gamma$ on $W$. The s
 
 \section{Selection under restriction}\label{sec:pp-25-4}
 \ifoutline\else
-Before restricting the action to a subgroup, we check that the selection is compatible with inclusion. This is a statement about all finite groups of bounded log order. The dimension threshold must be the same in the two groups.
+Before restricting to a subgroup, we check that selection respects inclusion. This is a statement about all finite groups of bounded log order. The two groups must use the same dimension threshold.
 
 % PP Pseudo-Proofs/25_comparison/4_restriction.md#25_comparison/4_restriction::def::parts
 \leavevmode\phantomsection\label{def:25-4-parts}%
-Fix a real dimension threshold $\nu\Ge1$ for all groups of log order at most $X$. Select the large factors of natural dimension at least $\nu$ in the socle of $q_HH=H/\operatorname{Rad}H$. Let $A_0(H)$ be their product, with identity in all remaining coordinates, and $\alpha_H$ the full conjugation action on it. The selection is invariant by Lemma~\ref{lem:12-1-section}. Put
+Fix a real dimension threshold $\nu\Ge1$ for all groups of log order at most $X$. Select the large factors of natural dimension at least $\nu$ in the socle of $q_HH=H/\operatorname{Rad}H$. Let $A_0(H)$ be their product, with identity elsewhere, and $\alpha_H$ the full conjugation action on it. The selection is invariant by Lemma~\ref{lem:12-1-section}. Put
 \[
  U_H=q_H^{-1}(A_0(H)),\qquad J_H=U_H^{(\infty)}.
 \]
@@ -245,7 +245,7 @@ For $H'\Le H$ the following assertions hold.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-The selected product is normal in the radical quotient, so $U_H$ is normal in $H$. Derived groups continue to surject onto the product by perfectness. Any nontrivial image of $J_{H'}$ is perfect, so quotienting that image by the image of its soluble kernel leaves a nontrivial quotient of $A_0(H')$. It therefore has a selected factor of $H'$ as a section.
+The selected product is normal modulo the radical, so $U_H$ is normal in $H$. By perfectness all derived groups surject onto it. Any nontrivial image of $J_{H'}$ is perfect, so factoring out the image of the soluble kernel leaves a nontrivial quotient of $A_0(H')$. Thus it has a selected factor of $H'$ as a section.
 
 For both $H/U_H$ and $\ker\alpha_H$, all possible nonabelian simple sections come from a permutation group of degree at most $X$ or from an unselected socle factor. Indeed modulo the radical $H$ acts faithfully on its socle. Remove the permutations, then the outer actions, which are soluble \citep[Proposition~1.18]{NikolovSegal}. In the product of inner automorphism groups the selected factors have been divided out for $H/U_H$ and are trivial for $\ker\alpha_H$. For a simple section, intersection of its source with a normal subgroup either surjects or lies in the kernel, justifying this passage through the series.
 
@@ -263,7 +263,7 @@ The perfect group $J_H$ may contain elements of large displacement. We start ins
 
 % PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect
 \leavevmode\phantomsection\label{def:25-5-perfect}%
-For $\log n>20a$ use the construction of Section~\ref{def:25-4-parts} with the single threshold $\nu=ne^{-u}$ from Definition~\ref{def:25-1-selected}. Put
+For $\log n>20a$ apply Section~\ref{def:25-4-parts} with the single threshold $\nu=ne^{-u}$ from Definition~\ref{def:25-1-selected}. Put
 \[
  \begin{gathered}
  r_\circ=D_1 X^{F+C_0+50},\qquad
@@ -307,7 +307,7 @@ Under the first condition the commutators $[a,z]$ with the indicated short gener
 
 % PP Pseudo-Proofs/25_comparison/5_perfect.md#25_comparison/5_perfect::lem::accounted
 \begin{lemma}\label{lem:25-5-accounted}
-Let $H\Le P$ have symmetric generators $Y'\subseteq V_{X^{F+20}}$ containing $1$. Suppose the members of a nonempty $W\subseteq(Y')^{\lfloor Q^{1/5}\rfloor}$ act identically on $q_H(P_H)$, including their permutation of its factors. Then $\log|q_H W|\ll E$.
+Let $H\Le P$ have symmetric generators $Y'\subseteq V_{X^{F+20}}$ containing $1$. If all members of nonempty $W\subseteq(Y')^{\lfloor Q^{1/5}\rfloor}$ act identically on $q_H(P_H)$, including the factor permutation, then $\log|q_H W|\ll E$.
 
 More generally, whenever the second alternative of Lemma~\ref{lem:25-3-record} holds for $(H,Y',W)$, each selected factor in the resulting support belongs to $I_*(H)$. At every such factor there is an element of $P_H$ with nonidentity projection and $Y'$-length at most $D_1 X^{C_0+60}$.
 \end{lemma}
@@ -375,7 +375,7 @@ The image of $x$ acts nontrivially on the centerless product $q_\Gamma(P_\Gamma)
 
 By Lemma~\ref{lem:25-6-chain} some $g_1$ of $Y$-length at most $m_*\Le K^2$ gives $q_\Gamma([u,u^{g_1}])\ne1$. The new element is in the same normal closure in the product, which has trivial center. Apply the same argument with this new candidate and the same test $u$ to choose $g_2$. The parent lengths in both tests are at most $100(DX^{-8\mathscr R}+X^{F+20}(K^2+1))<a_*/2$.
 
-Finally $z$ belongs to the normal closure of $x$ in $\Gamma$. Its image lies in a nontrivial subproduct and cannot centralize that subproduct. Apply Lemma~\ref{lem:11-normal-generation} to choose $a$. Membership in $P_\Gamma$ follows throughout from normality.
+Finally $z$ lies in the normal closure of $x$ in $\Gamma$. Its image lies in a nontrivial subproduct and cannot centralize it. Apply Lemma~\ref{lem:11-normal-generation} to choose $a$. Membership in $P_\Gamma$ follows throughout from normality.
 \end{proof}
 
 % PP Pseudo-Proofs/25_comparison/6_chains.md#25_comparison/6_chains::lem::radical

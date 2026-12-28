@@ -1,13 +1,13 @@
 \chapter{Commuting samples and short products}\label{ch:extraction}
 \ifoutline\else
-A large set of short elements in a soluble subgroup gives a large commuting set, provided we can control the derived length. We first obtain the required control from permutation actions on blocks. We then consider a different source of commuting relations. If a soluble group normalizes an abelian group, we record its action on a set of elements of the abelian group. Two words with the same record have a quotient centralizing that set.
+A large set of short elements in a soluble subgroup gives a large commuting set, given control of the derived length. We obtain this control from permutation actions on blocks. We then consider a different source of commuting relations. If a soluble group normalizes an abelian group, we record its action on a set of elements of the abelian group. Two words with the same record have a quotient centralizing that set.
 
 Both arguments require estimates on a ball of words. In the second, the unitaries multiply exactly on the ball but need only approximately preserve a given subspace. We construct a model on that subspace with a common decomposition into blocks.
 \fi
 
 \section{Two bounds for commuting sets}\label{sec:pp-17-1}
 \ifoutline\else
-We use the two alternatives of Section~\ref{sec:81}. The first lemma needs only a local volume bound and a hypothesis on the derived length. In the second argument we have an order bound and must supply the derived length estimate.
+We use the two alternatives of Section~\ref{sec:81}. The first lemma needs only a local volume bound and a derived length hypothesis. In the second we have an order bound and must estimate the derived length.
 
 % PP Pseudo-Proofs/17_extraction/1_commuting.md#17_extraction/1_commuting::lem::local
 \begin{lemma}\label{lem:17-1-local}
@@ -50,14 +50,14 @@ The equality follows from local multiplication on prefixes. The points are block
  \log[P:P_1]\ll (d/R)\log^2(2R),\qquad
  |P_1 y|\Le R.
 \]
-Let $\mathcal Q$ be the set of $P_1$-orbits with induced probability $\nu$. Both the partition and the masses are preserved by $\Theta$.
+Let $\mathcal Q$ be the set of $P_1$-orbits with induced probability $\nu$. The partition and masses are preserved by $\Theta$.
 
-\noindent\emph{Refinement before taking normal closure.} Partition $\mathcal Z$ by $U$-cosets, choose a representative $z_C$ in each resulting class $C$, then subdivide by the coset $\sigma(z_C^{-1}z)P_1$. Each class splits into at most $[P:P_1]$ parts. For the resulting partition $\mathcal C$ set
+\noindent\emph{Refinement before taking normal closure.} Partition $\mathcal Z$ by $U$-cosets, choose a representative $z_C$ per class $C$ and subdivide by the coset $\sigma(z_C^{-1}z)P_1$. Each class splits into at most $[P:P_1]$ parts. For this partition $\mathcal C$ set
 \begin{equation}\label{eq:17-refine}
  \Delta(\mathcal C)=\bigcup_{C\in\mathcal C} C^{-1}C,\qquad
  A(\mathcal C)=\langle\sigma(\Delta(\mathcal C))\rangle.
 \end{equation}
-Since $\Delta(\mathcal C)\subseteq U\cap\widetilde Y$, local multiplication gives $A(\mathcal C)\Le P_1$. Refining the partition decreases this subgroup by inclusion.
+Since $\Delta(\mathcal C)\subseteq U\cap\widetilde Y$, local multiplication gives $A(\mathcal C)\Le P_1$. Refinement can only shrink this subgroup.
 
 Set $\kappa=\gamma/1000$, $T=\lceil R\log_2 R\rceil$, $\epsilon=\kappa/(100T)$. Write $A_Q$ for the restriction of a subgroup $A\Le P_1$ to $Q$. For each $O\in\mathcal Q$ let
 \begin{equation}\label{eq:17-exceptions}
@@ -68,7 +68,7 @@ If $A=A(\mathcal C)$ in \eqref{eq:17-refine} has $\nu(E(A,O))>\epsilon$ for some
 \[
  \mathcal I(A)=\sum_Q\nu(Q)\log |A_Q|.
 \]
-Thus $\mathcal I(A)$ decreases by at least $\epsilon\log 2$ at every step. Its initial value is at most $R\log R$, so at most $O_\gamma((R\log(2R))^2)$ steps occur. Each step costs at most $\log(R!)$ in the logarithm of the number of parts over any one coset. Thus the final partition has at most $\exp(O_\gamma(L))$ parts per $U$-coset, irrespective of their number.
+Thus $\mathcal I(A)$ decreases by at least $\epsilon\log 2$ per step. Initially it is at most $R\log R$, so at most $O_\gamma((R\log(2R))^2)$ steps occur. Each step costs at most $\log(R!)$ in the logarithm of the number of parts per coset. Thus the final partition has at most $\exp(O_\gamma(L))$ parts per $U$-coset, uniformly in the number of cosets.
 
 \noindent\emph{The common normal subgroup.} Use the final $\Delta=\Delta(\mathcal C)$, $A=A(\mathcal C)$ and put
 \[
@@ -105,7 +105,7 @@ We may reduce $\gamma$ below $1/10$. Since $b\Le X$ we have $W=o(K)$. Use Propos
 \[
  O_\gamma(d e^{-W}(1+W)^2+e^{3W}(1+W)^3)=o(b),
 \]
-in logarithmic size. Restrict $Y$ to a largest class $Y'$ for this record. Then $S=(Y')^{-1}Y'$ has $\log |S|\Ge(1-o(1))b$ and generates a subgroup of $D$. Use the global alternative of Section~\ref{sec:81} and \eqref{eq:9-sample} with the $S_0$ balls, $s=1$, $k=K$, noting $b\Ge K^5$ and $\log(K^4(2+d/b))=o(K)$. The derived length from Proposition~\ref{prop:17-1-cover} is $o(K)$, so Proposition~\ref{prop:83-commuting-sample} gives both bounds after increasing $C_\gamma$. For the stated power, $J=O_\gamma(K^{.34}\log^{1/3}(2K))=o(K^{.35})$.
+in logarithmic size. Restrict $Y$ to a largest class $Y'$ for this record. Then $S=(Y')^{-1}Y'$ has $\log |S|\Ge(1-o(1))b$ and generates a subgroup of $D$. Use the global alternative of Section~\ref{sec:81} and \eqref{eq:9-sample} with the $S_0$ balls, $s=1$, $k=K$, noting $b\Ge K^5$ and $\log(K^4(2+d/b))=o(K)$. The derived length from Proposition~\ref{prop:17-1-cover} is $o(K)$, so Proposition~\ref{prop:83-commuting-sample} gives both bounds on increasing $C_\gamma$. Here $J=O_\gamma(K^{.34}\log^{1/3}(2K))=o(K^{.35})$.
 \end{proof}
 \fi
 
@@ -115,7 +115,7 @@ Let a family of commuting unitaries almost preserve the image of an orthogonal p
 
 % PP Pseudo-Proofs/18_compression/1_compression.md#18_compression/1_compression::def::local
 \leavevmode\phantomsection\label{def:18-1-local}%
-On a symmetric set $B$ containing the identity, an exact local unitary action is a family of unitary operators $U_g$ with $U_1=I$ and $U_xU_y=U_{xy}$ whenever $x,y,xy\in B$. In particular $U_{x^{-1}}=U_x^*$. All spaces are complex and finite dimensional. Here $\norm{A}_2^2=\operatorname{tr}(A^*A)$ is unnormalized. For an orthogonal projection $P$ of rank $p\Ge1$, put
+On a symmetric set $B$ containing the identity, an exact local unitary action is a family of unitaries $U_g$ with $U_1=I$ and $U_xU_y=U_{xy}$ whenever $x,y,xy\in B$. In particular $U_{x^{-1}}=U_x^*$. All spaces are complex and finite dimensional. Here $\norm{A}_2^2=\operatorname{tr}(A^*A)$ is unnormalized. For an orthogonal projection $P$ of rank $p\Ge1$, put
 \begin{equation}\label{eq:17-defects}
  c_P(U)=\norm{PU-UP}_2/\sqrt p,\qquad
  d_P(U)=\norm{(U-I)P}_2/\sqrt p.
@@ -134,7 +134,7 @@ The equality follows by orthogonality and $\operatorname{tr}T=\operatorname{tr}P
 
 % PP Pseudo-Proofs/18_compression/1_compression.md#18_compression/1_compression::lem::entropy
 \begin{lemma}\label{lem:18-1-entropy}
-The total mass of classes of mass less than $1/(2p)$ is at most $2e(\mathcal C)$. If there are at most $2^j$ classes, then
+Classes of mass below $1/(2p)$ have total mass at most $2e(\mathcal C)$. With at most $2^j$ classes,
 \[
  L(\mathcal C)\Le\log(4p)+2j e(\mathcal C).
 \]
@@ -153,7 +153,7 @@ Let $U_y=\sum_\omega \omega(y)E_\omega$ for $y\in D$ be a finite family of unita
 \end{equation}
 \end{lemma}
 \begin{proof}
-Start with one class. Put $m=\lceil100\log(4p)/\tau^2\rceil$. If the phase estimate fails at $y$, sample a class by mass and two independent indices $\omega,\omega'$ conditionally inside it. Using $\omega'(y)$ as candidate phase shows $\mathbb E|\omega(y)-\omega'(y)|^2>\tau^2$. Thus for one component $\alpha$, real or imaginary, the expected square difference exceeds $\tau^2/2$.
+Start with one class. Put $m=\lceil100\log(4p)/\tau^2\rceil$. If the phase estimate fails at $y$, sample a class by mass, then two independent indices $\omega,\omega'$ within it. Using $\omega'(y)$ as a candidate phase shows $\mathbb E|\omega(y)-\omega'(y)|^2>\tau^2$. Thus for one component $\alpha$, real or imaginary, the expected square difference exceeds $\tau^2/2$.
 
 Cut all classes by one threshold uniform on $[-1,1]$ for $\alpha$. The expected separation probability is $\mathbb E|\alpha-\alpha'|/2>\tau^2/8$. For a binary law its entropy bounds the disagreement probability of two independent draws, by $-\log x\Ge1-x$. Thus the expected gain in $L$ exceeds $\tau^2/8$.
 
@@ -210,7 +210,7 @@ Let $K\to\infty$, $L=\lceil\exp(K^{.47})\rceil$. Take $1\in S=S^{-1}\subseteq V_
 \[
  Z=\{(y^{-1}ay)a^{-1}:a\in D,\ y\in Y\}.
 \]
-On $V_{1000(t+sL)}$ take an exact local action $U$ and a projection $P$ of rank $1\Le p\Le e^{3K}$. With the notation of \eqref{eq:17-defects}, assume
+On $V_{1000(t+sL)}$ take an exact local action $U$ and a projection $P$ of rank $1\Le p\Le e^{3K}$. Using \eqref{eq:17-defects}, assume
 \begin{equation}\label{eq:17-separation}
  c_P(U_g)\Le\epsilon=\exp(-K^{.37})\quad(g\in S^L\cup D),\qquad
  d_P(U_{z^{-1}z'})\Ge\gamma\quad(z\ne z'\in Z),
@@ -227,7 +227,7 @@ with $C_\gamma$ a sufficiently large constant. Thus $\log M=O(K^{.115})$.
 
 % PP Pseudo-Proofs/18_compression/2_marks.md#18_compression/2_marks::def::readings
 \leavevmode\phantomsection\label{def:18-2-readings}%
-We now write $\mathbb T$ multiplicatively as the unit circle. On $\mathbb T^{D\times H}$ use the left action $(g\omega)_{a,x}=\omega_{a,xg}$. A function reads radius $j$ if it only uses $x\in S^j$. Consider the matrices $U_{x^{-1}ax}$ for $a\in D$ and $x\in S^{100L}$. They commute by normality, commutativity and exact local multiplication, since products of two such words are in the domain. Resolve $I$ into their joint spectral projections $E_\omega$, indexed by the arrays of eigenvalues completed by ones elsewhere. Let $\mu(\omega)=p^{-1}\operatorname{tr}(PE_\omega)$ and $E(C)=\sum_{\omega\in C}E_\omega$ for an event $C$, summing over actual spectral points.
+Write $\mathbb T$ multiplicatively as the unit circle. On $\mathbb T^{D\times H}$ use the left action $(g\omega)_{a,x}=\omega_{a,xg}$. A function reads radius $j$ if it only uses $x\in S^j$. Consider $U_{x^{-1}ax}$ for $a\in D$ and $x\in S^{100L}$. They commute by normality, commutativity and exact local multiplication, since all pairwise products are in the domain. Resolve $I$ into their joint spectral projections $E_\omega$, indexed by eigenvalue arrays completed by ones elsewhere. Let $\mu(\omega)=p^{-1}\operatorname{tr}(PE_\omega)$ and $E(C)=\sum_{\omega\in C}E_\omega$ for an event $C$, summing over actual spectral points.
 
 % PP Pseudo-Proofs/18_compression/2_marks.md#18_compression/2_marks::lem::shift
 \begin{lemma}\label{lem:18-2-shift}
@@ -260,7 +260,7 @@ A fixed translation of the argument by a word of length at most $20L$ increases 
 \begin{proof}
 Apply Lemma~\ref{lem:18-1-partition} to the values $\omega_{a,1}$ with $\tau=\delta^{10}$. Its numerical hypothesis holds by \eqref{eq:17-parameters}, since $\log M=O(K^{.115})$ and $\log p\Le3K$. Merge all classes of mass less than $1/(2p)$ into label $0$. This only decreases $e$ and changes the phase estimate on mass at most $2e$ by Lemma~\ref{lem:18-1-entropy}, with $e$ evaluated before merging. Markov's inequality then gives the first assertion. All cuts and mergers use only the indicated coordinates and define labels on the whole array space. Unseen values can be assigned arbitrarily within the same rule.
 
-Given $\lambda_i$, start with one class. Until each $\lambda_i(g\omega)$ is predictable from the current class with error at most $\delta/2$, take a violating $g$. Two conditionally independent points inside a random class have different outputs with probability greater than $\delta/2$, since the maximal label probability dominates the sum of squared probabilities.
+For $\lambda_i$ start with one class. Until each $\lambda_i(g\omega)$ is predictable from the current class with error at most $\delta/2$, take a violating $g$. Two conditionally independent points in a random class differ in output with probability above $\delta/2$, since the maximal label probability dominates the sum of squared probabilities.
 
 Split all classes by the inverse image under $\lambda_i(g\omega)$ of a random subset of labels chosen with independent fair coins. Expected entropy gain is greater than $\delta/4$ by the binary disagreement bound. This cut reads radius $(i+1)L$. Its projection has the form $U_g^*EU_g$ by Lemma~\ref{lem:18-2-shift}, with $E$ a sum of label projections for $\lambda_i$. Thus the increase of $e$ is at most
 \[
@@ -344,17 +344,17 @@ for all $j$. Expected length in bits is
 \[
  O\bigl(d(2p+1)(M^{-1}+M^{-2})\log(2p+1)\bigr)=o(m).
 \]
-For a public point $\xi\sim\mu$, put $\omega=y\xi$. Record the last $j$ with $\operatorname{tail}(A_j(\omega),1/R)\Ge\eta=K^{-2}$, using $-1$ if none. Always $j<d$ since $H_d=1$. If $j=-1$, recover $\lambda_0(\omega)$ from Lemma~\ref{lem:18-2-list} at $i=0$, $c=y$ by its index in the list for $\lambda_2(\xi)$.
+For public $\xi\sim\mu$, put $\omega=y\xi$. Record the last $j$ with $\operatorname{tail}(A_j(\omega),1/R)\Ge\eta=K^{-2}$, using $-1$ if none. Then $j<d$ since $H_d=1$. If $j=-1$, recover $\lambda_0(\omega)$ from Lemma~\ref{lem:18-2-list} at $i=0$, $c=y$ by its list index for $\lambda_2(\xi)$.
 
 For $j\Ge0$ seek sampled $g,r$ with $\lambda_6(g\xi)\in I_j$ and $\lambda_4(ryg\xi)\in J_j$. By Lemma~\ref{lem:18-2-spread} the two rows supplying these labels have mass at least $\eta/2$ on labels of probability below $M^{-20}$, subject to the exceptions there. For a fixed such row and inclusion probability $q$, the selected mass on those labels has expectation at least $q\eta/2$ and variance at most $qM^{-20}$.
 
 The probability it falls below $q\eta/4$ is $O(M^{-20}/(q\eta^2))$. With $N$ draws the additional failure probability is at most $\exp(-Nq\eta/4)$. For $(q,N)=(M^{-1},M^2)$ and $(M^{-4},M^6)$ the total is $O(M^{-14})$ each. For the second choice apply this conditionally for every first sample entry, before choosing a successful pair.
 
-Record the two sample indices. Put $x=yg\xi$. From the public label $\lambda_6(g\xi)$ apply in order the four functions
+Record both sample indices. Put $x=yg\xi$. From the public label $\lambda_6(g\xi)$ apply in order
 \[
  F_{y,5},\quad F_{r,4},\quad F_{h_g,3},\quad F_{r^{-1},2}.
 \]
-The first and third use the tables in \eqref{eq:17-tables}. The other two are public. On correct predictions the successive labels are
+The first and third use \eqref{eq:17-tables}. The others are public. Correct predictions give successive labels
 \[
  \lambda_5(x),\quad\lambda_4(rx),\quad\lambda_3(h_g r x),
       \quad\lambda_2(\omega'),\qquad \omega'=r^{-1}h_g r x.

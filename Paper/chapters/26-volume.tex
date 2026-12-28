@@ -204,7 +204,7 @@ By Lemma~\ref{lem:11-normal-generation} the group $D$ has generators of length a
 
 Now $[ab,z]=a[b,z]a^{-1}[a,z]$ shows that $a\mapsto[a,z]$ on $P'$ is a homomorphism into its center. Perfectness kills it. The converse follows by surjectivity onto $A^+(H)$.
 
-\noindent\textup{(3)}\enspace \emph{Short tests.} A test and a witness commute in the action precisely when their lifts commute modulo $C_H(P')$, by part~2 on their commutator. Apply Lemma~\ref{lem:21-1-quotient-chain} with $N=P'$ and radius $Q^4$, using Lemma~\ref{lem:25-4-nesting} for normality.
+\noindent\textup{(3)}\enspace \emph{Short tests.} A test and witness commute in the action exactly when their lifts commute modulo $C_H(P')$, by part~2 on their commutator. Use Lemma~\ref{lem:21-1-quotient-chain} with $N=P'$ at radius $Q^4$ and Lemma~\ref{lem:25-4-nesting} for normality.
 \end{proof}
 
 % PP Pseudo-Proofs/25_comparison/9_classes.md#25_comparison/9_classes::lem::classes
@@ -229,10 +229,10 @@ For a word $x$ with $q(x)$ in the socle use the support on its large coordinates
 For tests and candidates lifting to $Y^Q$, a chain of intersections with centralizers of individual elements in $qH$ has $O_\gamma(K^3)$ strict drops, starting with any subset.
 \end{lemma}
 \begin{proof}
-Define the visible small factors as in Section~\ref{def:63-coordinates}, with the enlarged power $Q'=Q^8$. Their product lifts within $Y^{Q'}$ by Lemma~\ref{lem:63-visible}. Since $Q'X^{300}\Le Q^{10}$, Lemma~\ref{lem:84-visible-size} and Kohl \citep[Theorem~1]{Kohl} bound the log order of the action $\varphi$ on these factors by $O_\gamma(K^2\log(2+K))$, including the permutation and all individual isomorphisms.
+Take visible small factors as in Section~\ref{def:63-coordinates}, with the power $Q'=Q^8$. Their product lifts within $Y^{Q'}$ by Lemma~\ref{lem:63-visible}. Since $Q'X^{300}\Le Q^{10}$, Lemma~\ref{lem:84-visible-size} and Kohl \citep[Theorem~1]{Kohl} bound the log order of the action $\varphi$ on these factors by $O_\gamma(K^2\log(2+K))$, including the permutation and all isomorphisms.
 
 If $z$ has length at most $4Q$ and acts trivially on both this small product and the full large product, then $q(z)=1$. Otherwise some socle generator $c$ from Lemma~\ref{lem:63-base} at $Q$ gives a commutator $[z,c]$ with nontrivial socle image by Section~\ref{def:63-socle}. Its length is at most $8Q+2Q^{1/10}<(Q')^{1/4}$, and only small factors outside the visible set can occur. This contradicts visibility at $Q'$.
 
-At each strict drop retain a removed witness. Its commutator with the test is detected by one of these two actions. For the subsequence detected by $\alpha_H^+$ apply Lemma~\ref{lem:25-9-all-large}, since each witness passed all earlier tests. For the subsequence detected by $\varphi$ each such test strictly decreases the subgroup centralizing all previous tests of that subsequence in $\varphi(H)$. Each decrease has index at least two. Adding the two bounds proves the assertion.
+At each strict drop retain a removed witness. One of the two actions detects its commutator with the test. For the subsequence detected by $\alpha_H^+$ apply Lemma~\ref{lem:25-9-all-large}, since each witness passed all earlier tests. In the subsequence detected by $\varphi$ each test strictly decreases the subgroup centralizing all previous tests of that subsequence in $\varphi(H)$. Each decrease has index at least two. Add the two bounds.
 \end{proof}
 \fi

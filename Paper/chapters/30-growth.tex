@@ -67,7 +67,7 @@ The vector norms are one and the functional norms are at most $2^m$. We have
  |\ell_i(v_i)|\Ge(c/2)^m d^{-m/2},\qquad
  |\ell_i(v_j)|\Le 12\cdot 2^{m-1}\epsilon_0\quad(i<j).
 \end{equation}
-\noindent\textup{(4)}\enspace \emph{Comparing determinants.} If there are at least $n=\lceil A d^{3m+1}\rceil$ indices for a fixed $A$, restrict to the first $n$. In the tensor space of dimension $D=d^{2m}$ put $B_i=I+\sum_{j>i}v_jv_j^*$ using the retained indices. By \eqref{eq:30-linear}, for every $i$,
+\noindent\textup{(4)}\enspace \emph{Comparing determinants.} Given at least $n=\lceil A d^{3m+1}\rceil$ indices for fixed $A$, keep the first $n$. In the tensor space of dimension $D=d^{2m}$ put $B_i=I+\sum_{j>i}v_jv_j^*$ using the retained indices. By \eqref{eq:30-linear}, for every $i$,
 \[
  \ell_i B_i\ell_i^*\Le 4^m+n(12\cdot 2^{m-1}\epsilon_0)^2
                  \Le4^m+1,
@@ -223,7 +223,7 @@ since $j\Le h(N)\Le K^{1.2}$. Apply Lemma~\ref{lem:63-base} to $q_J J$ with para
 
 Each $T_i$ has log diameter $O(K^{.42})$ by Lemma~\ref{lem:6-1-power}, since $1.2\cdot .35=.42$. The direct product estimate \citep[Theorem~5.5]{EMST} costs a polynomial in $K$, as both the number of factors and their ranks, including alternating degrees, are $O(K^{1.2})$. Thus every element of $N$ lifts in $Y^{e(.43)}$.
 
-Each $T_i$ has a soluble subgroup of log order $\gg h(T_i)/\log K$. For $A_m$ take $\lfloor m/3\rfloor$ disjoint three-cycles, using $m=O(K^{1.2})$ and $h(A_m)\Le m\log m$. For groups of Lie type take a Sylow subgroup in defining characteristic $p$.
+Each $T_i$ has a soluble subgroup of log order $\gg h(T_i)/\log K$. For $A_m$ take $\lfloor m/3\rfloor$ disjoint three-cycles, using $m=O(K^{1.2})$ and $h(A_m)\Le m\log m$. In Lie type take a Sylow subgroup in defining characteristic $p$.
 
 Indeed, with rank $r$ and field parameter $q$, the order formulas \citep[Chapters 3 and 4]{Wilson} give $h(T_i)\ll r^2\log q$ and $|T_i|_p=q^{N_i}$ with $N_i\gg r^2$, outside a finite list. In types $A_r,B_r,C_r,D_r$, including the unitary and minus forms, the respective exponents are $r(r+1)/2,r^2,r^2,r(r-1)$, with central quotients of order prime to $p$. For the exceptional families the rank is bounded and the order has a factor $q$ in its $p$-part. A finite $p$-group is soluble. For the remaining finite list use nontrivial cyclic subgroups, adjusting the constant.
 
@@ -308,7 +308,7 @@ In $E_0$ choose a largest fiber of $q_{J_0}$. Left divide by one member to obtai
 \[
  h(\mathcal E)\Le f/K^3+h(q_{J_0}J_0)+h(Z).
 \]
-This gives the additional conclusion and, by Lemma~\ref{lem:28-8-soluble}, the high bound since $f/K^3+K^{1.2}+f/K^{.12}\Le f/K^{.117}$.
+This gives the additional claim and, by Lemma~\ref{lem:28-8-soluble}, the high bound as $f/K^3+K^{1.2}+f/K^{.12}\Le f/K^{.117}$.
 
 In the low range apply Lemma~\ref{lem:28-7-tiny} to $J_0$ with $E_0$, its inverses and identity. The resulting soluble sample belongs to $V_{2r e(.43)}\subseteq V_{e(.46)}$ since $4r<e(.23)$. Another application of Lemma~\ref{lem:28-8-soluble} gives
 \[
@@ -347,7 +347,7 @@ In the high range put
 \]
 We have $pW_d^6\Le u_1$ and $u_2 W_0^6<q$ since $q/p=e(.12)$. If every nonidentity element in $V_{u_1}$ had centralizer there of log size at most $f/K^2=o(f_*/W_d)$, part~2 of Proposition~\ref{prop:133-detection} would again give a contradiction. Thus some such centralizer exceeds this bound.
 
-\noindent\textup{(3)}\enspace \emph{Commuting words.} The additional conclusion of Lemma~\ref{lem:28-8-centralizers} gives a set $Z\subseteq V_{2u_1}$ generating a soluble group with
+\noindent\textup{(3)}\enspace \emph{Commuting words.} The last part of Lemma~\ref{lem:28-8-centralizers} gives $Z\subseteq V_{2u_1}$ generating a soluble group with
 \[
  b_Z=h(Z)> f/K^2-f/K^3-K^{1.2}\Ge f/(2K^2).
 \]

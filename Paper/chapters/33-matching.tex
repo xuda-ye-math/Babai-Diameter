@@ -140,7 +140,7 @@ Use the full group for the lower bound. By Lemma~\ref{lem:30-5-radical} no admis
 \]
 by Lemma~\ref{lem:30-5-intersect}. Differences in $B_i$ have length at most $3l$, hence $B_i$ injects under the radical quotient $q_i$ of $N_i$ by Lemma~\ref{lem:30-5-radical}.
 
-Apply Lemma~\ref{lem:25-9-classes} in $N_i$ with letters $Z_i$ and $Q_s=X^{C_{\mathrm{soc}}}$. The model covers $Z_i^{Q_s^{10}}$ and $d=X^{o(1)}$. Retain one coordinate per maximal large class, $O_\gamma(K)$ in number. Record on $B_i$ the full action on the visible small factors at log cost $O_\gamma(K^3)$ by Lemmas~\ref{lem:63-visible},~\ref{lem:84-visible-size} and Kohl's bound \citep[Theorem~1]{Kohl}. This uses the operator separation in Definition~\ref{def:30-5-local} and a model on $Z_i^{Q_s X^{300}}$. At each retained coordinate $j$ record the destination and full isomorphism at log cost $O(K)+h(\chi_j\mathcal A_j)$, where $\mathcal A_j$ and $\chi_j$ give the conditional inner action as in Lemma~\ref{lem:63-records}.
+Apply Lemma~\ref{lem:25-9-classes} in $N_i$ with letters $Z_i$ and $Q_s=X^{C_{\mathrm{soc}}}$. The model covers $Z_i^{Q_s^{10}}$ and $d=X^{o(1)}$. Retain one coordinate per maximal large class, $O_\gamma(K)$ in all. Record on $B_i$ the full action on the visible small factors at log cost $O_\gamma(K^3)$ by Lemmas~\ref{lem:63-visible},~\ref{lem:84-visible-size} and Kohl's bound \citep[Theorem~1]{Kohl}. This uses operator separation in Definition~\ref{def:30-5-local} and a model on $Z_i^{Q_s X^{300}}$. At each retained $j$ record the destination and full isomorphism at log cost $O(K)+h(\chi_j\mathcal A_j)$, where $\mathcal A_j$ and $\chi_j$ give the conditional inner action as in Lemma~\ref{lem:63-records}.
 
 If two records agree, the commutator of the left difference with any generator of Lemma~\ref{lem:63-base} has $Z_i$-length at most $4+2Q_s^{1/10}<Q_s^{.21}$. Its socle image misses every retained coordinate, hence all large ones. Now its small support must be visible, so is also empty. The left difference centralizes the socle modulo the radical and thus has trivial $q_i$-image. Consequently
 \[
@@ -170,7 +170,7 @@ If $l\Ge K^{20}$ and $l e(.357)\Le M\Le e(.40)$, then
 \]
 The maximum cannot decrease in any of them. Move to one with strict increase if possible. By Lemma~\ref{lem:30-5-number} there are at most $O_\gamma(1)$ moves. All proposed triples stay in \eqref{eq:33-range} for any fixed number of moves, since each new log ratio is at least a third of the old one minus $O(\log K)$ and the original log ratio is at least $K^{.357}$. We reach an interval with all three maxima equal to the current one, say $m\Ge2$. Use $l,M,\epsilon,a,c$ for this last step and fix an attaining family $P_1,\ldots,P_m\triangleleft H$.
 
-\noindent\textup{(2)}\enspace \emph{Matching two translates.} For $s,t\in\mathcal V_{K^5}$ join $i$ on the left to $j$ on the right when $P_i^s\cap P_j^t$ contains a nonidentity element of length at most $a$. Also consider the enlarged edge set using length $c$. There are at most $m$ enlarged edges. Indeed $J=H^s\cap H^t$ satisfies $b(J,M/4)\Le2\epsilon$, and the intersections are normal in $J$ and commute across edges since at least one end differs. Use the third triple, with repetitions excluded by Lemma~\ref{lem:30-5-radical}.
+\noindent\textup{(2)}\enspace \emph{Matching two translates.} For $s,t\in\mathcal V_{K^5}$ join $i$ on the left to $j$ on the right when $P_i^s\cap P_j^t$ contains a nonidentity element of length at most $a$. Enlarging the length to $c$ gives at most $m$ edges. Indeed $J=H^s\cap H^t$ satisfies $b(J,M/4)\Le2\epsilon$, and the intersections are normal in $J$ and commute across edges since at least one endpoint differs. Use the third triple, with repetitions excluded by Lemma~\ref{lem:30-5-radical}.
 
 Suppose $i$ has no edge at length $a$. By Lemma~\ref{lem:30-5-intersect}, take nonidentity $u\in P_i^s\cap J$, $v_j\in P_j^t\cap J$ for all $j$, of length at most $6l$. Indeed the translated initial witnesses have length at most $2l$, and adding the other translated group costs at most $2\epsilon$ in that lemma. Put $Z=J\cap\mathcal V_{a/K^4}$ and $J'=\langle Z\rangle$. Taking left differences gives $b(J',a/K^8)\Le2\epsilon$. All witnesses belong to $Z$. For every $g\in Z^\ell$,
 \[
@@ -197,7 +197,7 @@ The normal closure of $w$ in $J'$ commutes with that of every $w_{i'}$ with $i'\
  [D_0:\langle E_0\rangle]\Le m!,\qquad
              \rho(E_0^\ell)=\{1\}.
 \end{equation}
-Indeed left multiplication by letters preserves the union of the cosets $t_p\langle E_0\rangle$, which therefore covers $D_0$. All the requisite products use words of length at most $(2m!+1)\ell<K^5$, giving the second assertion by local multiplication.
+Left multiplication by letters preserves the union of cosets $t_p\langle E_0\rangle$, which therefore covers $D_0$. All required products have length at most $(2m!+1)\ell<K^5$, giving the second assertion by local multiplication.
 
 \noindent\textup{(5)}\enspace \emph{Producing an edge across indices.} Start with $B=P_2\cap\mathcal V_{3l}$. Intersect it with $H^{s^{-1}}$ for $s\in E_0^\ell$ whenever this strictly increases its centralizer on $\mathcal V_{X^5}$. Reading the sets in reverse gives fewer than $\ell$ operations by Lemma~\ref{lem:29-2-tests}. The final $B$ still contains a nonidentity element by Lemma~\ref{lem:30-5-intersect}, since the coset cost is at most $(1+2\ell)\epsilon$ at the required radii. Consider the family
 \[
@@ -220,7 +220,7 @@ Suppose $b(H_*,e(.39))\Le F\exp(-K^{.395})$ and $P\triangleleft H_*$ has a nonid
 \begin{proof}
 If $1\ne y$ belongs to this intersection, choose at most $\ell$ tests $y^{s_j}$, $s_j\in\mathcal S^\ell$, whose common centralizer on $\mathcal V_X$ is trivial by Lemma~\ref{lem:29-2-tests} and \eqref{eq:33-normal} with $H=D_0$. Put $J=\bigcap_j H_*^{s_j}$ and $D_j=P^{s_j}\cap J$. Each is normal in $J$, with a nonidentity element of length at most $6K^{20}$ by Lemma~\ref{lem:30-5-intersect}, translating the initial witness and adding all other groups. Also $b(J,e(.38))\Le\ell F\exp(-K^{.395})\Le F\exp(-K^{.38})$.
 
-For normal subgroups $D,D'$ of $J$ containing nonidentity witnesses $u,v$ of length at most $l$, $K^{20}\Le l\Le e(.37)$, take $M=l e(.357)$, $Z=J\cap\mathcal V_{3M}$ and $J'=\langle Z\rangle$. We have $b(J',M)\Le b(J,M)\Le F\exp(-K^{.38})$ since $M\Le e(.38)$.
+For normal subgroups $D,D'$ of $J$ with nonidentity witnesses $u,v$ of length at most $l$, $K^{20}\Le l\Le e(.37)$, take $M=l e(.357)$, $Z=J\cap\mathcal V_{3M}$ and $J'=\langle Z\rangle$. Then $b(J',M)\Le b(J,M)\Le F\exp(-K^{.38})$ since $M\Le e(.38)$.
 
 Some $g\in Z^\ell$ gives $[u,v^g]\ne1$. Otherwise their normal closures in $J'$ commute by Lemma~\ref{lem:29-2-tests}, contradicting Lemmas~\ref{lem:30-6-one} and~\ref{lem:30-5-radical}. The commutator belongs to $D\cap D'$ and has length at most $4l+12\ell M\Le l e(.359)$.
 
@@ -262,7 +262,7 @@ For a fixed pattern the difference times $m_0$ is a sum of independent random si
      &\Ge h(\mathcal V_q)-F\exp(-K^{.405}).
  \end{aligned}
 \]
-Here we used the second bound of \eqref{eq:33-radii} and the lower bound on $h(A)$. Put $W=UU^{-1}$, $H_*=\langle W\rangle$. Since $U\subseteq H_*u_0$ for any $u_0\in U$, distinct left cosets $sH_*$ give disjoint translates $sU$. By the first inequality of \eqref{eq:33-radii},
+We used the second bound of \eqref{eq:33-radii} and the lower bound on $h(A)$. Put $W=UU^{-1}$, $H_*=\langle W\rangle$. Since $U\subseteq H_*u_0$ for any $u_0\in U$, distinct left cosets $sH_*$ give disjoint translates $sU$. By the first bound of \eqref{eq:33-radii},
 \[
  b(H_*,e(.39))\Le h(\mathcal V_{q+e(.39)})-h(U)
                              \Le F\exp(-K^{.395}).
@@ -277,7 +277,7 @@ Now $P=H_*\cap\langle x^{H_*}\rangle$ is normal in $H_*$. Take $J=H_*\cap H_*^{x
 
 \section{From separation to a trace gap}\label{sec:pp-30-7}
 \ifoutline\else
-Return to a passing table and fix a block with an active representative. We first lift the distribution of conjugators to $T_i^0$. Applying the lifted estimate at the successive levels of a commutator tree will give a state that separates every short word from the scalars. We then average this state and use its eigenvalues to choose multiplicities.
+Return to a passing table and fix a block with an active representative. Lift the distribution of conjugators to $T_i^0$. Applying this estimate at successive levels of a commutator tree gives a state that separates every short word from the scalars. We then average this state and use its eigenvalues to choose multiplicities.
 
 % PP Pseudo-Proofs/30_models/7_density.md#30_models/7_density::def::density
 \begin{definition}\label{def:30-7-density}
@@ -325,7 +325,7 @@ Indeed the leakage is bounded by \eqref{eq:32-separation}, and the squared error
 \[
  M=\mathbb E(\sigma(x)-\zeta I)(\sigma(x)-\zeta I)^*.
 \]
-The separating inequality gives $\operatorname{tr}(\rho M)\Le\eta$ for every allowed state $\rho$. Here $\sigma(x)-\zeta I$ is normal. The subspace of eigenvalues above $2\eta$ has dimension less than $fR^{-200}$, since otherwise its uniform state would be allowed. Thus
+The separating inequality gives $\operatorname{tr}(\rho M)\Le\eta$ for every allowed state $\rho$. Here $\sigma(x)-\zeta I$ is normal. The spectral subspace above $2\eta$ has dimension less than $fR^{-200}$, or its uniform state would be allowed. Thus
 \[
  M\preceq I/8+A,\qquad A\succeq0,\qquad
                  \operatorname{tr} A\Le4 fR^{-200},
@@ -338,7 +338,7 @@ by $M\preceq4I$.
 \]
 The group lengths are at most $u_{j+1}$ by $4u_j+4u_j e(.46)\Le u_{j+1}$. The root is nonidentity with probability $1-o(1)$ by the union bound over fewer than $2^m$ joins, since $fK^{-20}\exp(-K^{.42})\gg K$.
 
-\noindent\textup{(4)}\enspace \emph{Second moments.} For a triple at height $j$ write $M_j=\mathbb E(V-\zeta I)(V-\zeta I)^*$. Given $M_j\preceq\eta_j I+A_j$ with $0\Le\eta_j\Le1$ and $A_j\succeq0$, put $D_1=\sigma(g)(V-\zeta I)\sigma(g)^*$, $D_2=W-\xi I$. These are independent, and their second moments have the same upper bounds with remainders $\mathbb E_g\sigma(g)A_j\sigma(g)^*$ and $A_j$ respectively. Subtracting identity from the unitary commutator gives $(D_1D_2-D_2D_1)$ times a unitary on the right. Its outer product is at most
+\noindent\textup{(4)}\enspace \emph{Second moments.} For a triple at height $j$ put $M_j=\mathbb E(V-\zeta I)(V-\zeta I)^*$. Given $M_j\preceq\eta_j I+A_j$ with $0\Le\eta_j\Le1$ and $A_j\succeq0$, set $D_1=\sigma(g)(V-\zeta I)\sigma(g)^*$, $D_2=W-\xi I$. They are independent. Their second moments obey the same bounds with remainders $\mathbb E_g\sigma(g)A_j\sigma(g)^*$ and $A_j$ respectively. The unitary commutator minus the identity is $(D_1D_2-D_2D_1)$ times a unitary on the right. Its outer product is at most
 \[
  2D_1D_2D_2^*D_1^*+2D_2D_1D_1^*D_2^*.
 \]
@@ -369,12 +369,12 @@ There is a state $\rho$ supported in $P_0$ with
 \begin{proof}
 Start at the state of Lemma~\ref{lem:30-7-state}. Whenever some $g\in\mathcal B_{e(\beta)}$ has $\norm{[\sqrt\rho,\sigma(g)]_{\mathrm{add}}}_2>\exp(-K^{b_2})$, average $\rho$ with $\sigma(g)\rho\sigma(g)^*$ in equal proportions. This does not increase the operator norm. By Lemma~\ref{lem:20-1-square-roots} the entropy increases by at least $\exp(-2K^{b_2})/4$. Thus at most $4\exp(2K^{b_2})\log(2p)$ steps occur. Extend the final state by zero outside $P_0$. The compression estimate \eqref{eq:33-polar} for $g,g^{-1}$ and $\norm{\sqrt\rho}\Le R^{100}/\sqrt f$ yield the asserted bound on the additive commutator.
 
-The state is a convex combination of $H\rho_0H^*$, with $H$ a product of the compressed unitaries. Its corresponding group product $h$ has length at most $4e(\beta)\exp(2K^{b_2})\log(2p)<e(b_3)$ since $\log p=O(K)$. For $1\ne g\in\mathcal B_{e(\beta)}$, the nonidentity $h^{-1}gh$ belongs to $\mathcal B_{e(b_4)}$. Comparing both terms with $U_{gh}\sqrt{\rho_0}$ using \eqref{eq:33-polar} gives
+The state is a convex combination of $H\rho_0H^*$, with $H$ a product of the compressed unitaries. The corresponding product $h$ has length at most $4e(\beta)\exp(2K^{b_2})\log(2p)<e(b_3)$ since $\log p=O(K)$. For $1\ne g\in\mathcal B_{e(\beta)}$, the nonidentity $h^{-1}gh$ lies in $\mathcal B_{e(b_4)}$. Comparing both terms with $U_{gh}\sqrt{\rho_0}$ using \eqref{eq:33-polar} gives
 \[
  \norm{(U_g H-H\sigma(h^{-1}gh))\sqrt{\rho_0}}_2
        \ll e(b_3)R^{-250}\sqrt f\norm{\sqrt{\rho_0}}\Le R^{-140}.
 \]
-Consequently $\norm{(U_g-\zeta I)H\sqrt{\rho_0}}_2^2\Ge\eta/2$. This squared quantity is linear in $H\rho_0H^*$, proving the last assertion after averaging.
+Thus $\norm{(U_g-\zeta I)H\sqrt{\rho_0}}_2^2\Ge\eta/2$. The left side is linear in $H\rho_0H^*$, so averaging proves the last assertion.
 \end{proof}
 
 % PP Pseudo-Proofs/30_models/7_density.md#30_models/7_density::prop::gap
@@ -394,7 +394,7 @@ Use the state $\rho$ of Lemma~\ref{lem:30-7-average}. In an eigenbasis of $\rho$
 \[
  n_i=1+\sum_{j\Ge0}2^{j+1}\mathbf1_{\{p a_i\Ge2^{j+\theta}\}}.
 \]
-Below the first threshold $n_i=1$, and if the last crossed threshold is $2^{j+\theta}$ then $n_i=2^{j+2}-1$. Hence $p a_i\Le2n_i$ and $n_i\Le1+4p a_i$. Take $N=\max_i n_i\Le1+4pR^{200}/f$ copies of $U$. On the $i$-th eigenvector retain the first $n_i$ copies in $Q_0$ and use zero outside $P_0$. Thus $p\Le d_0=\sum_i n_i\Le5p$. By \eqref{eq:33-average} for nonidentity inputs and all unit scalars,
+Below the first threshold $n_i=1$, and if $2^{j+\theta}$ is crossed last then $n_i=2^{j+2}-1$. Hence $p a_i\Le2n_i$ and $n_i\Le1+4p a_i$. Take $N=\max_i n_i\Le1+4pR^{200}/f$ copies of $U$. For eigenvector $i$ keep the first $n_i$ copies in $Q_0$ and use zero outside $P_0$. Thus $p\Le d_0=\sum_i n_i\Le5p$. By \eqref{eq:33-average} for nonidentity inputs and all unit scalars,
 \[
  d_0^{-1}\norm{(\widetilde U_g-\zeta I)Q_0}_2^2\Ge
             (p/(2d_0))\norm{(U_g-\zeta I)\sqrt\rho}_2^2\Ge\eta/20.
@@ -420,7 +420,7 @@ Pairs crossing the boundary of $P_0$ cost at most $N fR^{-500}\Le8pR^{-300}$ by 
 
 \section{Successive actions on blocks}\label{sec:pp-30-8}
 \ifoutline\else
-The two domains have different uses. On the longer ball we control the operator norm of the error in multiplication. On the shorter ball the products lift exactly, and a projection of smaller rank supplies a trace gap. We need both properties for the action contributed by a block after all preceding actions have been fixed.
+The two domains have different uses. On the longer ball we control the multiplication error in operator norm. On the shorter ball the products lift exactly, and a projection of smaller rank supplies a trace gap. We need both properties for each block's action after fixing all earlier actions.
 
 % PP Pseudo-Proofs/30_models/8_tables.md#30_models/8_tables::prop::models
 \begin{proposition}\label{prop:30-8-models}
@@ -467,7 +467,7 @@ Here $c_1$ is a sufficiently large fixed constant depending only on the transiti
 
 % PP Pseudo-Proofs/30_models/8_tables.md#30_models/8_tables::prop::prefixes
 \begin{proposition}\label{prop:30-8-prefixes}
-The following conclusions hold, including for the table with $Y=S$ in small natural dimension.
+The following also holds for the table with $Y=S$ in small natural dimension.
 \begin{enumerate}
 \item The sum of $b_i$ over the effective blocks is at most $2f$. Every effective block has an active representative, $O_i\subseteq C_i'$, $\log F\Ge K^{.524}/3$ and $\log F=o(K)$.
 \item The group $T_i$ of each effective block has log order at most $X$ and trivial soluble radical. The increasing balls $V_a^{(i)}$ satisfy $h(V_{e(.475)}^{(i)})\Le F$. Conjugation by $\Gamma_i\cap Y^{D'}$ induces a symmetric set of automorphisms containing the identity, generating a subgroup containing $\operatorname{Inn}T_i$, and sending $V_a^{(i)}$ into $V_{a+2}^{(i)}$.

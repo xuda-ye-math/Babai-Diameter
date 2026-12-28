@@ -100,7 +100,7 @@ Write $v_a,u'_a$ for the weights of basis vector $a$ in the two flags. By Lemma~
 \[
  f(\mathcal A[t])\Le\sum_{a:u'_a\Ge t}v_a,\qquad I(f)-T(f,\mathcal A)\Ge\sum_a(v_a-u'_a)^2.
 \]
-A basis vector belonging to exactly one threshold space either has $|v_a-t|\Le\omega$ or contributes at least $\omega^2$ to the sum. This proves the bound. The maximum formula makes the energy independent of the choices and lower semicontinuous in the label probabilities, as each test value is continuous and affine. This proves the last assertion.
+A basis vector belonging to exactly one threshold space either has $|v_a-t|\Le\omega$ or contributes at least $\omega^2$ to the sum. This proves the bound. The maximum formula makes the energy independent of the choices and lower semicontinuous in the label probabilities, as each test value is continuous and affine.
 \end{proof}
 
 % PP Pseudo-Proofs/10_rank/1_slopes.md#10_rank/1_slopes::lem::transport
@@ -136,7 +136,7 @@ For $s>0$ the probability that some $E\Le V$ has $\dim E\Ge s$ and $\sum_{i=1}^l
 \end{lemma}
 
 \begin{proof}
-Put $f_j(E)=\sum_{i=1}^j\dim(E\cap C_i)$. Given the first $j$ samples, let $\mathcal F$ be its slope flag and write $\lambda_a=\lambda_a^{(j)}$ for the slopes. Put $b_a=\mathbf 1_{\{a\in J_{\mathcal F}(C_{j+1})\}}$. A jump for $E\cap C_{j+1}$ requires a jump for each space. Thus Lemma~\ref{lem:101-slope-bound} gives
+Put $f_j(E)=\sum_{i=1}^j\dim(E\cap C_i)$. Given the first $j$ samples, let $\mathcal F$ be its slope flag with slopes $\lambda_a=\lambda_a^{(j)}$. Put $b_a=\mathbf 1_{\{a\in J_{\mathcal F}(C_{j+1})\}}$. A jump for $E\cap C_{j+1}$ requires jumps for both spaces. Thus Lemma~\ref{lem:101-slope-bound} gives
 \[
  f_{j+1}(E)\Le\sum_{a\in J_{\mathcal F}(E)}(\lambda_a+b_a).
 \]
@@ -198,7 +198,7 @@ We shall work on several successive quotients. To keep the rank errors small we 
 
 % PP Pseudo-Proofs/10_rank/2_middle.md#10_rank/2_middle::lem::improve_movement
 \begin{lemma}\label{lem:102-improve-movement}
-Let $\rho:G\to\mathrm{GL}(V)$ be a representation, $n=\dim V\Ge1$, and let $R>0$. Suppose $W\Le B\Le V$ satisfy
+Let $\rho:G\to\mathrm{GL}(V)$ be a representation, $n=\dim V\Ge1$ and $R>0$. Let $W\Le B\Le V$ satisfy
 \[
  \delta(\rho(g)W,W)+\delta(\rho(g)B,B)\Le a\qquad(g\in B_R).
 \]
@@ -268,7 +268,7 @@ Since $T_g$ preserves $W$ and $B$ and induces $D_g$ on $E$,
  \partial(T_g;A^+,A^+)=\partial(D_g;A,A).
  \end{gathered}
 \]
-The last identity holds also for $F$. Replace $T_g$ by $\rho(g)$ and apply Lemma~\ref{lem:102-rectangle-rules} to the two invertible actions $\rho(g)$ and $D_g$.
+The last holds for $F$ too. Replace $T_g$ by $\rho(g)$ and apply Lemma~\ref{lem:102-rectangle-rules} to the invertible maps $\rho(g)$ and $D_g$.
 \end{proof}
 \fi
 
@@ -438,7 +438,7 @@ Also $J\log(1/\tau)\Le A$ for large $X'$, as $\tau>K^{-10}$ and $\log K\Le A^{1/
 \[
  \sum_{j=0}^J\log(1/z_j)=J\log(1/\tau)+(2^J-1)\log(1/a)+3A\Le10A.
 \]
-In $b_1,\ldots,b_J$ the last scale $n\varepsilon^9$ occurs at most twice and each earlier scale at most once. Using $2+x\Le3x$ for $x\Ge1$ gives
+In $b_1,\ldots,b_J$ the last scale $n\varepsilon^9$ occurs at most twice, all others at most once. Thus $2+x\Le3x$ for $x\Ge1$ gives
 \[
  \sum_{j<J}\log(2+n/b_{j+1})\Le J\log3+9(10A+3A)\Le118A,\qquad
  \log(U/U_J)\Le120A+104\cdot118A<13000A.
@@ -531,7 +531,7 @@ The product and its intermediate words have length at most $M(2M+4v)\Le6vM^2\Le 
 
 % PP Pseudo-Proofs/10_rank/5_compression.md#10_rank/5_compression::lem::rank_compression
 \begin{lemma}\label{lem:105-rank-compression}
-Let $\rho:G\to\mathrm{GL}(V)$ be a representation of dimension $n\Ge1$ over any field. Assume \eqref{eq:rank-parameters} with $X'\Ge n$. If $\varnothing\ne D\subseteq B_v$ and $\operatorname{rank}(\rho(y)-I)\Le p$ for $y\in D$, there is a nonempty $D'\subseteq D$ satisfying \eqref{eq:rank-loss} and
+Let $\rho:G\to\mathrm{GL}(V)$ be a representation of dimension $n\Ge1$ over any field. Assume \eqref{eq:rank-parameters} with $X'\Ge n$. If $\varnothing\ne D\subseteq B_v$ and $\operatorname{rank}(\rho(y)-I)\Le p$ for $y\in D$, some nonempty $D'\subseteq D$ satisfies \eqref{eq:rank-loss} and
 \[
  \operatorname{rank}(\rho(x)-I)\Le r\qquad\Bigl(x\in\bigl(((D')^{-1}D')^{B_M}\bigr)^{\lfloor M\rfloor}\Bigr).
 \]

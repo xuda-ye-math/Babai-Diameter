@@ -79,7 +79,7 @@ We have $a_l(f_i)^2\Le l\zeta^2$ for every index which is not heavy. There are a
 \]
 \end{lemma}
 \begin{proof}
-Writing $t$ for the eigenvalues of $L_{f_i}^*L_{f_i}$ with multiplicities, $g_i=\sum t/(t+\zeta^2)$. When $g_i\Le l/2$, at most $l$ eigenvalues are at least $\zeta^2$, and the sum of those below is at most $2\zeta^2g_i$. Singular value truncation gives the first assertion.
+For eigenvalues $t$ of $L_{f_i}^*L_{f_i}$ with multiplicity, $g_i=\sum t/(t+\zeta^2)$. When $g_i\Le l/2$, at most $l$ eigenvalues are at least $\zeta^2$, and the rest sum to at most $2\zeta^2g_i$. Truncate singular values for the first claim.
 
 Set $w_{ijkh}=|\langle f_k\otimes\bar f_h,S_i\bar f_j\rangle|^2$. For fixed $i$ the weights sum to $g_i$. The marginal at each $j$ is at most one by $\norm{S_i}\Le1$. Each marginal at $k$ or at $h$ is at most $\beta$ by $S_i S_i^*\Le R$ and the partial traces. We have the estimate
 \[
@@ -168,7 +168,7 @@ On blocks of rank $>R_b$ the displacement of $U$ is bounded by $\tau$ in operato
 
 For $x$ as in the statement, estimate $(\pi(x)-I)(\pi(p_0)-I)$ by splitting through $J_0$ and its complement. The norm is at most $(4\sqrt\gamma/100+o(1))\sqrt d$, since $\norm{(I-J_0)(\pi(p_0)-I)}_2=\norm{(\pi(p_0)-I)(I-J_0)}_2$ by unitarity. The reverse product has the same bound.
 
-Subtraction and local multiplication give $\norm{\pi([x,p_0])-I}_2<\sqrt{2\gamma d}$. All products are in $V_{4L}$ since $2L+2r_*<4L$ and the trace gap gives exact commutation. The assertion for $\mathcal D$ follows from $\partial B_1\subseteq\mathcal D$ and commutativity.
+Subtraction and local multiplication give $\norm{\pi([x,p_0])-I}_2<\sqrt{2\gamma d}$. All products lie in $V_{4L}$ since $2L+2r_*<4L$, so the trace gap forces commutation. For $\mathcal D$ use $\partial B_1\subseteq\mathcal D$ and commutativity.
 \end{proof}
 \fi
 
@@ -214,7 +214,7 @@ There is a fixed $C_w\Ge1$ with the following property. Given $J$ and a nonempty
 \]
 \end{proposition}
 \begin{proof}
-First use Lemma~\ref{lem:23-2-high}. Next use Proposition~\ref{prop:22-19-width} for the indices $a$ with $P_a J\ne0$. They are nonexceptional by construction and there are at most $r$ of them, since $P_a,J$ are coordinate projections in the original basis. Write $M=\pi(x)-\pi(y)$ on the resulting restriction. By $B'_a=B'_aP_a$ and orthogonality of the input blocks,
+Apply Lemma~\ref{lem:23-2-high}, then Proposition~\ref{prop:22-19-width} for the indices $a$ with $P_a J\ne0$. By construction they are nonexceptional. There are at most $r$, since $P_a,J$ are coordinate projections in the original basis. Write $M=\pi(x)-\pi(y)$ on the resulting restriction. By $B'_a=B'_aP_a$ and orthogonality of the input blocks,
 \[
  \norm{MB'J}_2\Le e^{-\mathcal L_{1.55}}\sqrt r + e^{-50Z_*}\sqrt d.
 \]
@@ -461,7 +461,7 @@ Summing proves the assertion.
 
 \section{A longer model and a finite orbit test}\label{sec:pp-22-5}
 \ifoutline\else
-We fix the difference $p_0$ and study its conjugates under groups which increase each time we remove a block. A trace gap on a longer ball lets us test commutation with an entire orbit by testing only the first few generations of conjugates. The gap and dimension for this argument can differ from those in the preceding sections.
+Fix the difference $p_0$ and consider its conjugates under groups that grow with each block removed. A trace gap on a longer ball lets us test commutation with an entire orbit by testing only the first few generations of conjugates. Here the gap and dimension may differ from those in the preceding sections.
 
 % PP Pseudo-Proofs/22_return/5_layers.md#22_return/5_layers::def::long
 \begin{definition}\label{def:23-5-long}
@@ -506,7 +506,7 @@ If $A_j$ contains elements of $\mathcal U_j$, we can work with their scalar acti
 
 % PP Pseudo-Proofs/22_return/6_reset.md#22_return/6_reset::lem::orbits
 \begin{lemma}\label{lem:23-6-orbits}
-Let $A\triangleleft H\Le T$ with $A$ abelian. On the space of $\pi_+$ there is a block partition $\mathcal P$ with the following data. For $x\in H\cap V_P$ there is a dimension-preserving permutation $\sigma(x)$ of the blocks, multiplying exactly whenever both inputs and their product are in this domain. For $u\in A\cap V_P$ there are unit scalars $\lambda_B(u)$ with
+Let $A\triangleleft H\Le T$ with $A$ abelian. The space of $\pi_+$ admits a block partition $\mathcal P$ with the following data. For $x\in H\cap V_P$ there is a dimension-preserving permutation $\sigma(x)$ of the blocks, multiplying exactly when both inputs and their product lie in this domain. For $u\in A\cap V_P$ there are unit scalars $\lambda_B(u)$ with
 \[
  \bigl\lVert \pi_+(u)-\bigoplus_{B\in\mathcal P}\lambda_B(u)I_B\bigr\rVert
                      \Le P^{-75}.
@@ -558,7 +558,7 @@ Use part~2 of Lemma~\ref{lem:81-permutation-blocks} on $U$ acting on the blocks.
    \ll_{\gamma_+} K^8+K^2 d_+/R_{\mathrm{orb}}
                             +R_{\mathrm{orb}}\log R_{\mathrm{orb}}=o(m).
 \]
-Indeed $\log K+\log(2+d_+/f)=o(W_\circ)$ and $W_\circ=o(\log f)$. The orbit bound enters only the cost of these choices.
+Indeed $\log K+\log(2+d_+/f)=o(W_\circ)$ and $W_\circ=o(\log f)$. Only this cost uses the orbit bound.
 \end{proof}
 
 % PP Pseudo-Proofs/22_return/6_reset.md#22_return/6_reset::lem::digits
@@ -575,7 +575,7 @@ Take a maximal subset $\mathcal Z_0$ with pairwise distances greater than $\thet
 \[
  I+\sum_{i<q}1000^i(M_{z_i}-I)+O(L_1^2\theta^2),
 \]
-by expanding and bounding the binomial tail in operator norm. At the last differing index $j$ of two tuples the corresponding linear terms differ by more than $1000^j\theta/6$. Lower terms cost at most $8\theta\sum_{i<j}1000^i<1000^j\theta/100$, and the remaining errors are $o(\theta)$. Thus the group products are distinct. It follows that $q h(\mathcal Z_0)\Le h(V_L)\Le3f$. Keep a largest part of the cover by balls of radius $\theta/6$. Since $\log L_1\sim K^{.4616}$ the log loss is $o(m)$.
+by expanding and bounding the binomial tail in operator norm. At the last differing index $j$ of two tuples the linear terms differ by more than $1000^j\theta/6$. Lower terms cost at most $8\theta\sum_{i<j}1000^i<1000^j\theta/100$, and the remaining errors are $o(\theta)$. Thus the group products are distinct, so $q h(\mathcal Z_0)\Le h(V_L)\Le3f$. Keep a largest part of the cover by balls of radius $\theta/6$. Since $\log L_1\sim K^{.4616}$ the log loss is $o(m)$.
 \end{proof}
 
 % PP Pseudo-Proofs/22_return/6_reset.md#22_return/6_reset::lem::reset
@@ -592,7 +592,7 @@ Apply Lemma~\ref{lem:23-6-orbits} to $A_j\triangleleft H_j$. Starting with any $
 \[
  |\lambda_B(u)-1|\Le\theta=N_{\mathrm{av}}^{-4},
 \]
-on all blocks of a collection of processed $\Theta_0$-orbits, initially empty. If $u$ fails, take its $\mathcal X$. Fix $x_*\in\mathcal X$ and take a largest class with common $\sigma(x_*^{-1}x)\Theta_0$. Relative to one member $x_1$ of this class all $\sigma(x_1^{-1}x)$ now belong to $\Theta_0$.
+on all blocks of a collection of processed $\Theta_0$-orbits, initially empty. If $u$ fails, take its $\mathcal X$. Fix $x_*\in\mathcal X$ and take a largest class with common $\sigma(x_*^{-1}x)\Theta_0$. Relative to one member $x_1$ of this class all $\sigma(x_1^{-1}x)$ lie in $\Theta_0$.
 
 Restrict again by recording their permutations on one new orbit. Take $x_0$ in the final class. By local multiplication, for the retained $x$ the permutations of $d_x=x_0^{-1}x$ belong to $\Theta_0$ and fix the new orbit pointwise. These restrictions cost $o(m)$ in log size. All relative differences are in $H_j$ and have radius at most $2v^{1/3}R<P$.
 

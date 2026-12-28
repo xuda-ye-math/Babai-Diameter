@@ -2,7 +2,7 @@
 \ifoutline\else
 Suppose the volume changes little over a range of radii but every nonidentity element in the largest ball has a small centralizer there. An absolute trace gap on the nonidentity elements of $V_2$ then leads to a stronger estimate. We find a state whose matrix coefficients are exponentially small on the nonidentity elements of a smaller ball. For a suitably long range of radii this contradicts the dimension of the model.
 
-The multiplication error in this argument may be measured in normalized Hilbert--Schmidt norm. We therefore need to keep the largest eigenvalue of the state within a constant factor of its value at the normalized identity.
+We may measure multiplication error in normalized Hilbert--Schmidt norm. We must therefore keep the largest eigenvalue of the state within a constant factor of its value at the normalized identity.
 \fi
 
 \section{Conditional moments}\label{sec:131}
@@ -58,7 +58,7 @@ For each $x\in\mathcal X$ and $E\subseteq D$ with $|E|\Ge e^{-4W}|D|$, some righ
 \]
 \end{lemma}
 \begin{proof}
-The two telescoping sums of logarithmic increments are bounded by $\log|V_L|-h=o(h)$, as their last endpoints are $2n+1$ and $(n+1)b$. For the ratios of Section~\ref{sec:52} this gives $\log M,\log M'\Le o(h)/n=o(j)$. Also $BB^{-1}\subseteq V_{2b}\subseteq V_L$ and $\Gamma=o(j)$. Apply Lemma~\ref{lem:52-three-sets}. The diagonal $|AB^{-1}A^{-1}|/|A|$ is $e^{o(h)}$, the off-diagonal bound is $M e^\Gamma$, and the translate lies in $AB^{-1}D\subseteq C_3$. The probability is at least $e^{-4W}/(2MM'e^\Gamma)=e^{-o(j)}$.
+Both telescoping sums of logarithmic increments are at most $\log|V_L|-h=o(h)$, as they end at $2n+1$ and $(n+1)b$. For the ratios of Section~\ref{sec:52} this gives $\log M,\log M'\Le o(h)/n=o(j)$. Also $BB^{-1}\subseteq V_{2b}\subseteq V_L$ and $\Gamma=o(j)$. Apply Lemma~\ref{lem:52-three-sets}. The diagonal $|AB^{-1}A^{-1}|/|A|$ is $e^{o(h)}$, the off-diagonal bound is $M e^\Gamma$, and the translate lies in $AB^{-1}D\subseteq C_3$. The probability is at least $e^{-4W}/(2MM'e^\Gamma)=e^{-o(j)}$.
 \end{proof}
 
 % PP Pseudo-Proofs/13_moments/1_tests.md#13_moments/1_tests::lem::posterior
@@ -95,7 +95,7 @@ For $w=\pi(Y)\pi(k)v$ the $j$-th power of the middle expression is the squared H
 
 \section{Averaging and mixtures of states}\label{sec:132}
 \ifoutline\else
-We now try to decrease $t(v)$ in \eqref{eq:13-coeff} by conjugating the state by a random element of $D$ and averaging. If this fails, the estimate for two moments of Section~\ref{sec:51} gives a large set of translates with a large mean. We then mix the original state with one obtained by subtracting the corresponding component of $v$ and normalizing.
+We try to decrease $t(v)$ in \eqref{eq:13-coeff} by averaging conjugates of the state over $D$. If this fails, the two-moment estimate of Section~\ref{sec:51} gives a large set of translates with a large mean. We then mix the original state with one obtained by subtracting the corresponding component of $v$ and normalizing.
 
 % PP Pseudo-Proofs/13_moments/2_mixture.md#13_moments/2_mixture::def::averages
 \leavevmode\phantomsection\label{def:132-averages}%
@@ -105,7 +105,7 @@ A subset $E\subseteq C_3$ is admissible if $|E|\Ge e^{h-j}/2$. Put
 \]
 Each $B_E$ is a positive contraction. For a unit matrix vector $v$ let $\mathsf T(v)$ be the horizontal concatenation of $\pi(g)v/\sqrt{|D|}$ over $g\in D$. The associated state is the average of unitary conjugates of $vv^*$, so $\beta(\mathsf T(v))\Le\beta(v)$.
 
-Fix $0<c<1$ and put $\delta=c^2/10^8$ and $\theta=\delta/100$. Fix $0<\zeta<\theta$ with $3\zeta<c_\theta$ in Lemma~\ref{lem:51-two-moments}, and put $\eta=\zeta/4$.
+Fix $0<c<1$. Put $\delta=c^2/10^8$, $\theta=\delta/100$. Take $0<\zeta<\theta$ with $3\zeta<c_\theta$ in Lemma~\ref{lem:51-two-moments} and set $\eta=\zeta/4$.
 
 % PP Pseudo-Proofs/13_moments/2_mixture.md#13_moments/2_mixture::lem::cap
 \begin{lemma}\label{lem:132-cap}
@@ -115,7 +115,7 @@ Suppose $e^{-2W}\Le t\Le1$ and $v$ is a unit matrix vector with bounded $\beta(v
 \]
 \end{lemma}
 \begin{proof}
-Choose a fixed integer $J$ with $(1-\zeta)^{-J}>100/c$. Expanding a coefficient realizing $t(\mathsf T(v))$ gives some $x\in\mathcal X$ with
+Fix an integer $J$ with $(1-\zeta)^{-J}>100/c$. Expanding a coefficient realizing $t(\mathsf T(v))$ gives $x\in\mathcal X$ with
 \[
  \bigl|\mathbb E_{g\in D} F_v(g^{-1}xg)\bigr|
      \Ge (1-\eta)t-2\sqrt{\beta(v)}\epsilon\Ge(1-\zeta/3)t.
@@ -156,7 +156,7 @@ The first estimate is Lemma~\ref{lem:131-translated}, since $2e^{-h+j}\Le e^{-7h
 \]
 Indeed fixing $U$ and the two observations fixes the $Y_i$. By Lemma~\ref{lem:131-posterior} the conditional mean $\xi_0=\mathbb E(\pi(U)\gamma\mid L_1,L_2)$ satisfies $\mathbb E\norm{\xi_0}_2^2\Le(1+o(1))t$, by taking the inner product of two conditionally independent samples.
 
-Write $E_1=E$, $E_2=F$ and $W_i=\pi(L_i)^*M_{E_i}\gamma$. These vectors are functions of the observations and are independent given $U$. Since $L_i^{-1}=UY_i^{-1}$, replacing $\pi(L_i)^*$ by $\pi(U)\pi(Y_i)^*$ on $M_{E_i}\gamma$ costs at most $\sqrt{\beta(\gamma)}\epsilon$ by \eqref{eq:13-density}. Thus
+Write $E_1=E$, $E_2=F$ and $W_i=\pi(L_i)^*M_{E_i}\gamma$. These functions of the observations are independent given $U$. Since $L_i^{-1}=UY_i^{-1}$, replacing $\pi(L_i)^*$ by $\pi(U)\pi(Y_i)^*$ on $M_{E_i}\gamma$ costs at most $\sqrt{\beta(\gamma)}\epsilon$ by \eqref{eq:13-density}. Thus
 \[
  \begin{aligned}
    \mathbb E\norm{W_i}_2^2&=q_{E_i},\\
@@ -217,7 +217,7 @@ The tests in $\mathcal X$ need not include all nonidentity elements of $V_2$. To
 
 % PP Pseudo-Proofs/13_moments/3_detection.md#13_moments/3_detection::thm::detection
 \begin{proposition}\label{prop:133-detection}
-Assume \eqref{eq:test-window} and \eqref{eq:13-error} for the map of Section~\ref{sec:131}. Suppose there is a fixed $0<\alpha<1$ with
+Assume \eqref{eq:test-window} and \eqref{eq:13-error} for the map in Section~\ref{sec:131}. For some fixed $0<\alpha<1$ assume
 \[
  d^{-1}|\operatorname{tr}\pi(x)|\Le1-\alpha
                 \quad(x\in V_2\setminus\{1\}).
@@ -231,7 +231,7 @@ Then the following statements hold for sufficiently large parameters.
 \begin{proof}
 \textup{(1)}\enspace Use $\gamma_0=I/\sqrt d$, so $\beta(\gamma_0)=1$ and $t(\gamma_0)\Le1-\alpha$. Choose $\gamma$ by Lemma~\ref{lem:132-mixture}, giving $\beta(\gamma)=O_\alpha(1)$ and $t(\gamma)<e^{-2W}$.
 
-For $1\ne z\in V_2$ let $g$ be uniform on $V_1$ and put $Y=g^{-1}zg$. Its point masses are at most $e^{-h+\Gamma}\Le e^{-7h/8}$, since the conjugation fibers have size at most $|C_G(z)\cap V_2|$. As $Y\in V_4$, Lemma~\ref{lem:131-translated} with identity translation gives
+For $1\ne z\in V_2$ let $g$ be uniform on $V_1$ and put $Y=g^{-1}zg$. Its atoms have mass at most $e^{-h+\Gamma}\Le e^{-7h/8}$, since the fibers have size at most $|C_G(z)\cap V_2|$. As $Y\in V_4$, Lemma~\ref{lem:131-translated} with identity translation gives
 \[
  \norm{(\mathbb E\pi(Y))\gamma}_2^2\Le(1+o(1))e^{-2W}.
 \]

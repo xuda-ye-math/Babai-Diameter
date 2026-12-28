@@ -130,7 +130,7 @@ Fix a small $\delta>0$ in terms of $\epsilon$, and put
  \zeta=e^{-W_g},\qquad b=\zeta^{-8}/a,\qquad
  \theta=\zeta^{-4}/a,\qquad \alpha=\delta^2/216.
 \]
-By the dimension hypothesis, $\Phi_b$ ranges from zero to at most $\log(4+br)\Le C_1W_g$ for an absolute constant $C_1$. Let
+By the dimension bound, $\Phi_b$ ranges from zero to at most $\log(4+br)\Le C_1W_g$ for an absolute $C_1$. Let
 \[
  j_*=\lfloor C_1W_g/\alpha\rfloor+1,\qquad
  l_j=2^{j_*-j}\lceil\zeta^{-10}\rceil
@@ -159,7 +159,7 @@ The equality follows by expanding $A-B=\sqrt A H+H\sqrt B$ and the final inequal
 
 Take a distribution of $M$ realizing $\rho$. The contraction $J_0=\mathbb E L_M^*T_0^2 L_M$ is positive and $J_1=\mathbf1_{(\zeta^2,\infty)}(J_0)$ has rank at most $1/(\theta\zeta^2)=a\zeta^2$. Fix $y_*\in Y^\circ$ and write $u_y=U_{y_*}^*U_y$.
 
-In the unit ball of the image of $J_1$ take a maximal $\zeta$-separated set. For each $y$ record a nearest point to $J_1(u_y^*/\sqrt n)$ in this set and keep a largest class $Y$. Disjoint balls of radius $\zeta/2$ bound the log loss by $2a\zeta^2\log(1+2/\zeta)=o(a)$. This proves the size assertion, counting also the preceding restrictions. For $y,y'\in Y$ we have
+In the unit ball of the image of $J_1$ take a maximal $\zeta$-separated set. For each $y$ record a nearest point to $J_1(u_y^*/\sqrt n)$ in this set and keep a largest class $Y$. Disjoint balls of radius $\zeta/2$ bound the log loss by $2a\zeta^2\log(1+2/\zeta)=o(a)$. This proves the size bound including the earlier restrictions. For $y,y'\in Y$ we have
 \[
  \mathbb E\norm{T_0(Mu_y^*-Mu_{y'}^*)}_2^2/n\Le 8\zeta^2,
 \]
@@ -168,7 +168,7 @@ by $J_0\Le J_1+\zeta^2 I$. Move $T_0$ onto $M$ in each term using \eqref{eq:18-m
  \operatorname{tr}(T_0\rho T_0 F_p)=o(1)
             \qquad(p\in D(Y)^2).
 \end{equation}
-\noindent\emph{Returning to the original truncation.} Put $H=Q\rho Q$. We have $\rho=H+B_0+E_0$ with $\norm{E_0}_1\Le\delta$. Since $B_0\Ge0$,
+\noindent\emph{Returning to the original truncation.} Set $H=Q\rho Q$. Then $\rho=H+B_0+E_0$ with $\norm{E_0}_1\Le\delta$. As $B_0\Ge0$,
 \[
  \begin{aligned}
     \operatorname{tr}\bigl((I-T_0)H(I-T_0)\bigr)&\Le 2\theta/b+\delta,\\
@@ -238,7 +238,7 @@ Indeed the logarithmic moment generating function of a centered real variable in
 \[
  p(t)=\Pr(Y\Ge m+t)>\exp(-t^2/A^2),
 \]
-use the following split. If there is none, make this node a leaf. Lower tails are included by negating the coefficients.
+split as follows. Otherwise the node is a leaf. Negate the coefficients to cover lower tails.
 
 Put $p=p(t)$ and $u=100q^{-4}\sqrt{\log(1/p)}$. If $p(t-2u)>\sqrt p$, decrease $t$ by $2u$ and repeat with the new $p$. Each decrease at least halves $\log(1/p)$, so the sum of all possible decreases is bounded by
 \[
@@ -304,7 +304,7 @@ Apply \eqref{eq:matching-bound} at $s b_e$ for real $s$ and compare second deriv
 \[
  \mathbb E_\nu F\Le\log\mathbb E_\mu e^F+D(\nu\Vert\mu),
 \]
-by comparing $\nu$ to the law with density proportional to $e^F$ with respect to $\mu$, using Lemma~\ref{lem:93-calculus}. Take $F$ to be the centered real part in the definition and maximize the linear expression minus $L_0\sum|b_e|^2$ over the coefficients.
+by comparing $\nu$ to the law with density proportional to $e^F$ relative to $\mu$, using Lemma~\ref{lem:93-calculus}. Take $F$ as the specified centered real part and maximize the linear expression minus $L_0\sum|b_e|^2$ over the coefficients.
 \end{proof}
 
 % PP Pseudo-Proofs/19_caps/3_subgaussian.md#19_caps/3_subgaussian::lem::phase_covariance
@@ -318,7 +318,7 @@ For a product of $m$ independent such phases with constants bounded by $L_0$, th
 \begin{proof}
 Put $w_{ij}=|U_{ij}|^2$. Each row sum and column sum is at most one. Assign to each directed edge $(i,j)$ with $w_{ij}>0$ a subset of $[0,4]$ of length $w_{ij}$, disjoint from those of all other edges sharing either index. To do this process the edges in any order. At each endpoint the total weight already assigned is at most $2-w_{ij}$, counting both incoming and outgoing edges. At least $2w_{ij}$ of the interval remains available. One can take finite unions of half-open intervals, including for loops.
 
-A uniform point of $[0,4]$ thus selects a matching $\mathcal M$ with inclusion probabilities $w_{ij}/4$. For $\norm{Z}_2=1$ we have
+A uniform point of $[0,4]$ selects a matching $\mathcal M$ with inclusion probabilities $w_{ij}/4$. For $\norm{Z}_2=1$,
 \[
  \langle Z,D_x^* U D_x\rangle
    =\mathbb E_{\mathcal M}\sum_{(i,j)\in\mathcal M}
@@ -386,7 +386,7 @@ Under $\nu$ record the phases in $C$ to error $e^{-20K}$ in a variable $Z$ using
 \]
 for each matching. Indeed the conditional density relative to $\mu$ on the fiber is $e^h/\Pr_\nu(Z)$. Take another maximal matching, now of terms on at most two indices with root mean square deviation greater than $\epsilon_0$ in this formula. Declare its indices and $C$ exceptional where they are active rows. The displayed estimates imply the size bound.
 
-For every one- or two-index term $r_e$ on the remaining active rows which is within $2b$ in $L^2(\nu)$ of a function of $Z$, we have
+If a one- or two-index term $r_e$ on the remaining active rows is within $2b$ in $L^2(\nu)$ of a function of $Z$,
 \[
  1-|\mathbb E_\mu r_e|^2
      \Le1-\mathbb E_\nu|\mathbb E_\nu(r_e\mid Z)|^2+2\epsilon_0
@@ -398,7 +398,7 @@ Here we used maximality of the second matching, the unit modulus bound and the l
 
 \noindent\textup{(3)} Suppose more than $10R^2$ rows occur overall. Among edges outside $C$ in both indices the $d_\mu$-diameter of ratios is at most $2u_0$. In any given column there are at most $R$ different rows by Lemma~\ref{lem:22-9-degree} and its matching estimate. Select one edge per occurring row, giving more than $10R^2-R$ edges.
 
-Each index occurs in at most $R+1$ of these, so a greedy matching has more than $R$ members. Every ratio with both indices outside $C$ in $\mathcal C$ must therefore have $d_\mu(r_{ij},1)\Le b/2$. Otherwise take it as the variable $u$ in the matching estimate, with $\sqrt{\operatorname{Var}_\mu u}>b/(2\sqrt2)$, and use the selected matching with $s=2u_0$ to contradict its size.
+Each index occurs in at most $R+1$ of these, so a greedy matching has more than $R$ members. Every ratio with both indices outside $C$ in $\mathcal C$ must have $d_\mu(r_{ij},1)\Le b/2$. Otherwise take it as $u$ in the matching estimate, with $\sqrt{\operatorname{Var}_\mu u}>b/(2\sqrt2)$, and use the selected matching with $s=2u_0$ to contradict its size.
 
 For these edges we also have $d_\nu(r_{ij},1)\Le b$ by the first matching. If there were still an edge in $\mathcal C$ with column in $C$, its ratio would satisfy $d_\nu(r_{ij},1)\Le b+u_0$. Thus $\chi_i$ would be within $2b$ in $L^2(\nu)$ of a constant phase times a recorded phase. The estimate for predictable terms gives $d_\mu(\chi_i,1)<3b$, contradicting activity. This proves the assertion for unrestricted columns.
 \end{proof}
@@ -438,6 +438,6 @@ In this sum the classes contained in $\mathcal G$ together cost at most $\norm{\
  \norm{E_i T_0 E_j}_2^2
           \Le\norm{E_iT_0E_i}_2\norm{E_j T_0 E_j}_2,
 \]
-by Cauchy--Schwarz on $T_0^{1/2}E_i T_0^{1/2}$ and $T_0^{1/2}E_j T_0^{1/2}$. Sum first over the rows in the class and then over classes, noting that for a given row the column subsets are disjoint. This gives the result with room in the constants.
+by Cauchy--Schwarz on $T_0^{1/2}E_i T_0^{1/2}$ and $T_0^{1/2}E_j T_0^{1/2}$. Sum over rows in each class, then over classes. For a given row the column subsets are disjoint. This gives the result with room in the constants.
 \end{proof}
 \fi

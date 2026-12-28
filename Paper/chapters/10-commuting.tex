@@ -48,7 +48,7 @@ Apply Lemma~\ref{lem:9-1-vectors} and use $dz^2\ll du^2+1$ since $d\Le D^4$.
 
 \section{Information in noisy observations}\label{sec:93}
 \ifoutline\else
-Keep the entropy convention of Definition~\ref{def:20-1-information}. We allow a finite hidden variable to be observed through a real vector with Gaussian noise. If the means are separated, a small amount of noise hardly affects recovery. An upper bound on their mean squared distance from one reference point then bounds the information available for recovery.
+Keep the entropy convention of Definition~\ref{def:20-1-information}. We observe a finite hidden variable through a real vector with Gaussian noise. If the means are separated, a little noise hardly affects recovery. An upper bound on their mean squared distance from a fixed point then bounds the information available for recovery.
 
 % PP Pseudo-Proofs/9_commuting/2_information.md#9_commuting/2_information::def::information
 \leavevmode\phantomsection\label{def:93-information}%
@@ -56,7 +56,7 @@ For finite random variables $U,O,Z$, put
 \[
  \mathsf I(U;O\mid Z)=\mathsf H(U\mid Z)-\mathsf H(U\mid O,Z),
 \]
-where all conditional entropies are averaged over the conditioning variables. When $Z$ is constant this is $\mathsf I(U;O)$.
+where we average conditional entropies over the conditioning variables. For constant $Z$ this is $\mathsf I(U;O)$.
 
 More generally for observations with densities we use the conditional expectation, averaged over $Z$, of the log ratio of the joint conditional density to the product of the conditional marginals. Here densities use counting or Lebesgue measure as appropriate. This agrees with the preceding definition for finite $U$ by Bayes' rule. We use this ratio only for pairs admitting such densities, in particular nondegenerate Gaussian observations and their finite mixtures.
 
@@ -92,11 +92,11 @@ Let a pair $(U,Y)$ of finite random variables determine a vector $a(U,Y)$ in a r
 Given $Y=y$, take as candidates the possible values of $U$ under this conditioning. If the means of distinct candidates are separated by distance at least $s>0$, the nearest mean estimate among at most $N$ candidates has error probability at most $N\exp(-s^2/(8\lambda^2))$.
 \end{lemma}
 \begin{proof}
-For fixed $u,y$ the relative entropy from the conditional observation law to the Gaussian with mean $b(y)$ and covariance $\lambda^2 I$ is $\norm{a(u,y)-b(y)}^2/(2\lambda^2)$, by expanding the two squared distances in the log densities. Write $p_{u,y}$ for the conditional density, $p_y$ for the density given $Y=y$ and $q_y$ for the reference Gaussian density. Then
+For fixed $u,y$ the relative entropy from the conditional observation law to the Gaussian with mean $b(y)$ and covariance $\lambda^2 I$ is $\norm{a(u,y)-b(y)}^2/(2\lambda^2)$, by expanding the squares in the log densities. Write $p_{u,y}$ for the conditional density, $p_y$ for the density given $Y=y$ and $q_y$ for the Gaussian reference density. Then
 \[
  \log\frac{p_{u,y}}{q_y}=\log\frac{p_{u,y}}{p_y}+\log\frac{p_y}{q_y}.
 \] Averaging gives the claimed mutual information plus a nonnegative relative entropy by Lemma~\ref{lem:93-calculus}.
 
-For a competitor at distance $t$, its being at least as close as the true mean requires a standard real Gaussian in the direction of the difference to be at least $t/(2\lambda)$. A standard real Gaussian $g$ satisfies $\mathbb E e^{ug}=e^{u^2/2}$ by completing the square. Markov's inequality gives $\Pr(g\Ge u)\Le e^{-u^2/2}$ for $u>0$. Sum the bound over competitors.
+A competitor at distance $t$ can be at least as close as the true mean only if a standard real Gaussian along the difference is at least $t/(2\lambda)$. A standard real Gaussian $g$ satisfies $\mathbb E e^{ug}=e^{u^2/2}$ by completing the square. Markov's inequality gives $\Pr(g\Ge u)\Le e^{-u^2/2}$ for $u>0$. Sum the bound over competitors.
 \end{proof}
 \fi

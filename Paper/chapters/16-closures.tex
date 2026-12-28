@@ -1,6 +1,6 @@
 \chapter{Actions of normal closures}\label{ch:normal-closures}
 \ifoutline\else
-A local action on a word ball need not extend to the group. Pairing each generator with its permutation gives a subgroup of a direct product. For words that stay in the ball the two coordinates agree with the local action.
+A local action on a word ball need not extend to the group. Pairing each generator with its permutation gives a subgroup of a direct product. On words staying in the ball the coordinates agree with the local action.
 
 For a soluble normal subgroup we compare the derived length of a normal closure with that of its permutation image. For a perfect subgroup with sufficiently large nonalternating simple quotients we find new generators acting trivially in the permutation coordinate. The block and column actions of Chapter~\ref{sec:sections} then give centralization.
 \fi
@@ -11,7 +11,7 @@ We begin with a way of cutting down the orbit sizes of a soluble permutation gro
 
 % PP Pseudo-Proofs/16_closures/1_graph.md#16_closures/1_graph::lem::small_orbits
 \begin{lemma}\label{lem:21-3-small-orbits}
-Let $P\triangleleft\Theta\Le\operatorname{Sym}(\Omega)$ with $P$ soluble and $|\Omega|=n\Ge1$. For $R\Ge2$ there is $P_1\Le P$ normal in $\Theta$ such that
+Let $P\triangleleft\Theta\Le\operatorname{Sym}(\Omega)$, $P$ soluble, $|\Omega|=n\Ge1$. For $R\Ge2$ some $P_1\Le P$ normal in $\Theta$ satisfies
 \[
  \log[P:P_1]\ll(n/R)\log^2(2R),\qquad
  |P_1y|\Le R\quad(y\in\Omega).
@@ -57,7 +57,7 @@ Let $X\Ge90$. The group $\widehat H$ has log order at most $X+X^3\log(X^3)\Le X^
 \[
   15 X^{10}4^j\Le15\cdot4^{11}X^{16}<X^{20}.
 \]
-Their first coordinates are identity. All projected prefixes lie in the local domain, so their second coordinates are the permutation of the identity. Hence $\widehat J^{(j)}=1$. The surjection onto $J$ proves equality of derived lengths.
+Their first coordinates are trivial. All projected prefixes lie in the local domain, so their second coordinates are also trivial. Hence $\widehat J^{(j)}=1$. The surjection onto $J$ proves equality of derived lengths.
 \end{proof}
 
 % PP Pseudo-Proofs/16_closures/1_graph.md#16_closures/1_graph::as::block_model
@@ -94,13 +94,13 @@ Applying the word construction of that lemma to $\langle S_1\rangle$ now gives g
 \[
  [uv,c]=u[v,c]u^{-1}[u,c],
 \]
-extends $x\mapsto[x,c]$ to a homomorphism on $\langle S_2\rangle$ into the abelian group $C\cap C_H(\langle S_2\rangle)$. Hence $J^{(j+j_1+1)}\Le J_*$. One more use of Lemma~\ref{lem:41-derived-words} gives generators of this subgroup of $Y$-length at most $X^7$, since the $Y$-length at the preceding step was at most $X^5$. They belong to $U$ and thus to $Z(J_*)$ by \eqref{eq:16-center}. The next derived group is trivial.
+extends $x\mapsto[x,c]$ to a homomorphism on $\langle S_2\rangle$ into the abelian group $C\cap C_H(\langle S_2\rangle)$. Hence $J^{(j+j_1+1)}\Le J_*$. Again Lemma~\ref{lem:41-derived-words} gives generators of this subgroup of $Y$-length at most $X^7$, since the preceding $Y$-length was at most $X^5$. They belong to $U$ and thus to $Z(J_*)$ by \eqref{eq:16-center}. The next derived group is trivial.
 \end{proof}
 \fi
 
 \section{Perfect subgroups and short soluble elements}\label{sec:pp-16-2}
 \ifoutline\else
-Let $T$ have increasing balls $V_s$ and $\log|T|\Le X$, where $X$ is sufficiently large and $K=\log X$. Take $Q=X^{C_0}$ with fixed $C_0\Ge C_{\mathrm{soc}}$ from Lemma~\ref{lem:61-small}. We use the \hyperref[hyp:63-range]{section range} both at $X$ and at $\lceil X^7\rceil$ with the same fixed exponent.
+Let $T$ have increasing balls $V_s$ and $\log|T|\Le X$, for sufficiently large $X$ and $K=\log X$. Take $Q=X^{C_0}$ with fixed $C_0\Ge C_{\mathrm{soc}}$ from Lemma~\ref{lem:61-small}. We use the \hyperref[hyp:63-range]{section range} at $X$ and $\lceil X^7\rceil$ with the same exponent.
 
 % PP Pseudo-Proofs/16_closures/2_perfect.md#16_closures/2_perfect::def::perfect
 \leavevmode\phantomsection\label{def:21-7-perfect}%
@@ -148,6 +148,6 @@ For $a\in A\cap V_{sX^{29}}$ and $y\in Y$, normality of $H_*$ and $A$ gives
 \[
  [y,a]\in H_*\cap A\cap V_{sX^{30}}\subseteq Z(H_*).
 \]
-As $P\Le H_*$ the same commutator identity gives a homomorphism from $P$ into $Z(H_*)$. It too vanishes, giving $a\in C_T(P)$.
+As $P\Le H_*$ the identity gives a homomorphism from $P$ into $Z(H_*)$. It vanishes too, so $a\in C_T(P)$.
 \end{proof}
 \fi

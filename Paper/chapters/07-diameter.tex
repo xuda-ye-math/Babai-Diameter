@@ -54,7 +54,7 @@ There is an absolute integer $C_{\mathrm{soc}}\Ge10^4$ such that for every suffi
 
 For $j$ factors of rank at most $r$, Dona's direct product bound, as stated by Eberhard, Maini, Sabatini and Tracey \citep[Theorem~5.5]{EMST}, multiplies the maximum diameter by at most $O(j^3r)$. We use the alternating degree, the untwisted Lie rank and rank one for sporadic groups. Both $j$ and $r$ are $O(X)$, and the empty product is trivial.
 
-\noindent\textup{(2)}\enspace For a transitive group of degree $m\Ge2$, the same authors \citep[Corollary~1.5]{EMST} give diameter $O(m^{32+7\theta})$, where
+\noindent\textup{(2)}\enspace For transitive groups of degree $m\Ge2$, the authors \citep[Corollary~1.5]{EMST} give diameter $O(m^{32+7\theta})$, where
 \[
  \theta=\max\biggl(\{1\}\cup
  \Bigl\{\frac{\log\Delta(T)}{\log\mu(T)}:T\text{ a nonabelian composition factor}\Bigr\}\biggr).
@@ -63,7 +63,7 @@ Here $\mu(T)$ is the least faithful permutation degree. For $T=A_j$ the order in
 \[
  \log|T|\ll\log^2\mu(T),\qquad \log\Delta(T)\ll(\log\mu(T))^{.70}.
 \]
-Thus $\theta$ is bounded by an absolute constant. Include degree one and choose $C_{\mathrm{soc}}$ large enough for both assertions.
+This bounds $\theta$ absolutely. Include degree one and take $C_{\mathrm{soc}}$ large enough for both assertions.
 \end{proof}
 \fi
 
@@ -108,7 +108,7 @@ The root image contains $A$ and fixes each factor setwise. Modulo $A$ it embeds 
 
 % PP Pseudo-Proofs/6_diameter/2_socle.md#6_diameter/2_socle::def::coordinates
 \leavevmode\phantomsection\label{def:63-coordinates}%
-Use $\mathcal C$ from Lemma~\ref{lem:63-base}. Let $\Gamma_i$ be the subgroup of elements of $\Gamma$ acting on $T_i$ by an inner automorphism. The acting element of $T_i$ is unique, giving a homomorphism $\chi_i:\Gamma_i\to T_i$. On $q^{-1}(A)$ this is just coordinate $i$ of $q$. Put
+Use $\mathcal C$ from Lemma~\ref{lem:63-base}. Let $\Gamma_i$ be the subgroup of $\Gamma$ acting on $T_i$ by inner automorphisms. The acting element of $T_i$ is unique, giving a homomorphism $\chi_i:\Gamma_i\to T_i$. On $q^{-1}(A)$ this is just coordinate $i$ of $q$. Put
 \begin{equation}\label{eq:7-inner}
 \mathcal A_i=\{g\in\Gamma_i:|g|_Y\Le Q\},\qquad
  S_i=\chi_i(\mathcal A_i),\qquad h_i=\log|S_i|.
@@ -146,7 +146,7 @@ If the first alternative fails, two elements $y_1,y_2$ with the same records hav
 
 % PP Pseudo-Proofs/6_diameter/2_socle.md#6_diameter/2_socle::lem::remove
 \begin{lemma}\label{lem:63-remove}
-Suppose $|x|_Y\Le Q^{1/4}$ and $q(x)\in A$ has support $J$ containing $i$. If $J_0\subseteq J\setminus\{i\}$ and $\Delta(T_j,S_j)\Le m$ for $j\in J_0$, with $m\Ge1$, some word of length $O(QmX^3)$ has image in $A$ nontrivial at $i$ and supported in $J\setminus J_0$.
+Suppose $|x|_Y\Le Q^{1/4}$ and $q(x)\in A$ has support $J$ containing $i$. If $J_0\subseteq J\setminus\{i\}$ and $\Delta(T_j,S_j)\Le m$ for $j\in J_0$, with $m\Ge1$, a word of length $O(QmX^3)$ has image in $A$ nontrivial at $i$ with support in $J\setminus J_0$.
 \end{lemma}
 
 \begin{proof}

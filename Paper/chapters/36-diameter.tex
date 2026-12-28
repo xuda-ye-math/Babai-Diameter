@@ -70,7 +70,7 @@ By Lemma~\ref{lem:34-1-passing}, $Y_*$ passes with log label size $b\Le f_*\Le2b
  h(\alpha_J Z_{\mathrm{new}})\Ge
   b/(2\lambda^2)-2b/K^{.119}-O(E)\Ge b/(4\lambda^2),
 \]
-by Definition~\ref{def:25-3-cost}. The new generators lie in $Y_*^2$, including the kernel generators. Using $N_H$ as incoming subgroup, Lemma~\ref{lem:25-8-representatives} gives generation and label coverage already at radius $12sr_H$. Enlarging to $20sr_H$ preserves both properties. The input rank bound holds throughout $J$ and thus survives this change of generators.
+by Definition~\ref{def:25-3-cost}. All new generators, including those of the kernel, lie in $Y_*^2$. Using $N_H$ as incoming subgroup, Lemma~\ref{lem:25-8-representatives} gives generation and label coverage already at radius $12sr_H$. Enlarging to $20sr_H$ preserves both properties. The rank bound holds throughout $J$ and survives the change of generators.
 \end{proof}
 \fi
 
@@ -125,11 +125,11 @@ The two sums of exponents are bounded by $.5004+.499=.9994$ and $.5004-.108+.52=
 On the extremal sequence the iteration reaches an input at level $J_*$. There and at the start of each earlier level the generating set is a standard table of radius $X^{o(1)}$, and its log label size is at least $h e^{-4L_-}$. Every change of level comes with the return assertion of Proposition~\ref{prop:34-1-change}.
 \end{proposition}
 \begin{proof}
-The initial inequalities hold by \eqref{eq:30-start-volume} and Proposition~\ref{prop:33-2-small}. The action of $P$ on itself by conjugation is faithful. Thus $Y(2)$ generates and has log label size at least $h$. The natural family is an input by Definition~\ref{def:26-1-entry}.
+The initial bounds follow from \eqref{eq:30-start-volume} and Proposition~\ref{prop:33-2-small}. $P$ acts faithfully by conjugation. Thus $Y(2)$ generates and has log label size at least $h$. The natural family is an input by Definition~\ref{def:26-1-entry}.
 
 For any completed prefix, \eqref{eq:36-log-volume} gives $f_{\mathrm{cur}}\Ge h e^{-o(L_-)}$ and \eqref{eq:36-radii} puts all radii needed for the next step in $[1,X^{o(1)}]$. Enlarging a table preserves generation. On restriction or change the new table generates by Lemma~\ref{lem:25-8-representatives}, using the generators constructed before applying the volume bounds at the new position. Thus the next tests and the indicated operation on success are justified, including the lower bound for the next log label size by the same prefix estimate. In particular the sample and its parent table satisfy the hypotheses of Proposition~\ref{prop:34-1-change} whenever that operation is used.
 
-These estimates apply uniformly to the iteration. Otherwise choose one first invalid operation for each member of a subsequence. The bounds of Lemma~\ref{lem:34-2-prefix} on the preceding prefixes put those operations within the asymptotic hypotheses of the local results, a contradiction. Finally for each sufficiently large $Z$ the prefix bounds limit the number of failures of either kind and the number of charges. There is at most one reduction at each of the $J_*$ nonterminal levels. Every nonterminal position therefore has a successor, and the iteration must terminate.
+These estimates apply uniformly to the iteration. Otherwise take the first invalid operation for each member of a subsequence. The bounds of Lemma~\ref{lem:34-2-prefix} on the preceding prefixes put those operations within the asymptotic hypotheses of the local results, a contradiction. For each sufficiently large $Z$ the prefix estimates bound the number of failures of each kind and the number of charges. There is at most one reduction at each of the $J_*$ nonterminal levels. Thus every nonterminal position has a successor and the iteration terminates.
 \end{proof}
 \fi
 
@@ -147,7 +147,7 @@ At the final input $(\Gamma,Y,\mathscr E)$ of Proposition~\ref{prop:34-2-forward
 \]
 \end{lemma}
 \begin{proof}
-By Corollary~\ref{cor:25-5-terminal} there exists $x\in P_\Gamma$ with $q_\Gamma(x)\ne1$ and $|x|_Y\Le D_1 X^{C_0+60}$. Its image cannot commute with every generator modulo the radical, since $q_\Gamma(P_\Gamma)$ is centerless by Lemma~\ref{lem:25-5-normal}. Take $y\in Y$ with $q_\Gamma([x,y])\ne1$. Lift $x$ to $\widehat P_\Gamma$ and $y$ to $\widehat\Gamma$. Then $\widehat z=[\widehat x,\widehat y]\in\widehat P_\Gamma$ by normality. Each letter of $Y$ has displacement at most $X^{25}$ and hence normalized length at most one by Definition~\ref{def:25-7-length}. This gives the length estimate.
+Corollary~\ref{cor:25-5-terminal} gives $x\in P_\Gamma$ with $q_\Gamma(x)\ne1$ and $|x|_Y\Le D_1 X^{C_0+60}$. Its image cannot commute with every generator modulo the radical, since $q_\Gamma(P_\Gamma)$ is centerless by Lemma~\ref{lem:25-5-normal}. Take $y\in Y$ with $q_\Gamma([x,y])\ne1$. Lift $x$ to $\widehat P_\Gamma$ and $y$ to $\widehat\Gamma$. Then $\widehat z=[\widehat x,\widehat y]\in\widehat P_\Gamma$ by normality. Each letter of $Y$ has displacement at most $X^{25}$ and thus normalized length at most one by Definition~\ref{def:25-7-length}. This gives the length estimate.
 
 For either side of a space $E$, equivariance in Definition~\ref{def:26-1-family} gives
 \[
@@ -163,13 +163,13 @@ The equality follows by right multiplication by the invertible $T_y\theta_s(\wid
 For every sufficiently large $Z$, every eligible pair $(T,J)$ of Definition~\ref{def:25-1-weight} satisfies $\log D_J\Le\Phi(T,h(J))$.
 \end{proposition}
 \begin{proof}
-Suppose the assertion fails for arbitrarily large $Z$, and choose the maximizing pairs of Section~\ref{hyp:25-1-extremal}. Start with Lemma~\ref{lem:34-3-last} and use the changes of Proposition~\ref{prop:34-2-forward} in reverse order. Write $\Gamma_j,\mathscr E_j$ for the group and family at the start of level $j$. At each change the new group is $\Gamma_{j+1}$ and the group after the reduction is some $H\Le\Gamma_j$.
+Suppose the bound fails for arbitrarily large $Z$, and choose the maximizing pairs of Section~\ref{hyp:25-1-extremal}. Start with Lemma~\ref{lem:34-3-last} and reverse the changes of Proposition~\ref{prop:34-2-forward}. Write $\Gamma_j,\mathscr E_j$ for the group and family at the start of level $j$. At each change the new group is $\Gamma_{j+1}$ and the group after reduction is some $H\Le\Gamma_j$.
 
 Each application of \eqref{eq:28-transfer} multiplies one plus the normalized length by at most $X^{30000}$. Including all $J_*$ uses, the displacement of each projected element is therefore at most
 \[
  D_1 X^{F+2C_0+61+30000J_*}\Le DX^{-9\mathscr R},
 \]
-by \eqref{eq:25-loss} and $\ell_P(x)=X^{F+C_0}\lambda_{\mathrm{ret}}(\widehat x)$. This verifies inductively the required bound $DX^{-8\mathscr R}$ before each application.
+by \eqref{eq:25-loss} and $\ell_P(x)=X^{F+C_0}\lambda_{\mathrm{ret}}(\widehat x)$. This gives the required bound $DX^{-8\mathscr R}$ inductively before each use.
 
 Given $\widehat x_{j+1}\in\widehat P_{\Gamma_{j+1}}$ with nontrivial radical image, Proposition~\ref{prop:27-5-passage} returns $\widehat x_j\in\widehat P_H$ with $q_H(x_j)\ne1$. By Lemma~\ref{lem:25-5-normal} this puts $\widehat x_j$ in $\widehat P_{\Gamma_j}$ with $q_{\Gamma_j}(x_j)\ne1$. The return estimate is already for $\mathscr E_j$. Thus $r_j=r_{\mathscr E_j}(\widehat x_j)$ satisfies $r_j\ll r_{j+1}+nK^{-10}$, even when there were several charges within level $j$. As $J_*$ is fixed,
 \[
@@ -193,7 +193,7 @@ In Lemma~\ref{lem:34-2-prefix} the first estimate controls the total loss in $\l
 % PP Pseudo-Proofs/34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main
 \phantomsection\label{proof:uniform}
 \begin{proof}[Proof of Theorem~\ref{thm:uniform}]
-Let $X=\lceil\log |G|\rceil$ as in the theorem. Adjoin the identity and inverses to $S$ without changing the diameter. Apply Definition~\ref{def:25-1-scales} with $Z=X$, so that the internal parameter and its logarithm are
+Let $X=\lceil\log |G|\rceil$. Adjoin the identity and inverses to $S$ without changing the diameter. Apply Definition~\ref{def:25-1-scales} with $Z=X$, so the internal parameter and its logarithm are
 \[
  \begin{gathered}
  B_0=\log X,\qquad \ell=1+\log(1+B_0),\\

@@ -24,7 +24,7 @@ Proposition 1 is a known result. The [formalized proof](https://github.com/seane
 
 ## Which version to read
 
-These notes and the [318-page manuscript](../Paper/main.pdf) prove the same bound with the fixed exponent $3/2$. Read the [statement](../Paper/main.pdf#page=17) and the [proof in Section 36.4](../Paper/main.pdf#page=305). The [section map](../Paper/PROOF-MAP.md) matches the 143 numbered files to the manuscript. The [offline reader](dependencies.html) uses the [page map](../Paper/pages.json) to open the corresponding PDF pages. Keep `Paper/` and `Pseudo-Proofs/` side by side when reading locally.
+These notes and the [313-page manuscript](../Paper/main.pdf) prove the same bound with the fixed exponent $3/2$. Read the [statement](../Paper/main.pdf#page=17) and the [proof in Section 36.4](../Paper/main.pdf#page=300). The [section map](../Paper/PROOF-MAP.md) matches the 143 numbered files to the manuscript. The [offline reader](dependencies.html) uses the [page map](../Paper/pages.json) to open the corresponding PDF pages. Keep `Paper/` and `Pseudo-Proofs/` side by side when reading locally.
 
 The earlier bound with exponent $3/2+\varepsilon$ for each fixed $\varepsilon>0$ appears in the [446-page manuscript](../Paper/archive/446-pages/Paper/main.pdf). Its [reader](../Paper/archive/446-pages/Pseudo-Proofs/dependencies.html) and [proof notes](https://github.com/xuda-ye-math/Babai-Diameter/tree/2da0f8bb68d7fd2f18e6f1eae083da06eb02daab/Pseudo-Proofs) retain the original numbering.
 

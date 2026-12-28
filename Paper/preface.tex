@@ -2,7 +2,7 @@
 \addcontentsline{toc}{part}{Preface}
 \markboth{Preface}{}
 
-How many row operations does it take to build a matrix? Over the field with two elements, there are $(8-1)(8-2)(8-4)=168$ invertible matrices of size three. Starting with the identity, we can reach any of them by adding one row to another. With all six additions available, the largest number of steps we need is six.
+How many row operations does it take to build a matrix? Over the field with two elements, there are $(8-1)(8-2)(8-4)=168$ invertible matrices of size three. Starting with the identity, we can reach any of them by adding one row to another. With all six additions available, the maximum distance is six.
 
 Now allow only the addition of row two to row one and a cyclic rotation of the rows in either direction. The same matrices are still within reach. Conjugating the addition by rotations gives the three additions around a directed triangle. Commutators give the three reverse additions. The largest distance from the identity has doubled.
 
@@ -13,7 +13,7 @@ Now allow only the addition of row two to row one and a cyclic rotation of the r
 \noindent
 Each bar counts matrices reached for the first time at the indicated length. To reproduce the counts, start with the identity. At each step apply every allowed operation to the matrices in the preceding layer and discard all matrices seen earlier. Count each new matrix once. The counts for each generating set sum to $168$.
 
-The group here is $\mathrm{PSL}_3(2)$. Babai's question asks for a bound that works for all generating sets of every nonabelian finite simple group. A short description of one generating set tells us little about the distances for another.
+The group is $\mathrm{PSL}_3(2)$. Babai asks for a bound valid for all generating sets of every nonabelian finite simple group. A short description of one generating set tells us little about the distances for another.
 
 \ifpartialcopy
 This reading copy begins with the relation between distance and displacement in the regular representation. A local model approximates multiplication on a ball by unitary matrices of small dimension.
