@@ -1,10 +1,10 @@
 ---
 namespace: 4_sections/5_lifting
 imports:
-  - ../1_foundations/1_notation.md
   - 1_setup.md
   - 2_blocks.md
   - 3_columns.md
+  - ../1_foundations/1_notation.md
 ---
 
 # Lifting through two finite actions
@@ -98,7 +98,7 @@ In each of the first two cases let $B\le L/N$ be a subgroup in which every eleme
 
 1. **Block permutations.** Take symmetric lifts $S\subseteq J\cap V_s$ containing $1$ and replace $J$ by $\langle S\rangle$. Its kernel $U$ is still soluble. Use [central_layers](1_setup.md#4_sections/1_setup::lem::central_layers) for $J,U$ to obtain $D=\langle \mathcal D\rangle$ and put $C=Z(D)$. With this $D$ construct the blocks. The block permutation $\sigma$ multiplies exactly on words up to length $X^{40}$ in $S$. The target has log order at most $d\log(2d)\le X^{10}$.
 
-   Apply [local_quotient](#4_sections/5_lifting::lem::local_quotient) with $\psi=\sigma$. Its quotient $L/N$ is the first coordinate product by [coordinate_kernels](1_setup.md#4_sections/1_setup::lem::coordinate_kernels). Its lifts from $S$ have the stated property, and the last assertion for $B$ follows from the same lemma. The remaining coordinates have symmetric lifts $S_1\subseteq S^{X^{10}}$ containing $1$ and fixing every block.
+   Apply [local_quotient](#4_sections/5_lifting::lem::local_quotient) with $\psi=\sigma$. Its quotient $L/N$ is the first coordinate product by [coordinate_kernels](1_setup.md#4_sections/1_setup::lem::coordinate_kernels). Its lifts from $S$ have the stated property. Identify $B\le L/N$ with its copy in the complementary coordinate product inside $P$. The assertion for $B$ now follows from [local_quotient](#4_sections/5_lifting::lem::local_quotient). Use the same identification in the column action below. The remaining coordinates have symmetric lifts $S_1\subseteq S^{X^{10}}$ containing $1$ and fixing every block.
 
 2. **Column actions.** Every word of length at most $X^{40}$ in $S_1$ has radius at most $sX^{50}$. All prefixes fix the blocks by exact multiplication of the permutations. Thus these words lie in $\mathcal W$. The map $\theta$ given by [column_action](3_columns.md#4_sections/3_columns::lem::column_action) multiplies exactly there and its target has log order $O(d)\le X^{10}$. Apply [local_quotient](#4_sections/5_lifting::lem::local_quotient) to the restriction of $q$ to the preimage of the remaining coordinates with alphabet $S_1$ and $\psi=\theta$. This gives the second product. Its lifts for $B$ have radius at most $sX^{20}$. The remaining product has symmetric lifts
 

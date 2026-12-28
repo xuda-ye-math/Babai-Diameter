@@ -2,40 +2,36 @@
 namespace: 4_sections/2_blocks
 imports:
   - 1_setup.md
+  - ../1_foundations/1_notation.md
 ---
 
 # Spectral blocks and commutator phases
 
-Work under the local model assumptions<sup>[local_data](1_setup.md#4_sections/1_setup::as::local_data)</sup>. The aim is to obtain exact finite data from a family of matrices that multiply approximately. The partition below uses a single abelian subgroup and one choice of orthonormal basis.
+After the first lemma we work under the local model assumptions<sup>[matrix_data](1_setup.md#4_sections/1_setup::as::matrix_data)</sup>. The aim is to obtain exact finite data from a family of matrices that multiply approximately. The partition below uses a single abelian subgroup and one choice of orthonormal basis.
 
 ---
 
-<a id="4_sections/2_blocks::lem::diagonal_approximation"></a>`lem::diagonal_approximation` << [4_sections/1_setup::as::local_data](1_setup.md#4_sections/1_setup::as::local_data)
+<a id="4_sections/2_blocks::lem::diagonal_approximation"></a>`lem::diagonal_approximation` << [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
 
 **Lemma (Simultaneous approximation by diagonal unitaries).**
-If the elements of $A\subseteq V_{sX^{150}}$ commute pairwise, then in one orthonormal basis there are diagonal unitaries $E(a)$ with
+Let $A$ be a pairwise commuting set in a group and let a $d$-dimensional local unitary model on a domain containing $A\cup A^2$ have error at most $\delta$. For sufficiently small $0<\delta<1$ with $d\le\delta^{-.04}$ there is one orthonormal basis and diagonal unitaries $E(x)$ with
 
 $$
-                    \|\pi(a)-E(a)\|\le X^{-340}\qquad(a\in A).
+                 \|\pi(x)-E(x)\|\le\delta^{.35}\qquad(x\in A).
 $$
+
+In particular one gets error at most $X^{-340}$ for $d\le X^3$ and model error $X^{-1000}$, or $D^{-25}$ for $d\le D^4$ and model error $D^{-100}$, for sufficiently large parameters. No bound on the group order is needed.
 
 **Proof.**
+The original additive commutators have norm at most $2\delta$, since both orders approximate the same product. Starting with the full space, split blocks orthogonally, keeping a family of unitaries on each block. Write $t=\delta^{.35}/2$. If some current unitary $W$ on a block has distance greater than $t$ from every unit scalar, join eigenvalues at distance at most $t/d$. This graph is disconnected. Otherwise every eigenvalue would be within $t$ of the first by a path of at most $d-1$ edges.
 
-All pairwise additive commutators of the matrices have norm at most $2X^{-1000}$, since both orders of multiplication approximate the same group element. Start with the full space and split blocks orthogonally while maintaining a family of unitaries on each block.
+Split off one component. If the current additive commutators have norm at most $4\delta$, each entry of any unitary across this split in an eigenbasis of $W$ has modulus at most $4d\delta/t$. Thus the two off-diagonal blocks have norms at most $b=4d^2\delta/t\le8\delta^{.57}$. Each diagonal compression has singular values in $[\sqrt{1-b^2},1]$, so replacing it by its unitary polar factor costs at most $b^2$. The omitted products cost at most $2b^2$ in the commutator, and the two polar replacements cost at most $4b^2$ more.
 
-Suppose the current bound on the norms of pairwise additive commutators is $\alpha$. If on a block some unitary $W$ has distance greater than $\tau=X^{-350}$ from every scalar unitary, join eigenvalues at chordal distance at most $\tau/d$. This graph is disconnected. Otherwise every eigenvalue lies within $\tau$ of the first, by a path of at most $d-1$ edges. Split off one component. In a basis diagonalizing $W$, every matrix entry of another unitary across the split has modulus at most $d\alpha/\tau$, by inspecting its commutator with $W$. Each off-diagonal block has norm at most
-
-$$
-                             \beta=d^2\alpha/\tau .
-$$
-
-The singular values of either diagonal compression lie in $[\sqrt{1-\beta^2},1]$. Replace each compression by its unitary polar factor, at cost at most $\beta^2$. Compression changes the commutator bound by at most $2\beta^2$ from the two omitted products, and the polar replacements cost at most $4\beta^2$ more.
-
-As long as $\alpha\le4X^{-1000}$ we have $\beta\le4X^{-644}$. There are at most $d-1$ splits, so $2X^{-1000}+6d(4X^{-644})^2\le4X^{-1000}$, verifying this condition throughout. At termination all block unitaries are within $\tau$ of scalar unitaries. The total change to each original matrix is bounded by $d(\beta_{\max}+\beta_{\max}^2)+\tau\le X^{-340}$. Choose orthonormal bases within the final blocks. $\blacksquare$
+There are fewer than $d$ splits. Since $6db^2=O(\delta^{1.10})$, the bound $4\delta$ holds throughout by induction. Each split changes a given matrix by at most $b+b^2$, as the off-diagonal blocks have orthogonal domains and ranges. At termination approximate the unitaries on each remaining block by scalars within $t$. In any adapted orthonormal basis the total cost is at most $d(b+b^2)+t\le\delta^{.35}$. $\blacksquare$
 
 ---
 
-<a id="4_sections/2_blocks::def::block_data"></a>`def::block_data` << [4_sections/1_setup::as::local_data](1_setup.md#4_sections/1_setup::as::local_data)
+<a id="4_sections/2_blocks::def::block_data"></a>`def::block_data` << [4_sections/1_setup::as::matrix_data](1_setup.md#4_sections/1_setup::as::matrix_data)
 
 **Definition (Subgroups and block data).**
 Take $D\triangleleft J\le G$ with $D'\le C=Z(D)$. Thus $C$ is normal in $J$. A partition $\mathcal P$ of an orthonormal basis specifies orthogonal coordinate spaces called blocks. Write $n_E=\dim E$ for $E\in\mathcal P$. An operator permutes the blocks when it maps each of them unitarily onto another block. For a block permutation $\sigma$ preserving the dimensions define
@@ -46,7 +42,7 @@ $$
 
 ---
 
-<a id="4_sections/2_blocks::lem::block_action"></a>`lem::block_action` << [4_sections/1_setup::as::local_data](1_setup.md#4_sections/1_setup::as::local_data), [def::block_data](#4_sections/2_blocks::def::block_data)
+<a id="4_sections/2_blocks::lem::block_action"></a>`lem::block_action` << [4_sections/1_setup::as::matrix_data](1_setup.md#4_sections/1_setup::as::matrix_data), [def::block_data](#4_sections/2_blocks::def::block_data)
 
 **Lemma (Local action on blocks).**
 There is a partition $\mathcal P$ and for each $y\in J\cap V_{sX^{90}}$ a unitary $U(y)$ permuting these blocks, with $\|\pi(y)-U(y)\|\le X^{-80}$. Write $\sigma(y)$ for its permutation. The permutations multiply exactly when both inputs and their product are in this domain. Elements centralizing $C$ fix every block.
@@ -87,14 +83,14 @@ Write $Z_a$ for the approximating block scalar unitary. The operator $[U(y),Z_a]
 
 ---
 
-<a id="4_sections/2_blocks::def::phase"></a>`def::phase` << [4_sections/1_setup::as::local_data](1_setup.md#4_sections/1_setup::as::local_data), [def::block_data](#4_sections/2_blocks::def::block_data)
+<a id="4_sections/2_blocks::def::phase"></a>`def::phase` << [4_sections/1_setup::as::matrix_data](1_setup.md#4_sections/1_setup::as::matrix_data), [def::block_data](#4_sections/2_blocks::def::block_data)
 
 **Definition (Phase of a commutator).**
 Use the partition and unitaries of [block_action](#4_sections/2_blocks::lem::block_action). For an element $u$ fixing every block write $U_E(u)=U(u)|_E$. Consider $u,v\in J\cap V_{sX^{80}}$ fixing every block and satisfying $[u,v]\in C$. Write $\chi_E(u,v)$ for the $n_E$-th root of unity within operator distance $X^{-70}$ of $[U_E(u),U_E(v)]$, identifying a scalar with the corresponding scalar operator. The next argument establishes existence and uniqueness.
 
 ---
 
-<a id="4_sections/2_blocks::lem::phase_rules"></a>`lem::phase_rules` << [4_sections/1_setup::as::local_data](1_setup.md#4_sections/1_setup::as::local_data), [def::block_data](#4_sections/2_blocks::def::block_data), [def::phase](#4_sections/2_blocks::def::phase)
+<a id="4_sections/2_blocks::lem::phase_rules"></a>`lem::phase_rules` << [4_sections/1_setup::as::matrix_data](1_setup.md#4_sections/1_setup::as::matrix_data), [def::block_data](#4_sections/2_blocks::def::block_data), [def::phase](#4_sections/2_blocks::def::phase)
 
 **Lemma (Exact phase rules).**
 The phases exist uniquely. They multiply separately in each variable, are inverted by interchanging the two inputs, and are unchanged by simultaneous conjugation by an element fixing each block. These assertions apply whenever the pairs involved satisfy the conditions of the definition and the conjugating element has length at most $sX^{80}$ in the sense of membership in $V_{sX^{80}}$.
@@ -113,11 +109,11 @@ $$
 
 In each block replace the two commutators on the right by their phases and use the $O(X^{-80})$ error of the block unitaries in a short multiplication. The two resulting roots differ by $O(X^{-70})$, so agree. The inverse rule and multiplication in the second input follow by interchanging the inputs. Conjugation preserving the blocks keeps scalar matrices fixed, so the same comparison gives conjugation invariance. The intermediate products have radius at most a fixed multiple of $sX^{80}$, inside the block action domain.
 
-If all phases are trivial, $\pi([u,v])$ is within $O(X^{-70})$ of $I$, forcing $[u,v]=1$ by separation. Conversely, if $[u,v]=1$, the matrix commutator is within $O(X^{-80})$ of $I$, so the unique phase on each block is one. When one input belongs to $C$, its block scalar approximation commutes with every block-preserving unitary. The same separation argument gives the last assertion. $\blacksquare$
+If all phases are trivial, $\pi([u,v])$ is within $O(X^{-70})$ of $I$, forcing $[u,v]=1$ since the error is smaller than $\delta_0$. Conversely, if $[u,v]=1$, the matrix commutator is within $O(X^{-80})$ of $I$, so the unique phase on each block is one. When one input belongs to $C$, its block scalar approximation commutes with every block-preserving unitary. The same separation argument gives the last assertion. $\blacksquare$
 
 ---
 
-<a id="4_sections/2_blocks::lem::column_bound"></a>`lem::column_bound` << [4_sections/1_setup::as::local_data](1_setup.md#4_sections/1_setup::as::local_data), [def::block_data](#4_sections/2_blocks::def::block_data), [def::phase](#4_sections/2_blocks::def::phase)
+<a id="4_sections/2_blocks::lem::column_bound"></a>`lem::column_bound` << [4_sections/1_setup::as::matrix_data](1_setup.md#4_sections/1_setup::as::matrix_data), [def::block_data](#4_sections/2_blocks::def::block_data), [def::phase](#4_sections/2_blocks::def::phase)
 
 **Lemma (Number of phase columns).**
 For a fixed block $E$ and any finite test set $\mathcal T$, suppose every pair $(u,a)$ with $u$ in a family of representatives and $a\in\mathcal T$ satisfies the phase conditions. Then the columns

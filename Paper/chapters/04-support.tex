@@ -1,17 +1,17 @@
 \chapter{Support in classical groups}\label{sec:support}
 \ifoutline\else
-An element of small support has a lift which fixes a large subspace pointwise. We count such elements by following these subspaces under conjugation. We then use simultaneous conjugation to turn separation from the identity in operator norm into a lower bound in Hilbert--Schmidt norm.
+Let $x$ be an element of small projective support. Choose a scalar multiple $Y$ of a lift with $\operatorname{rank}(Y-I)=p(x)$. We use short random words to move the image and row space of $Y-I$ and estimate the dimensions of intersections. The same distribution of words will serve two purposes. It lets us increase support by taking products of conjugates, and it bounds the number of elements of small support in a word ball.
 \fi
 
-\section{Intersections of subspaces}\label{sec:31}
+\section{Intersections after a short conjugation}\label{sec:31}
 \ifoutline\else
 % PP Pseudo-Proofs/3_support/1_subspaces.md#3_support/1_subspaces::as::natural
 \leavevmode\phantomsection\label{hyp:31-natural}%
-Let $P$ be a classical simple group of sufficiently large natural dimension $a$ with natural module $V$ over the cover's scalar field. Fix a symmetric generating set containing $1$ and use word balls $B_s$. Put
+Let $P$ be a classical simple group of sufficiently large natural dimension $a$ with natural module $V$ over the cover's scalar field. Use the support $p$ and $\delta=2^{-32}$ of Definition~\ref{def:13-support}. Fix a symmetric generating set containing $1$ and use word balls $B_s$. Put
 \[
 H(s)=\log|B_s|,\qquad t_0=40(2a^2+1)a^2.
 \]
-A word acts on subspaces by any lift to the cover. Scalars do not affect that action.
+A word acts on subspaces by any lift to the cover, since scalars preserve every subspace. For comparison, if $U$ and $W$ are coordinate subspaces and $g$ permutes the coordinates uniformly, each basis vector of $U$ lands in $W$ with probability $\dim W/a$. The expected dimension of the intersection is then $\dim U\dim W/a$. We need a bound of this order for arbitrary subspaces using the given generators.
 
 % PP Pseudo-Proofs/3_support/1_subspaces.md#3_support/1_subspaces::lem::walk
 \begin{lemma}\label{lem:31-walk}
@@ -47,7 +47,7 @@ Suppose $M_{j+1}(2d/a)>0$. For any grid point $c_i$ away from the breakpoints of
 \[
 M_j(c_i)-M_{j+1}(c_i)<\eta/(3m),
 \]
-every $t^{-1}W$, including $W$, is within $\eta/3$ of the maximum at step $j$. By irreducibility some $t^{-1}W$ differs from $W$. By \eqref{eq:intersection} their sum is within $2\eta/3$ of the maximum yet has larger dimension.
+every $t^{-1}W$, including $W$, is within $\eta/3$ of the maximum at step $j$. By irreducibility some $t^{-1}W$ differs from $W$. By \eqref{eq:intersection} their sum is within $2\eta/3$ of the maximum yet has larger dimension. This contradicts the choice of the grid point.
 
 Until the desired maximum vanishes, the sum over the grid therefore drops by at least $(a+1)d/(18ma^2)$ per step. It starts at most $(2a+1)d$, so $40ma^2$ steps suffice. The case $d=0$ is immediate. Take $t_0$ steps for every $U$. Taking annihilators shows that the dual list also acts irreducibly. Inversion preserves the walk law.
 \end{proof}
@@ -71,7 +71,7 @@ By Lemma~\ref{lem:31-walk} the expected total loss is at most $4Rr/a<r$. Some wo
 
 \section{Recovering edge labels from vertex products}\label{sec:32}
 \ifoutline\else
-A cubic graph with $n$ edges has only $2n/3$ vertices. We label edges by group elements and record a product at each vertex. These products will determine all but a small fraction of the edge labels.
+A cubic graph with $n$ edges has only $2n/3$ vertices. We label edges by group elements and record a product at each vertex. We choose the conjugators and a common set of marked edges so that, on a large class of inputs, the products determine every unmarked label.
 
 % PP Pseudo-Proofs/3_support/2_counting.md#3_support/2_counting::def::observations
 \leavevmode\phantomsection\label{def:32-observations}%
@@ -117,7 +117,7 @@ Use primes for the second input. The matrix products at a vertex agree since the
 \sum_{e\ni v} A_eD_e B'_e=0,\qquad
  D_e\in C_e^{\mathrm{col}}\otimes V^*+V\otimes (C_e^{\mathrm{row}})'.
 \end{equation}
-We claim
+For every oriented edge $e$, without any vanishing assumption, we claim
 \[
 D_e\in\sum_{i+j\Ge l}M_e^{\mathrm{col}}(l,i)\otimes
                                (M_e^{\mathrm{row}})'(l,j)
@@ -147,7 +147,7 @@ For the order $f,e,h$ of Figure~\ref{fig:vertex}, we have
 \[
 N_e=U+Y_e W,\qquad U=G_e^{-1}G_fY_f^{-1}D_f,\quad W=G_e^{-1}G_hD_h.
 \]
-Modulo $C_e$ this has the same image as $U+W$. Its dimension exceeds that of $U+W$ by at most $\dim(U\cap W)$, so
+Modulo $C_e$ this has the same image as $U+W$. Since $\dim N_e\Le r+t=\dim(U+W)+\dim(U\cap W)$, we obtain
 \[
 \dim(C_e\cap N_e)\Le\dim(C_e\cap(U+W))+\dim(U\cap W).
 \]
@@ -163,7 +163,10 @@ by induction. The probability in the statement is at most $2a(4\sqrt{p_0})^b<1/1
 
 % PP Pseudo-Proofs/3_support/2_counting.md#3_support/2_counting::thm::count
 \begin{proposition}\label{prop:32-count}
-Under the assumptions on $A$, $\log |A|\Le\tfrac34 H(3s+6t_0)+2$.
+Let $A\subseteq B_s$ be nonempty and suppose $p(y)\Le 2^{-16}a$ for every $y\in A$. Then
+\[
+ \log |A|\Le\tfrac34 H(3s+6t_0)+2.
+\]
 \end{proposition}
 
 \begin{proof}
@@ -173,140 +176,10 @@ Here the $2n/3$ vertex products determine all unmarked labels by Lemma~\ref{lem:
 \[
 |A|^n/2^{n+1}\Le |B_{3s+6t_0}|^{2n/3}|A|^{n/10}.
 \]
-Take logarithms and use $(2/3)/(9/10)<3/4$.
-\end{proof}
-
-% PP Pseudo-Proofs/3_support/2_counting.md#3_support/2_counting::cor::low_support
-\begin{corollary}\label{cor:32-low-support}
-Suppose $\log|P|\Le X$, $X$ is sufficiently large, $H(1)\Ge100$ and $H(X^{10})\Le H(1)\log X$. If $B_1$ contains a nonidentity element of support at most $\delta a$, some $x$ large in support satisfies
+Taking logarithms gives
 \[
-\log|C_P(x)\cap B_{X^{10}}|\Ge H(1)/8.
+ \frac9{10}\log|A|\Le\frac23 H(3s+6t_0)+(1+1/n)\log2.
 \]
-\end{corollary}
-
-\begin{proof}
-Take $x$ from Lemma~\ref{lem:31-amplify}. Start at $b=a(1+2t_0)$ and successively multiply by $20$. Some step with $20b\Le X^{10}$ has $H(20b)\Le1.1H(b)$. Indeed $a\Le X$, so the starting radius is $O(X^5)$ and there is room for more than $\log\log X/\log(1.1)$ steps.
-
-As $g$ ranges over $B_b$, the commutators $[x,g]$ lie in $B_{4b}$ with support at most $2p(x)\Le4\delta a<2^{-16}a$. By Proposition~\ref{prop:32-count} the log size of their image is at most
-\[
-\tfrac34 H(12b+6t_0)+2\Le\tfrac34 H(20b)+2.
-\]
-In each fiber, left multiplication by the inverse of a fixed member embeds it in $C_P(x)\cap B_{2b}$. Subtracting the last bound from $H(b)$ leaves at least $H(b)/8$.
-\end{proof}
-\fi
-
-\section{Displacement in a local model}\label{sec:33}
-\ifoutline\else
-We will bound the Hilbert--Schmidt movement of each letter from below and find one state that separates all letters from scalars. Both estimates follow by constructing nonidentity words of successively smaller movement.
-
-% PP Pseudo-Proofs/3_support/3_movement.md#3_support/3_movement::as::local
-\leavevmode\phantomsection\label{hyp:33-local}%
-Fix a sufficiently large absolute integer $k$, then take $X$ large in terms of $k$. Assume $\log|P|\Le X$. On $B_{X^{10k}}$ let $\pi$ be a local unitary model of dimension $d\Le X^3$ and error at most $X^{-1000}$ with $\|\pi(x)-I\|\Ge10^{-5}$ for $x\ne1$. The implied constants below are independent of $k$ once $X$ is sufficiently large. Write $x^g=gxg^{-1}$.
-
-% PP Pseudo-Proofs/3_support/3_movement.md#3_support/3_movement::lem::cut
-\begin{lemma}\label{lem:33-cut}
-Put $\ell=X^{4k}$ and $J=k^8$. Fix a nonidentity word $w$ of length $t\Le X^{9k}$ and set $W=\pi(w)$, $D=W-I$ and $r=\norm{D}_2^2$. There are a distribution of words $g$ of length at most $J(t+X^{4k+1500})$ and an orthogonal projection $E$ such that, for $F=I-E$,
-\[
-\begin{gathered}
- \operatorname{rank}E\Le kr,\qquad
- \max_{h\in B_\ell}\|[E,\pi(h)]_{\mathrm{add}}\|\Le X^{-980},\\
- \|[E,W]_{\mathrm{add}}\|_2^2\ll r/k^2,\qquad
- \mathbb E_g F\pi(g)DD^*\pi(g)^* F\Le (3/k) F.
-\end{gathered}
-\]
-Here $[A,B]_{\mathrm{add}}=AB-BA$.
-\end{lemma}
-
-\begin{proof}
-Choose $v$ a positive multiple of $\ell$ at most $\ell X^{1500}$ with $|B_{v+\ell}|\Le(1+X^{-1000})|B_v|$. Otherwise multiplying the strict reverse inequalities contradicts $\log|P|\Le X$. Write $\mathcal M(A)=\mathbb E_{g\in B_v}\pi(g)A\pi(g)^*$. The uniform law on $B_v$ changes in total variation by at most $X^{-1000}$ under left translation by any $h\in B_\ell$. Using the model error twice gives $\|[\mathcal M(A),\pi(h)]_{\mathrm{add}}\|\ll X^{-1000}\norm{A}$.
-
-Start with $M_0=\mathcal M(DD^*)$ and take $M_{j+1}=\mathcal M((M_j+WM_jW^*)/2)$. These matrices are positive, of trace $r$ and norm at most four. Since $\mathcal M$ contracts the Hilbert--Schmidt norm, the parallelogram identity gives
-\[
-\norm{M_j}_2^2-\|M_{j+1}\|_2^2\Ge\tfrac14\|[M_j,W]_{\mathrm{add}}\|_2^2.
-\]
-As $\norm{M_0}_2^2\Le4r$, some $M=M_j$ with $j<J$ has $\|[M,W]_{\mathrm{add}}\|_2^2\Le16r/J$.
-For $s\in[1/k,2/k]$ let $E_s$ project onto eigenvalues of $M$ above $s$. In an eigenbasis with eigenvalues $\alpha_i$,
-\[
- \int_{1/k}^{2/k}\|[E_s,W]_{\mathrm{add}}\|_2^2\,ds
- \Le\sum_{\max(\alpha_i,\alpha_j)\Ge1/k}|W_{ij}|^2|\alpha_i-\alpha_j|
- \Le \sqrt{2kr}\,\|[M,W]_{\mathrm{add}}\|_2.
-\]
-At most $kr$ rows and as many columns meet the eigenvalue threshold, each of squared norm one. Excluding cuts within $X^{-10}$ of the spectrum removes length at most $2dX^{-10}$. On the remainder some $E=E_s$ has squared commutator norm with $W$ at most $O(r k^{3/2}/\sqrt J)$. For short $h$, divide entries of $[M,\pi(h)]_{\mathrm{add}}$ across the cut by the eigenvalue differences, losing at most $d X^{10}$ in operator norm. This gives the stated short commutator bound.
-
-Finally $FMF\Le(2/k)F$. The recursion expresses $M$ as an average of exact conjugations of $DD^*$ by products of at most $J$ model images of words in $B_v$ and at most $J$ copies of $W$. Replacing each product by the image of the corresponding word costs $O(JX^{-1000})$ in operator norm. These words and their prefixes fit the stated length, proving the last assertion.
-\end{proof}
-
-% PP Pseudo-Proofs/3_support/3_movement.md#3_support/3_movement::lem::shrink
-\begin{lemma}\label{lem:33-shrink}
-For $w,t,r,E$ as in Lemma~\ref{lem:33-cut}, suppose some $1\ne y_0\in B_2$ and unit scalar $\lambda$ satisfy $\|(\pi(y_0)-\lambda I)E\|_2\Le k^{-2}\sqrt r$.
-Then there is a nonidentity word $w'$ of length at most $20k^8(t+X^{4k+1500})$ with $\|\pi(w')-I\|_2^2\Le r/2$.
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:11-normal-generation} conjugate $y_0$ by a word of length at most $\lceil2X\rceil$ to get $y$ with $z=[w,y]\ne1$. Put $V=\bar\lambda\pi(y)$, $Z=\pi(z)-I$. Since $E$ nearly commutes with short words and $r\Ge10^{-10}$, we have $\|(V-I)E\|_2\Le2k^{-2}\sqrt r$. The group commutator differs from the additive commutator times a unitary only by the model error. Hence
-\[
-\norm{Z}_2\Le 2\sqrt r+O(X^{-990}),\qquad
-     \|ZE\|_2\Le 2\|(V-I)E\|_2+2\|[E,W]_{\mathrm{add}}\|_2+O(X^{-990}).
-\]
-For the latter use $WVW^*V^*-I=WV W^*(V^*-I)+W(V-I)W^*$ and commute $E$ past $W^*$ in the last term. Phases cancel. Thus for any $h\in B_\ell$, the normal matrix $U=\pi(h)Z\pi(h)^*$ satisfies
-\[
-\norm{U}\Le2,\quad \norm{U}_2^2\Le5r,\quad
-      \|EU\|_2^2=\|UE\|_2^2\ll r/k^2.
-\]
-Independently draw $k$ conjugators $g_i$ from the projection lemma. Put
-\[
-D_i=\pi(g_i)D\pi(g_i)^*,\quad B_i=F D_iD_i^*F,\quad L=\sum_i B_i.
-\]
-The $D_i$ are normal. Since $0\Le B_i\Le4I$, $\operatorname{tr}B_i\Le r$ and $\mathbb E B_i\Le3I/k$, independence gives
-\[
-\mathbb E\norm{L}_2^2\Le4kr+3k(k-1)r/k\Le7kr.
-\]
-Fix draws with $\norm{L}_2^2\Le7kr$. For the list $w^{g_i}$ and the element $z$ apply Lemma~\ref{lem:13-simultaneous}. Some $h$ of length at most $a^{4k}\Le\ell$ makes at least $k/3$ commutators $[w^{g_i},z^h]$ nonidentity. Use this $h$ in $U$.
-
-Split at $I=F+E$. By normality and Hilbert--Schmidt Cauchy--Schwarz,
-\[
-\begin{aligned}
- \sum_i\|D_i U\|_2^2&\Le2\operatorname{tr}(UU^* L)+8k\|EU\|_2^2\ll\sqrt k\,r,\\
- \sum_i\|U D_i\|_2^2&\Le2\operatorname{tr}(U^*U L)+8k\|UE\|_2^2\ll\sqrt k\,r.
- \end{aligned}
-\]
-Indeed $\|UU^*\|_2\Le2\norm{U}_2$. Some nonidentity commutator thus has $\|[D_i,U]_{\mathrm{add}}\|_2^2\ll r/\sqrt k$. This is at most $r/4$ for our choice of $k$. Multiplication in the model costs $O(\sqrt d X^{-1000})$ in Hilbert--Schmidt norm, using a bounded number of factors. This gives the claimed bound for the commutator $w'$. Its length is at most
-\[
-2\big(t+2J(t+X^{4k+1500})\big)+2(2t+4\ell),
-\]
-within the asserted limit. All prefixes also fit in the model.
-\end{proof}
-
-% PP Pseudo-Proofs/3_support/3_movement.md#3_support/3_movement::thm::movement
-\begin{proposition}\label{prop:33-movement}
-With the same absolute $k$,
-\[
-\min_{1\ne x\in B_1}\|\pi(x)-I\|_2^2\Ge k^{-3}\sqrt{H(1)},
- \qquad T(B_1)\Le 1-k^{-8}.
-\]
-\end{proposition}
-
-\begin{proof}
-For either failed bound we will iterate Lemma~\ref{lem:33-shrink} for $\lceil30\log X\rceil$ steps, starting at a nonidentity letter. The lengths stay below
-\[
-(40k^8)^{\lceil30\log X\rceil}(1+X^{4k+1500})\Le X^{9k},
-\]
-for $k$ sufficiently large. Halving the squared norm from at most $4d$ this many times contradicts separation. It remains to supply the input to each contraction.
-
-\emph{Small movement of one letter.} Start with a letter violating the first bound. At every step $r<k^{-3}\sqrt{H(1)}$, so $m=\operatorname{rank}E\Le kr<k^{-2}\sqrt{H(1)}$ by Lemma~\ref{lem:33-cut}. The compressions $E\pi(x)E$ for $x\in B_1$ are in the operator norm unit ball on $m$ dimensions. By disjoint translates of balls of radius $k^{-4}/2$, at most $(1+2k^4)^{2m^2}<e^{H(1)}$
-can have pairwise distances greater than $k^{-4}$. For distinct letters $x,x'$ this close, take $y_0=x^{-1}x'$. Their off-diagonal blocks have norm at most $X^{-980}$ by the projection lemma. Hence
-\[
-\|(\pi(y_0)-I)E\|_2
-                \Le (k^{-4}+3X^{-980})\sqrt m\Le k^{-2}\sqrt r.
-\]
-This also covers $E=0$.
-
-\emph{Failure of a common state.} Start with any nonidentity letter. Failure of the second bound implies the existence of a distribution on nonidentity letters $y$ and unit scalars $\lambda$ with
-\[
-\mathbb E(\pi(y)-\lambda I)^*(\pi(y)-\lambda I)\Le 2k^{-8} I.
-\]
-Indeed the convex hull of the displayed integrands is compact. If it missed the matrices below $2k^{-8} I$, strict separation from this closed downward cone translate would give a nonzero positive semidefinite separating functional. Normalize it to a state $\rho$. Minimizing over the phase would yield $2-2|f_\rho(y)|>2k^{-8}$ for every $y$, a contradiction.
-
-Pair the average with the projection $E$ at each step. Some pair has squared norm on $E$ at most $2k^{-8}\operatorname{rank}E\Le2k^{-7} r$, sufficient for contraction. This proves both bounds.
+The result follows since $(2/3)/(9/10)<3/4$ and $2\log2<9/5$.
 \end{proof}
 \fi

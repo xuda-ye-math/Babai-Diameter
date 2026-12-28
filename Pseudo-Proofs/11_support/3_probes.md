@@ -4,7 +4,7 @@ imports:
   - 1_counting.md
 ---
 
-# A common flag from logarithmically many probes
+# Testing a common flag and adjusting its middle quotient
 
 A rank bound on products yields a single flag for an entire alphabet. We minimize a penalized rank at many nearby weights. Comparing these minima gives simultaneous control of the effect of conjugation and of left translation.
 
@@ -253,28 +253,12 @@ Now use the simultaneous rank and movement bounds of [uniform_pair](#11_support/
 
 ---
 
-<a id="11_support/3_probes::cor::projective_probes"></a>`cor::projective_probes` << [11_support/1_counting::as::single](1_counting.md#11_support/1_counting::as::single), [def::rectangle](#11_support/3_probes::def::rectangle)
+<a id="11_support/3_probes::lem::repair"></a>`lem::repair` << [def::rectangle](#11_support/3_probes::def::rectangle)
 
-**Corollary (Probes in a projective group).**
-Use [single](1_counting.md#11_support/1_counting::as::single) and let $K$ be a sufficiently large real number. Suppose $\mathcal D\subseteq T$ is symmetric, contains $1$, and
-
-$$
-               p(x)\le p_0<N/3\qquad(x\in\mathcal D^{\lceil K^{40}\rceil}).
-$$
-
-There are $O(\log K)$ tests $g_i\in\mathcal D^{\lceil K^{40}\rceil}$ and a flag $W\le U\le V$ such that, with hats denoting normalized representatives,
-
-$$
- \begin{gathered}
-      \dim W+\operatorname{codim} U\le16p_0,\\
-      W\le\sum_i\operatorname{im}(\widehat g_i-I),\qquad
-      U^\circ\le\sum_i\operatorname{row}(\widehat g_i-I),\\
-      r_{(W,U)}(\widehat x)\ll N/K^2
-                    \qquad(x\in\mathcal D^{\lceil K^2\rceil}).
- \end{gathered}
-$$
+**Lemma (Adjusting a matrix on the middle quotient).**
+For $W\le U\le V$ and $x\in\mathrm{GL}(V)$ let $e=r_{(W,U)}(x)$ as in [rectangle](#11_support/3_probes::def::rectangle). There is an invertible $x_0$ preserving $W,U$ and acting as the identity on $U/W$ with $\operatorname{rank}(x-x_0)\le3e$.
 
 **Proof.**
-Whenever $x,y,xy$ belong to the stated support range, $\widehat x\widehat y-I$ has rank at most $2p_0$. If this product were a different scalar multiple of $\widehat{xy}$, their difference would have full rank, whereas its rank is at most $3p_0<N$. Thus $\widehat x\widehat y=\widehat{xy}$. Normalization also commutes with inversion.
+Choose a direct sum decomposition adapted to the flag, with blocks $W$, a complement of $W$ in $U$, and a complement of $U$ in $V$. Replace the submatrix in the last two block rows and the first two block columns by the corresponding part of the identity. This changes $x$ by rank $e$. The resulting matrix is block upper triangular with identity middle block, and its rank deficiency is at most $e$.
 
-Use [linear_probes](#11_support/3_probes::thm::linear_probes) with $k=\lceil K\rceil$ and alphabet the normalized representatives of $\mathcal D^{\lceil K^2\rceil}$. Every product and each prefix used in its hypothesis has length at most $\lceil K^2\rceil\lceil K\rceil^{16}\le\lceil K^{40}\rceil$ in $\mathcal D$. The multiplication identity shows that the matrix products are normalized throughout. The theorem gives all the conclusions. $\blacksquare$
+The nullity of its first diagonal block is at most this deficiency, by restricting to $W$. The codimension of the image of the last diagonal block is also at most this deficiency, by projecting onto $V/U$. A square block of deficiency $a$ becomes invertible after a change of rank $a$, by mapping its kernel isomorphically onto a complement of its image while keeping a complement of the kernel unchanged. Fix both end blocks this way, at a further rank cost at most $2e$. $\blacksquare$

@@ -2,61 +2,101 @@
 namespace: 34_diameter/1_passage
 imports:
   - ../25_comparison/1_weight.md
-  - ../25_comparison/2_windows.md
+  - ../25_comparison/3_records.md
+  - ../25_comparison/5_perfect.md
+  - ../25_comparison/7_flags.md
+  - ../25_comparison/8_tower.md
   - ../26_ranks/1_actions.md
-  - ../26_ranks/4_history.md
   - ../26_ranks/6_charge.md
   - ../26_ranks/7_trials.md
   - ../27_compression/2_radius.md
   - ../27_compression/3_probes.md
   - ../27_compression/5_transfer.md
-  - ../28_small/1_window.md
-  - ../28_small/2_prefix.md
-  - ../28_small/4_transition.md
-  - ../32_coordinate/1_windows.md
-  - ../32_coordinate/2_cosets.md
+  - ../29_support/1_classes.md
+  - ../32_progress/1_transfer.md
+  - ../33_coordinates/1_coordinate.md
 ---
 
-# Changing the current group at a flat interval
+# The two volume tests
 
-From now on assume the extremal sequence. The group at the end of a level carries generators for which ranks on a long ball are controlled. We keep these generators for choosing the probes. A larger ball will be used as the generating set only for obtaining enough new labels.
-
----
-
-<a id="34_diameter/1_passage::def::level"></a>`def::level` << [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/1_weight::def::scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales), [26_ranks/1_actions::def::entry](../26_ranks/1_actions.md#26_ranks/1_actions::def::entry), [26_ranks/4_history::def::history](../26_ranks/4_history.md#26_ranks/4_history::def::history), [26_ranks/6_charge::def::test](../26_ranks/6_charge.md#26_ranks/6_charge::def::test), [26_ranks/7_trials::def::step](../26_ranks/7_trials.md#26_ranks/7_trials::def::step), [26_ranks/7_trials::def::reduced](../26_ranks/7_trials.md#26_ranks/7_trials::def::reduced)
-
-**Definition (A rank level).**
-A level starts with an input at $j<J_*$. The input spaces and their weights remain fixed during the level. At each trial use $\ell_i$ of [test](../26_ranks/6_charge.md#26_ranks/6_charge::def::test) for the current group, where $i$ is one plus the number of charges so far at this level.
-
-A change of letters alone leaves the current group unchanged. For a step use [reduce](../26_ranks/7_trials.md#26_ranks/7_trials::lem::reduce). If there is a charge, restrict to the resulting group with the new letters and keep the charge in the history. Otherwise we have a reduction of a low step. We denote the resulting action by $(H,Z)$, with label set $\Sigma=\alpha_H Z$. This is the last step of the level. A subsequent passage to a new input at $j+1$ will complete the level.
+The same pair of volume comparisons serves two purposes. At a rank test it gives a restriction. Once a low step stops the rank charges, the comparisons locate a sample for the next level while keeping the probes fixed.
 
 ---
 
-<a id="34_diameter/1_passage::lem::change"></a>`lem::change` << [def::level](#34_diameter/1_passage::def::level), [27_compression/2_radius::def::flat](../27_compression/2_radius.md#27_compression/2_radius::def::flat), [27_compression/3_probes::def::probes](../27_compression/3_probes.md#27_compression/3_probes::def::probes), [25_comparison/2_windows::def::small](../25_comparison/2_windows.md#25_comparison/2_windows::def::small), [28_small/1_window::def::parameters](../28_small/1_window.md#28_small/1_window::def::parameters), [32_coordinate/1_windows::def::ranges](../32_coordinate/1_windows.md#32_coordinate/1_windows::def::ranges)
+<a id="34_diameter/1_passage::def::tests"></a>`def::tests` << [25_comparison/8_tower::def::position](../25_comparison/8_tower.md#25_comparison/8_tower::def::position), [25_comparison/1_weight::def::scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales), [29_support/1_classes::def::passing](../29_support/1_classes.md#29_support/1_classes::def::passing), [26_ranks/7_trials::def::trial](../26_ranks/7_trials.md#26_ranks/7_trials::def::trial), [27_compression/2_radius::def::flat](../27_compression/2_radius.md#27_compression/2_radius::def::flat)
 
-**Lemma (A new input and its return estimate).**
-After a reduction suppose $Z\subseteq B_{X^{F-3}}$, $f_H=\log|\Sigma|>0$, $f_H\ge he^{-4L_-}$, with inner labels in the small range. Suppose an integer $s\ge s_0$ satisfies $u_*s=X^{o(1)}$ and
-
-$$
-              b=\log|\Sigma^s|,\qquad \log|\Sigma^{u_*s}|\le2b .
-$$
-
-Then $b\ge K^{1/2}$ and we obtain a new input $(J,Y',\mathscr E')$ at $j+1$ satisfying
+**Definition (An ordinary test and a sampling test).**
+Use the constants of [passing](../29_support/1_classes.md#29_support/1_classes::def::passing). Put $R_+=R^{A_0+2}$. In a position $(\Gamma,N)$ where the table at radius $r$ generates, set
 
 $$
-       J\le H,\qquad Y'\subseteq Z^{u_*s},\qquad
-             f'=\log|\alpha_J Y'|\ge b K^{-20}.
+            f(w)=h(\alpha_\Gamma Y(w)),\qquad f=f(r).
 $$
 
-In the small range its labels are inner. The new input and the starting family $\mathscr E$ have the reverse estimate of [passage](../27_compression/5_transfer.md#27_compression/5_transfer::thm::passage) with lengths measured in $Z$.
+For an ordinary test set $\eta=1$. At a sampling test use $\Gamma=H,\ N=N_H,\ r=s r_H$ as in [flat](../27_compression/2_radius.md#27_compression/2_radius::def::flat), and set $\eta=3$. Compare
+
+$$
+                f(\eta Tr)\le2f,\qquad
+                f(\eta R_+ r)\le f\exp(K^{.108}).
+$$
+
+If either comparison fails, multiply the radius by the corresponding factor, choosing one failure if both fail. In a sampling test multiply $s$ alone, keeping $r_H$ unchanged. Use the whole table at the enlarged radius. A failure of type one or two increases $\log f$ by at least $\log2$ or $K^{.108}$ respectively. This convention will be used only when $f>0$ and all radii fit in $[1,X^2]$.
+
+---
+
+<a id="34_diameter/1_passage::lem::passing"></a>`lem::passing` << [def::tests](#34_diameter/1_passage::def::tests), [25_comparison/8_tower::def::position](../25_comparison/8_tower.md#25_comparison/8_tower::def::position), [29_support/1_classes::def::passing](../29_support/1_classes.md#29_support/1_classes::def::passing), [25_comparison/3_records::def::cost](../25_comparison/3_records.md#25_comparison/3_records::def::cost)
+
+**Lemma (Consequences of passing).**
+Suppose $\log n>20a$, $k>K^{.524}$, $1\le r=X^{o(1)}$ and $f\ge h e^{-4L_-}$. If both comparisons hold, the table $Y(\eta r)$ is a passing table, of log label size $f_*$ between $f$ and $2f$.
 
 **Proof.**
-On $H$ consider the temporary letters $Z^{3s}$ with log size of labels $b'\in[b,2b]$. Their parent lengths are at most $X^{F-2}$.
+All the enlarged radii are $X^{o(1)}$. Quotient representatives have the stated bounds and radical images are injective on the quotient ball by [representatives](../25_comparison/8_tower.md#25_comparison/8_tower::lem::representatives). The table at $\eta r$ generates. Monotonicity and the first comparison give the bounds on $f_*$.
 
-1. **Small range.** We have $3Q_0\le u_*$ by [parameters](../28_small/1_window.md#28_small/1_window::def::parameters). Hence the temporary action satisfies [bounded](../28_small/2_prefix.md#28_small/2_prefix::def::bounded), giving $b'\gg K^{2\mu}$ by [prefix](../28_small/2_prefix.md#28_small/2_prefix::lem::prefix). Thus $b\ge K^{1/2}$ and the interval is flat. Apply [passage](../27_compression/5_transfer.md#27_compression/5_transfer::thm::passage) with the original letters $Z$. The resulting sample $\mathcal A$ lies in $Z^{6s}$, with distinct labels of log size at least $b/(2\lambda^2)\ge b'K^{-\theta}$.
+By [volume](../25_comparison/8_tower.md#25_comparison/8_tower::lem::volume) at the two larger radii,
 
-   Apply [ordinary](../28_small/4_transition.md#28_small/4_transition::thm::ordinary) using the temporary letters and the sample itself as lifts, of length at most two in these letters. The resulting inner action on $J\le\langle\mathcal A\rangle$ has log size $f'\ge b'K^{-\nu}$. Its generators lie in $Z^{6sL_0^6}\subseteq Z^{u_*s}$ by [small](../25_comparison/2_windows.md#25_comparison/2_windows::def::small).
+$$
+ \begin{aligned}
+ h\big((\alpha_\Gamma Y(\eta r))^T\big)&\le f(\eta Tr)\le2f_*,\\
+ h(B_N(\eta R_+r))&\le f(\eta R_+r)+O(E)
+                          \le f_*\exp(K^{.108})+O(E).
+ \end{aligned}
+$$
 
-2. **Other ranges.** Here $b\ge f_H\ge h e^{-4L_-}$ implies $b\ge K^{1/2}$ and $K e^w=o(b/\lambda^2)$. Take the sample from [passage](../27_compression/5_transfer.md#27_compression/5_transfer::thm::passage). For the temporary action, $3E\le u_*$ by [sizes](../32_coordinate/1_windows.md#32_coordinate/1_windows::lem::sizes). The sample has inner labels of length at most two in these letters, of log size at least $b/(2\lambda^2)\ge b'K^{-2t}/2$. By [restrict](../32_coordinate/2_cosets.md#32_coordinate/2_cosets::cor::restrict) the differences of a subset of the sample generate a stable $J\le\langle\mathcal A\rangle$ with $f'\ge b/(4\lambda^2)$. These generators lie in $Z^{12s}\subseteq Z^{u_*s}$.
+These are the two requirements of [passing](../29_support/1_classes.md#29_support/1_classes::def::passing). $\blacksquare$
 
-In both cases apply the conclusion of [passage](../27_compression/5_transfer.md#27_compression/5_transfer::thm::passage) to this $J$ with its new generators. This gives the family with all the required forward and reverse properties. $\blacksquare$
+---
+
+<a id="34_diameter/1_passage::lem::restriction"></a>`lem::restriction` << [def::tests](#34_diameter/1_passage::def::tests), [26_ranks/1_actions::def::entry](../26_ranks/1_actions.md#26_ranks/1_actions::def::entry), [26_ranks/6_charge::def::test](../26_ranks/6_charge.md#26_ranks/6_charge::def::test), [26_ranks/7_trials::def::step](../26_ranks/7_trials.md#26_ranks/7_trials::def::step), [26_ranks/7_trials::def::reduced](../26_ranks/7_trials.md#26_ranks/7_trials::def::reduced), [25_comparison/8_tower::def::position](../25_comparison/8_tower.md#25_comparison/8_tower::def::position)
+
+**Lemma (Restriction at a level).**
+Use the hypotheses of [passing](#34_diameter/1_passage::lem::passing) and an input at level $j<J_*$ with its history of charges. If both ordinary comparisons pass, one can take a step with subgroup $H$ and generators $Z'$. The position on $H$ at radius $r_H=2Ur$ has log label size at least $f K^{-20}$. Either the restriction carries a charge greater than $\sigma\rho_j$ at the same level, or we have a low step with a reduction and can start sampling.
+
+**Proof.**
+Take the measured rank of [test](../26_ranks/6_charge.md#26_ranks/6_charge::def::test) based on the current history. It gives a trial by [invariant](../26_ranks/6_charge.md#26_ranks/6_charge::lem::invariant) and [trial](../26_ranks/7_trials.md#26_ranks/7_trials::def::trial). The ordinary table is passing by [passing](#34_diameter/1_passage::lem::passing). Apply [progress](../33_coordinates/1_coordinate.md#33_coordinates/1_coordinate::prop::progress), then [reduce](../26_ranks/7_trials.md#26_ranks/7_trials::lem::reduce). The step has $1\in Y_N\subseteq Z'\subseteq Y^U$ and $h(\alpha_H Z')\ge f K^{-20}$. Form the new position using the old $N$ as its incoming soluble subgroup. By [representatives](../25_comparison/8_tower.md#25_comparison/8_tower::lem::representatives) its table generates $H$ and covers $\alpha_H Z'$ at radius $2Ur$.
+
+With a charge, keep the family restricted to the new group, as allowed by [entry](../26_ranks/1_actions.md#26_ranks/1_actions::def::entry) and [normal](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::normal). In the other case keep the low-step generators $Z'$ for the reduction, even after taking the new table. Their images have quotient displacement at most $r_H$. $\blacksquare$
+
+---
+
+<a id="34_diameter/1_passage::prop::change"></a>`prop::change` << [def::tests](#34_diameter/1_passage::def::tests), [26_ranks/1_actions::def::entry](../26_ranks/1_actions.md#26_ranks/1_actions::def::entry), [26_ranks/7_trials::def::reduced](../26_ranks/7_trials.md#26_ranks/7_trials::def::reduced), [27_compression/2_radius::def::flat](../27_compression/2_radius.md#27_compression/2_radius::def::flat), [27_compression/3_probes::def::probes](../27_compression/3_probes.md#27_compression/3_probes::def::probes), [25_comparison/7_flags::def::length](../25_comparison/7_flags.md#25_comparison/7_flags::def::length)
+
+**Proposition (Changing the level).**
+After a reduction fix the generators $Z'$ and the probes. At a sampling radius $r=sr_H$ with integer $s\ge s_0=\lceil Z^{1000(J_*+1)}\rceil$, write $b=f(r)$. Assume the hypotheses of [passing](#34_diameter/1_passage::lem::passing) for this radius. If both sampling comparisons pass, there is an input at level $j+1$ on a subgroup $J\le H$. The new generating set at radius $20sr_H$ has log label size at least $b/(4\lambda^2)$. The conclusion of [passage](../27_compression/5_transfer.md#27_compression/5_transfer::thm::passage) holds for returning elements of $\widehat P_J$ to the family at the start of level $j$.
+
+**Proof.**
+The first comparison makes the interval flat, since $b\ge he^{-4L_-}>K^{1/2}$. The sampling probes in [tested](../27_compression/3_probes.md#27_compression/3_probes::lem::tested) use the original generators $Z'$. They remain fixed as $s$ increases. Use [passage](../27_compression/5_transfer.md#27_compression/5_transfer::thm::passage) with the whole sampling table $Y_*=Y_H(3sr_H)$, obtaining $\mathcal A\subseteq Y_*$ with distinct $\alpha_H$ labels of log size at least $b/(2\lambda^2)$. It supplies the next family on
+
+$$
+       J=\langle Z_{\rm new}\rangle,\qquad
+       Z_{\rm new}=\mathcal A^{-1}\mathcal A\cup Y_{N_H}
+$$
+
+and the claimed reverse estimate.
+
+By [passing](#34_diameter/1_passage::lem::passing), $Y_*$ passes with log label size $b\le f_*\le2b$. Apply [retention](../32_progress/1_transfer.md#32_progress/1_transfer::lem::retention) to the sample **in this table**. We obtain
+
+$$
+     h(\alpha_J Z_{\rm new})\ge
+      b/(2\lambda^2)-2b/K^{.119}-O(E)\ge b/(4\lambda^2)
+$$
+
+by [cost](../25_comparison/3_records.md#25_comparison/3_records::def::cost). The new generators lie in $Y_*^2$, including the kernel generators. Using $N_H$ as incoming subgroup, [representatives](../25_comparison/8_tower.md#25_comparison/8_tower::lem::representatives) gives generation and label coverage already at radius $12sr_H$. Enlarging to $20sr_H$ preserves both properties. The input rank bound holds throughout $J$ and thus survives this change of generators. $\blacksquare$

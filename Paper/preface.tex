@@ -11,16 +11,16 @@ Now allow only the addition of row two to row one and a cyclic rotation of the r
 \end{center}
 
 \noindent
-Each bar counts matrices reached for the first time at the indicated length. To reproduce the counts, start with the identity. At each step apply every allowed operation to the matrices in the preceding layer and discard all matrices seen earlier. Count each new matrix once. The two rows of counts both sum to $168$.
+Each bar counts matrices reached for the first time at the indicated length. To reproduce the counts, start with the identity. At each step apply every allowed operation to the matrices in the preceding layer and discard all matrices seen earlier. Count each new matrix once. The counts for each generating set sum to $168$.
 
 The group here is $\mathrm{PSL}_3(2)$. Babai's question asks for a bound that works for all generating sets of every nonabelian finite simple group. A short description of one generating set tells us little about the distances for another.
 
 \ifpartialcopy
-This reading copy begins with the relation between distance and displacement in the regular representation. The local models let us count words that commute with a given element.
+This reading copy begins with the relation between distance and displacement in the regular representation. A local model approximates multiplication on a ball by unitary matrices of small dimension.
 \else
 \medskip
 \noindent\textbf{\color{Ink}Reading the proof.}
-Parts~\ref{part:models} and~\ref{part:preliminary} give the preliminary diameter bound. The last lemma of Chapter~\ref{sec:diameter} bounds the cost of working in small sections by a polynomial. Parts~\ref{part:commuting} and~\ref{part:ranks} develop the estimates on centralizers, ranks and simple sections.
+Theorem~\ref{thm:uniform} gives a bound for arbitrary generators. To see how the choice of generators enters the proof, start with displacement in Chapter~\ref{sec:preliminaries} and the comparison in Chapter~\ref{ch:comparison}. The latter selects a group together with a generating set.
 
-From here there are two routes. For the intermediate bound of Proposition~\ref{thm:diameter}, Part~\ref{part:intermediate} follows the orders of several simple factors. For Theorem~\ref{thm:uniform} one can go directly to Part~\ref{part:short-words}. The construction of a short word in the original generators is completed in Chapter~\ref{ch:diameter}. Appendix~\ref{app:exponent} collects the exponents used in that construction.
+For the linear algebra behind the argument, consider the example at the start of Section~\ref{sec:proposed}. Chapters~\ref{ch:flags} and~\ref{ch:lifting} explain how to control the rank on a space from information on a flag. Chapter~\ref{ch:diameter} uses this control to construct an element of small support. Appendix~\ref{app:exponent} collects the estimates on lengths and ranks.
 \fi

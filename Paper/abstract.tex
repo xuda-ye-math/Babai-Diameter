@@ -1,17 +1,14 @@
-Assume that the undirected Cayley diameter of $A_n$ is bounded by a fixed power of $n$ for $n\Ge5$, uniformly over generating sets.
+Let $G$ be a nonabelian finite simple group and let $S$ be any generating set of $G$.
 \ifnum\StopAfterPart<13
-  For a nonabelian finite simple group $G$, put $X=\lceil\log|G|\rceil$.
-  \ifnum\StopAfterPart=1
-    We construct local unitary models on displacement balls for use in the diameter problem.
-  \else\ifnum\StopAfterPart<5
-    We use local unitary models and centralizer estimates to bound the diameter by $X^{O(\log X)}$.
-  \else
-    We obtain $X^{O(\log X/\log\log X)}$ by tracking ranks on simple sections.
-  \fi\fi
+  This excerpt treats the displacement of vectors in the regular representation and the construction of local unitary models for the undirected Cayley graph of $(G,S)$.
+  \ifnum\StopAfterPart>1
+    It also gives polynomial bounds for the lengths of words in products of small simple sections.
+  \fi
 \else
-  We prove that for every nonabelian finite simple group $G$ and every generating set $S$, the undirected Cayley diameter satisfies
+  We prove that the undirected Cayley diameter satisfies
   \begin{equation*}
-    \Delta(G,S)\Le X^{(\log X)^{1/2+o(1)}},\qquad X=\lceil\log|G|\rceil.
+    \log\Delta(G,S)\Le C(\log X)^{3/2},\qquad X=\lceil\log|G|\rceil,
   \end{equation*}
-  In a putative counterexample we use rank estimates on successive sections to produce a short nonidentity element whose support contradicts a lower bound from a local unitary model.
+  with an absolute constant $C$.
+  Using the polynomial diameter bound for alternating groups, we reduce to classical groups and use rank bounds on successive subquotients to construct an element of small displacement and small projective support in a putative counterexample.
 \fi

@@ -2,7 +2,6 @@
 namespace: 26_ranks/1_actions
 imports:
   - ../12_coordinates/1_modules.md
-  - ../12_coordinates/2_sections.md
   - ../25_comparison/1_weight.md
   - ../25_comparison/2_windows.md
   - ../25_comparison/5_perfect.md
@@ -14,10 +13,16 @@ At each restriction the natural cover stays fixed. We keep both left and right m
 
 ---
 
-<a id="26_ranks/1_actions::def::family"></a>`def::family` << [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/2_windows::def::action](../25_comparison/2_windows.md#25_comparison/2_windows::def::action), [25_comparison/5_perfect::def::perfect](../25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect)
+<a id="26_ranks/1_actions::def::family"></a>`def::family` << [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/2_windows::def::action](../25_comparison/2_windows.md#25_comparison/2_windows::def::action), [25_comparison/5_perfect::def::perfect](../25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::def::scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales)
 
 **Definition (A family of representations).**
-Work with a current action $(\Gamma,Y)$ and the algebraic closure of the defining field. Write $V$ for the natural module of the cover of $P$. Use a finite list of nonzero spaces $E$, with weights $a_E$ that are positive integer powers of two or their reciprocals, allowing one. Each space has dimension $d_E\le n^2$ and carries three representations
+Assume $\log n>20a$. Then the selection parameter $u=a+(\log n)/v$ satisfies
+
+$$
+     \log K=o(u),\qquad 10u<\log n,\qquad u=O(K^{.5001}).
+$$
+
+These estimates follow from $a=K^{.20}$, $v=K^{.4999}$, $\log n\le\log Z_b=o(K)$ and [size](../25_comparison/1_weight.md#25_comparison/1_weight::lem::size). We keep this same $u$ at all levels. Work with a current action $(\Gamma,Y)$ and the algebraic closure of the defining field. Write $V$ for the natural module of the cover of $P$. Use a finite list of nonzero spaces $E$, with weights $a_E$ that are powers of two with integer exponents. The group may permute its selected factors. Each space has dimension $d_E\le n^2$ and carries three representations
 
 $$
  R_E:\widehat\Gamma\to\mathrm{GL}(E),\qquad
@@ -56,10 +61,10 @@ We use the rank condition on the whole group. At level zero the natural module o
 
 ---
 
-<a id="26_ranks/1_actions::lem::modules"></a>`lem::modules` << [def::family](#26_ranks/1_actions::def::family), [25_comparison/5_perfect::def::perfect](../25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), [12_coordinates/2_sections::def::selected](../12_coordinates/2_sections.md#12_coordinates/2_sections::def::selected)
+<a id="26_ranks/1_actions::lem::modules"></a>`lem::modules` << [def::family](#26_ranks/1_actions::def::family), [25_comparison/5_perfect::def::perfect](../25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/2_windows::def::action](../25_comparison/2_windows.md#25_comparison/2_windows::def::action)
 
 **Lemma (Inheritance on subquotients).**
-For each side of each space we have $\dim A_s\le n^2$. Every nontrivial simple constituent for $\theta_s$ has dimension at least $n e^{-2w}$. The family requirements persist under restriction of groups, duality and passage to subquotients invariant under all three actions. A flag invariant under $R$ and one side is invariant under both.
+For each side of each space we have $\dim A_s\le n^2$. Every nontrivial simple constituent for $\theta_s$ has dimension at least $n e^{-u}$. The family requirements persist under restriction of groups, duality and passage to subquotients invariant under all three actions. A flag invariant under $R$ and one side is invariant under both.
 
 On the space $A_s$, with group action $T_y$, the independent actions
 
@@ -73,9 +78,13 @@ again satisfy the family requirements. This also holds on each invariant quotien
 **Proof.**
 For copies of $V$ the group algebra acts through its image on $V$ alone, of dimension at most $n^2$. Its kernel still acts as zero on subquotients. The same is true for $V^*$ and the trivial representation.
 
-On a simple constituent of $V$ or $V^*$ the soluble kernel is scalar by [scalar_kernel](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::scalar_kernel) and [normal](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::normal). If the constituent is nontrivial, perfectness excludes a scalar action. A nontrivial tensor factor therefore gives a projective module for a selected simple group. Its dimension is at least $ne^{-2w}$ by [natural](../12_coordinates/2_sections.md#12_coordinates/2_sections::lem::natural) and [size](../25_comparison/1_weight.md#25_comparison/1_weight::lem::size). These descriptions persist for the smaller perfect group, by restriction of the subquotient description and a new application of the same argument.
+On a simple constituent of $V$ or $V^*$ the soluble kernel is scalar by [scalar_kernel](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::scalar_kernel) and [normal](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::normal). If the constituent is nontrivial, perfectness excludes a scalar action.
 
-For an invariant flag use $\theta_2(g)=\theta_1(g)^{-1}R(g)$, and likewise with the two sides interchanged. Duality preserves all conditions, interchanging $V$ and $V^*$ in the subquotient condition. On $A_s$ the two indicated actions have product $T_g$ because the other side centralizes $A_s$. They are equivariant by the corresponding identity for $\theta_s$. For the left action, the matrix space embeds in $d_E$ copies of the $\theta_s$-module. For the right action use $d_E$ copies of its dual. The scalar kernel acts trivially by conjugation. The same arguments apply on the indicated ideal quotients. $\blacksquare$
+A nontrivial tensor factor therefore gives a projective module for a selected simple group. Its dimension is at least $n_i$ by [projective_degree](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::projective_degree), since the constituent has dimension at most $n\le X$. Here $n_i\ge ne^{-u}$ by [size](../25_comparison/1_weight.md#25_comparison/1_weight::lem::size). These descriptions persist for the smaller perfect group, by restriction of the subquotient description and a new application of the same argument.
+
+For an invariant flag use $\theta_2(g)=\theta_1(g)^{-1}R(g)$, and likewise with the two sides interchanged. Duality preserves all conditions, interchanging $V$ and $V^*$ in the subquotient condition.
+
+On $A_s$ the two indicated actions have product $T_g$ because the other side centralizes $A_s$. They are equivariant by the corresponding identity for $\theta_s$. For the left action, the matrix space embeds in $d_E$ copies of the $\theta_s$-module. For the right action use $d_E$ copies of its dual. The scalar kernel acts trivially by conjugation. If $F$ is already an invariant subquotient of $E$, this argument applies to $A_{s,F}$ by replacing $E$ by $F$. It also applies to the ideal quotients by taking subquotients again. $\blacksquare$
 
 ---
 
@@ -103,10 +112,10 @@ On a space $E$ let $F_i$ and $G_j$ be increasing flags from zero to $E$ of lengt
 
 ---
 
-<a id="26_ranks/1_actions::lem::equality"></a>`lem::equality` << [def::family](#26_ranks/1_actions::def::family), [25_comparison/2_windows::def::action](../25_comparison/2_windows.md#25_comparison/2_windows::def::action), [25_comparison/5_perfect::def::perfect](../25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal)
+<a id="26_ranks/1_actions::lem::equality"></a>`lem::equality` << [def::family](#26_ranks/1_actions::def::family), [25_comparison/2_windows::def::action](../25_comparison/2_windows.md#25_comparison/2_windows::def::action), [25_comparison/5_perfect::def::perfect](../25_comparison/5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/1_weight::def::weight](../25_comparison/1_weight.md#25_comparison/1_weight::def::weight)
 
-**Lemma (Action on short words).**
-In a current action, for $y,y'\in\Gamma$ of parent length at most $DX^{-7R}/2$ with $\alpha_\Gamma(y)=\alpha_\Gamma(y')$, the operators $T_y,T_{y'}$ agree on each current algebra and all its invariant quotients. If $x\in\Gamma$ centralizes $\widehat P_{H}$ by conjugation of lifts, where $H\le\Gamma$, then $T_x$ fixes the image algebras for the two sides of $H$ pointwise.
+**Lemma (Action at small displacement).**
+In a current action, for $y,y'\in\Gamma$ of parent displacements at most $DX^{-7\mathscr R}/2$ and with $\alpha_\Gamma(y)=\alpha_\Gamma(y')$, the operators $T_y,T_{y'}$ agree on each current algebra and all its invariant quotients. If $x\in\Gamma$ centralizes $\widehat P_{H}$ by conjugation of lifts, where $H\le\Gamma$, then $T_x$ fixes the image algebras for the two sides of $H$ pointwise.
 
 **Proof.**
-The difference $y^{-1}y'$ centralizes $\widehat P_\Gamma$ on lifting by [kernel](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::kernel). Apply the equivariance in [family](#26_ranks/1_actions::def::family) on each spanning set. The second assertion follows identically from equivariance, using [normal](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::normal) to restrict the actions. $\blacksquare$
+By symmetry and subadditivity $\ell_P(y^{-1}y')\le DX^{-7\mathscr R}$. The difference $y^{-1}y'$ centralizes $\widehat P_\Gamma$ on lifting by [kernel](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::kernel). Apply the equivariance in [family](#26_ranks/1_actions::def::family) on each spanning set. The second assertion follows identically from equivariance, using [normal](../25_comparison/5_perfect.md#25_comparison/5_perfect::lem::normal) to restrict the actions. $\blacksquare$

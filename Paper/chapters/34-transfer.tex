@@ -1,0 +1,204 @@
+\chapter{Centralizers and restrictions}\label{ch:transfer}
+\ifoutline\else
+We now seek a step of Definition~\ref{def:26-7-step} whenever the two volume tests \eqref{eq:31-passing} hold. We first show that on a single orbit there must be a centralizer which is large in one of two senses. Either the centralizer has many elements in a short ball, or it has many distinct images modulo the soluble radical of the subgroup they generate.
+
+To use this conclusion for the group $\Gamma$ we need to count the labels retained under restriction. We do this by partitioning a set of generators and taking differences within the parts. In the absence of a step, the bounds on these partitions restrict both the conjugacy classes of high labels and the products of low labels.
+\fi
+
+\section{Two centralizer bounds on one orbit}\label{sec:pp-31-1}
+\ifoutline\else
+The long model forces a large intersection with a centralizer. If the radical quotient accounts for few elements of the intersection, we can extract many commuting elements. After choosing these elements we use the short model to make them simultaneously diagonal. A second application of the moment estimate then contradicts their number.
+
+% PP Pseudo-Proofs/31_screen/1_obstruction.md#31_screen/1_obstruction::lem::obstruction
+\begin{lemma}\label{lem:31-1-obstruction}
+For a passing table take an active representative $i$ of a retained block. In $L_i$ let $V'_s\subseteq\Omega_i^{\lfloor s\rfloor}$ be increasing balls. Suppose there are integers $z,q'$ such that
+\[
+ 1\Le z,\qquad z e(.4)\Le q'\Le e(.48),\qquad
+ h(V'_s)\sim f_*\asymp f\qquad (z\Le s\Le ze(.4)),
+\]
+uniformly in $s$. For $1\ne y\in V'_{q'}$ put $C(y)=C_{L_i}(y)\cap V'_{q'}$. It is impossible to have both
+\begin{equation}\label{eq:34-centralizers}
+ h(q_{\langle C(y)\rangle}C(y))=o(f/K^2),\qquad h(C(y))\Le f/K^{.116},
+\end{equation}
+uniformly in $y$, where $q_H$ denotes the quotient by the soluble radical of $H$.
+\end{lemma}
+\begin{proof}
+Assume both bounds in \eqref{eq:34-centralizers}. By Lemma~\ref{lem:29-1-cost} we have $\log f=k+O(L)=o(K)$ and $\log f\Ge K^{.524}/2$.
+
+\noindent\textup{(1)}\enspace \emph{A large intersection.} Take the long model in \eqref{eq:31-model} on $\Omega_i^{\lfloor X^{9002}\rfloor}$. Write $d_+$ for its dimension and $\gamma_+>0$ for its absolute trace gap. Thus
+\[
+ d_+\Le X^3,\qquad \log(2+d_+/f)=O(L),\qquad \epsilon_+\Le X^{-1000}.
+\]
+The images of distinct $x,y\in V'_z$ are separated by at least $\sqrt{2\gamma_+}-\epsilon_+$ in normalized Hilbert--Schmidt norm, by the trace gap on $x^{-1}y$. Packing disjoint balls of a fixed radius about these unit vectors in real dimension $2d_+^2$ gives $f_*\ll d_+^2$. In particular $d_+\to\infty$.
+
+Use this model on the balls $V'_{zs}$ and put
+\[
+ W_d=\log(2d_+),\qquad u_0=z\lceil K^{20}\rceil.
+\]
+Then $W_d=O(K)$, $W_d^2=o(f_*)$, $zW_d^6\Le u_0<ze(.4)$ and $\epsilon_+\Le e^{-100W_d}$. If every $1\ne y\in V'_{u_0}$ satisfies $h(C(y)\cap V'_{u_0})\Le f/K^2$, the hypotheses \eqref{eq:test-window} and \eqref{eq:13-error} hold since $f/K^2=o(f_*/W_d)$. This contradicts part~2 of Proposition~\ref{prop:133-detection}.
+
+\noindent\textup{(2)}\enspace \emph{A commuting set.} Choose a violating $y$. In $C(y)\cap V'_{u_0}$ take a largest fiber modulo the radical of $\langle C(y)\rangle$ and left multiply by the inverse of one of its members. This gives a subset $Z$ of a soluble group with
+\[
+ Z\subseteq V'_{2u_0},\qquad b=h(Z)\Ge3f/(4K^2).
+\]
+This uses the first bound in \eqref{eq:34-centralizers}. All words of length at most $X^{9000}$ on the symmetrization of $Z$ lie in the long model since $2u_0=X^{o(1)}$. Also $h(L_i)\Le X$. Apply Lemma~\ref{lem:17-1-abelian} to the restriction of the long model, taking $Y=Z$, $H=\langle Z\rangle$ and $W=K^{.51}$. Its conditions follow from
+\[
+ \log K=o(W),\qquad W=o(\log b),\qquad
+ \log(2+d_+/b)=O(L+\log K)=o(W).
+\]
+The log length is $O(W^{2/3}\log^{1/3}(2+W)+\log(2K))=o(K^{.35})$. Hence there is a pairwise commuting set $A$ satisfying
+\begin{equation}\label{eq:34-commuting}
+ A\subseteq V'_{r_A},\qquad r_A=2u_0e(.35),\qquad
+ h(A)\gg b/\log^2(2+d_+/b)\gg f/K^4.
+\end{equation}
+\noindent\textup{(3)}\enspace \emph{The short model.} Put $b_1=ze(.4)$ and $W_0=K^{.110}$. Then
+\[
+ r_A W_0^6<b_1,\qquad 10b_1<e(.513).
+\]
+By Lemma~\ref{lem:29-3-injective} the ball $V'_{b_1}$ lifts uniquely in the corresponding ball of $T_i^0$. All multiplicative relations $xy=z'$ among its members hold for these lifts by injectivity on the doubled ball. For the same reason the lifts of $A$ commute pairwise. On the lifted ball use the unitary representation and projection with fixed absolute trace gap from Proposition~\ref{prop:30-8-models}. The projection has rank $1\Le p\Le5f\exp(K^{.109})$ and its additive commutators with these unitaries have Hilbert--Schmidt norm at most $e^{-K^{.513}}\sqrt p$.
+
+Apply Lemma~\ref{lem:18-1-joint} with the lifted commuting set, the identity as the only additional element required to preserve each block, and $\tau=\exp(-K^{.2})$. Indeed $10^6 e^{-K^{.513}}\log(4p)\Le\tau^4$. This gives unitaries on dimension $p$ preserving the identity and inverses and simultaneously diagonal on $A$. Their normalized trace differs from that of the corresponding compression by at most $10\tau$ by Cauchy--Schwarz. They retain a fixed absolute trace gap and their normalized Hilbert--Schmidt multiplication error is at most $30\tau$. Transfer them to $V'_{b_1}$ by the unique lifts. Denote the resulting matrices by $\Pi$.
+
+\noindent\textup{(4)}\enspace \emph{The second estimate.} On the balls $V'_{r_A s}$, the second bound in \eqref{eq:34-centralizers} gives $f/K^{.116}=o(f_*/W_0)$, and $W_0^2=o(f_*)$. The log volumes are asymptotic to $f_*$ throughout $1\Le s\Le W_0^6$, and $30\tau\Le e^{-100W_0}$. Thus part~1 of Proposition~\ref{prop:133-detection} gives a state $\omega$ with $p\norm{\omega}\ll1$ and coefficients of modulus at most $2e^{-W_0}$ on the nonidentity left differences of $A$.
+
+The unit vectors $\Pi(x)\omega^{1/2}$ for $x\in A$ span a space of complex dimension at most $p$, by simultaneous diagonality. For $x\ne y$ the inner product has modulus at most
+\[
+ 2e^{-W_0}+30\tau\sqrt{p\norm{\omega}}\Le3e^{-W_0}.
+\]
+Indeed apply \eqref{eq:13-density} with $v=\omega^{1/2}$ and $H=I$ to the multiplication error. By Lemma~\ref{lem:9-1-vectors} we obtain
+\[
+ h(A)\ll(1+p e^{-2W_0})\log(4p)=o(f/K^5).
+\]
+This uses $\log(4p)=O(K)$ and $\exp(K^{.109}-2K^{.110})=o(K^{-6})$. This contradicts the lower bound in \eqref{eq:34-commuting}.
+\end{proof}
+\fi
+
+\section{Taking differences within a partition}\label{sec:pp-32-1}
+\ifoutline\else
+We return to a position $(\Gamma,N)$ of Chapter~\ref{ch:volume}. A restriction will use generators formed from left differences within the parts of a partition. We include short conjugates to apply the radical test, and the generators of $N$ to make the new subgroup contain the old kernel.
+
+% PP Pseudo-Proofs/32_progress/1_transfer.md#32_progress/1_transfer::def::tables
+\begin{definition}\label{def:32-1-tables}
+In the range $\log n>20a$ take a trial of Definition~\ref{def:26-7-trial}. Call it a \emph{passing trial} if its standard table is a passing table in Definition~\ref{def:29-1-passing} with $r_N=r$. Work at such a trial, with $Y=Y(r)$ generating $\Gamma$, $Y_N$ the kernel generators, $\Sigma=\alpha_\Gamma Y$ and $f=h(\Sigma)$. Use $E=K^3+Kh e^{-L}$ and set $b_0=\lceil K^9\rceil$. For
+\[
+ Y_N\subseteq A=A^{-1}\subseteq Y^{L'},\qquad
+       \varnothing\ne B'\subseteq A,
+\]
+partition $B'$ into nonempty parts $\mathcal P$. Define
+\[
+ \partial\mathcal P=\bigcup_{C\in\mathcal P} C^{-1}C,\qquad
+ Z'=(\partial\mathcal P)^{A^{b_0}}\cup Y_N,\qquad
+ F_A=\langle A\rangle,\qquad H=\langle Z'\rangle.
+\]
+The superscript denotes the union of the conjugates. The set $Z'$ is symmetric, contains $1$ and satisfies $Z'\subseteq Y^{(2+2b_0)L'}\subseteq Y^U$. In particular $H\Le F_A$ and $N\Le H$.
+\end{definition}
+
+% PP Pseudo-Proofs/32_progress/1_transfer.md#32_progress/1_transfer::lem::partition
+\begin{lemma}\label{lem:32-1-partition}
+With these choices,
+\begin{equation}\label{eq:34-partition}
+ h(q_{F_A}B')\Le\log|\mathcal P|+h(\alpha_H Z')+O(E).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $C\in\mathcal P$ and $b\in C$. Partition the elements $c\in C$ by $q_H(b^{-1}c)$, using at most $|q_H Z'|$ values. In one part the difference $z=c_1^{-1}c_2$ belongs to $\operatorname{Rad}H$, lies in $A^2$ and has $z^g\in H$ for all $g\in A^{b_0}$ by construction. By Lemma~\ref{lem:25-6-radical} we have $\beta_{F_A}(z)=1$.
+
+Thus all elements of one part have the same conjugation action on $q_{F_A}(P_{F_A})$. Use Lemma~\ref{lem:25-5-accounted} on $F_A$ with generating set $A$ to bound the number of its radical images in this part by $\exp(O(E))$. Both $A$ and $Z'$ are contained in $V_{X^{26}}$ since $U<X$. Summing over the parts and using Corollary~\ref{cor:25-3-fibers} for $H$ on $Z'$ gives
+\[
+ h(q_{F_A}B')\Le \log|\mathcal P|+h(q_H Z')+O(E)
+                   \Le\log|\mathcal P|+h(\alpha_H Z')+O(E).\qedhere
+\]
+\end{proof}
+
+% PP Pseudo-Proofs/32_progress/1_transfer.md#32_progress/1_transfer::lem::coset
+\begin{lemma}\label{lem:32-1-coset}
+Let $J\Le\Gamma$ and $\varnothing\ne C\subseteq J\cap Y^{e(.492)}$. Then
+\begin{equation}\label{eq:34-coset}
+ h(\alpha_\Gamma C)\Le h(q_J C)+f/K^{.119}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Within each fiber the labels lie in one coset of $\alpha_\Gamma(\operatorname{Rad}J)$, a soluble subgroup of $\alpha_\Gamma\Gamma$. They also belong to $\Sigma^{e(.492)}$. Use \eqref{eq:33-coset} on each coset and sum.
+\end{proof}
+
+% PP Pseudo-Proofs/32_progress/1_transfer.md#32_progress/1_transfer::lem::retention
+\begin{lemma}\label{lem:32-1-retention}
+For this assertion take any nonempty $B'\subseteq Y$, and now put $Z'=(B')^{-1}B'\cup Y_N$ and $H=\langle Z'\rangle$. Then
+\[
+ h(\alpha_H Z')\Ge h(\alpha_\Gamma B')-f/K^{.119}-O(E).
+\]
+\end{lemma}
+\begin{proof}
+Fix $b\in B'$. Left translation by $b^{-1}$ preserves the cardinality of the old label set, even if $b\notin H$. Apply \eqref{eq:34-coset} to $b^{-1}B'\subseteq H\cap Y^2$, then Corollary~\ref{cor:25-3-fibers} to $Z'\subseteq Y^2$ with this set itself as generators.
+\end{proof}
+\fi
+
+\section{Conjugates of a high element}\label{sec:pp-32-2}
+\ifoutline\else
+Suppose a high element has few distinct conjugates in the selected action. A short list of tests then gives a partition with few parts. The differences in each part centralize that element in the action on the perfect subgroup, so a large set of labels would give a high step.
+
+% PP Pseudo-Proofs/32_progress/2_high.md#32_progress/2_high::lem::high
+\begin{lemma}\label{lem:32-2-high}
+Suppose a passing trial has no high step. Use $\gamma=10^{-36}/4$ as in Definition~\ref{def:25-2-separated}. For a high $x\in Y^{L'}$ and $Y_N\subseteq A=A^{-1}\subseteq Y^{L'}$ let
+\[
+ m_H=\lceil10^6\gamma^{-2}K\rceil,\qquad
+ b_x(A)=h\bigl(\alpha_\Gamma(x^{A^{m_H+1}})\bigr).
+\]
+Then
+\begin{equation}\label{eq:34-high}
+ \begin{aligned}
+ h(q_{F_A}A)&\Le m_H b_x(A)+fK^{-20}+O(E),\\
+ h(\alpha_\Gamma A)&\Le m_H b_x(A)+fK^{-20}+O(E)+f/K^{.119}.
+ \end{aligned}
+\end{equation}
+In particular $b_x(A)=0$ when $\alpha_\Gamma A$ centralizes $\alpha_\Gamma(x)$.
+\end{lemma}
+\begin{proof}
+The number $m_H$ equals $m_*$ in Section~\ref{def:25-6-tests}. Apply Lemma~\ref{lem:25-6-chain} to $\beta_\Gamma$ on $q_\Gamma(P_\Gamma)$. Take its fewer than $m_H$ conjugators $g_j\in A^{m_H}$. Partition $B'=A$ by the tuple
+\[
+ \bigl(\alpha_\Gamma(x^{y g_j})\bigr)_j
+        \qquad(y\in A).
+\]
+There are at most $\exp(m_H b_x(A))$ parts. For two elements $y_1,y_2$ of a part, the label of $y_1^{-1}y_2$ commutes with the labels of all $x^{g_j}$. Restricting the selected action gives the same commutation in $\beta_\Gamma$. The chain lemma applies because the displacements of $x$ and of the differences are at most $2L'X^{25}$, below $DX^{-7\mathscr R}/20$ by Lemma~\ref{lem:25-1-size}. It gives commutation with $x^g$ for every $g\in F_A$ in this action.
+
+Conjugating back, the entire difference table $Z'$ of Definition~\ref{def:32-1-tables} centralizes $x$ in the action $\beta_\Gamma$, since $Y_N$ is already in its kernel. Each commutator with a generator from $Z'$ has parent displacement below $X^{27}$. By Lemma~\ref{lem:25-5-kernel} it centralizes $P_\Gamma$. The subgroup $C_\Gamma(P_\Gamma)$ is normal, so $[x,H]\subseteq C_\Gamma(P_\Gamma)$ for $H=\langle Z'\rangle$.
+
+Absence of a high step forces $h(\alpha_H Z')<fK^{-20}$. The first inequality follows from \eqref{eq:34-partition}. For the second apply \eqref{eq:34-coset} to $A$ in $F_A$, using $L'<e(.492)$.
+\end{proof}
+\fi
+
+\section{Products of low labels}\label{sec:pp-32-3}
+\ifoutline\else
+Compression bounds the number of low labels when no low step is available. We can then use the estimate for high elements to show that a product of two low labels remains low as long as the word lengths permit the conjugacy tests. This gives a stronger counting estimate on a shorter ball.
+
+% PP Pseudo-Proofs/32_progress/3_low.md#32_progress/3_low::lem::low
+\begin{lemma}\label{lem:32-3-low}
+In a passing trial with no step, put $\mathcal D=\{x\in\Sigma^{L'}:\ell(x)\Le\sigma\rho\}$. Then
+\begin{enumerate}
+\item $h(\mathcal D)=o(f)$.
+\item If $x_1,x_2\in\mathcal D\cap\Sigma^{L'-2}$ and $x_1x_2\in\Sigma^{L'}$, then $x_1x_2\in\mathcal D$.
+\item $h(\mathcal D\cap\Sigma^{e(.482)})\Le f/K^8$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Compression.} The table contains the identity. We have $f\to\infty$ and $E=o(fK^{-c})$ for every fixed $c$ by Definition~\ref{def:25-3-cost}. Also $U\Le T$, so $h(\Sigma^U)\Le2f$ by \eqref{eq:31-passing}. Apply Lemma~\ref{lem:27-1-low} to $\mathcal D$ and take one lift in $Y^{L'}$ of each member of the resulting set $\mathcal D'$. Call the set of lifts $B'$.
+
+Use $A=Y\cup B'\cup(B')^{-1}$ and the one-part partition of $B'$. Then $F_A=\Gamma$ and $h(q_{F_A} B')=h(\mathcal D')$, since $\alpha_\Gamma$ factors through $q_\Gamma$ and we chose one lift per label. Write $Z'$ for the conjugated difference table including $Y_N$. Since $b_0 L'\Le\mathcal M$, the conjugators have labels in $\Sigma^{\mathcal M}$. Kernel letters have identity label and can be replaced by identity differences. Therefore products of $M$ members of $Z'$ have rank at most $\kappa\rho/8$ by the compression estimate, using $M(2+2b_0)L'<U$ to stay in the domain of the lifts.
+
+With no low step, $h(\alpha_H Z')<fK^{-20}$. By \eqref{eq:34-partition},
+\[
+ h(\mathcal D)\Le h(\mathcal D')+o(f)
+        \Le f K^{-20}+O(E)+o(f)=o(f).
+\]
+\Needspace{16\baselineskip}
+\noindent\textup{(2)}\enspace \emph{Multiplication.} If $x_1x_2$ were high, choose a lift $x$ of this product in $Y^{L'}$. For $y\in\Sigma$ record $(x_1^y,x_2^y)$. Both entries are in $\mathcal D$ by conjugacy invariance and the length bound. Thus the record has log size $o(f)$. In a largest fiber $C$ we have $h(C)\Ge f-o(f)$. Every element of $C^{-1}C$ centralizes $x_1x_2$.
+
+Lift the fiber to $Y$, with one lift per label, and take all left differences of the lifts together with $Y_N$ as $A$. This gives $b_x(A)=0$ and $h(\alpha_\Gamma A)\Ge h(C)$. The second inequality of \eqref{eq:34-high} bounds this same log size by $o(f)$, a contradiction.
+
+\noindent\textup{(3)}\enspace \emph{The shorter interval.} Let $B'$ be a set of lifts in $Y^{e(.482)}$ of all labels in the assertion, one per label. Use the one-part construction of part~1 with this $B'$. In a product of at most $M$ conjugated differences all the contributing labels from $B'$ and their inverses are low. Conjugation preserves rank, and each conjugated difference is low by part~2, since the two conjugated letters and their product have length at most $(2+2b_0)e(.482)$ in $\Sigma$. Each additional kernel letter has label one. All intermediate products have length at most
+\[
+ M(2+2b_0)e(.482)<L'-2.
+\]
+Iterating part~2 shows the rank is at most $\sigma\rho\Le\kappa\rho/8$ eventually. Thus absence of a low step and \eqref{eq:34-partition} now give the bound $fK^{-20}+O(E)\Le f/K^8$ directly, with no preliminary compression.
+\end{proof}
+\fi

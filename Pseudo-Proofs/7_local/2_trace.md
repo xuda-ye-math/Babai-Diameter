@@ -1,9 +1,8 @@
 ---
 namespace: 7_local/2_trace
 imports:
-  - ../1_foundations/1_notation.md
-  - ../1_foundations/3_classical.md
   - 1_averages.md
+  - ../1_foundations/1_notation.md
 ---
 
 # A uniform trace gap on a subspace
@@ -26,26 +25,27 @@ We call the bound with $p^{-1}|\operatorname{tr}\sigma(x)|$ in place of the real
 
 ---
 
-<a id="7_local/2_trace::as::classical_window"></a>`as::classical_window` << [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/3_classical::def::support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support), [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model)
+<a id="7_local/2_trace::as::tests"></a>`as::tests` << [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model)
 
-**Assumption (Separation on a classical group).**
-Use the data of [averaging](1_averages.md#7_local/1_averages::as::averaging). The group $G$ is a nonabelian finite classical simple group of sufficiently large natural dimension $a$, and $V_1$ generates $G$. Suppose
+**Assumption (Simultaneous commutator tests).**
+Use the data of [averaging](1_averages.md#7_local/1_averages::as::averaging), so $k=10^{12}$, $R\ge sX^{10k}$, $\log|V_R|\le X$ and $d\le X^3$. Assume $V_s\ne\{1\}$ and
 
 $$
-                \|\pi(x)-I\|\ge10^{-5}\qquad(1\ne x\in V_R).
+        \min_{|\lambda|=1}\|\pi(w)-\lambda I\|
+                 \ge 5\cdot10^{-5}\qquad(1\ne w\in V_R).
 $$
 
-We take $X$ large enough that $a\le X$, using $a^2\ll\log|G|$ from [support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support). We apply word length estimates to the alphabet $V_1$. Its word ball of radius $t\ge1$ lies in $V_t$.
+For any $x_1,\ldots,x_k,z\in V_R\setminus\{1\}$, allowing repetitions, require that some $g\in V_{X^{4k}}$ satisfy $[x_i,z^g]\ne1$ for at least $k/24$ indices. Only this local requirement is made on the group action.
 
 ---
 
-<a id="7_local/2_trace::lem::failed_cut"></a>`lem::failed_cut` << [as::classical_window](#7_local/2_trace::as::classical_window), [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
+<a id="7_local/2_trace::lem::failed_cut"></a>`lem::failed_cut` << [as::tests](#7_local/2_trace::as::tests), [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
 
 **Lemma (A commutator small on the chosen subspace).**
-Let $v$ be as in [short_average](1_averages.md#7_local/1_averages::lem::short_average). Take $1\ne w\in V_t$, with $t\ge1$ and $20J(t+v)\le R$. For $|\lambda|=1$ set
+Let $v$ be as in [short_average](1_averages.md#7_local/1_averages::lem::short_average). Take $1\ne w\in V_t$, with $t\ge1$ and $20J(t+v)\le R$. Set
 
 $$
-             W=\pi(w),\qquad D=W-\lambda I,\qquad r=\|D\|_2^2 .
+             W=\pi(w),\qquad D=W-I,\qquad r=\|D\|_2^2 .
 $$
 
 Then $r\ge10^{-12}$. Suppose that $P$ is an orthogonal projection with
@@ -68,15 +68,7 @@ $$
 
 **Proof.**
 
-As $G$ is centerless and $V_1$ generates it, some $b\in V_1$ fails to commute with $w$. The expression for the group commutator as a product of four matrices gives
-
-$$
-      10^{-5}\le\|\pi([w,b])-I\|
-       \le\|D\pi(b)-\pi(b)D\|+3X^{-1000}
-       \le 2\sqrt r+3X^{-1000} .
-$$
-
-This proves the lower bound on $r$. When $p=0$, take any nonidentity $y_0\in V_1$. In either case there is $|\alpha|=1$ with
+The lower bound on $r$ follows from the operator separation and the inequality $\|D\|_2\ge\|D\|$. When $p=0$ take any nonidentity $y_0\in V_s$. In either case there is $|\alpha|=1$ with
 
 $$
  \begin{aligned}
@@ -86,7 +78,7 @@ $$
  \end{aligned}
 $$
 
-Indeed, expansion of the square gives the first equality on choosing the phase of the trace, with any phase allowed for trace zero. Use [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) to take $g\in V_{\lceil2X\rceil}$ such that $y=g y_0 g^{-1}$ does not commute with $w$. We have $y\in V_l$ since $s+2\lceil2X\rceil\le l$. Put $V=\overline\alpha\,\pi(y)$. Moving $P$ past $\pi(g)^*$ and using the product error gives
+Indeed, expansion of the square gives the first equality on choosing the phase of the trace, with any phase allowed for trace zero. Apply [tests](#7_local/2_trace::as::tests) to $k$ copies of $w$ and to $y_0$. This gives $g\in V_{X^{4k}}$ such that $y=y_0^g$ does not commute with $w$. We have $y\in V_l$ since $s+2X^{4k}\le l$. Put $V=\overline\alpha\,\pi(y)$. Moving $P$ past $\pi(g)^*$ and using the product error gives
 
 $$
    \|(V-I)P\|_2\le 10^{-23/2}\sqrt r+
@@ -117,10 +109,10 @@ For $h\in V_l$, moving $P$ through $\pi(h)^*$ costs at most $2\sqrt d X^{-980}$ 
 
 ---
 
-<a id="7_local/2_trace::lem::displacement_step"></a>`lem::displacement_step` << [as::classical_window](#7_local/2_trace::as::classical_window), [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
+<a id="7_local/2_trace::lem::displacement_step"></a>`lem::displacement_step` << [as::tests](#7_local/2_trace::as::tests), [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
 
 **Lemma (Halving squared displacement).**
-Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_average). Let $1\ne w\in V_t$ with $t\ge1$ and $20J(t+v)\le R$. Fix $|\lambda|=1$, and write $r=\|\pi(w)-\lambda I\|_2^2$. At least one of the following holds.
+Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_average). Let $1\ne w\in V_t$ with $t\ge1$ and $20J(t+v)\le R$. Write $r=\|\pi(w)-I\|_2^2$. At least one of the following holds.
 
 - There is a nonzero orthogonal projection $P$ of rank $p\le r/\eta$ with
 
@@ -134,7 +126,7 @@ Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_avera
 
 **Proof.**
 
-1. **Selecting conjugates.** Put $W=\pi(w)$ and $D=W-\lambda I$. Apply [interleaved_average](1_averages.md#7_local/1_averages::lem::interleaved_average) with $B=DD^*$ and then [spectral_block](1_averages.md#7_local/1_averages::lem::spectral_block) to $M=\mathbb E\,LBL^*$. Write $F=I-P$. If the first conclusion fails, [failed_cut](#7_local/2_trace::lem::failed_cut) applies to this $P$ and gives $z\ne1$. We have $r\ge10^{-12}$.
+1. **Selecting conjugates.** Put $W=\pi(w)$ and $D=W-I$. Apply [interleaved_average](1_averages.md#7_local/1_averages::lem::interleaved_average) with $B=DD^*$ and then [spectral_block](1_averages.md#7_local/1_averages::lem::spectral_block) to $M=\mathbb E\,LBL^*$. Write $F=I-P$. If the first conclusion fails, [failed_cut](#7_local/2_trace::lem::failed_cut) applies to this $P$ and gives $z\ne1$. We have $r\ge10^{-12}$.
 
    Take independent copies $L_1,\ldots,L_k$ of $L$ with corresponding group elements $g_i$. Set
 
@@ -153,7 +145,7 @@ Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_avera
 
    Thus $\mathbb E\operatorname{tr} S^2\le 4kr+2\eta k(k-1)r\le6kr$. Fix a realization with $\|S\|_2^2\le6kr$.
 
-2. **One conjugator and two estimates.** Apply [simultaneous](../1_foundations/3_classical.md#1_foundations/3_classical::lem::simultaneous) to $w^{g_1},\ldots,w^{g_k}$ and $z$. Repetitions are allowed. There is $h$ of $V_1$-length at most $a^{4k}\le l$ such that at least $k/3$ of the commutators $[w^{g_i},z^h]$ are nonidentity. Write $U=\pi(h)(\pi(z)-I)\pi(h)^*$. For the first sum below split $U=FU+PU$ in each $D_i U$. For the second split $U=UF+UP$ in each $U D_i$. Normality gives $F D_i^*D_i F=B_i$ as well. Hence
+2. **One conjugator and two estimates.** Apply [tests](#7_local/2_trace::as::tests) to $w^{g_1},\ldots,w^{g_k}$ and $z$. Their radii are at most $t+2J(t+v)$ and $2t+2l$, both at most $R$. There is $h\in V_{X^{4k}}\subseteq V_l$ such that at least $k/24$ of the commutators $[w^{g_i},z^h]$ are nonidentity. Write $U=\pi(h)(\pi(z)-I)\pi(h)^*$. For the first sum below split $U=FU+PU$ in each $D_i U$. For the second split $U=UF+UP$ in each $U D_i$. Normality gives $F D_i^*D_i F=B_i$ as well. Hence
 
    $$
      \begin{aligned}
@@ -173,7 +165,7 @@ Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_avera
              \le(80/\sqrt k+32\cdot10^{-14})kr<10^{-4}kr .
    $$
 
-   Some $i$ with $[w^{g_i},z^h]\ne1$ has $\|D_iU-UD_i\|_2^2\le3\cdot10^{-4}r$.
+   Some $i$ with $[w^{g_i},z^h]\ne1$ has $\|D_iU-UD_i\|_2^2\le24\cdot10^{-4}r$.
 
 3. **Returning to the group.** Take $w'=[w^{g_i},z^h]$. All its partial products, including those in the expressions for $g_i$ and $z$, belong to the model domain. Indeed the sum of the individual radius bounds is at most
 
@@ -181,11 +173,11 @@ Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_avera
              2\big(t+2J(t+v)\big)+2(2t+4l)\le20J(t+v).
    $$
 
-   The two matrices $D_i+\lambda I$ and $U+I$ are unitary. Their additive commutator is $D_iU-UD_i$. Multiplying it on the right by their two adjoints in order gives their multiplicative commutator minus $I$. Replacing each $L_i$ in that product by $\pi(g_i)$ costs at most $2J X^{-1000}$ per occurrence. The product rule costs at most $12X^{-1000}$ more for the word on $g_i,w,h,z$ and their inverses. Thus
+   The two matrices $D_i+I$ and $U+I$ are unitary. Their additive commutator is $D_iU-UD_i$. Multiplying it on the right by their two adjoints in order gives their multiplicative commutator minus $I$. Replacing each $L_i$ in that product by $\pi(g_i)$ costs at most $2J X^{-1000}$ per occurrence. The product rule costs at most $12X^{-1000}$ more for the word on $g_i,w,h,z$ and their inverses. Thus
 
    $$
        \|\pi(w')-I\|_2
-        \le\sqrt{3\cdot10^{-4}r}+(8J+12)\sqrt d\,X^{-1000}
+        \le\sqrt{24\cdot10^{-4}r}+(8J+12)\sqrt d\,X^{-1000}
         \le\sqrt{r/2},
    $$
 
@@ -193,29 +185,14 @@ Take $v$ from [short_average](1_averages.md#7_local/1_averages::lem::short_avera
 
 ---
 
-<a id="7_local/2_trace::thm::trace_gap"></a>`thm::trace_gap` << [as::classical_window](#7_local/2_trace::as::classical_window), [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms), [def::trace_gap](#7_local/2_trace::def::trace_gap)
+<a id="7_local/2_trace::thm::trace_gap"></a>`thm::trace_gap` << [as::tests](#7_local/2_trace::as::tests), [7_local/1_averages::as::averaging](1_averages.md#7_local/1_averages::as::averaging), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms), [def::trace_gap](#7_local/2_trace::def::trace_gap)
 
 **Theorem (A compressed model with an absolute trace gap).**
-Under the classical window assumption, set
-
-$$
-       m_*=\min_{\substack{1\ne x\in V_s\\|\lambda|=1}}
-                               \|\pi(x)-\lambda I\|_2^2 .
-$$
-
-There is an orthogonal projection $P$ of rank $1\le p\le\min(d,10^{12}m_*)$ such that
-
-$$
-     \max_{g\in V_l}\|\pi(g)P-P\pi(g)\|\le X^{-980},\qquad
-             |\operatorname{tr}(P\pi(y))|\le(1-10^{-36})p
-                                    \quad(1\ne y\in V_s).
-$$
-
-On $V_s$ the unitary polar factors of the compressions to the range of $P$ give a local model of dimension $p$, error at most $10X^{-1000}$ and absolute trace gap $10^{-36}/2$.
+Under the simultaneous commutator [tests](#7_local/2_trace::as::tests) and the [averaging](1_averages.md#7_local/1_averages::as::averaging) assumptions, there is a local unitary model on $V_s$ of dimension at most $3d$, error at most $10X^{-1000}$ and absolute trace gap $10^{-36}/4$. It retains operator distance at least $5\cdot10^{-5}$ from every unit scalar at all nonidentity elements.
 
 **Proof.**
 
-1. **Iteration.** Start with a minimizing $x,\lambda$, which exist by finiteness and compactness. Use [displacement_step](#7_local/2_trace::lem::displacement_step) with $w=x$ and $t=s$. Whenever the projection is unavailable, pass to $w'$ and use phase one at the next step. Squared displacement is divided by at least two, so every projection returned has rank at most $m_*/\eta$.
+1. **Iteration.** Start with any $1\ne x\in V_s$. Apply [displacement_step](#7_local/2_trace::lem::displacement_step) starting at $w=x$ and $t=s$. Whenever the projection is unavailable, pass to $w'$, halving the squared displacement.
 
    Let $m=\lceil30\log(2X)\rceil$. The radius update $t'=20J(t+v)$ satisfies $t'+v\le40J(t+v)$. The largest radius needed through $m$ steps is at most
 
@@ -225,23 +202,13 @@ On $V_s$ the unitary polar factors of the compressions to the range of $P$ give 
 
    Here $30\log(40J)<6400$ and $v\le l X^{1500}\le2sX^{4k+1510}$. If all $m$ steps halved the squared displacement, the final nonidentity element would have squared distance to $I$ at most $4d\,2^{-m}<10^{-10}$. This contradicts separation in operator norm. Thus a projection as asserted is returned.
 
-2. **Polar factors.** On the range of $P$ write $T_y=P\pi(y)P$. Both off-diagonal blocks of $\pi(y)$ relative to $P$ have norm at most $X^{-980}$. Consequently for $y,z,yz\in V_s$,
+2. **Compression.** The returned projection $P$ has rank $1\le p\le d$, commutes with $\pi(y)$ up to $X^{-980}$ for $y\in V_s$ and satisfies
 
    $$
-    \begin{aligned}
-       0\preceq I-T_y^* T_y
-           &=P\pi(y)^*(I-P)\pi(y)P\preceq X^{-1960} I,\\
-       \|T_{yz}-T_yT_z\|
-           &\le X^{-1000}+\|P\pi(y)(I-P)\pi(z)P\|
-              \le X^{-1000}+X^{-1960}.
-    \end{aligned}
+               |\operatorname{tr}(P\pi(y))|\le(1-10^{-36})p
+                                        \qquad(1\ne y\in V_s).
    $$
 
-   All singular values of $T_y$ lie between $\sqrt{1-X^{-1960}}$ and one. Its unitary polar factor $\sigma(y)$ differs from $T_y$ by at most $X^{-1960}$. Uniqueness preserves the identity and inversion. In the product estimate the three replacements cost at most $3X^{-1960}$, giving the stated model error. Finally,
+   Apply [polar](../1_foundations/1_notation.md#1_foundations/1_notation::lem::polar) on $V_s$ with commutator bound $X^{-980}$. The model $\sigma$ has error at most $X^{-1000}+4X^{-1960}$ and absolute trace gap at least $10^{-36}-X^{-1960}\ge10^{-36}/2$, since the normalized trace changes by at most the operator norm error.
 
-   $$
-            p^{-1}|\operatorname{tr}\sigma(y)|
-              \le p^{-1}|\operatorname{tr}(P\pi(y))|+X^{-1960}
-              \le 1-10^{-36}/2\qquad(1\ne y\in V_s).
-                            \qquad\blacksquare
-   $$
+3. **Scalar separation.** Take the direct sum of $\pi$ restricted to $V_s$ and $\lceil d/p\rceil$ copies of $\sigma$. The first summand preserves the scalar separation. The compressed summands occupy at least half the dimension, giving the stated absolute gap by the triangle inequality. The total dimension is at most $3d$, and the product error is bounded by the largest summand error. $\blacksquare$

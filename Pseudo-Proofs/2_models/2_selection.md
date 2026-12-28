@@ -6,14 +6,14 @@ imports:
 
 # Choosing two adjacent commutators
 
-Assume [failure](1_window.md#2_models/1_window::as::failure) and fix a sequence supplied by [witnesses](1_window.md#2_models/1_window::lem::witnesses). This module selects two adjacent terms of that sequence and a radius for translating $v$. The same choices will work for a slightly increased density bound and a slightly decreased radius.
+Assume [failure](1_window.md#2_models/1_window::as::failure) and use the segments from [witnesses](1_window.md#2_models/1_window::lem::witnesses). We work within one stage. If the last energy does not fall far below the first, two adjacent terms can be compared using a common pair of probability laws.
 
 ---
 
 <a id="2_models/2_selection::def::geometric"></a>`def::geometric` << [2_models/1_window::def::alphabet](1_window.md#2_models/1_window::def::alphabet), [2_models/1_window::as::window](1_window.md#2_models/1_window::as::window)
 
 **Definition (Geometric walks).**
-Write $\sigma$ for the uniform probability on $\mathcal A$. For $a>1$, define
+Write $\sigma$ for the probability law on the group obtained by taking a uniform position in the current alphabet $\mathcal A$. For $a>1$, define
 
 $$
  \nu_a=\sum_{j\ge0}a^{-1}(1-a^{-1})^j\sigma^{*j},
@@ -53,78 +53,107 @@ The negative logarithm is $O(u+X\log X)=o(X^2)$. The translation bound follows b
 
 ---
 
-<a id="2_models/2_selection::def::energies"></a>`def::energies` << [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth), [def::geometric](#2_models/2_selection::def::geometric)
+<a id="2_models/2_selection::lem::mean_square"></a>`lem::mean_square` << [def::geometric](#2_models/2_selection::def::geometric), [2_models/1_window::as::window](1_window.md#2_models/1_window::as::window)
+
+**Lemma (Mean square displacement).**
+Write $\mathcal E(w)=\mathbb E_{s\sim\sigma}L_w(s)^2$. For $a>1$,
+
+$$
+        \mathbb E_{d\sim\nu_a}L_w(d)^2\le(a-1)\mathcal E(w).
+$$
+
+**Proof.**
+The operator $P_\sigma=\mathbb E_\sigma U_s$ is a self-adjoint contraction. At length $j$ the expectation is $2\langle w,(I-P_\sigma^j)w\rangle$. Apply $1-t^j\le j(1-t)$ on $[-1,1]$ and average over $j$. $\blacksquare$
+
+---
+
+<a id="2_models/2_selection::def::energies"></a>`def::energies` << [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth), [2_models/1_window::def::alphabet](1_window.md#2_models/1_window::def::alphabet), [def::geometric](#2_models/2_selection::def::geometric)
 
 **Definition (Constrained energies).**
-Use the sequence $x_0,\ldots,x_{I_0}$ fixed above. For parameters in the ranges
+At stage $0\le q\le X$, put
 
 $$
- X^3\le b\le X^8,\qquad 1/12\le c\le1/4,\qquad
- Q^{-1/100}\le\lambda\le1,
+  b_q^+=X^{700}-4qX^{600},\qquad b_q^-=b_q^+-X^{600},
+  \qquad a_*=nX^{500}.
 $$
 
-let $\mathcal P_b$ consist of probability measures bounded pointwise by $e^b\nu$. Set
+Use the current segment $x_0,\ldots,x_{I_0}$ with center $v=v_q$. For $b_q^-\le b\le b_q^+$, $0\le c\le2X^{-100}$ and $Q^{-1/100}\le\lambda\le1$, let $\mathcal P_b$ consist of the probability measures bounded pointwise by $e^b\nu$. Set
 
 $$
  \begin{aligned}
  A_j(b,z)&=\max_{\rho\in\mathcal P_b}
                   \mathbb E_{g\sim\rho}\|\beta_z(x_j^g)\|^2,\\
- F_j(b,c)&=\min_{\|z\|\le c\|v\|} A_j(b,z),\\
- G_i(b,c,\lambda)&=\min_{\|z\|\le c\|v\|}
+ F_j(b,c)&=\min_{\|z\|\le c} A_j(b,z),\\
+ G_i(b,c,\lambda)&=\min_{\|z\|\le c}
       \big(A_i(b,z)+\lambda A_{i-1}(b,z)\big)
                          \qquad(1\le i\le I_0).
  \end{aligned}
 $$
 
-These extrema exist by compactness and continuity in the variables being optimized. The maximum over the probability polytope is a maximum of finitely many convex quadratic functions of $z$.
+These extrema exist by compactness and continuity. The maximum over the probability polytope is a maximum of finitely many convex quadratic functions of $z$.
 
 ---
 
-<a id="2_models/2_selection::lem::range"></a>`lem::range` << [def::energies](#2_models/2_selection::def::energies), [def::geometric](#2_models/2_selection::def::geometric), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure)
+<a id="2_models/2_selection::def::entry"></a>`def::entry` << [def::energies](#2_models/2_selection::def::energies), [def::geometric](#2_models/2_selection::def::geometric), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth), [2_models/1_window::as::window](1_window.md#2_models/1_window::as::window)
 
-**Lemma (Logarithmic range).**
-The energies satisfy
+**Definition (Entry estimates and energy drop).**
+Take $v_0$ from [initial](1_window.md#2_models/1_window::lem::initial). The entry estimates at stage $q$ are
 
 $$
- \begin{gathered}
-    (D/(2D_+))^2\le F_j(b,c)\le (RQ^{205})^2,\\
-    F_i(b,c)\le G_i(b,c,\lambda)\le (RQ^{205})^2,\\
-    G_i(b,c,\lambda)\le17F_{i-1}(b+X^2,c)
-                                \quad(b+X^2\le X^8).
- \end{gathered}
+    \|v_q-v_0\|\le X^{-90},\qquad
+    d_q:=\sqrt{a_*\,\mathcal E(v_q)}\le(1+10q)X^{-100},\qquad
+    B_q:=A_0(b_q^+,0)\le Q^{-3200}.
 $$
 
-The logarithms of the minima lie in an interval of length $O(u\log X)$.
+A drop means $F_{I_0}(b_q^-,2X^{-100})<Q^{-1000}B_q$.
+
+---
+
+<a id="2_models/2_selection::lem::range"></a>`lem::range` << [def::entry](#2_models/2_selection::def::entry), [def::energies](#2_models/2_selection::def::energies), [def::geometric](#2_models/2_selection::def::geometric), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure)
+
+**Lemma (Initial estimates and logarithmic range).**
+The entry estimates hold at stage zero. At any stage satisfying them, throughout the parameter ranges,
+
+$$
+   e^{-3X}\le F_j(b,c),\qquad
+   F_i(b,c)\le G_i(b,c,\lambda)
+      \le17 F_{i-1}(b+X^2,c)\quad(b+X^2\le b_q^+) .
+$$
+
+For $b+(I_0+1)X^2\le b_q^+$ the upper bound on all these minima is $17^{I_0+1} B_q\le Q^{-3100}$.
 
 **Proof.**
-By [window](1_window.md#2_models/1_window::as::window), for each allowed translation there is a short conjugator witnessing displacement at least $3D/(4D_+)$. Its point mass is in $\mathcal P_b$ by [walk_bounds](#2_models/2_selection::lem::walk_bounds), proving the lower bound.
+At stage zero [initial](1_window.md#2_models/1_window::lem::initial) gives $d_0\le3Q^{-1800}X^{250}<X^{-100}$. For any $\rho\in\mathcal P_{b_0^+}$ multiply path probabilities by $\rho(g)/\nu(g)$ at the endpoint. The event that the path has more than $nX^{705}$ steps then has probability at most $\exp(b_0^+-X^{705}/2)\le e^{-X^{704}}$. Otherwise $x_0^g$ has $S$-length at most $2nX^{705}+Q^2\le Q^{201}$. Thus $B_0\le9Q^{-3398}+4e^{-X^{704}}\le Q^{-3200}$.
 
-Test the minima at $z=0$. Under the geometric path measure for $\nu$, a step count $J>nX^{12}$ has probability at most $e^{-X^{12}/2}$. A law $\rho\in\mathcal P_b$ is realized by multiplying path probabilities by $\rho(g)/\nu(g)$ at the endpoint $g$. Even under this law the exceptional probability is at most $e^{-X^{10}}$. Outside the exception,
+For the lower bound, the short conjugates of $x_j$ in [covering](1_window.md#2_models/1_window::lem::covering) generate its normal closure since $|x_j|_S\le Q^{1904}$. Together with inverses and $1$, they have a product of length at most $\lceil e^X\rceil+1$ outside $S^{Q^{3000}}$. Otherwise their balls keep growing by at least one point per step, exceeding $e^X$, or have filled a normal subgroup contained in that ball. Both are impossible.
 
-$$
-        \|\beta(x_j^g)\|\le R(2nX^{12}+Q^2).
-$$
+The product has displacement at least one at $v_0$, hence at least $1/2$ at $v_q+z$. By subadditivity some short conjugate has displacement at least $e^{-X}/4$, and the point mass at its conjugator is allowed by [walk_bounds](#2_models/2_selection::lem::walk_bounds). This gives the lower bound, including for the first energy at $q=X$.
 
-On the exception the bound $2\|v\|$ suffices since $\|v\|\le e^X$. The two energy terms together are at most $(RQ^{205})^2$.
-
-For the last comparison use $x_i^g=[x_{i-1}^g,x_{i-1}^{gh_{i-1}}]$ and
+For the upper comparison use $x_i^g=[x_{i-1}^g,x_{i-1}^{gh_{i-1}}]$ and
 
 $$
-        \|\beta_z([p,q])\|\le2(\|\beta_z(p)\|+\|\beta_z(q)\|).
+     \|\beta_z([p,p'])\|\le2(\|\beta_z(p)\|+\|\beta_z(p')\|).
 $$
 
-The law of $gh_{i-1}$ belongs to $\mathcal P_{b+X^2}$ by [walk_bounds](#2_models/2_selection::lem::walk_bounds). Squaring, integrating and adding the term with coefficient $\lambda$ gives an upper bound $17A_{i-1}(b+X^2,z)$ before minimization. The logarithmic range follows from $R\le D\le D_+$ and $\log D_+=O(u\log X)$. $\blacksquare$
+Right translation by $h_{i-1}$ sends $\mathcal P_b$ into $\mathcal P_{b+X^2}$ by [walk_bounds](#2_models/2_selection::lem::walk_bounds). Thus $A_i(b,z)\le16A_{i-1}(b+X^2,z)$. Adding the term with coefficient $\lambda$ and minimizing proves the comparison. Iterating before minimization and testing at zero gives the asserted upper bound, since $I_0=o(u)$. $\blacksquare$
 
 ---
 
-<a id="2_models/2_selection::def::parameters"></a>`def::parameters` << [def::energies](#2_models/2_selection::def::energies), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth)
+<a id="2_models/2_selection::def::parameters"></a>`def::parameters` << [def::entry](#2_models/2_selection::def::entry), [def::energies](#2_models/2_selection::def::energies), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth)
 
 **Definition (Comparison parameters).**
-Allow $1\le i\le I_0$, $2X^3\le b\le X^8/2$, $1/8\le c\le1/5$ and $Q^{-1/100}\le\lambda\le1$. Write
+Work at a stage satisfying the entry estimates. Take $N=X^4$ and grid points
 
 $$
- b'=b+X^3,\qquad \delta=X^{-6},\qquad
- G=G_i(b,c,\lambda),\qquad G'=G_i(b',c-\delta,\lambda).
+    b(j)=b_q^-+jX^3,\qquad c(j)=2X^{-100}-j\delta,\qquad
+    \delta=X^{-106},\qquad 0\le j\le N+1 .
+$$
+
+Thus $b(j)+(I_0+1)X^2\le b_q^+$ and $c(j)\ge X^{-100}$. Choose $1\le i\le I_0$, an index $0\le j<N$ and $Q^{-1/100}\le\lambda\le1$. Write
+
+$$
+ b=b(j),\quad c=c(j),\quad b'=b+X^3,\quad
+ G=G_i(b,c,\lambda),\quad G'=G_i(b',c-\delta,\lambda).
 $$
 
 A selection is successful if
@@ -138,23 +167,16 @@ for every minimizer $z'$ in the definition of $G'$.
 
 ---
 
-<a id="2_models/2_selection::lem::selection"></a>`lem::selection` << [def::parameters](#2_models/2_selection::def::parameters), [def::energies](#2_models/2_selection::def::energies), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure)
+<a id="2_models/2_selection::lem::selection"></a>`lem::selection` << [def::parameters](#2_models/2_selection::def::parameters), [def::entry](#2_models/2_selection::def::entry), [def::energies](#2_models/2_selection::def::energies), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure), [2_models/1_window::def::depth](1_window.md#2_models/1_window::def::depth)
 
 **Lemma (Simultaneous selection).**
-There is a successful selection.
+If a stage satisfying the entry estimates has no drop, there is a successful selection. The errors tend to zero uniformly over such stages.
 
 **Proof.**
-Use a grid of $N=\lfloor X^5/4\rfloor$ steps,
+Choose $i$ uniformly from $1,\ldots,I_0$, $j$ uniformly from $0,\ldots,N-1$ and $\lambda$ uniformly from the first $\lfloor u/100\rfloor$ terms of $1,1/2,1/4,\ldots$, independently. Thus $\lambda/2\ge Q^{-1/100}$. Passing to $b',c-\delta$ advances one grid step. Both changes increase the minimum weakly, so telescoping and [range](#2_models/2_selection::lem::range) give
 
 $$
-       b_j=(j+2)X^3,\qquad c_j=1/5-jX^{-6}
-                       \qquad(0\le j\le N+1).
-$$
-
-Choose $i$ uniformly from $1,\ldots,I_0$, $j$ uniformly from $0,\ldots,N-1$ and $\lambda$ uniformly from the first $\lfloor u/100\rfloor$ terms of $1,1/2,1/4,\ldots$, independently. Put $b=b_j$ and $c=c_j$. Passing to $b',c-\delta$ advances one grid step. Both changes increase the minimum weakly, so telescoping and [range](#2_models/2_selection::lem::range) give
-
-$$
-   0\le\mathbb E\log(G'/G)\ll u\log X/N=o(1).
+   0\le\mathbb E\log(G'/G)\ll X/N=o(1).
 $$
 
 At any minimizer $z'$ for $G'$, halving $\lambda$ saves at least $\lambda A_{i-1}(b',z')/2$. With $G''=G_i(b',c-\delta,\lambda/2)$ we get
@@ -163,17 +185,18 @@ $$
   \frac{\lambda A_{i-1}(b',z')}{2G'}\le1-G''/G'\le\log(G'/G'').
 $$
 
-At fixed $i,j$ the last logarithm telescopes in $\lambda$. By [range](#2_models/2_selection::lem::range), its average is at most
+At fixed $i,j$ the last logarithm telescopes in $\lambda$. Write $F_i[j]=F_i(b(j),c(j))$. By [range](#2_models/2_selection::lem::range), the average is at most
 
 $$
- \frac{\log 17+\log F_{i-1}(b_{j+2},c_{j+2})-\log F_i(b_{j+1},c_{j+1})}
+   \frac{\log 17+\log F_{i-1}[j+2]-\log F_i[j+1]}
       {\lfloor u/100\rfloor}.
 $$
 
-Indeed $b_{j+2}\ge b'+X^2$ and $c_{j+2}\le c-\delta$. Replacing $j+2$ by $j+1$ in the numerator costs $O(u\log X/N)$ on averaging over $j$. The remaining differences telescope in $i$. Thus
+Indeed $b(j+2)\ge b'+X^2$ and $c(j+2)\le c-\delta$. Replacing $j+2$ by $j+1$ in the numerator costs $O(X/N)$ on averaging over $j$. The remaining differences telescope in $i$. Now $F_0[j+1]\le B_q$ and $F_{I_0}[j+1]\ge F_{I_0}[0]\ge Q^{-1000} B_q$ by the absence of a drop. Thus
 
 $$
- \mathbb E\log(G'/G'')\ll 1/u+(\log X)/N+(\log X)/I_0=o(1).
+ \mathbb E\log(G'/G'')\le
+   \frac{\log17+O(X/N)+1000u/I_0}{\lfloor u/100\rfloor}=o(1).
 $$
 
 Choose a triple with the sum of the two nonnegative logarithms at most its mean. This works for all minimizers. $\blacksquare$
@@ -183,7 +206,7 @@ Choose a triple with the sum of the two nonnegative logarithms at most its mean.
 <a id="2_models/2_selection::lem::uniform_laws"></a>`lem::uniform_laws` << [def::parameters](#2_models/2_selection::def::parameters), [def::energies](#2_models/2_selection::def::energies), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure)
 
 **Lemma (One pair of laws for every center).**
-For a successful selection there are $\rho_+,\rho_-\in\mathcal P_b$ such that for every $\|z\|\le c\|v\|$,
+For a successful selection there are $\rho_+,\rho_-\in\mathcal P_b$ such that for every $\|z\|\le c$,
 
 $$
     \mathbb E_{\rho_+}\|\beta_z(x_i^g)\|^2

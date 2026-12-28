@@ -24,20 +24,6 @@ where the minimum is over the algebraic closure. We call $x$ large in support if
 
 ---
 
-<a id="1_foundations/3_classical::lem::centralizer"></a>`lem::centralizer` << [def::support](#1_foundations/3_classical::def::support)
-
-**Lemma (A fixed drop in logarithmic order).**
-For large enough $a$, any $x$ large in support satisfies
-
-$$
- \log|C_P(x)|\le (1-\delta/4)\log|P|.
-$$
-
-**Proof.**
-By [LarsenTiep](../references.md#references::ref::LarsenTiep), the class of a lift has at least $|\widetilde P|^{\delta/3}$ elements. Each fiber over the projective class has size at most $a$, since scalar matrices in the cover have determinant one. As $\log a=o(\log|P|)$, the projective class has size at least $|P|^{\delta/4}$. Apply orbit–stabilizer. $\blacksquare$
-
----
-
 <a id="1_foundations/3_classical::lem::degree"></a>`lem::degree` << [1_foundations/1_notation::def::scale](1_notation.md#1_foundations/1_notation::def::scale)
 
 **Lemma (Small complex representations).**

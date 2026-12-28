@@ -5,51 +5,42 @@ Gaussian elimination reduces any invertible $n\times n$ matrix over the field of
 For $n\Ge3$ the invertible matrices over this field form the simple group $\mathrm{PSL}_n(2)$. Its order is $\prod_{j=0}^{n-1}(2^n-2^j)$, whose logarithm is asymptotic to $n^2\log 2$. Babai's conjecture would give a polynomial bound in $n$ for every choice of generators.
 \fi
 
-\section{Three diameter bounds}\label{sec:bounds}
+\section{The main theorem}\label{sec:bounds}
 \ifoutline\else
 Let $S$ generate a finite group $G$. The undirected Cayley diameter $\Delta(G,S)$ is the least integer $m$ such that every element of $G$ is a product of at most $m$ letters from $S\cup S^{-1}$. Write $\Delta(G)$ for the maximum over all generating sets. Babai's conjecture \citep{BabaiSeress} asks whether $\Delta(G)$ is bounded by a fixed power of $\log |G|$ for all nonabelian finite simple groups $G$.
 
-All logarithms are natural unless a base is indicated. We use the following bound for the alternating group $A_n$.
+All logarithms are natural unless a base is indicated. For the alternating groups we use the theorem of Thomas and Eberhard \citep{ThomasEberhard}.
 
-% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::as::alternating
-\begin{assumption}\label{as:alternating}
-There is an absolute constant $c$ such that $\Delta(A_n)\Le n^c$ for $n\Ge5$.
-\end{assumption}
-
-Our proof uses the classification of finite simple groups \citep{Wilson}.
+% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::prop::alternating
+\begin{mainproposition}[Thomas and Eberhard]\label{prop:alternating}
+There is an absolute constant $c$ such that $\Delta(A_n)\Le n^c$ for every $n\Ge5$.
+\end{mainproposition}
 
 % PP Pseudo-Proofs/34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main
 \begin{maintheorem}\label{thm:uniform}
-Under Assumption~\ref{as:alternating}, let $G$ be a nonabelian finite simple group and let $S$ be any generating set. Put $X=\lceil\log |G|\rceil$. Then, uniformly in $G$ and $S$,
+Let $G$ be a nonabelian finite simple group and $S$ any generating set of $G$. Put $X=\lceil\log |G|\rceil$. Then
 \[
-  \Delta(G,S)\Le X^{(\log X)^{1/2+o(1)}}.
+  \Delta(G,S)\Le X^{O((\log X)^{1/2})}.
 \]
-More precisely, for every $\varepsilon>0$ there is a constant $C_\varepsilon$ independent of $G$ and $S$ such that
+Equivalently, there is an absolute constant $C$ such that
 \begin{equation}\label{eq:target}
-  \log\Delta(G,S)\Le C_\varepsilon(\log X)^{3/2+\varepsilon}.
+  \log\Delta(G,S)\Le C(\log X)^{3/2}.
 \end{equation}
 \end{maintheorem}
 
-The constant in \eqref{eq:target} can depend on $\varepsilon$. We do not obtain the endpoint $\varepsilon=0$.
+Replacing the exponent $3/2$ in the second inequality by $1$ gives $\Delta(G,S)\Le X^C$, the bound conjectured by Babai. For example, for $\mathrm{PSL}_n(2)$ we have $\log X=2\log n+O(1)$. Theorem~\ref{thm:uniform} bounds the number of letters needed to express any matrix in any generators and their inverses by $n^{O(\sqrt{\log n})}$.
+
+We use the classification of finite simple groups \citep{Wilson}. Proposition~\ref{prop:alternating} enters both for $G$ itself and for alternating sections of subgroups. The proof of Theorem~\ref{thm:uniform} ends in
 \ifnum\StopAfterPart<13
-The proof of Theorem~\ref{thm:uniform} ends in Section~37.4 of the full manuscript.
+the final section of the chapter on the diameter bound in the full manuscript.
+\else
+\hyperref[proof:uniform]{Section~\ref*{sec:pp-34-4}}.
 \fi
-
-The preliminary estimate $\Delta(G)\Le X^{O(\log X)}$ makes it possible to handle small simple sections at polynomial cost. We also give a shorter argument for the following intermediate estimate.
-
-% PP Pseudo-Proofs/16_diameter/3_diameter.md#16_diameter/3_diameter::thm::main
-\begin{proposition}\label{thm:diameter}
-Under Assumption~\ref{as:alternating}, for every nonabelian finite simple group $G$ and generating set $S$,
-\[
-   \Delta(G,S)\Le X^{O(\log X/\log\log X)},\qquad X=\lceil\log |G|\rceil.
-\]
-The implied constant is independent of $G$ and $S$.
-\end{proposition}
 
 \begin{table}[!htb]
   \centering
   \input{figures/comparison}
-  \caption{Diameter bounds and Babai's conjecture for nonabelian finite simple groups with arbitrary generating sets. Here $X=\lceil\log|G|\rceil$. The exponent in the first row depends on the rank bound. The three estimates from this paper use Assumption~\ref{as:alternating}.}
+  \caption{Bounds and conjecture for the undirected diameter over arbitrary generating sets. Here $X=\lceil\log|G|\rceil$. The constant in the first exponent may depend on the bound on the rank.}
   \label{tab:comparison}
 \end{table}
 \fi
@@ -58,48 +49,36 @@ The implied constant is independent of $G$ and $S$.
 \ifoutline\else
 Babai, Kantor and Lubotzky \citep[Theorem 1.1]{BKL} showed that each nonabelian finite simple group $G$ has a set of at most seven generators giving diameter $O(\log |G|)$. Liebeck and Shalev \citep[Theorem 1.1]{LiebeckShalev} obtained a bound of order $\log |G|/\log |S|$ for conjugation-invariant generating sets $S$. In bounded Lie rank, Pyber and Szab\'o \citep[Theorems 2 and 4]{PyberSzabo} used a product theorem to obtain a polynomial bound in $X$ for arbitrary generating sets.
 
-For $A_n$, Helfgott and Seress \citep{HelfgottSeress} proved the bound $\exp(O((\log n)^4\log\log n))$. Eberhard \citep{ThomasEberhard} gives $O(n^{18})$ using a strategy of Thomas. Buci\'c, He and Ku\v{c}er\'ak \citep[Theorem 1]{BHK} give another argument for a polynomial bound. In the note to version~2 they say they have yet to check the new arguments in detail. We need only a fixed exponent, as in Assumption~\ref{as:alternating}.
+For $A_n$, Helfgott and Seress \citep{HelfgottSeress} obtained $\exp(O((\log n)^4\log\log n))$. Eberhard's formalization of an argument of Thomas \citep{ThomasEberhard} gives $O(n^{18})$. Buci\'c, He and Ku\v{c}er\'ak \citep[Theorem 1]{BHK} also state a polynomial bound. In the note to version~2 they say that they have yet to check the new arguments in detail. We use Eberhard's formalization. The alternating row in Table~\ref{tab:comparison} follows from $|A_n|=n!/2$.
 
-The entries dated 24 and 26 December in Table~\ref{tab:comparison} come from two revisions of Eberhard's growth bound. Write $B_r$ for the ball of radius $r$ about the identity in the word metric of $S$. For $r\Ge1$ and $2r<R\Le\Delta(G,S)$, the later revision \citep{Eberhard} gives
+Write $B_r$ for the ball of radius $r$ about the identity in the word metric. For arbitrary nonabelian finite simple groups, Eberhard \citep{EberhardGrowth} gives
 \[
- \log\frac{|B_R|}{|B_r|}\gg \bigl(\log(R/r)\bigr)^{7511/2511}.
+ \log\frac{|B_R|}{|B_r|}\gg \bigl(\log(R/r)\bigr)^{7511/2511}
+ \qquad (1\Le r,\ 2r<R\Le\Delta(G,S)).
 \]
-Taking $r=1$ and $R=\Delta(G,S)>2$ gives $\log\Delta(G,S)\ll X^{2511/7511}$, since $B_R=G$. Theorem~\ref{thm:uniform} concerns the diameter alone. The proof gives no corresponding growth estimate for arbitrary pairs of radii.
+Take $r=1$ and $R=\Delta(G,S)>2$. Since $B_R=G$, this gives $\log\Delta(G,S)\ll X^{2511/7511}$. The case of diameter at most two is immediate. We use a weaker numerical version of the diameter estimate \citep{Eberhard} for small quotients. Our argument for Theorem~\ref{thm:uniform} concerns the diameter alone.
 \fi
 
-\section{The preliminary and intermediate bounds}\label{sec:strategy}
+\section{Displacement and the choice of generators}\label{sec:strategy}
 \ifoutline\else
-We first prove the weaker bound $X^{O(\log X)}$. A counterexample gives an almost invariant vector orthogonal to the constants in the regular representation. We choose the generators to control the growth of the displacement balls, consisting of elements moving a multiple of this vector by at most a given distance.
+Suppose that the diameter is large compared with $\log |G|$. Among unit vectors orthogonal to the constants in the regular representation, choose one minimizing the largest displacement by a generator. This displacement is at most $200X/\Delta(G,S)$. Rescale the vector so that the largest displacement by a generator is one. The displacement of any element is then at most its word length. A ball for displacement may contain elements whose word length we cannot control.
 
-Following Eberhard \citep{Eberhard}, we use short commutators, a symmetric walk and a spectral projection to construct approximate unitary representations on two displacement balls. This construction draws on the short-series method of Eberhard and Manners and Gupta's work on growth gaps \citep{Gupta}. The log size of a larger ball controls the dimension of each model.
+Following Eberhard \citep{Eberhard}, we use a symmetric walk and a spectral projection to approximate multiplication on a ball by unitary matrices. The construction uses the short series of commutators of Eberhard and Manners and draws on Gupta's work on growth gaps \citep{Gupta}. The dimension of the model depends on the volume of a larger ball. We can limit this volume by choosing the group and its generators together.
 
-The classification reduces the problem to classical groups. An element has small support if a scalar multiple of a lift fixes a subspace of small codimension. For large support, minimality gives short lifts of certain simple sections of the centralizer. The long model rules out large sections and the short model bounds the contribution of the remaining factors and the soluble radical. For small support we recover edge labels of a cubic graph from vertex products and obtain a centralizer too large for these bounds.
+To see the point of this choice, enlarge the generating set to a ball of radius $r\Ge1$ for the rescaled vector. The original unit vector still witnesses a small displacement, with a loss of at most a factor $r$. We maximize the inverse of the least possible generator displacement after dividing by a weight. The weight decreases as the generating set grows. Thus a large increase in volume would improve the maximum. A second term in the weight allows us to pass to simple sections of smaller natural dimension.
 
-We minimize the largest absolute weighted trace away from the identity in the short model. The centralizer bounds let us compare two even moments of matrix coefficients. Applying the resulting estimate twice forces the minimum below the lower bound imposed by the dimension.
+The classification, Proposition~\ref{prop:alternating} and the bounded rank theorem leave a classical group. The projective support of an element is the least codimension of an eigenspace of a lift over the algebraic closure. A local model on a large ball separates nonidentity elements from scalars in normalized trace. This puts a lower bound on the support of each nonidentity element in a smaller ball. We seek an element contradicting that bound.
+\fi
 
-For the example $\mathrm{PSL}_n(2)$ we have $\log X=2\log n+O(1)$. The preliminary estimate, Proposition~\ref{thm:diameter} and Theorem~\ref{thm:uniform} give, respectively,
+\section{Rank on a flag and rank on the whole space}\label{sec:proposed}
+\ifoutline\else
+On the sum of two copies of an $m$-dimensional space, consider the matrix
 \[
-   n^{O(\log n)},\qquad n^{O(\log n/\log\log n)},\qquad
-   n^{(\log n)^{1/2+o(1)}}.
+  \begin{pmatrix} I & I \\ 0 & I \end{pmatrix}.
 \]
-These bounds apply to arbitrary generators. Babai's conjecture asks for $n^{O(1)}$.
+It acts trivially on the first summand and on the quotient by it. Its difference from the identity has rank $m$. Thus even perfect control of ranks on the layers of an invariant flag can leave a large error on the original space.
 
-For Proposition~\ref{thm:diameter} we change the amount by which the order decreases. A fixed fractional decrease in log order allows $O(\log X)$ passages to centralizers, each costing a power of $X$ in word length. To save the factor $\log\log X$ we follow several simple factors at once. We need the log order to fall by a power of $\log X$ at each such cost.
-
-\ifpartialcopy
-In the full argument, counts of commuting elements bound the sizes of soluble subgroups in short balls. Rank estimates then control the losses as we pass to simple sections.
-\else
-Chapters~\ref{sec:traces}--\ref{sec:commuting} count short words in soluble subgroups by extracting commuting elements. Chapters~\ref{sec:rank}--\ref{sec:tests} compare ranks under restriction and allow exceptional differences in the moment argument. In Chapters~\ref{sec:extremum}--\ref{sec:order} we repeatedly reduce the ranks of short products. For small initial volume the sum of the cubes of the natural dimensions becomes too small. Otherwise low rank gives a flag on one factor of large diameter. A simple section fixing both ends of the flag forces a decrease in the total log order.
-\fi
-\fi
-
-\ifnum\StopAfterPart>12
-\ifoutline\else\Needspace{24\baselineskip}\fi
-\section{Rank descent and the return to the original group}\label{sec:proposed}
-\ifoutline\else
-We use the preliminary estimate and the polynomial bound for small sections in Section~\ref{sec:polynomial-sections} directly. The proof of Theorem~\ref{thm:uniform} is independent of the descent in Part~\ref{part:intermediate}.
-
-Suppose there is a counterexample of smallest order to a suitable bound on inverse displacement. It is a classical group. Every short nonidentity element must have large projective support, by the trace gap of a local model and the action of the group on its natural module. We construct a word violating this lower bound.
+We restrict to subgroups and pass to subquotients to reduce the ranks we have to consider. At a change of spaces we start the return with an element of a specified perfect subgroup. If its rank on the new spaces and its displacement are small, we can replace it by an element of small rank on the old spaces. The replacement preserves nontriviality modulo the soluble radical and increases the displacement by a controlled amount. Figure~\ref{fig:return} shows where we use these replacements.
 
 \begin{figure}[!htb]
   \centering
@@ -108,33 +87,13 @@ Suppose there is a counterexample of smallest order to a suitable bound on inver
   \label{fig:return}
 \end{figure}
 
-\noindent\textbf{Why ranks enter.}
-A restriction to a subgroup changes both the available generators and the simple factors on which they act. On a fixed family of spaces we measure the ranks of differences under conjugation. If an element of large measured rank centralizes enough labels, we can restrict to a subgroup generated by lifts of their differences. Chapter~\ref{ch:rank-levels} bounds the sum of the ranks charged at such restrictions. The argument keeps the spaces fixed until the rank bound itself decreases.
+At a fixed level we measure the ranks of differences under conjugation on a family of spaces. The rank bound stays fixed while we restrict to subgroups. We form such a subgroup from short conjugates of differences of lifts and generators of the kernel. For certain restrictions we record the rank of an element centralizing the new perfect subgroup. A bound on the sum of these ranks limits how often they can exceed a fixed threshold.
 
-\medskip
-\noindent\textbf{Obtaining a restriction.}
-An increase in the size of a product set allows us to take longer words as generators. If the product sets grow slowly, we need a restriction as above or many words of low rank. For small initial sets we count by fixing one simple coordinate at a time. For larger sets we first retain a single coordinate and bound the size of any short set centralized by a nonidentity element, modulo the soluble radical of the group it generates.
+We test the volume at two radii. If either test fails, we enlarge the radius. If both pass, we seek a restriction or a reduction of the rank bound. When growth is slow, we select a simple factor and work on its orbit. A moment estimate in a unitary model forces a large intersection with a centralizer. If this intersection has a large soluble part, we extract commuting elements and test their products in a model on a smaller ball. The estimates on the two balls, together with a second estimate for matrix coefficients, rule out the centralizer bounds that would hold if no restriction or rank reduction were possible.
 
-The moment estimate demands a large centralizer on this coordinate. To use it a second time we need upper bounds for centralizers on a larger ball. In Parts~\ref{part:short-words}--\ref{part:flags} we obtain such bounds by testing commutation with a family of short words. We choose columns in a unitary model and delete them one block at a time. An increase in subgroup volume would give an element with soluble normal closure. Counting its conjugates and the fibers of the conjugation map rules out the increase. For the smaller model radii we also need a bound for soluble subsets, proved in Chapters~\ref{ch:selection} and~\ref{ch:soluble-subsets}.
+At the last level we take a commutator. We can now retrace the changes of spaces and control the displacement throughout in the original representation. The resulting nonidentity element has support below the lower bound. It is essential here to bound the radii required by every initial segment of the construction, since each test is valid only up to a specified radius.
 
-\medskip
-\noindent\textbf{Returning a word.}
-When we decrease the ranks, the new spaces can be subquotients of the original ones. Even rank zero for the difference from the identity on every layer of a flag allows large rank on the whole space. For example, on a sum of two copies of an $m$-dimensional space the matrix
-\[
-  \begin{pmatrix} I & I \\ 0 & I \end{pmatrix}
-\]
-acts trivially both on the first summand and on the quotient by it. Its difference from the identity has rank $m$.
-
-Proposition~\ref{prop:24-7-whole-flag} replaces a word by one whose rank on each entire space is bounded in terms of the ranks on its layers. The replacement preserves a nontrivial image in the product of simple factors. In Proposition~\ref{prop:27-5-passage} we first choose a sample of short words. We can then choose a subgroup inside the group generated by the sample. The same sample gives the decrease of rank on this subgroup and permits the return of a word from it.
-
-\medskip
-\noindent\textbf{Length and support.}
-Write $n$ for the natural dimension and $K$ for the logarithm of the enlarged order parameter in Chapter~\ref{ch:comparison}. Fix a small $t>0$. Each change of level decreases the rank bound by a factor of $K^{t/10}$. After $\lceil24/t\rceil$ changes, we take a commutator whose weighted rank is at most $nK^{-2.4}$. On returning through one level, we may multiply the rank by a constant and add $O(nK^{-10})$. Since the number of levels is fixed, the rank on the natural module is $O_t(nK^{-2.4})$.
-
-To use the support bound we also need this word to be short in the original generators. A failed growth test allows an increase in word length in exchange for more labels. We must also allow for restrictions and for one search for a suitable interval of radii per level. Proposition~\ref{prop:26-6-sum} bounds the number of restrictions. Lemma~\ref{lem:25-1-comparison} bounds the growth by the volume of a displacement ball in the original group. Proposition~\ref{prop:34-2-forward} combines these bounds. They leave room to replace the word once at each level on the return. The resulting nonidentity word lies in a ball on which projective support is at least $nK^{-1.01}$, a contradiction.
-
-\medskip
-\noindent\textbf{The exponent.}
-The weight for a change in group order contributes $O_t(K^2/w)$ to the bound on the logarithm of the diameter, while the weight for the dimension contributes $O_t(Kw)$. These powers agree at $w=K^{1/2}$. We take $w=K^{1/2-500t}$ with $t>0$ fixed to leave room for the word lengths in the iteration. This gives the power $3/2+500t$ of $K$. The enlargement of the order parameter costs a further factor which is smaller than every fixed positive power of $\log X$.
+\ifpartialcopy\else
+Chapters~\ref{ch:initial-orbit} and~\ref{ch:growth} obtain the initial volume at polynomial radius independently of the choice of extremal pair. Chapter~\ref{ch:diameter} combines this estimate with the rank bounds. The two terms in the logarithm of the weight, for dimension and relative size, are each $O((\log X)^{3/2})$ in the notation of Theorem~\ref{thm:uniform}. Appendix~\ref{app:exponent} gives the numerical estimates.
 \fi
 \fi

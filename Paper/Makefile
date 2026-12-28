@@ -1,6 +1,6 @@
 # Compile in a separate directory. The paginated article and its map are retained.
-TEX := build/tex
-OUT := build/preview
+TEX := build/tex-fixed
+OUT := build/preview-fixed
 LATEX := latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=$(TEX)
 
 .PHONY: preview manuscript outline preliminary reader check-map
@@ -32,9 +32,9 @@ READER = python3 "$(PP_SCRIPTS)/build_reader.py" ../Pseudo-Proofs \
 	--main '34_diameter/4_diameter::thm::main' --lang en \
 	--title 'A Quasipolynomial Diameter Bound for Finite Simple Groups' \
 	--title-zh '有限单群的拟多项式直径界' \
-	--intro 'Theorem 1 gives the uniform diameter bound under the polynomial bound for alternating groups. Page links refer to the 37-chapter manuscript. The proof ends in Section 37.4.'
+	--intro '[Proposition 1](6_diameter/1_record.md\#6_diameter/1_record::prop::alternating) is the polynomial diameter bound for alternating groups due to Thomas and Eberhard. [Theorem 1](34_diameter/4_diameter.md\#34_diameter/4_diameter::thm::main) gives $$\log\Delta(G,S)\le C(\log X)^{3/2}$$ for every nonabelian finite simple group and every generating set, with $$X=\lceil\log|G|\rceil$$. The proof ends in Section 36.4.'
 
-reader: manuscript
+reader: check-map manuscript
 	python3 "$(PP_SCRIPTS)/validate_pp.py" ../Pseudo-Proofs --strict-namespace --warn-dense
 	$(READER)
 	$(READER) --check

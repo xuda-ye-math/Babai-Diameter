@@ -1,9 +1,10 @@
 ---
 namespace: 7_local/3_chains
 imports:
-  - ../1_foundations/1_notation.md
-  - ../4_sections/2_blocks.md
   - 2_trace.md
+  - ../1_foundations/1_notation.md
+  - ../1_foundations/4_spectral.md
+  - ../4_sections/1_setup.md
 ---
 
 # Short centralizer chains
@@ -126,128 +127,118 @@ Applying this to the first $m_0$ strict drops proves the last assertion. $\black
 
 ---
 
-<a id="7_local/3_chains::lem::local_diagonal"></a>`lem::local_diagonal` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
+<a id="7_local/3_chains::lem::orbit_tests"></a>`lem::orbit_tests` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls)
 
-**Lemma (Simultaneous diagonal approximation on a short domain).**
-Let $X$ be sufficiently large, and let a local unitary model on $V_{2R}$ have dimension $d\le X^3$ and error at most $X^{-1000}$. For any pairwise commuting $A\subseteq V_R$, there is a single orthonormal basis and diagonal unitaries $D(a)$ with
+**Lemma (Testing a conjugacy orbit).**
+In a finite group $G$ take $1\in S=S^{-1}$, sets $A,C\subseteq G$ and integers $m,L\ge1$. Write $A^D=\{gag^{-1}:a\in A,\ g\in D\}$. Assume that intersecting $C$ successively with centralizers of elements of $A^{S^m}$ gives fewer than $m$ strict drops, in any order.
+
+There is a list of fewer than $m$ elements of $A^{S^m}$ with the following property. If $y$ commutes with the list and $y^{S^L}\subseteq C$, then $y$ commutes with $A^{S^L}$. If in addition
 
 $$
-                 \|\pi(a)-D(a)\|\le X^{-340}\qquad(a\in A).
+          h\big((\{1\}\cup A^{S^L})^L\big)<L\log2,
 $$
 
-No group order bound is needed for this lemma.
+the same list tests commutation with $A^{\langle S\rangle}$, even when $A$ is not contained in $\langle S\rangle$. The displayed condition holds in particular if $\log|G|<L\log2$.
 
 **Proof.**
+Put $E_j=C\cap C_G(A^{S^j})$, with $C_G$ denoting the pointwise centralizer. The $m$ transitions from $E_0$ through $E_m$ cannot all be strict, since each strict transition would supply a new test and a witness passing all earlier tests. Choose $j<m$ with $E_j=E_{j+1}$. Test the members of $A^{S^j}$ one at a time on $C$, keeping only those causing a strict drop. This gives the required list for membership in $E_j$ within $C$.
 
-For $a,b\in A$ both products lie in $V_{2R}$, so
-$\|\pi(a)\pi(b)-\pi(b)\pi(a)\|\le 2X^{-1000}$. This is the only step using group elements in the proof of [diagonal_approximation](../4_sections/2_blocks.md#4_sections/2_blocks::lem::diagonal_approximation). We spell out the iteration to make the restricted domain explicit.
+If $z\in E_j$ and $s\in S$ with $z^s\in C$, then $z^s\in E_j$. Indeed $z\in E_{j+1}$ and $[z^s,a^g]=[z,a^{s^{-1}g}]^s$ for $a\in A$, $g\in S^j$. Thus every $y$ as above passing the list satisfies $y^{S^L}\subseteq E_j$. Moving the conjugations back proves the first assertion.
 
-Start with the full space and the given unitaries. On a current block with pairwise additive commutator norms at most $\alpha$, put $\tau=X^{-350}$. If some unitary $W$ is farther than $\tau$ from every unit scalar, connect its eigenvalues at chordal distance at most $\tau/d$. The graph is disconnected, since a path of at most $d-1$ edges would put all eigenvalues within $\tau$ of one of them in the connected case. Split off one component. In an eigenbasis of $W$, every entry of any unitary crossing the split has modulus at most $d\alpha/\tau$, by the commutator bound. Each off-diagonal block has norm at most $\beta=d^2\alpha/\tau$.
-
-The two diagonal compressions have singular values between $\sqrt{1-\beta^2}$ and one. Replace each by its unitary polar factor at cost at most $\beta^2$. In the commutator of two compressions the two omitted products cost at most $2\beta^2$, and replacing the compressions costs at most $4\beta^2$. Thus the new commutator bound is $\alpha+6\beta^2$. As long as $\alpha\le4X^{-1000}$ we have $\beta\le4X^{-644}$. There are at most $d-1$ splits, and
-
-$$
-        2X^{-1000}+6d(4X^{-644})^2\le4X^{-1000}
-$$
-
-closes the induction. The off-diagonal part of each matrix has norm at most $\beta$, because the two off-diagonal blocks have orthogonal domains and ranges. Each split therefore changes that matrix by at most $\beta+\beta^2$. At termination choose a unit scalar within $\tau$ on each block. Their direct sum in any basis adapted to the final blocks gives total error at most $5dX^{-644}+\tau\le X^{-340}$. $\blacksquare$
+If the subgroups $\langle A^{S^i}\rangle$ strictly increase through all $L$ steps, choose at each step one new generator outside the preceding subgroup. As in [short_closure](../1_foundations/1_notation.md#1_foundations/1_notation::lem::short_closure), taking or omitting each in turn gives $2^L$ distinct products in the displayed set. Thus under the extra condition two consecutive subgroups agree. The common subgroup is invariant under $S$ and contains the full orbit. $\blacksquare$
 
 ---
 
-<a id="7_local/3_chains::lem::center_model"></a>`lem::center_model` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms), [7_local/2_trace::def::trace_gap](2_trace.md#7_local/2_trace::def::trace_gap)
+<a id="7_local/3_chains::lem::radical_test"></a>`lem::radical_test` << [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale)
 
-**Lemma (A local model modulo the center).**
-Suppose $0<\gamma<1$ is fixed, $X$ is sufficiently large depending on $\gamma$, and $R\ge1$. On $V_{10R}$ let $\pi$ have dimension $d\le X^3$, trace gap $\gamma$ and error at most $X^{-1000}$.
+**Lemma (A short test for the soluble radical).**
+Let $H=\langle A\rangle$, $1\in A=A^{-1}$ and $h(H)\le X$. Write $K=\log X$ with $X$ sufficiently large. Let $\beta$ be a homomorphism on $H$. Suppose that for some integer $1\le m=O(K)$ every $w\in A^{X^{12}}$ with $\beta(w)\ne1$ satisfies
 
-Let $H\le G$ satisfy $H=\langle H\cap V_R,Z(H)\rangle$. Write $q:H\to H/Z(H)$ and $\overline V_t=q(H\cap V_t)$. Then $\overline V_R$ admits a local unitary model of dimension at most $2d^2$, error at most $X^{-150}$ and trace gap $\gamma/20$.
+$$
+                 \beta([w,w^a])\ne1\qquad\text{for some }a\in A^m .
+$$
+
+For $J\le H$, let $z\in A^{X^2}$ belong to a soluble normal subgroup of $J$. If $z^g\in J$ for every $g\in A^{\lceil K^9\rceil}$, then $\beta(z)=1$.
 
 **Proof.**
+Put $d=\lceil4\log_2 X\rceil$, $r=dm$ and $U=\langle z^g:g\in A^r\rangle$. Write $R$ for the soluble normal subgroup. For each $g\in A^r$ we have $g^{-1}Ug\le J$ since $2r\le K^9$. Hence $z^g\in U\cap R^g$, a soluble normal subgroup of $U$. Their product is soluble by closure under extensions and contains all generators. Thus $U^{(d)}=1$ by [derived_words](../4_sections/1_setup.md#4_sections/1_setup::lem::derived_words).
 
-1. **Spectral blocks.** Use [local_diagonal](#7_local/3_chains::lem::local_diagonal) on $Z(H)\cap V_{4R}$, with diagonal approximations $D(z)$. Join two basis indices when their entries in every $D(z)$ have distance at most $X^{-170}$. The connected components give orthogonal blocks $E$ of sizes $n_E$. The diameter of the entries on a block for any one $D(z)$ is at most $dX^{-170}$. Thus each $\pi(z)$ is within $2X^{-167}$ of a unitary scalar on each block, in the sense of a single operator norm bound for the direct sum.
-
-   For $u\in H\cap V_R$ we have
-
-   $$
-              \|\pi(u)D(z)-D(z)\pi(u)\|
-                      \le2X^{-1000}+2X^{-340}\le3X^{-340}.
-   $$
-
-   For every pair of indices in distinct blocks some $D(z)$ separates them by more than $X^{-170}$. The preceding inequality bounds the corresponding entry of $\pi(u)$ by $3X^{-170}$. Deleting all such entries costs at most $3dX^{-170}$. The resulting block diagonal contraction has singular values at least $1-3dX^{-170}$. Taking its unitary polar factor gives a block diagonal $U(u)$ satisfying
-
-   $$
-             \|U(u)-\pi(u)\|\le6dX^{-170}\le X^{-160}.
-   $$
-
-   This construction preserves the identity and adjoints.
-
-2. **Representatives and multiplication.** For each $\bar u\in\overline V_R$ choose a representative $u\in H\cap V_R$. Use the identity for the identity coset, and inverse representatives for distinct inverse cosets. On each matrix space $\operatorname{End}(E)$ use the Hilbert–Schmidt norm and write $\operatorname{Ad}(W)A=WAW^*$. Set
-
-   $$
-     m_E=\lceil d/n_E\rceil,\qquad
-     \sigma_0(\bar u)=\bigoplus_E
-                 \big(\operatorname{Ad}(U(u)|_E)\big)^{\oplus m_E}.
-   $$
-
-   Its dimension $D=\sum_E m_E n_E^2$ is between $d^2$ and $2d^2$, because $d n_E\le m_E n_E^2\le d n_E+n_E^2$. For $u,v,w$ representing $\bar u,\bar v,\bar u\bar v$ in the domain, $z=uvw^{-1}\in Z(H)\cap V_{3R}$. By the model product rule,
-
-   $$
-          \|U(u)U(v)-\pi(z)U(w)\|
-                  \le 3X^{-160}+2X^{-1000}.
-   $$
-
-   Replacing $\pi(z)$ by the block scalars costs at most $2X^{-167}$ further. Scalars disappear in conjugation, and $\|\operatorname{Ad}(A)-\operatorname{Ad}(B)\|\le2\|A-B\|$ for unitaries, by expanding the difference on a matrix of Hilbert–Schmidt norm one. The multiplication error of $\sigma_0$ is therefore at most $X^{-155}$.
-
-   Inversion holds exactly except possibly on cosets of order two. On such a coset, the model matrix has square within $X^{-155}$ of $I$. Replace each eigenvalue by the nearer of $1,-1$. This costs at most $X^{-155}$, since for a unit scalar the farther distance is at least one and the product of the distances is $|z^2-1|$ for that eigenvalue $z$. The resulting $\sigma$ preserves identity and inversion and has error at most $4X^{-155}\le X^{-150}$.
-
-3. **The trace gap.** For $\bar u\ne1$ choose $v\in H\cap V_R$ not commuting with $u$. Such a $v$ exists by the generation condition. The group commutator lies in $V_{4R}$. Since $\|\pi([u,v])-I\|_2^2\ge2\gamma d$, comparison of the four factors with the block unitaries gives
-
-   $$
-      \|U(u)U(v)-U(v)U(u)\|_2^2\ge(2\gamma-o(1))d .
-   $$
-
-   The norm error before squaring is at most $(4X^{-160}+3X^{-1000})\sqrt d$. Put $r_E=|\operatorname{tr}(U(u)|_E)|/n_E$ and subtract from $U(u)$ its nearest block scalar unitary $Z_*$ in Hilbert–Schmidt norm. Since $Z_*$ commutes with $U(v)$, the same squared norm is at most
-
-   $$
-                 4\|U(u)-Z_*\|_2^2=8\sum_E n_E(1-r_E).
-   $$
-
-   Thus $\sum_E n_E(1-r_E^2)\ge\gamma d/5$. The trace of conjugation by a unitary $A$ is $|\operatorname{tr} A|^2$, by using matrix units in an eigenbasis. Hence
-
-   $$
-      D-\operatorname{tr}\sigma_0(\bar u)
-           =\sum_E m_E n_E^2(1-r_E^2)
-           \ge\gamma d^2/5\ge\gamma D/10 .
-   $$
-
-   The sign correction changes the normalized real trace by at most $X^{-155}$, leaving gap at least $\gamma/20$. $\blacksquare$
+If $\beta(z)\ne1$, start at $w_0=z$ and take $w_{i+1}=[w_i,w_i^{a_i}]$ with $a_i\in A^m$ and nontrivial image. This works for $d$ steps since the length changes from $t$ to at most $4t+4m$, giving an upper bound $4^d(X^2+2m)<X^{12}$. Expanding the conjugations, each leaf of the depth $d$ commutator is a conjugate of $z$ by at most $dm$ letters. Thus $w_d\in U^{(d)}$, a contradiction. $\blacksquare$
 
 ---
 
-<a id="7_local/3_chains::lem::central_chain"></a>`lem::central_chain` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [7_local/2_trace::def::trace_gap](2_trace.md#7_local/2_trace::def::trace_gap)
+<a id="7_local/3_chains::lem::quotient_chain"></a>`lem::quotient_chain` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [7_local/2_trace::def::trace_gap](2_trace.md#7_local/2_trace::def::trace_gap)
 
-**Lemma (Centralizer chains modulo the center).**
-Fix $0<\gamma<1$ and let $X$ be sufficiently large depending on $\gamma$. Suppose a local unitary model on $V_R$ has dimension $d\le X^3$, trace gap $\gamma$ and error at most $X^{-1000}$. Let $u\ge1$ and
+**Lemma (One centralizer quotient).**
+Take $K=\log X\to\infty$, $H\le T$ with increasing balls $V_u$ in $T$, $a\ge1$ and $N\triangleleft H$ generated by $N\cap V_a$. Let a local unitary model $\pi$ on $V_{aX^2}$ have dimension $d\le X^{10}$, error at most $X^{-50}$ and fixed trace gap $0<\gamma\le1$.
 
-$$
-          m=\lceil10^6\gamma^{-2}\log(2d)\rceil,\qquad R\ge100mu .
-$$
-
-For any subgroup $H=\langle H\cap V_u,Z(H)\rangle$ and any sequence $a_i\in H\cap V_u$, the decreasing sequence of sets
-
-$$
-         \{w\in H\cap V_u:[a_i,w]\in Z(H)\ \text{for all }1\le i\le j\}
-                          \qquad(j\ge0)
-$$
-
-has fewer than $m$ strict drops from its initial set $H\cap V_u$.
+In $H/C_H(N)$ every chain of successive intersections with point centralizers has fewer than $\lceil10^6\gamma^{-2}K\rceil$ strict drops, provided the tests and the witnesses of strict drops all lift to $H\cap V_a$. One may start with any subset of the quotient.
 
 **Proof.**
 
-Use [center_model](#7_local/3_chains::lem::center_model) at radius $R/10$. The generation condition holds there by inclusion. A strict drop gives a witness in $H\cap V_u$ whose image in $H/Z(H)$ commutes with the preceding tests and fails the current one. As $R/10\ge2u+4mu$ and $100X^{-150}\le\gamma/20$, the first $m$ drops would give by [short_chain](#7_local/3_chains::lem::short_chain)
+1. **A weight on matrix space.** On the complex Hilbert–Schmidt space of $d$ by $d$ matrices put $R(x)M=\pi(x)M\pi(x)^*$ and $T_y M=\pi(y)M$. The conjugation model $R$ has error at most $2X^{-50}$. Take
 
-$$
-                m\le256(20/\gamma)^2\log(2d^2)
-                  \le204800\gamma^{-2}\log(2d)<m ,
-$$
+   $$
+      \mathcal U=\{R(x):x\in H\cap V_a\}
+                 \cup\{T_y:y\in N\cap V_a\}.
+   $$
 
-a contradiction. $\blacksquare$
+   At each integer step $t\ge1$ maximize the entropy $-\operatorname{tr}(\rho\log\rho)$ of a state $\rho$ in the convex hull of the rank-one operators $|b\rangle\langle b|$ for $b\in\mathcal U^t(I/\sqrt d)$. The maxima exist by compactness and increase weakly since $I\in\mathcal U$. They lie in $[0,2\log d]$ since a state has at most $d^2$ eigenvalues summing to one.
+
+   Choose $1\le t<\lceil K^3\rceil$ with increase to the next step $O(K^{-2})$. Write $\rho$ for a maximizing state at $t$ and $B=\sqrt\rho$. For $U\in\mathcal U$ the midpoint of $\rho$ and $U\rho U^*$ is feasible at $t+1$. Hence [square_roots](../1_foundations/4_spectral.md#1_foundations/4_spectral::lem::square_roots) gives
+
+   $$
+            \|B\|_2=1,\qquad \|UB-BU\|_2=O(K^{-1}).
+   $$
+
+2. **Detecting the kernel.** For $g\in H\cap V_{aX}$ we claim
+
+   $$
+     \|(R(g)-I)B\|_2
+         \begin{cases}
+              =o(1) & g\in C_H(N),\\
+              \ge\sqrt\gamma/2 & g\notin C_H(N).
+         \end{cases}
+   $$
+
+   For any operator $F$, $\|FB\|_2^2$ averages $\|Fb\|_2^2$ over the convex combination for $\rho$. Each $b$ is exactly a unitary divided by $\sqrt d$, and within $2tX^{-50}$ of $\pi(n)/\sqrt d$ for some $n\in N\cap V_{2ta}$, by normality and local multiplication. If $g$ centralizes $N$, the latter vector changes by at most $2X^{-50}$ under $R(g)$, giving the first assertion. These computations use radius at most $(4t+4X+4)a<aX^2$.
+
+   Otherwise choose $y\in N\cap V_a$ not commuting with $g$. For every $b$,
+
+   $$
+       \|(R(g)T_y-T_y R(g))b\|_2
+           =d^{-1/2}\|\pi(g)\pi(y)-\pi(y)\pi(g)\|_2
+           \ge\sqrt{2\gamma}-3X^{-50},
+   $$
+
+   by comparison with $\pi([g,y])-I$ after right multiplication by $\pi(g)^*\pi(y)^*$. The lower bound holds with $B$ in place of $b$ by averaging. Replace $R(g)$ in the additive commutator by $R(g)-I$ and move $T_y$ past $B$ at cost $O(K^{-1})$. The upper bound $2\|(R(g)-I)B\|_2+O(K^{-1})$ proves the claim.
+
+3. **Reading the witnesses.** Suppose there are $m=\lceil10^6\gamma^{-2}K\rceil$ strict drops. Lift the corresponding tests and removed witnesses to $x_i,y_i\in H\cap V_a$. Modulo $C_H(N)$ each $x_i$ commutes with the later witnesses but fails to commute with $y_i$. For signs $b_i$ put
+
+   $$
+       e_i=(1+b_i)/2,\qquad
+       w=y_m^{e_m}\cdots y_1^{e_1},\qquad
+       p_i=y_{i-1}^{e_{i-1}}\cdots y_1^{e_1}.
+   $$
+
+   Then $c=[x_i,w p_i^{-1}]$ lies in $C_H(N)$ exactly when $b_i=-1$. Encode the signs by the unit vector $v=B R(w)$ in dimension $d^4$. Given the preceding signs use the contraction
+
+   $$
+       Q(M)=\tfrac12\big(R(x_i)M R(p_i)^*-M R(p_i)^*R(x_i)\big).
+   $$
+
+   Commute $R(x_i)$ past $B$ in $Q(v)$ and replace $R(w)R(p_i)^*$ by $R(z)$ for $z=w p_i^{-1}$. Right multiplication by $R(x_i)^* R(z)^*$ gives the modeled commutator minus the identity with left weight $B/2$. The total Hilbert–Schmidt error is $O(K^{-1}+X^{-50})$, with all products in $V_{(4m+2)a}\subseteq V_{aX}$. Normality of $R(c)-I$ gives
+
+   $$
+          \|Q(v)\|_2=\tfrac12\|B(R(c)-I)\|_2+o(1)
+                     =\tfrac12\|(R(c)-I)B\|_2+o(1).
+   $$
+
+   Therefore $Q^*Q-(\gamma/32)I$ is a Hermitian contraction with signed margin at least $\gamma/64$. By [binary_tests](#7_local/3_chains::lem::binary_tests),
+
+   $$
+                 m\le2(64/\gamma)^2\log(d^4)
+                        \le327680\gamma^{-2}K<m .
+   $$
+
+   This contradiction proves the assertion. $\blacksquare$

@@ -17,7 +17,7 @@ We use one normalization for all subquotients of a fixed space. A decrease in th
 Fix an input space $E$ and one of its two sides. On $E$ or an invariant subquotient $F$ use the image algebra $A$ of this side, so $\dim A\le n^2$ by [modules](1_actions.md#26_ranks/1_actions::lem::modules). Put
 
 $$
- \lambda_E=2^{\lfloor\log_2(n^2 e^{-6w}/d_E)\rfloor},\qquad
+ \lambda_E=2^{\lfloor\log_2(n^2 e^{-6u}/d_E)\rfloor},\qquad
  g(v)=v+\tfrac1{10}(v+e^{-v}-1).
 $$
 
@@ -53,7 +53,7 @@ For fixed bases only the pattern of nonzero coefficients matters, and there are 
 
 Any two weighted flags have a common adapted basis as in [flags](1_actions.md#26_ranks/1_actions::lem::flags). For two minimizers take one such basis on each space. The average of the two weight lists in these bases is feasible. All three cost functions are strictly convex, forcing the lists to agree at each position. Hence the flags are unique.
 
-Conjugation by the group and independent left and right multiplication by the chosen side preserve the tensor description and the cost. They therefore preserve the flags. Spanning gives two-sided ideals, and invariance under the other side follows by [modules](1_actions.md#26_ranks/1_actions::lem::modules).
+Conjugation by the group and independent left and right multiplication by the chosen side preserve the tensor description and the cost. They therefore preserve the flags. In particular the left multipliers preserve the flag on $F$ and the duals of the right multipliers preserve that on $F^*$. Spanning gives two-sided ideals, and invariance under the other side follows by [modules](1_actions.md#26_ranks/1_actions::lem::modules).
 
 For a positive weight $s_i$ decrease it by a sufficiently small $h>0$. Decrease all $u_l$ with a tight constraint at this row by $h$ as well. Each is at least $s_i$. The modified weights are feasible, and the gain at the row has derivative $g'(s_i)\ge1$. Optimality therefore implies
 
@@ -61,7 +61,7 @@ $$
           1\le(\dim A)2^{-s_i}/\lambda_E.
 $$
 
-The column calculation is identical. Since $\lambda_E\ge e^{-6w}/2$, $n>e^{10w}$ and $\dim A\le n^2$, each positive tensor weight is at most $3\log_2 n$. The matrix bound follows from feasibility. $\blacksquare$
+The column calculation is identical. Since $\lambda_E\ge e^{-6u}/2$, $n>e^{10u}$ and $\dim A\le n^2$, each positive tensor weight is at most $3\log_2 n$. Indeed $2n^2e^{6u}<n^3$ eventually. The matrix bound follows from feasibility. $\blacksquare$
 
 ---
 
@@ -95,7 +95,7 @@ $$
  L_A(y)=\sum_{j\ge0} b_j\operatorname{rank}_{M_j}(T_y-I).
 $$
 
-Only nonzero layers are used. Their number is $O(1+\log n)$ and each $b_j$ is a power of two in $[n^{-15},n^{15}]$, by the weight bound and the formula for $\lambda_E$.
+Only nonzero layers are used. Their number is $O(1+\log n)$ and each $b_j$ is a power of two in $[n^{-15},n^{15}]$, since $0\le j\le 6\log_2 n$ on these layers and $e^{-6u}/2\le\lambda_E\le n^2$.
 
 ---
 
@@ -116,7 +116,7 @@ $$
 $$
 
 **Proof.**
-An index with weight $u$ occurs at the integers $j\ge0$ with $j\le u<j+2$, of total weight at most $6\cdot 2^{-u}/\lambda_E$. Hence the dimension sum is at most $6m_A(A)$. For $B=(T_y-I)A$ the rank on $M_j$ is at most
+An index with weight $z$ occurs at the integers $j\ge0$ with $j\le z<j+2$, of total weight at most $6\cdot 2^{-z}/\lambda_E$. Hence the dimension sum is at most $6m_A(A)$. For $B=(T_y-I)A$ the rank on $M_j$ is at most
 
 $$
            \dim(B\cap A_{\ge j})-\dim(B\cap A_{\ge j+2}).
@@ -135,7 +135,7 @@ If $G$ is an invariant subspace or quotient of $F$ and $q=\dim F-\dim G$, then
 
 $$
  0\le\Psi_E(A;F)-\Psi_E(A_G;G)
-             \ll q\big(1+w+\log(d_E/q)\big).
+             \ll q\big(1+u+\log(d_E/q)\big).
 $$
 
 For $q=0$ the upper bound is understood as zero.
@@ -149,4 +149,4 @@ $$
           H=\left\lceil\log_2\left(1+\frac{n^2}{q\lambda_E}\right)\right\rceil.
 $$
 
-Lift the matrix basis of $A_G$, truncating its weights from above at $H$, and complete it by a basis of the kernel of weight $H$. Every entry outside the retained rectangle uses at least one added position. Kernel matrices vanish in the rectangle, so this is feasible. The increase in matrix cost is at most $n^2 2^{-H}/(\lambda_E\log 2)=O(q)$. The extra rows and columns cost $O(qH)$ and $H=O(1+w+\log(d_E/q))$ by [filtration](#26_ranks/2_weights::def::filtration). $\blacksquare$
+Lift the matrix basis of $A_G$, truncating its weights from above at $H$, and complete it by a basis of the kernel of weight $H$. Every entry outside the retained rectangle uses at least one added position. Kernel matrices vanish in the rectangle, so this is feasible. The increase in matrix cost is at most $n^2 2^{-H}/(\lambda_E\log 2)=O(q)$. The extra rows and columns cost $O(qH)$ and $H=O(1+u+\log(d_E/q))$ by [filtration](#26_ranks/2_weights::def::filtration). $\blacksquare$

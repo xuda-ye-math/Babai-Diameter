@@ -1,14 +1,14 @@
 ---
 namespace: 13_moments/3_detection
 imports:
-  - ../1_foundations/1_notation.md
   - 1_tests.md
   - 2_mixture.md
+  - ../1_foundations/1_notation.md
 ---
 
 # Detecting a centralizer in one coordinate
 
-One projection suffices if all short elements missed by it lie in the exceptional set. We first deduce two consequences of the moment estimate and then find a suitable projection by counting.
+A trace gap forces a large centralizer on a short interval. A separate projection argument will let us apply this estimate on a single coordinate.
 
 ---
 
@@ -19,27 +19,29 @@ Suppose the screen assumptions hold and there is a fixed $0<\alpha<1$ with
 
 $$
             d^{-1}|\operatorname{tr}\pi(x)|\le1-\alpha
-                           \quad(x\in V_2\setminus\mathcal N).
+                           \quad(x\in V_2\setminus\{1\}).
 $$
 
 Then the following statements hold for sufficiently large parameters.
 
-1. There is a state $\rho$ such that $|\operatorname{tr}(\rho\pi(z))|\le 2e^{-W}$ for all $z\in V_2\setminus\mathcal N$.
+1. There is a state $\rho$ with $d\|\rho\|=O_\alpha(1)$ such that $|\operatorname{tr}(\rho\pi(z))|\le 2e^{-W}$ for all $z\in V_2\setminus\{1\}$.
 2. The assumptions are impossible when $W=\log(2d)$.
 
 **Proof.**
 
 1. **A common state.**
-   The normalized identity gives $t\le1-\alpha$ on the retained tests. Thus $t<e^{-2W}$ by [mixture](2_mixture.md#13_moments/2_mixture::lem::mixture). Choose a minimizing $\gamma$. For any such $z$ let $g$ be uniform on $V_1$ and put $Y=g^{-1}zg$. Its point masses are at most $e^{-h+\Gamma}\le e^{-7h/8}$, since the conjugation fibers have size at most $|C_G(z)\cap V_2|$. As $Y\in V_4$, [translated](1_tests.md#13_moments/1_tests::lem::translated) with identity translation gives
+   Use $\gamma_0=I/\sqrt d$, so $\beta(\gamma_0)=1$ and $t(\gamma_0)\le1-\alpha$. Choose $\gamma$ by [mixture](2_mixture.md#13_moments/2_mixture::lem::mixture), giving $\beta(\gamma)=O_\alpha(1)$ and $t(\gamma)<e^{-2W}$.
+
+   For $1\ne z\in V_2$ let $g$ be uniform on $V_1$ and put $Y=g^{-1}zg$. Its point masses are at most $e^{-h+\Gamma}\le e^{-7h/8}$, since the conjugation fibers have size at most $|C_G(z)\cap V_2|$. As $Y\in V_4$, [translated](1_tests.md#13_moments/1_tests::lem::translated) with identity translation gives
 
    $$
        \|(\mathbb E\pi(Y))\gamma\|_2^2\le(1+o(1))e^{-2W}.
    $$
 
-   Use $\rho=\mathbb E_g\pi(g)\gamma\gamma^*\pi(g)^*$ for all $z$. The coefficient at $z$ differs from $\langle\gamma,(\mathbb E\pi(Y))\gamma\rangle$ by at most $2\epsilon$. Cauchy–Schwarz gives the claim.
+   Use $\rho=\mathbb E_g\pi(g)\gamma\gamma^*\pi(g)^*$ for all $z$. By convexity $d\|\rho\|\le\beta(\gamma)$. The coefficient at $z$ differs from $\langle\gamma,(\mathbb E\pi(Y))\gamma\rangle$ by at most $2\sqrt{\beta(\gamma)}\epsilon$. Cauchy–Schwarz gives the claim.
 
 2. **Dimension obstruction.**
-   For independent uniform $U,U'$ on $A$, the matrices $\pi(U)\gamma$ are unit vectors in a space of complex dimension at most $d^2$, since they belong to the image of $M\mapsto M\gamma$. The average rank-one projection has trace one, so the trace of its square is at least $1/d^2$. Therefore
+   Take $\gamma$ as in the first part. For independent uniform $U,U'$ on $A$, the matrices $\pi(U)\gamma$ are unit vectors in a space of complex dimension at most $d^2$, since they belong to the image of $M\mapsto M\gamma$. The average rank-one projection has trace one, so the trace of its square is at least $1/d^2$. Therefore
 
    $$
        d^{-1}\le \|\langle\pi(U)\gamma,\pi(U')\gamma\rangle\|_{L^2}

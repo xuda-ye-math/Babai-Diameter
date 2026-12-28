@@ -1,14 +1,17 @@
 \chapter{Compression of small ranks}\label{sec:rank}
 \ifoutline\else
-Suppose that the elements of a set act by matrices differing from the identity in small rank. We seek two subspaces $W\Le B$ such that many differences of elements act almost trivially on $B/W$. The spaces themselves must move little under short words. We first give a sampling estimate that holds simultaneously for all subspaces, over any field.
+Suppose each element of a set acts by a matrix differing from the identity in rank at most $p$. For a product of $M$ conjugates, subadditivity bounds the rank after subtracting the identity by $Mp$. We seek a bound independent of this multiplier after taking differences from a large subset.
+
+We will find subspaces $W\Le B\Le V$ for which the difference matrices minus the identity have small rank as maps from $B$ to $V/W$. The two end dimensions $\dim W$ and $\operatorname{codim}B$ will enter the estimate only once, however many factors occur. A short word may move both spaces, so we also bound the rank error in multiplication on the quotient.
 \fi
 
 \section{Slopes of a random subspace}\label{sec:101}
 \ifoutline\else
-Here all spaces are finite dimensional. Random subspaces have finite support.
+We work over an arbitrary field. The spaces are finite dimensional and all laws on subspaces have finite support. We need to control intersections with a test space that can be chosen after drawing a sample. A flag built from expected intersections gives an estimate uniform in that choice.
+
 % PP Pseudo-Proofs/10_rank/1_slopes.md#10_rank/1_slopes::def::distance
 \leavevmode\phantomsection\label{def:101-distance}%
-For $A,B\Le V$ put
+Write $A^\circ\Le V^*$ for the annihilator of $A\Le V$, and identify the double dual with $V$. For $A,B\Le V$ put
 \[
  \delta(A,B)=\dim A+\dim B-2\dim(A\cap B).
 \]
@@ -152,21 +155,25 @@ The conditional expectation of $\sum_{a\Le b}b_a=\dim(F_b\cap C_{j+1})$ is at mo
  \mathbb E\Psi_{j+1}\Le(9/8)\mathbb E\Psi_j+P,\qquad
  \mathbb E\Psi_l\Le8P\big((9/8)^l-1\big),
 \]
-as $\Psi_0=0$. On this event the first $\dim E$ slopes average at least $l/4$. Convexity gives $\Psi_l\Ge s(2^{l/4}-1)$. Apply Markov's inequality and use $8/(1-2^{-1/4})<64$ and $(\log2)/4-\log(9/8)>1/25$.
+as $\Psi_0=0$. If $E$ witnesses the event in the statement, the first $\dim E$ slopes average at least $l/4$. Convexity gives $\Psi_l\Ge s(2^{l/4}-1)$. Apply Markov's inequality and use $8/(1-2^{-1/4})<64$ and $(\log2)/4-\log(9/8)>1/25$.
 \end{proof}
 \fi
 
 \section{Nearly invariant subspaces}\label{sec:102}
 \ifoutline\else
+If $W\Le B$ are invariant, the action on $B/W$ is exact. We first measure how much each subspace moves. That measurement will also control the cost of replacing the middle blocks of the matrices by invertible operators.
+
 % PP Pseudo-Proofs/10_rank/2_middle.md#10_rank/2_middle::def::balls
 \leavevmode\phantomsection\label{def:102-balls}%
-Let $S$ be symmetric and contain $1$. Use the word balls $B_s=S^{\lfloor s\rfloor}$, $s\Ge0$, in the group it generates.
+For the rest of this chapter let $G$ be any group and let $S$ be a finite symmetric subset containing $1$. Put $B_s=S^{\lfloor s\rfloor}$ for $s\Ge0$, with $S^0=\{1\}$.
+
 % PP Pseudo-Proofs/10_rank/2_middle.md#10_rank/2_middle::def::rank_model
 \leavevmode\phantomsection\label{def:102-rank-model}%
-On a space $E$ we say that matrices $D_g\in\mathrm{GL}(E)$ for $g\in B_U$ have rank error at most $e$ if $D_1=I$ and
+For $e\Ge0$ we say that matrices $D_g\in\mathrm{GL}(E)$ for $g\in B_U$ have rank error at most $e$ if $D_1=I$ and
 \[
  \operatorname{rank}(D_{gh}-D_gD_h)\Le e\qquad(g,h,gh\in B_U).
 \]
+
 % PP Pseudo-Proofs/10_rank/2_middle.md#10_rank/2_middle::def::rectangle
 \leavevmode\phantomsection\label{def:102-rectangle}%
 For $T\in\operatorname{End}(V)$ and $A,B\Le V$ write $\partial(T;A,B)=\operatorname{rank}(P_B T|_A)$, with $P_B:V\to V/B$. We need no inclusion between the spaces.
@@ -265,8 +272,10 @@ The last identity holds also for $F$. Replace $T_g$ by $\rho(g)$ and apply Lemma
 \end{proof}
 \fi
 
-\section{Products of conjugates}\label{sec:103}
+\section{Sampling products of conjugates}\label{sec:103}
 \ifoutline\else
+We apply the intersection estimates of Section~\ref{sec:101} to the images and row spaces of matrices minus the identity. Sampling products of conjugates will provide a pair of subspaces that move little under short words.
+
 % PP Pseudo-Proofs/10_rank/3_sampling.md#10_rank/3_sampling::def::products
 \leavevmode\phantomsection\label{def:103-products}%
 For $Y,A\subseteq G$ write $Y^A=\{gyg^{-1}:g\in A,\ y\in Y\}$. For an integer $q\Ge1$ put
@@ -381,6 +390,8 @@ Take $F=A+W$. Lemma~\ref{lem:101-distance-rules} gives the movement bound. The e
 
 \section{Successive quotients}\label{sec:104}
 \ifoutline\else
+The sampling argument changes the subspaces and the available radius at the same time. We choose the parameters so that the sum of the changes in the two end dimensions is small. Before each further restriction to a quotient we improve the movement bound back on the original space.
+
 % PP Pseudo-Proofs/10_rank/4_iteration.md#10_rank/4_iteration::def::schedule
 \leavevmode\phantomsection\label{def:104-schedule}%
 For an integer $n\Ge1$ and a sufficiently large real $X'$ put $K=\log X'$. Suppose
@@ -388,19 +399,19 @@ For an integer $n\Ge1$ and a sufficiently large real $X'$ put $K=\log X'$. Suppo
  nK^{-10}\Le p<r\Le n,\qquad p/r<10^{-12},\qquad \log M\Ge(\log K)^5,\qquad U\Ge vM^{20000},\qquad v\Ge1.
 \end{equation}
 Define the successive relative rank bounds by
-\[
+\begin{equation}\label{eq:11-decrease}
  \tau=\frac r{100n},\qquad \varepsilon=M^{-3},\qquad z_0=\frac pn,\qquad a=\frac{z_0}{\tau},\qquad
  z_{j+1}=\max\{\varepsilon,z_j^2/\tau\}.
-\]
+\end{equation}
 Stop at the first $J$ with $z_J=\varepsilon$. Put $b_J=n\varepsilon^9$, $U_0=U$ and for $0\Le j<J$ take
-\[
+\begin{equation}\label{eq:11-lengths}
  L_j=\biggl\lfloor\frac{\tau}{10^5(j+1)^2z_j}\biggr\rfloor,\qquad b_j=nz_{j+1}^9,\qquad
  t_j=U_j z_{j+1}^{12},\qquad U_{j+1}=t_j(2+n/b_{j+1})^{-104}.
-\]
+\end{equation}
 
 % PP Pseudo-Proofs/10_rank/4_iteration.md#10_rank/4_iteration::lem::budget
 \begin{lemma}\label{lem:104-budget}
-We have $1\Le J<\infty$ and the following bounds.
+The iteration stops at $1\Le J<\infty$ and satisfies the following bounds.
 \begin{enumerate}
 \item For $j<J$ we have $z_j=\tau a^{2^j}$, $z_{j+1}<z_j$ and
 \[
@@ -417,7 +428,7 @@ We have $1\Le J<\infty$ and the following bounds.
 \end{lemma}
 
 \begin{proof}
-\textup{(1)} We have $a=100p/r<10^{-10}$, $\tau\Le1/100$ and $\varepsilon<K^{-10}\Le z_0<10^{-12}$. Before the last step each update squares $z_j/\tau$, giving the formula and finite stopping. The successive ratios of $(j+1)^2a^{2^j}$ are at most $4a$. Thus we round down a number at least $1/(10^5a)>10^5$, losing at most a factor two. The upper bound follows from $z_j\Ge z_{j+1}$.
+\textup{(1)} We have $a=100p/r<10^{-10}$, $\tau\Le1/100$ and $\varepsilon<K^{-10}\Le z_0<10^{-12}$. By \eqref{eq:11-decrease} each update before the last squares $z_j/\tau$, which gives the formula and finite stopping. The successive ratios of $(j+1)^2a^{2^j}$ are at most $4a$. Thus the floor in \eqref{eq:11-lengths} acts on a number at least $1/(10^5a)>10^5$, losing at most a factor of two. The upper bound follows from $z_j\Ge z_{j+1}$.
 
 \noindent\textup{(2)} Put $A=\log M$. Since $z_{J-1}>\varepsilon$,
 \[
@@ -449,7 +460,7 @@ The successive ratios of $(j+1)^2 2^j a^{2^j}$ are at most $8a$, giving sum at m
 
 % PP Pseudo-Proofs/10_rank/4_iteration.md#10_rank/4_iteration::lem::terminal_flag
 \begin{lemma}\label{lem:104-terminal-flag}
-Under \eqref{eq:rank-parameters} let $\rho:G\to\mathrm{GL}(V)$ have dimension $n$ and suppose $\varnothing\ne D\subseteq B_v$ with $\operatorname{rank}(\rho(y)-I)\Le p$ for $y\in D$. There are $h\in D'\subseteq D$ and $W\Le B\Le V$ with
+Under \eqref{eq:rank-parameters} let $\rho:G\to\mathrm{GL}(V)$ be a representation of dimension $n$ and suppose $\varnothing\ne D\subseteq B_v$ with $\operatorname{rank}(\rho(y)-I)\Le p$ for $y\in D$. There are $h\in D'\subseteq D$ and $W\Le B\Le V$ with
 \[
  \begin{gathered}
  \dim W,\ \operatorname{codim}B\Le\tau n,\qquad
@@ -499,6 +510,8 @@ Sum and use part~(4) of Lemma~\ref{lem:104-budget}. The additive terms sum to at
 
 \section{Products with independent conjugators}\label{sec:105}
 \ifoutline\else
+The product estimate uses the middle quotient just once. On that quotient each new factor costs a rank bound for a difference and an error for multiplication. Only after forming the entire product do we add the two end dimensions.
+
 % PP Pseudo-Proofs/10_rank/5_compression.md#10_rank/5_compression::lem::products_on_flag
 \begin{lemma}\label{lem:105-products-on-flag}
 Let $\rho:G\to\mathrm{GL}(V)$ be a representation, $W\Le B\Le V$, $\varnothing\ne Y\subseteq B_{2v}$, $v\Ge1$, $M\Ge3$ and $R\Ge vM^4$. Suppose
@@ -520,9 +533,9 @@ The product and its intermediate words have length at most $M(2M+4v)\Le6vM^2\Le 
 \begin{lemma}\label{lem:105-rank-compression}
 Let $\rho:G\to\mathrm{GL}(V)$ be a representation of dimension $n\Ge1$ over any field. Assume \eqref{eq:rank-parameters} with $X'\Ge n$. If $\varnothing\ne D\subseteq B_v$ and $\operatorname{rank}(\rho(y)-I)\Le p$ for $y\in D$, there is a nonempty $D'\subseteq D$ satisfying \eqref{eq:rank-loss} and
 \[
- \operatorname{rank}(\rho(x)-I)\Le r\qquad\big(x\in\big(((D')^{-1}D')^{B_M}\big)^{\lfloor M\rfloor}\big).
+ \operatorname{rank}(\rho(x)-I)\Le r\qquad\Bigl(x\in\bigl(((D')^{-1}D')^{B_M}\bigr)^{\lfloor M\rfloor}\Bigr).
 \]
-The conjugators can be chosen independently. We require neither irreducibility nor faithfulness.
+The conjugators can be chosen independently. The identity in $(D')^{-1}D'$ allows us to pad shorter products. We require neither irreducibility nor faithfulness.
 \end{lemma}
 
 \begin{proof}

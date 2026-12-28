@@ -1,7 +1,6 @@
 ---
 namespace: 5_caps/2_conjugacy
-imports:
-  - ../1_foundations/1_notation.md
+imports: []
 ---
 
 # Three finite sets and conjugate differences
@@ -72,55 +71,3 @@ Suppose $|C_G(x)\cap BB^{-1}|\le e^\Gamma$ for all $1\ne x\in A^{-1}A$, where $C
    $$
 
    Choose $k$ with inner sum at least $|E||A|/(2M M'|D|)$. Keeping one term for each distinct value $y=g^{-1}xg$ costs a factor of at most $e^\Gamma$. All the retained values satisfy $k^{-1}yk=(gk)^{-1}x(gk)$ with $gk\in E$. Now use the formula for $p(y)$ with $Y=Uk,\ Y'=U'k$. $\blacksquare$
-
----
-
-<a id="5_caps/2_conjugacy::as::volume"></a>`as::volume` << [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls)
-
-**Assumption (Volume and centralizers).**
-Use the ambient scale $X$ with $X\to\infty$ and increasing balls $V_s$ in $G$ with $\log|G|\le X$. Put $h=\log|V_1|$. Let $W\to\infty$ with $W\le 1+4\log X$ and assume
-
-$$
-W\log X=o(h),\qquad
-\log|V_{(\log X)^6}|=h+o(h),\qquad
-\max_{1\ne x\in V_{(\log X)^6}}\log |C_G(x)\cap V_{(\log X)^6}|=o(h/W).
-$$
-
-All asymptotic estimates below concern sequences of such data. Constants declared fixed are independent of $X$.
-
----
-
-<a id="5_caps/2_conjugacy::def::test_sets"></a>`def::test_sets` << [as::volume](#5_caps/2_conjugacy::as::volume), [def::kernel](#5_caps/2_conjugacy::def::kernel)
-
-**Definition (Two choices of radius).**
-Take $n=\lceil (\log X)^2\rceil$. Choose $b$ among $1+2i$ for $0\le i<n$ minimizing $\log(|V_{b+2}|/|V_b|)$. Choose $r$ among $(1+i)b$ for $0\le i<n$ minimizing $\log(|V_{r+b}|/|V_r|)$. Use the sets
-
-$$
-A=V_1,\qquad B=V_b,\qquad D=V_r,\qquad C_s=V_{sr}.
-$$
-
-We use $N,\mathcal X$ from the kernel of these sets. In particular $\mathcal X\subseteq V_2\setminus\{1\}$ and $D=C_1$. For any fixed $s>0$, $C_s\subseteq V_{(\log X)^6}$ for all sufficiently large $X$, since $1\le r\le (2n-1)n$.
-
----
-
-<a id="5_caps/2_conjugacy::lem::test_bounds"></a>`lem::test_bounds` << [as::volume](#5_caps/2_conjugacy::as::volume), [def::kernel](#5_caps/2_conjugacy::def::kernel), [def::test_sets](#5_caps/2_conjugacy::def::test_sets)
-
-**Lemma (Uniform estimates for the test set).**
-The kernel $N$ is nonnegative, symmetric and satisfies
-
-$$
-N\succeq\mathbf1\mathbf1^\top,\qquad
-\max_a N(a,a)\le e^{o(h)},\qquad
-\max_{a\ne a'}N(a,a')\le e^{o(h/W)} .
-$$
-
-For each $x\in\mathcal X$ and $E\subseteq D$ with $|E|\ge X^{-20}|D|$, there is a translate $Ak\subseteq C_3$ on which independent uniform samples $Y,Y'$ satisfy
-
-$$
-\Pr\big\{Y^{-1}Y'\in\{g^{-1}xg:g\in E\}\big\}\ge \exp(-o(h/W)).
-$$
-
-The estimates are uniform in $x,E$.
-
-**Proof.**
-The sums of the $n$ consecutive logarithmic increments at either selection are at most $\log|V_{(\log X)^6}|-h=o(h)$. Indeed the largest endpoints are $2n+1$ and $(n+1)b$. Since $F\subseteq V_{b+2}$ and $J\subseteq V_{r+b}$, this gives $\log M,\log M'\le o(h)/n=o(h/W)$. Also $\log(|F|/|A|)=o(h)$ and $BB^{-1}\subseteq V_{2b}$. The [three_sets](#5_caps/2_conjugacy::lem::three_sets) estimates apply with $\Gamma=o(h/W)$. We have $AJ\subseteq V_{1+b+r}\subseteq C_3$ and $20\log X=o(h/W)$, which give the last assertion. $\blacksquare$

@@ -1,0 +1,604 @@
+\chapter{The sum of ranks under restriction}\label{ch:rank-levels}
+\ifoutline\else
+During a sequence of restrictions we keep a family of representations and an upper bound $\rho$ for a sum of ranks. The subgroup shrinks, and so do the algebras spanned by its perfect subgroup. If an element $x$ centralizes the next perfect subgroup, conjugation by $x$ fixes the smaller algebras pointwise. We would like to bound the sum of the ranks lost in this way.
+
+The ordinary dimension drops of the algebras can be too large. We put weights on quotients of two-sided ideals and measure the rank of conjugation on these quotients. To control the sum over a sequence we also keep track of the rows and columns used by earlier differences. These choices will give a rank function at each stage before the next restriction is known.
+\fi
+
+\section{The two actions on each space}\label{sec:pp-26-1}
+\ifoutline\else
+Work in the natural central cover of the extremal group $P$. We need a class of representations which contains the natural module and is closed under taking certain spaces of matrices. In the latter spaces we keep the left and right actions separately.
+
+% PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::def::family
+\begin{definition}\label{def:26-1-family}
+Assume $\log n>20a$. Then the selection parameter $u=a+(\log n)/v$ satisfies
+\[
+ \log K=o(u),\qquad 10u<\log n,\qquad u=O(K^{.5001}).
+\]
+These estimates follow from $a=K^{.20}$, $v=K^{.4999}$, $\log n\Le\log Z_b=o(K)$ and Lemma~\ref{lem:25-1-size}. We keep this same $u$ at all levels. Work with a current action $(\Gamma,Y)$ and the algebraic closure of the defining field. Write $V$ for the natural module of the cover of $P$. Use a finite list of nonzero spaces $E$, with weights $a_E$ that are powers of two with integer exponents. The group may permute its selected factors. Each space has dimension $d_E\Le n^2$ and carries three representations
+\[
+ R_E:\widehat\Gamma\to\mathrm{GL}(E),\qquad
+ \theta_{E,s}:\widehat P_\Gamma\to\mathrm{GL}(E)\quad(s=1,2).
+\]
+We call the two actions $\theta_s$ the two sides of $E$ and often omit $E$ in subscripts. The requirements are as follows.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item The kernel of the natural cover acts by scalars in $R$. The two $\theta_s$ commute elementwise, and $R(g)=\theta_1(g)\theta_2(g)$ for $g\in\widehat P_\Gamma$.
+\item For $\widehat y\in\widehat\Gamma$ and $g\in\widehat P_\Gamma$ we have
+$R(\widehat y)\theta_s(g)R(\widehat y)^{-1}=\theta_s(g^{\widehat y})$.
+\item For each $E,s$ separately the action $\theta_s$ is trivial or its module is a subquotient of a direct sum of copies of $V$, or of a direct sum of copies of $V^*$, restricted to $\widehat P_\Gamma$.
+\end{itemize}
+Write $A_s$ for the linear span of $\theta_s(\widehat P_\Gamma)$ in $\operatorname{End}(E)$, a unital algebra. On it use the conjugation action $T_y=\operatorname{Ad}_{R(\widehat y)}$ for $y\in\Gamma$. It is independent of the lift. For any such algebra and any invariant subquotient $F$ of $E$ write
+\[
+ s_{A}(y)=\max_{b\in A}\operatorname{rank}(T_y b-b),\qquad
+                    A_F=\operatorname{im}(A\to\operatorname{End}(F)).
+\]
+When using $s_{A_F}$ we require invariance under the group and $A$. Unsubscripted ranks on a space of matrices refer to the rank of a matrix on its underlying space. The rank of a linear operator on the matrix space itself will carry that space as subscript.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::def::entry
+\begin{definition}\label{def:26-1-entry}
+Use $J_*$ from \eqref{eq:iteration-scales} and $\rho_j$ from \eqref{eq:25-extremal}. For $0\Le j\Le J_*$ an input at level $j$ consists of a current action and a family satisfying
+\begin{equation}\label{eq:rank-input}
+ a_E\Ge n^{-15j},\qquad \sum_E a_E d_E\Le n,\qquad
+ \sum_{E,s}a_E s_{A_s}(y)\Le\rho_j\qquad(y\in\Gamma).
+\end{equation}
+We use the rank condition on the whole group. At level zero the natural module of the parent with weight one works, with the first action the natural restriction and the other trivial. Restriction to a subgroup preserves \eqref{eq:rank-input} and the family conditions, since both algebras shrink by Lemma~\ref{lem:25-5-normal}. This gives an input at the same level whenever the subgroup is equipped with a current action.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::lem::modules
+\begin{lemma}\label{lem:26-1-modules}
+For each side of each space we have $\dim A_s\Le n^2$. Every nontrivial simple constituent for $\theta_s$ has dimension at least $n e^{-u}$. The family requirements persist under restriction of groups, duality and passage to subquotients invariant under all three actions. A flag invariant under $R$ and one side is invariant under both.
+
+On the space $A_s$, with group action $T_y$, the independent actions
+\[
+ b\mapsto\theta_s(g)b,\qquad b\mapsto b\theta_s(g)^{-1}
+               \qquad (g\in\widehat P_\Gamma),
+\]
+again satisfy the family requirements. This also holds on each invariant quotient of two invariant two-sided ideals.
+\end{lemma}
+\begin{proof}
+For copies of $V$ the group algebra acts through its image on $V$ alone, of dimension at most $n^2$. Its kernel still acts as zero on subquotients. The same is true for $V^*$ and the trivial representation.
+
+On a simple constituent of $V$ or $V^*$ the soluble kernel is scalar by Lemmas~\ref{lem:121-scalar-kernel} and~\ref{lem:25-5-normal}. If the constituent is nontrivial, perfectness excludes a scalar action.
+
+A nontrivial tensor factor therefore gives a projective module for a selected simple group. Its dimension is at least $n_i$ by Lemma~\ref{lem:121-projective-degree}, since the constituent has dimension at most $n\Le X$. Here $n_i\Ge ne^{-u}$ by Lemma~\ref{lem:25-1-size}. These descriptions persist for the smaller perfect group, by restriction of the subquotient description and a new application of the same argument.
+
+For an invariant flag use $\theta_2(g)=\theta_1(g)^{-1}R(g)$, and likewise with the two sides interchanged. Duality preserves all conditions, interchanging $V$ and $V^*$ in the subquotient condition.
+
+On $A_s$ the two indicated actions have product $T_g$ because the other side centralizes $A_s$. They are equivariant by the corresponding identity for $\theta_s$. For the left action, the matrix space embeds in $d_E$ copies of the $\theta_s$-module. For the right action use $d_E$ copies of its dual. The scalar kernel acts trivially by conjugation. If $F$ is already an invariant subquotient of $E$, this argument applies to $A_{s,F}$ by replacing $E$ by $F$. It also applies to the ideal quotients by taking subquotients again.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::lem::flags
+\begin{lemma}\label{lem:26-1-flags}
+On a space $E$ let $F_i$ and $G_j$ be increasing flags from zero to $E$ of lengths $l,m$, invariant under the three actions. There is a flag of length at most $l+m$ invariant under the same actions such that the following hold.
+\begin{enumerate}
+\item For every endomorphism preserving both flags, the sum of ranks on the new layers is at most the sum on the layers of either original flag.
+\item The same comparison holds for the sum of $s_{A_H}(y)$ over the layers $H$, for either side. It also holds for the corresponding image algebras of any further subgroup containing $y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace Set $F_0=G_0=0$ and $H_k=\sum_{i+j\Le k} F_i\cap G_j$. There are natural isomorphisms
+\[
+ H_k/H_{k-1}\simeq
+ \bigoplus_{i+j=k,\ i,j\Ge1}
+ \frac{F_i\cap G_j}{(F_{i-1}\cap G_j)+(F_i\cap G_{j-1})}.
+\]
+Indeed choose complements to the denominators inside their numerators. Their bases together give a common adapted basis. This follows by induction on $i+j$, using
+\[
+ (F_{i-1}\cap G_j)\cap(F_i\cap G_{j-1})=F_{i-1}\cap G_{j-1}.
+\]
+The direct sum map given by addition is independent of these choices and respects all operators preserving both flags. For fixed $i$ the summands over $j$ are the successive quotients of the induced flag on $F_i/F_{i-1}$. Ranks on the quotients add to at most the original rank by block triangularity. Reversing the roles gives the other inequality.
+
+\noindent\textup{(2)}\enspace Apply part~1 to $T_y b-b$. For every finite set of layers the greatest possible ranks on them are attained by the same $b$ in the given algebra. Indeed choose one nonvanishing maximal minor for each positive rank, viewed as a polynomial on the algebra. Their product is nonzero and the field is infinite. This applies also to a smaller algebra normalized by $y$. Taking the maxima gives part~2.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/1_actions.md#26_ranks/1_actions::lem::equality
+\begin{lemma}\label{lem:26-1-equality}
+In a current action, for $y,y'\in\Gamma$ of parent displacements at most $DX^{-7\mathscr R}/2$ and with $\alpha_\Gamma(y)=\alpha_\Gamma(y')$, the operators $T_y,T_{y'}$ agree on each current algebra and all its invariant quotients. If $x\in\Gamma$ centralizes $\widehat P_{H}$ by conjugation of lifts, where $H\Le\Gamma$, then $T_x$ fixes the image algebras for the two sides of $H$ pointwise.
+\end{lemma}
+\begin{proof}
+By symmetry and subadditivity $\ell_P(y^{-1}y')\Le DX^{-7\mathscr R}$. The difference $y^{-1}y'$ centralizes $\widehat P_\Gamma$ on lifting by Lemma~\ref{lem:25-5-kernel}. Apply the equivariance in Definition~\ref{def:26-1-family} on each spanning set. The second assertion follows identically from equivariance, using Lemma~\ref{lem:25-5-normal} to restrict the actions.
+\end{proof}
+\fi
+
+\section{Weights on the image algebra}\label{sec:pp-26-2}
+\ifoutline\else
+Fix one space $E$ of the family. On every invariant subquotient $F$ we choose three weighted flags, on the image algebra, on $F$ and on $F^*$. The same normalization on every $F$ will let us compare two changes separately, first a restriction of the algebra and then a change of the subquotient.
+
+% PP Pseudo-Proofs/26_ranks/2_weights.md#26_ranks/2_weights::def::filtration
+\begin{definition}\label{def:26-2-filtration}
+Fix an input space $E$ and one of its two sides. On $E$ or an invariant subquotient $F$ use the image algebra $A$ of this side, so $\dim A\Le n^2$ by Lemma~\ref{lem:26-1-modules}. Put
+\[
+ \lambda_E=2^{\lfloor\log_2(n^2 e^{-6u}/d_E)\rfloor},\qquad
+ g(v)=v+\tfrac1{10}(v+e^{-v}-1).
+\]
+A weighted flag is given by a basis with real weights. Its spaces at threshold $c$ are spanned by the vectors of weight at least $c$. Two choices giving the same spaces at every threshold define the same weighted flag. A basis adapted to a flag is always given the corresponding weights.
+
+Take nonnegative weights $u_l,s_i,t_j$ on bases of $A,F,F^*$ respectively. In $F\otimes F^*=\operatorname{End}(F)$ require that a nonzero coefficient of the $l$-th matrix at position $(i,j)$ implies $u_l\Le s_i+t_j$. Equivalently
+\[
+ A_{\Ge c}\subseteq
+       \sum_{a+b\Ge c} F_{\Ge a}\otimes (F^*)_{\Ge b}
+               \qquad(c\in\mathbb R).
+\]
+Thus the two tensor bases may be chosen independently. Define
+\[
+ \Psi_E(A;F)=
+     \min\biggl(\sum_i g(s_i)+\sum_j g(t_j)
+                       +\frac1{\lambda_E\log 2}\sum_l 2^{-u_l}\biggr).
+\]
+We keep $\lambda_E$ unchanged when $F$ is replaced by one of its subquotients. The potential of the zero space is zero.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/2_weights.md#26_ranks/2_weights::lem::optimum
+\begin{lemma}\label{lem:26-2-optimum}
+There is a unique minimizing triple of weighted flags. The two flags on $F,F^*$ are invariant under the group and both sides. The spaces $A_{\Ge c}$ are two-sided ideals invariant under $T$. The weights of the matrix flag are at most $6\log_2 n$ for large $n$.
+\end{lemma}
+\begin{proof}
+For fixed bases only the pattern of nonzero coefficients matters, and there are finitely many patterns. On each pattern the constraints are closed. On bounded sublevels $g(v)\Ge v$ bounds both tensor weights and the constraint then bounds each matrix weight. The zero weights are feasible, proving attainment.
+
+Any two weighted flags have a common adapted basis as in Lemma~\ref{lem:26-1-flags}. For two minimizers take one such basis on each space. The average of the two weight lists in these bases is feasible. All three cost functions are strictly convex, forcing the lists to agree at each position. Hence the flags are unique.
+
+Conjugation by the group and independent left and right multiplication by the chosen side preserve the tensor description and the cost. They therefore preserve the flags. In particular the left multipliers preserve the flag on $F$ and the duals of the right multipliers preserve that on $F^*$. Spanning gives two-sided ideals, and invariance under the other side follows by Lemma~\ref{lem:26-1-modules}.
+
+For a positive weight $s_i$ decrease it by a sufficiently small $h>0$. Decrease all $u_l$ with a tight constraint at this row by $h$ as well. Each is at least $s_i$. The modified weights are feasible, and the gain at the row has derivative $g'(s_i)\Ge1$. Optimality therefore implies
+\[
+ 1\Le(\dim A)2^{-s_i}/\lambda_E.
+\]
+The column calculation is identical. Since $\lambda_E\Ge e^{-6u}/2$, $n>e^{10u}$ and $\dim A\Le n^2$, each positive tensor weight is at most $3\log_2 n$. Indeed $2n^2e^{6u}<n^3$ eventually. The matrix bound follows from feasibility.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/2_weights.md#26_ranks/2_weights::lem::mass
+\begin{lemma}\label{lem:26-2-mass}
+For $B\Le A$ define $m_A(B)=\lambda_E^{-1}\sum_{l:b_l\in B}2^{-u_l}$ using a basis $b_l$ adapted simultaneously to $B$ and the minimizing flag. This number is independent of the basis, and
+\begin{equation}\label{eq:weighted-mass}
+ m_A(A)\Le1.1\dim F,\qquad
+ m_A(B)\Le2.2\operatorname{urk}B,\qquad
+ \operatorname{urk}B=\max_{b\in B}\operatorname{rank} b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The weights on $B$ are determined with multiplicities by $\dim(B\cap A_{\Ge c})$. Increasing all matrix and row weights together by $h$ preserves feasibility. The right derivative is nonnegative and $g'\Le1.1$, proving the first bound.
+
+Choose $b\in B$ of maximum rank $r$. Then $B\ker b\subseteq\operatorname{im} b$. Indeed in bases putting $b$ in rank normal form, for each $c\in B$ the coefficient of $z$ in the minor of $b+zc$ extending the identity block by any one row and column is the corresponding lower right entry of $c$. These minors vanish identically since the field is infinite.
+
+Use the basis adapted to $B$, and choose bases for the other two flags adapted also to $\operatorname{im} b$ and $(\ker b)^\circ$ respectively, where the superscript denotes an annihilator. Each nonzero position of a matrix in $B$ uses at least one of these two sets of indices. Raise the weights of the corresponding $2r$ basis vectors and those of the matrix basis vectors in $B$ by $h$. The derivative bound now gives $m_A(B)\Le2.2r$.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/2_weights.md#26_ranks/2_weights::def::measured
+\begin{definition}\label{def:26-2-measured}
+Use the minimizing flags from Lemma~\ref{lem:26-2-optimum}. For integers $j\Ge0$ put
+\begin{equation}\label{eq:27-measured}
+ M_j=A_{\Ge j}/A_{\Ge j+2},\qquad b_j=2^{-j}/\lambda_E,\qquad
+ L_A(y)=\sum_{j\Ge0} b_j\operatorname{rank}_{M_j}(T_y-I).
+\end{equation}
+Only nonzero layers are used. Their number is $O(1+\log n)$ and each $b_j$ is a power of two in $[n^{-15},n^{15}]$, since $0\Le j\Le 6\log_2 n$ on these layers and $e^{-6u}/2\Le\lambda_E\Le n^2$.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/2_weights.md#26_ranks/2_weights::lem::decrease
+\begin{lemma}\label{lem:26-2-decrease}
+The following estimates hold.
+\begin{equation}\label{eq:27-ranks}
+ \sum_j b_j\dim M_j\Le7\dim F,\qquad
+                      L_A(y)\Le16s_A(y).
+\end{equation}
+If $A'\subseteq A$ is a smaller image algebra on $F$, then $\Psi_E(A';F)\Le\Psi_E(A;F)$. If also $T_x$ is the identity on $A'$, then
+\begin{equation}\label{eq:27-drop}
+ \Psi_E(A';F)\Le\Psi_E(A;F)-\frac{L_A(x)}{6\log 2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An index with weight $z$ occurs at the integers $j\Ge0$ with $j\Le z<j+2$, of total weight at most $6\cdot 2^{-z}/\lambda_E$. Hence the dimension sum is at most $6m_A(A)$. For $B=(T_y-I)A$ the rank on $M_j$ is at most
+\[
+ \dim(B\cap A_{\Ge j})-\dim(B\cap A_{\Ge j+2}).
+\]
+Thus $L_A(y)\Le6m_A(B)$. Since $\operatorname{urk}B=s_A(y)$, both estimates follow from \eqref{eq:weighted-mass}.
+
+For $A'$ use the intersections with the old flag and keep both tensor flags. This saves $(m_A(A)-m_A(A'))/\log 2$. When $T_x$ fixes $A'$ the rank on $M_j$ is at most the codimension of the image of $A'\cap A_{\Ge j}$ there. In a basis adapted also to $A'$ the weighted sum of these codimensions is at most $6(m_A(A)-m_A(A'))$. Reoptimizing can only decrease the cost.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/2_weights.md#26_ranks/2_weights::lem::change
+\begin{lemma}\label{lem:26-2-change}
+If $G$ is an invariant subspace or quotient of $F$ and $q=\dim F-\dim G$, then
+\[
+ 0\Le\Psi_E(A;F)-\Psi_E(A_G;G)
+             \ll q\bigl(1+u+\log(d_E/q)\bigr).
+\]
+For $q=0$ the upper bound is understood as zero.
+\end{lemma}
+\begin{proof}
+For a subspace use tensor bases adapted to the subspace and its annihilator, and for a quotient use the kernel and its annihilator. Adapt the matrix basis also to the kernel of $A\to A_G$. These choices can all respect the minimizing flags. The induced matrix entries come from the retained rows and columns with unchanged weights. Omitting the kernel basis vectors therefore gives feasible weights on the image. All discarded costs are nonnegative.
+
+Conversely let $q>0$. From optimal bases on the smaller space extend or lift the two tensor bases to the larger space, giving every added vector weight
+\[
+ H=\Biggl\lceil\log_2\biggl(1+\frac{n^2}{q\lambda_E}\biggr)\Biggr\rceil.
+\]
+Lift the matrix basis of $A_G$, truncating its weights from above at $H$, and complete it by a basis of the kernel of weight $H$. Every entry outside the retained rectangle uses at least one added position. Kernel matrices vanish in the rectangle, so this is feasible. The increase in matrix cost is at most $n^2 2^{-H}/(\lambda_E\log 2)=O(q)$. The extra rows and columns cost $O(qH)$ and $H=O(1+u+\log(d_E/q))$ by Definition~\ref{def:26-2-filtration}.
+\end{proof}
+\fi
+
+\section{Recovering ranks on layers}\label{sec:pp-26-3}
+\ifoutline\else
+We next use the ideal quotients $M_j$ of \eqref{eq:27-measured} to recover ranks on layers of $F$. The matrix quotients have width two because applying a matrix on a layer of width one can move a nonzero row past the next integer threshold.
+
+% PP Pseudo-Proofs/26_ranks/3_layers.md#26_ranks/3_layers::lem::multiplication
+\begin{lemma}\label{lem:26-3-multiplication}
+For $Z\in A$ write $Z_L$ and $Z_R$ for left and right multiplication by $Z$. On the minimizing flags,
+\[
+ \begin{aligned}
+  \sum_{h\Ge1} \operatorname{rank}_{F_{\Ge h}/F_{\Ge h+1}} Z
+        &\Le\sum_{j\Ge0} b_j\operatorname{rank}_{M_j} Z_L,\\
+  \sum_{h\Ge1} \operatorname{rank}_{(F^*)_{\Ge h}/(F^*)_{\Ge h+1}} Z^*
+        &\Le\sum_{j\Ge0} b_j\operatorname{rank}_{M_j} Z_R.
+ \end{aligned}
+\]
+All indices are integers, and $Z^*$ denotes the dual endomorphism.
+\end{lemma}
+\begin{proof}
+The indicated maps preserve the flags by Lemma~\ref{lem:26-2-optimum}. In each row layer $[h,h+1)$ with $h\Ge1$ take a basis adapted to the finer flag and to the kernel of $Z$ on this layer. Mark the row vectors outside the kernel. Thus the number of marked vectors is the left side of the first inequality.
+
+On the matrix layer $[j,j+1)$ use a basis adapted to the finer flag and to
+\[
+ \operatorname{im}\bigl(
+  \{b\in A_{\Ge j}:Zb\in A_{\Ge j+2}\}
+                         \to A_{\Ge j}/A_{\Ge j+1}\bigr).
+\]
+For the vectors in this image use lifts $b_l$ with $Zb_l\in A_{\Ge j+2}$. Such a lift retains its weight in $[j,j+1)$ since lifts differ in $A_{\Ge j+1}$. Call the other vectors of this layer exceptional. Their number is at most $\operatorname{rank}_{M_j} Z_L$.
+
+Consider a nonzero coefficient of $b_l$ in a marked row $i$ and column $c$ at which $u_l=s_i+t_c$. Every nonzero entry in that column has row weight at least $s_i$ by feasibility. For $h=\lfloor s_i\rfloor$ the projection of this column to the row layer $[h,h+1)$ is outside the kernel of $Z$, since its coordinate at the marked row is nonzero. Thus $Zb_l$ has in this column a nonzero entry with row and column weights summing to less than
+\[
+ h+1+t_c\Le u_l+1<j+2,\qquad j=\lfloor u_l\rfloor.
+\]
+Thus $Zb_l\notin A_{\Ge j+2}$ and $b_l$ is exceptional.
+
+Decrease all marked row weights and all positive exceptional matrix weights by the same sufficiently small amount. All tight constraints on a marked row are covered, since there $u_l\Ge1$. The remaining strict constraints have positive slack. The row cost saved per unit decrease is at least one per mark. The matrix cost derivative per exceptional vector is at most $b_j$ on its layer. Optimality gives the first inequality. Interchange the two tensor factors to obtain the second.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/3_layers.md#26_ranks/3_layers::lem::layers
+\begin{lemma}\label{lem:26-3-layers}
+There is a flag on $F$ of length $O(u)$ invariant under the group and both sides such that, over its layers $G$,
+\[
+ \sum_G s_{A_G}(y)
+       \Le4L_A(y)+4d_E e^{-7u}\qquad(y\in\Gamma).
+\]
+\end{lemma}
+\begin{proof}
+Let $W=F_{\Ge1}$ and $U=((F^*)_{\Ge1})^\circ$ for the minimizing flags. Consider
+\[
+ 0\Le W\Le W+U\Le F.
+\]
+All spaces are invariant by Lemma~\ref{lem:26-2-optimum}. Every matrix in $A_{\Ge2}$ sends $U$ into $W$. Thus on $(W+U)/W$ the image algebra has dimension at most the number of matrix weights below two, which is at most
+\[
+ 4\lambda_E m_A(A)\Le4.4\lambda_E\dim F
+    \Le4.4n^2 e^{-6u}<(ne^{-u})^2,
+\]
+by \eqref{eq:weighted-mass}. A nontrivial simple constituent would have dimension at least $ne^{-u}$ by Lemma~\ref{lem:26-1-modules}. The algebra would map onto its full matrix algebra by the irreducible matrix algebra theorem over the algebraic closure, as proved in Lemma~\ref{lem:24-1-trace-test}. Hence all constituents are trivial. The side acts through a unitriangular group and is perfect, so it acts trivially. All matrices in the image are scalar, giving zero contribution to $s$.
+
+Refine $W$ by its integer thresholds and the last quotient using the dual of the intersection flag on $(W+U)^\circ\Le(F^*)_{\Ge1}$. For $a\in A$ put $Z=a-T_y a$. For $b\in A$,
+\[
+ \begin{aligned}
+  Zb&=(I-T_y)(ab)+(T_y a)(T_y b-b),\\
+  bZ&=(I-T_y)(ba)+(T_y b-b)(T_y a).
+ \end{aligned}
+\]
+Multiplication descends to every $M_j$ because its defining spaces are ideals. Each of $Z_L,Z_R$ therefore has rank at most $2\operatorname{rank}_{M_j}(T_y-I)$ there. Apply Lemma~\ref{lem:26-3-multiplication} to the two ends, where restriction to the dual intersection flag can only reduce the ranks. Use the simultaneous choice of a maximizing $a$ in Lemma~\ref{lem:26-1-flags} to get the bound $4L_A(y)$ before shortening.
+
+Set $h_*=\lceil20u\rceil$. Decrease all row weights at least $h_*$ by a common sufficiently small amount, and decrease all matrix weights at least $h_*$ by the same amount. This is feasible since tight constraints at those rows involve only such matrix weights. The derivative at the optimum gives
+\[
+ \dim F_{\Ge h_*}\Le n^2 2^{-h_*}/\lambda_E
+                      \Le 2d_E e^{-7u}.
+\]
+Here $20\log 2-6>7$. The same holds for the column flag. On each end keep the part at and above $h_*$ as one layer. Its dimension bounds its new contribution, giving the stated inequality and length.
+\end{proof}
+\fi
+
+\section{A sum of difference spaces}\label{sec:pp-26-4}
+\ifoutline\else
+Consider a sequence of restrictions within one level, with the input family fixed. At each of certain restrictions we record an element $x_i$ centralizing the next perfect subgroup on lifting. We call these restrictions \emph{charged}. For each space and each side we bound the maximum matrix rank in the sum of all preceding difference spaces. The proof uses a minor evaluated at points chosen two at a time, with each pair of choices depending on the later choices.
+
+% PP Pseudo-Proofs/26_ranks/4_history.md#26_ranks/4_history::lem::multiplicity
+\begin{lemma}\label{lem:26-4-multiplicity}
+Let $E_i$ be finite dimensional spaces over an infinite field, $v_i\in E_i$, $1\Le i\Le m$. For independent uniform bits $\epsilon_i$ let
+\[
+ Z_i=b_i(\epsilon_{i+1},\ldots,\epsilon_m)+\epsilon_i v_i,
+\]
+for arbitrary functions $b_i$ into $E_i$. For a polynomial $P$ separately homogeneous of degrees $a_i$ with $P(v_1,\ldots,v_m)\ne0$ we have
+\begin{equation}\label{eq:two-point-multiplicity}
+ \mathbb E\operatorname{mult}_{(Z_i)}P\Le\tfrac12\sum_i a_i,
+\end{equation}
+where the multiplicity at $z$ is the least total degree in the nonzero expansion $P(z+u)$ in new variables $u$.
+\end{lemma}
+\begin{proof}
+Induct on $m$, starting with a nonzero constant. Write $Q(z)=P(v_1,z)$ on the tail and fix the tail bits with resulting point $z$. Let $l=\operatorname{mult}_z Q$ and choose a nonzero coefficient of a monomial $u^\beta$ of degree $l$ in $Q(z+u)$. The coefficient $R(x)$ of $u^\beta$ in $P(b_1+xv_1,z+u)$ has degree exactly $a_1$, with this nonzero leading coefficient by homogeneity. At $e=0,1$,
+\[
+ \operatorname{mult}_{(b_1+ev_1,z)}P\Le l+\operatorname{mult}_e R.
+\]
+Indeed the substitution on the first space is linear in the perturbation from this point and cannot lower the least degree. The two multiplicities of $R$ sum to at most $a_1$, so conditional averaging gives at most $l+a_1/2$. Apply induction to $Q$.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/4_history.md#26_ranks/4_history::cor::two_values
+\begin{corollary}\label{cor:26-4-two-values}
+For matrices $Z_i,v_i$ of a common shape as in Lemma~\ref{lem:26-4-multiplicity}, suppose $\operatorname{rank}\sum_i c_i Z_i\Le r$ for every bit string and all scalars $c_i$. Then $\operatorname{rank}\sum_i v_i\Le2r$.
+\end{corollary}
+\begin{proof}
+If the latter rank is $l>0$, take an $l$-minor nonzero at $\sum_i v_i$. Evaluate this minor at $\sum_i c_i V_i$ in matrix variables $V_i$. A coefficient of a monomial $\prod_i c_i^{a_i}$ remains nonzero at the $v_i$. This coefficient is separately homogeneous of degrees $a_i$ with sum $l$. At each realization $Z_i$, for all $c_i$ the minor vanishes to order at least $l-r$ in the perturbation matrices by expansion in columns. Since the field is infinite the same holds for every coefficient. Apply \eqref{eq:two-point-multiplicity} to get $l-r\Le l/2$.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/4_history.md#26_ranks/4_history::def::history
+\begin{definition}\label{def:26-4-history}
+Start at a level with rank bound $\rho$. Fix the spaces $E$ throughout this sequence. Use $i$ to number the charged restrictions. Let $\Gamma_i$ be the subgroup before the $i$-th such restriction, and $\Delta_i\Le\Gamma_i$ the resulting subgroup. We allow arbitrary further restrictions before $\Gamma_{i+1}\Le\Delta_i$. Each $\Gamma_i$ is a subgroup of the original input group. Use $A_{i,E,s}$ for the two image algebras at $\Gamma_i$, with the actions restricted to $\widehat P_{\Gamma_i}$. Write $T_y$ for conjugation on the ambient endomorphism space.
+
+At the $i$-th restriction there is $x_i\in\Gamma_i$ whose lifts centralize $\widehat P_{\Delta_i}$. This is the only centralization required. For arbitrary choices $y_i=x_i^{g_i}$ with $g_i\in\Delta_i$, put
+\[
+ D_{i,E,s}=(T_{y_i}-I)A_{i,E,s},\qquad
+ B_{i,E,s}=\sum_{l<i}D_{l,E,s}.
+\]
+We also use $B_{m+1,E,s}$ after a sequence of $m$ charges, with $\Gamma_{m+1}=\Delta_m$ if there are no intervening restrictions. The conjugation by $y_i$ fixes the image algebras at $\Delta_i$ pointwise by Lemma~\ref{lem:26-1-equality} and normality of $\widehat P_{\Delta_i}$.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/4_history.md#26_ranks/4_history::lem::total
+\begin{lemma}\label{lem:26-4-total}
+At each prefix we have
+\begin{equation}\label{eq:prefix-rank}
+ \sum_{E,s}a_E\operatorname{urk} B_{i,E,s}\Le 2\rho.
+\end{equation}
+Moreover all the earlier $B_{l,E,s}$, $l\Le i$, are closed under independent left and right multiplication by $A_{i,E,s}$.
+\end{lemma}
+\begin{proof}
+For the bound take a prefix of $m$ charges. In each block $(E,s)$ choose $a_{l,E,s}'\in A_{l,E,s}$ for $1\Le l\Le m$ such that the sum of $v_{l,E,s}=(T_{y_l}-I)a_{l,E,s}'$ has maximum rank in $B_{m+1,E,s}$. For a bit string put
+\[
+ z=y_1^{\epsilon_1}\cdots y_m^{\epsilon_m},\qquad
+ g_l'=y_{l+1}^{\epsilon_{l+1}}\cdots y_m^{\epsilon_m}.
+\]
+For a single block suppress $E,s$. Since $g_l'\in\Gamma_l$ the matrix $T_{g_l'}^{-1}a_l'$ belongs to $A_l$. All earlier $T_{y_h}$ fix $A_l$ pointwise. Hence
+\[
+ (T_z-I)T_{g_l'}^{-1}a_l'
+          =a_l'-T_{g_l'}^{-1}a_l'+\epsilon_l v_l.
+\]
+The first two terms on the right depend only on the suffix. Clear the weights by a common denominator $N$ and use $Na_E$ copies of each block. For any linear combination over $l$ the block on the left is $T_z-I$ applied to a matrix in the input algebra. The rank on the direct sum is bounded by $N\rho$ by \eqref{eq:rank-input}, since $z$ lies in the input group. Apply Corollary~\ref{cor:26-4-two-values} and divide by $N$. This proves the estimate for arbitrary prefixes.
+
+For $h<i$ every $b\in A_i$ belongs to $A_h$ and is fixed by $T_{y_h}$. Thus left or right multiplication by $b$ takes $D_h$ into $D_h$. This proves the remaining assertion.
+\end{proof}
+\fi
+
+\section{Increasing covers by rows and columns}\label{sec:pp-26-5}
+\ifoutline\else
+A matrix of maximum rank in a matrix space gives a choice of rows and columns covering that space, as in the proof of Lemma~\ref{lem:26-2-mass}. As the space increases we need the covering subspaces to increase as well, with each choice determined by the preceding spaces and equivariant under changes of basis. We construct weighted flags first and then take their subspaces of weight at least $1/2$.
+
+% PP Pseudo-Proofs/26_ranks/5_covers.md#26_ranks/5_covers::def::pairing
+\leavevmode\phantomsection\label{def:26-5-pairing}%
+For this calculation we allow arbitrary real weights. A pair $a$ of weighted flags is given on $E$ and $E^*$. Write $\operatorname{tr}a$ for the sum of all its weights, $\norm{a}^2$ for the sum of their squares, and $\mathbf1$ for weight one on both spaces. For two pairs $a,b$, write $\langle a,b\rangle$ for the sum of the products of corresponding weights in common adapted bases. It is independent of the bases by the intersection description in Lemma~\ref{lem:26-1-flags}. Sums of weight lists in a specified basis are always taken in that basis.
+
+% PP Pseudo-Proofs/26_ranks/5_covers.md#26_ranks/5_covers::lem::concave
+\begin{lemma}\label{lem:26-5-concave}
+In any fixed bases, with the weights of $a$ as variables, the function $\langle a,b\rangle$ for fixed $b$ is concave and positively homogeneous.
+\end{lemma}
+\begin{proof}
+On either space $b$ is the sum of a constant weight and a nonnegative combination of weight-one flags of nested subspaces. In a basis adapted to both flags the corresponding pairings add. For a subspace $S$ of dimension $r$ with weight one and zero elsewhere we have
+\[
+ \langle a,S\rangle
+   =\min_I\sum_{i\in I}a_i,
+\]
+where $I$ ranges over sets of $r$ coordinate functionals independent on $S$. Indeed, scan the functionals by nondecreasing weight, retaining each that increases the span on $S$. The number retained below $c$ is $r-\dim(S\cap E_{\Ge c}^a)$ on the space in question. These are exactly the counts in a common adapted basis. They are maximal at every threshold among independent choices, giving the formula. A minimum of linear functions has the required properties.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/5_covers.md#26_ranks/5_covers::lem::cover
+\begin{lemma}\label{lem:26-5-cover}
+Let $0=B_1\Le B_2\Le\cdots\Le B_m\Le E\otimes E^*$ be matrix spaces. There exist increasing $L_i\Le E$ and $L_i'\Le E^*$, chosen using just $B_1,\ldots,B_i$, such that
+\begin{equation}\label{eq:prefix-cover}
+ \begin{gathered}
+ L_1=L_1'=0,\qquad
+ B_i\subseteq L_i\otimes E^*+E\otimes L_i',\\
+                  \dim L_i+\dim L_i'\Le8\operatorname{urk}B_i.
+ \end{gathered}
+\end{equation}
+The choices are equivariant for independent invertible transformations of the two tensor factors.
+\end{lemma}
+\begin{proof}
+Start with the two zero weight lists at $i=1$. Given the previous pair $a^-$, minimize
+\[
+ \norm{a}^2+\norm{a^-}^2-2\langle a,a^-\rangle,
+\]
+over pairs $a$ for which every nonzero position of $B_i$ has sum of weights at least one. This means that $B_i$ lies in the tensor filtration at one, independently of adapted bases. To see existence use bases adapted to both $a^-$ and the candidate $a$. There are only finitely many patterns of positions and permutations of the old weights. In each realized pattern fix such bases. The problem there is squared Euclidean distance to a nonempty closed polyhedron. For uniqueness, in bases adapted to two minimizers their average is feasible, and the objective is strictly convex by Lemma~\ref{lem:26-5-concave}. This also proves equivariance.
+
+In bases common with the previous flags no new weight is smaller than its old value. Raising such a weight to its previous value would preserve feasibility and strictly decrease the objective. All weights are therefore nonnegative and each threshold space increases. By induction all weights are at most one since truncating at one is now feasible and moves a larger weight closer to its previous value.
+
+Fix a final index $t$ for this calculation. Take a matrix $b$ of maximum rank in $B_t$. Give weight one to $\operatorname{im}b$ and $(\ker b)^\circ$, zero elsewhere, to form the pair $\eta$. By the minor argument in Lemma~\ref{lem:26-2-mass}, $\eta$ is feasible for every $i\Le t$ and $\operatorname{tr}\eta=2\operatorname{urk}B_t$. In bases adapted to $a,\eta$ consider $a+h(2\eta-\mathbf1)$ for $h>0$. At each active position the sum of tensor weights does not decrease. By superadditivity from Lemma~\ref{lem:26-5-concave} and linearity for constant shifts, the pairing with $a^-$ increases by at least
+\[
+ h(2\langle\eta,a^-\rangle-\operatorname{tr}a^-).
+\]
+Thus the objective changes by a nonnegative amount bounded above by
+\[
+ 2h(2\langle a,\eta\rangle-\operatorname{tr}a
+            -2\langle a^-,\eta\rangle+\operatorname{tr}a^-)+O(h^2).
+\]
+Divide by $2h$ and let $h\downarrow0$. Summing to step $t$ gives
+\[
+ \operatorname{tr}a^{(t)}\Le2\langle a^{(t)},\eta\rangle\Le2\operatorname{tr}\eta.
+\]
+No common basis for three flags was needed.
+
+Take the two spaces of weights at least $1/2$ at each step. The filtration condition gives the cover and the trace bound gives the asserted total dimension.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/5_covers.md#26_ranks/5_covers::lem::deterministic
+\begin{lemma}\label{lem:26-5-deterministic}
+Let $V,V'$ be finite dimensional. For a random subspace $D\Le V$ with finite support let $C(D)$ be the largest maximizer under inclusion of
+\[
+ \mathbb E\dim(L\cap D)-\tfrac14\dim L.
+\]
+This space exists, is equivariant under change of basis, satisfies $\dim C(D)\Le4\mathbb E\dim D$ and increases under pointwise enlargement of $D$. Let $D'\Le V'$ also have finite support on the same probability space. For a fixed tensor $b\in V\otimes V'$, write $r_{L,L'}(b)$ for its rank in $(V/L)\otimes(V'/L')$. Then
+\begin{equation}\label{eq:deterministic-cover}
+ r_{C(D),C(D')}(b)\Le2\mathbb E r_{D,D'}(b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The objective has finitely many values and is supermodular. For each fixed $D$, the sum of the two intersections with $D$ is contained in the intersection of the sum with $D$. The intersection of the two intersections is exact. Thus sums of maximizers are maximizers, giving the largest one by finite dimension. Equivariance follows by uniqueness and the dimension bound by comparison with zero.
+
+On replacing $D$ by a larger random subspace $D_1$, the change in objective is increasing in $L$, since it is the expected dimension of the image of $L\cap D_1$ modulo $D$. Apply supermodularity to the two maximizers and add this increasing difference to deduce that their sum maximizes the new objective.
+
+Write $C=C(D)$ and $\bar D=(D+C)/C$. For any fixed $F\Le V/C$, comparison of its preimage with $C$ gives $\mathbb E\dim(F\cap\bar D)\Le\dim F/4$.
+
+In the tensor product of the two deterministic quotients, removing the further spaces $\bar D,\bar D'$ costs at most the dimensions of their intersections with the fixed column and row spaces, added together. Indeed, each quotient reduces the rank by its intersection dimension on the corresponding support, and taking a quotient on one side only shrinks the other support. In expectation this costs at most half the initial rank. The final tensor is a quotient of the one modulo $D,D'$, so the inequality holds without any independence assumption.
+\end{proof}
+\fi
+
+\section{The total rank over the restrictions}\label{sec:pp-26-6}
+\ifoutline\else
+The previous two sections control sums of matrix differences. We now make the test at a new restriction depend only on the preceding subgroups and witnesses. A flag with three layers separates the estimate into two parts. On the middle layer we count the increase of a cover. On the two ends we use the decrease in the minimum cost from Section~\ref{sec:pp-26-2}.
+
+% PP Pseudo-Proofs/26_ranks/6_charge.md#26_ranks/6_charge::def::test
+\begin{definition}\label{def:26-6-test}
+Before the $i$-th charge, take independent uniform $g_l\in\Delta_l$ for $l<i$ in the construction of Definition~\ref{def:26-4-history}. In each block $(E,s)$ form the two covers $L_i,L_i'$ for the prefix $B_1,\ldots,B_i$ by Lemma~\ref{lem:26-5-cover}. From their laws set
+\[
+ W_i=C(L_i),\qquad U_i=C(L_i')^\circ,
+\]
+as in Lemma~\ref{lem:26-5-deterministic}. At index $i$ use the layers $F$ of
+\[
+ 0\Le W_i\cap U_i\Le U_i\Le E.
+\]
+The spaces here are deterministic. Write $A_{i,F}$ for the image of the current side on a layer. Define
+\[
+ \ell_i(y)=\sum_{E,s}a_E\sum_{F} L_{A_{i,F}}(y),
+\]
+using $\lambda_E$ throughout. The two ends are $W_i\cap U_i$ and $E/U_i$, even when either is zero. The middle layer is $U_i/(W_i\cap U_i)$. Omit zero layers from the sum. Changes of group or letters without a charge leave this choice of $W_i,U_i$ in place and use the current algebras. Before the first charge, $W_1=0$ and $U_1=E$.
+
+Fix the preceding triples $(\Gamma_l,x_l,\Delta_l)_{l<i}$ and the current subgroup $\Gamma_i$. The conjugators $g_1,\ldots,g_{i-1}$ enter the test only through their joint law. No actual restriction or witness depends on any realization. In particular one can fix a history first and then average over a product of uniform measures without conditioning on the choice of restrictions.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/6_charge.md#26_ranks/6_charge::lem::invariant
+\begin{lemma}\label{lem:26-6-invariant}
+The spaces $W_i$ increase and $U_i$ decrease in each block. Both are invariant under the current group and both sides. Moreover
+\[
+ \sum_{E,s}a_E(\dim W_i+\operatorname{codim}U_i)\Le64\rho ,
+         \qquad \ell_i(y)\Le16\rho\quad(y\in\Gamma_i).
+\]
+The function $\ell_i$ is a weighted sum of ranks $\operatorname{rank}_{M_\nu}(T_{\nu,y}-I)$ in genuine linear representations of $\Gamma_i$. With their weights denoted by $\omega_\nu$,
+\[
+ \sum_\nu\omega_\nu\dim M_\nu\Le14n.
+\]
+When the group is equipped with a current action, these operators at small parent displacement are determined by the current labels as in Lemma~\ref{lem:26-1-equality}.
+\end{lemma}
+\begin{proof}
+Each realized prefix is closed under independent multiplication by the current side by Lemma~\ref{lem:26-4-total}. The distribution of the whole prefix is invariant under conjugation by the current group because $\Gamma_i\Le\Delta_l$ for each $l<i$ and these earlier conjugators were chosen independently. Thus Lemmas~\ref{lem:26-5-cover} and~\ref{lem:26-5-deterministic} give invariance under the group and the chosen side. Use Lemma~\ref{lem:26-1-modules} for the other side. The same two lemmas give monotonicity and the bound $4\cdot8\cdot2\rho$ by \eqref{eq:prefix-rank}.
+
+For each side the sum of the three maxima $s_{A_{i,F}}(y)$ is bounded by the maximum on the initial space for this side, by the simultaneous minor argument in Lemma~\ref{lem:26-1-flags} and inclusion of algebras. Now use \eqref{eq:27-ranks} and \eqref{eq:rank-input}. Each measured rank comes from an invariant ideal quotient with scalar kernel acting trivially by Lemma~\ref{lem:26-1-modules}. The dimension sum is at most $7$ times the weighted dimension for each of two sides, proving the last bound.
+\end{proof}
+
+% PP Pseudo-Proofs/26_ranks/6_charge.md#26_ranks/6_charge::prop::sum
+\begin{proposition}\label{prop:26-6-sum}
+For $m$ successive charged restrictions as above,
+\[
+ \sum_{i=1}^m\ell_i(x_i)
+            \ll \rho\bigl(1+u+\log(2+mn/\rho)\bigr).
+\]
+In particular if $\ell_i(x_i)>\sigma\rho$ at every charge, then
+\begin{equation}\label{eq:27-charges}
+ m\ll u/\sigma=O(K^{.5001004}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\textup{(1)}\enspace \emph{Middle layers.} For the fixed history take the product of the uniform laws on $\Delta_1,\ldots,\Delta_m$ and use its prefixes throughout. Fix the current conjugate $y_i$ and an arbitrary $b\in D_{i,E,s}$ for this choice. As a member of the current algebra $b$ preserves the deterministic $W_i,U_i$. Its rank on $U_i/(W_i\cap U_i)$ is exactly $r_{W_i,U_i^\circ}(b)$ in the notation of Lemma~\ref{lem:26-5-deterministic}. Apply \eqref{eq:deterministic-cover} with expectation over the earlier choices only. For every realization one has
+\[
+ r_{L_i,L_i'}(b)\Le
+     \dim L_{i+1}-\dim L_i+\dim L_{i+1}'-\dim L_i',
+\]
+since the expanded cover kills $b$ and a quotient loses at most the dimensions removed. Hence twice the expected right side bounds the maximum middle rank. It is legitimate to maximize before averaging over $y_i$ since the right side is independent of $b$. The maximum equals the one for $x_i$ by conjugation invariance under $\Delta_i$. Now average over $g_i$ as well. Weighted summation telescopes to at most $32\rho$ by \eqref{eq:prefix-cover} and \eqref{eq:prefix-rank}. The total measured middle contribution is at most $16\cdot32\rho$ by Lemma~\ref{lem:26-2-decrease}.
+
+\noindent\textup{(2)}\enspace \emph{Changing the algebras.} At the ends use
+\[
+ \Psi_i=\sum_{E,s}a_E\sum_{F\ \mathrm{an\ end}}\Psi_E(A_{i,F};F).
+\]
+It is initially zero. First keep the flags and restrict the algebras to the next subgroup. The lifts of $x_i$ centralize its perfect subgroup. By Lemma~\ref{lem:26-1-equality} and \eqref{eq:27-drop} the potential drops by at least the measured end contribution divided by $6\log 2$. Any further uncharged restriction before the new test can only decrease the potential.
+
+\noindent\textup{(3)}\enspace \emph{Changing the flags.} With the restricted algebra, the old and new first layers have the common invariant subspace $W_i\cap U_{i+1}$. Its codimension in the new first layer is at most $\dim W_{i+1}-\dim W_i$. The old last layer is a quotient of the new last layer, of kernel dimension $\dim U_i-\dim U_{i+1}$. Use Lemma~\ref{lem:26-2-change} on both comparisons. The weighted sum $q_*$ of all these added dimensions $q$, over both ends, all blocks and all updates, is at most $64\rho$ by Lemma~\ref{lem:26-6-invariant}. We include the final update using $\Delta_m$.
+
+The sum of all potential increases is at most a constant times
+\[
+ q_*(1+u)+\sum_{i,E,s,F}a_E q\log(d_E/q).
+\]
+Ignoring zero terms and applying concavity with weights $a_E q/q_*$ bounds the sum with the logarithm by $q_*\log(4mn/q_*)$ when $q_*>0$. This is $O(\rho(1+\log(2+mn/\rho)))$ by setting $z=q_*/\rho$ and bounding $z\log(1/z)$ above for $0<z\Le64$. The potential stays nonnegative. Together with steps~1 and 2 this proves the first assertion.
+
+\noindent\textup{(4)}\enspace \emph{Number of charges.} For $m\Le\lceil K^2\rceil$ the logarithm in the result is $O(\log K)=o(u)$ since $\rho\Ge nK^{-3}$. Thus $m\ll u/\sigma=o(K^2)$ if every charge is above the threshold. Applying this to prefixes rules out reaching the cutoff. To get the displayed power use $u=O(K^{.5001})$ and $\sigma=K^{-.4t}$ with $t=10^{-6}$.
+\end{proof}
+\fi
+
+\section{The two types of restriction}\label{sec:pp-26-7}
+\ifoutline\else
+For a single step we isolate the properties of $\ell_i$ needed to choose a restriction. A single element with large rank can certify a charged restriction. A bound on the rank throughout a word ball leads to another possibility, in which we pass to subquotients with trivial action of the new centralizer.
+
+% PP Pseudo-Proofs/26_ranks/7_trials.md#26_ranks/7_trials::def::trial
+\begin{definition}\label{def:26-7-trial}
+Assume $\log n>20a$. Take $0\Le j<J_*$, $\rho=\rho_j$ and a position $(\Gamma,N)$ with standard table $Y=Y(r)$ generating $\Gamma$ at a radius $1\Le r\Le X^2$. Use the current labels $\Sigma=\alpha_\Gamma(Y)$, $f=\log|\Sigma|$, and require
+\[
+ Y\subseteq V_{X^{25}},\qquad f\Ge h e^{-4L_-}.
+\]
+A trial uses a finite sum
+\[
+ \ell(y)=\sum_\nu\omega_\nu\operatorname{rank}(T_{\nu,y}-I),
+\]
+with weights that are integral powers of two and genuine linear representations of $\Gamma$ over the algebraic closure of the defining field. Write $M_\nu$ for their spaces. Require
+\[
+ \omega_\nu\Ge n^{-15(j+1)},\qquad
+       \sum_\nu \omega_\nu\dim M_\nu\Le14n.
+\]
+We allow an empty sum. We require that on $\Gamma\cap V_{X^{F+10}}$ each operator be determined by the label $\alpha_\Gamma(y)$. In particular $\ell$ is defined on $\Sigma^U$ by lifting to $Y^U$, since $U=M^{50000}<X$ eventually. The function $\ell$ on $\Gamma$ is invariant under inversion and conjugation. For labels we use this invariance when the lifts and their inverses or conjugates stay in the indicated domain. Recall that $F=100$. A group element or short label is \emph{high} if $\ell>\sigma\rho$, and \emph{low} otherwise.
+
+The function in Definition~\ref{def:26-6-test} satisfies all the requirements on the rank function by Lemma~\ref{lem:26-6-invariant} and the individual weight bound in Definition~\ref{def:26-2-measured}. Indeed $X^{F+10}<DX^{-7\mathscr R}/2$ by Lemma~\ref{lem:25-1-size}.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/7_trials.md#26_ranks/7_trials::def::step
+\begin{definition}\label{def:26-7-step}
+A step from a trial is determined by an actual symmetric generating set $Z'$ of a subgroup $H\Le\Gamma$ such that
+\[
+ 1\in Y_N\subseteq Z'\subseteq Y^U,\qquad
+  f'=\log|\alpha_H Z'|\Ge f K^{-20}.
+\]
+In particular $N\Le H$ and $Z'\subseteq V_{X^{26}}$. At least one of the following must hold.
+\begin{enumerate}
+\item There is an $x\in\Gamma$ with $\ell(x)>\sigma\rho$ and $[x,H]\subseteq C_\Gamma(P_\Gamma)$.
+\item We have $\ell(z)\Le\kappa\rho/8$ on $(Z')^M$.
+\end{enumerate}
+We call these a high step and a low step respectively. In the first case the lifts of $x$ centralize $\widehat P_H$ by Corollary~\ref{cor:25-5-commute}. In particular it suffices that a high $x\in Y^{L'}$ has label centralizing $\alpha_\Gamma(Z')$. Indeed all the corresponding words have parent displacement at most $X^{26}$ by Definition~\ref{def:25-1-scales}, so the short commutator condition in that corollary applies.
+\end{definition}
+
+% PP Pseudo-Proofs/26_ranks/7_trials.md#26_ranks/7_trials::def::reduced
+\leavevmode\phantomsection\label{def:26-7-reduced}%
+Use the test $\ell_i$ of Definition~\ref{def:26-6-test} and a low step with new group $H$ and generators $Z'$. Write $M_\nu$ for its measured ideal quotients before the step, with actions $T_{\nu}$, and set
+\[
+ \mathcal C=C_H(P_H).
+\]
+A reduction consists of flags $0\Le C_\nu\Le U_\nu\Le M_\nu$ invariant under the restricted action and both independent actions of $\widehat P_H$, with
+\[
+ \sum_\nu\omega_\nu(\dim C_\nu+\operatorname{codim}U_\nu)
+                     \Le16\sigma\rho,\qquad
+             D_\nu=U_\nu/C_\nu,\qquad T_\nu(\mathcal C)|_{D_\nu}=1.
+\]
+The independent actions on an ideal quotient are the left and right multiplications of Lemma~\ref{lem:26-1-modules}, restricted by Lemma~\ref{lem:25-5-normal}.
+
+% PP Pseudo-Proofs/26_ranks/7_trials.md#26_ranks/7_trials::lem::reduce
+\begin{lemma}\label{lem:26-7-reduce}
+For the actual test $\ell_i$, a high step can be charged as in Definition~\ref{def:26-4-history}. After a low step, either the restriction can be charged with $\ell_i(x_i)>\sigma\rho$ or there is a reduction. In the reduction the operators on all $D_\nu$ for elements of $H$ are determined by $\alpha_H$ at parent displacement at most $DX^{-7\mathscr R}/2$. The induced representation of $H$ on each $D_\nu$ factors through $H/N_H$ for any soluble normal subgroup $N_H$ of $H$ generated in $V_{X^{25}}$.
+\end{lemma}
+\begin{proof}
+For a high step use Corollary~\ref{cor:25-5-commute}. If $\ell_i(x_i)>\sigma\rho$ for any $x_i\in\mathcal C$ in a low step, charge it. Every lift centralizes $\widehat P_H$ by perfectness as in Lemma~\ref{lem:25-5-kernel}. The element is used only for the charge and may have arbitrary length. This argument requires no high step with this witness.
+
+Otherwise fix $\nu$, suppress the index and on $M_\nu$ minimize over arbitrary subspaces $W,U$ the function
+\[
+ \frac{\dim W+\operatorname{codim}U}{8}
+         +\mathbb E_{g\in\mathcal C}\operatorname{rank}
+                      (P_W(T_g-I)|_U),
+\]
+with $P_W$ the quotient modulo $W$ and $g$ uniform. There are finitely many values. The function is submodular in the two coordinates by the rank identity in Lemma~\ref{lem:113-stable-minima}. Hence there is a unique largest minimizing pair. Conjugation by $H$ permutes $\mathcal C$ by normality, so the pair is invariant under the action of $H$. The independent actions of $\widehat P_H$ commute with the operators of $\mathcal C$ by equivariance and centralization on the cover. They also preserve both subspaces. With $C=W\cap U$, comparison with $(0,M_\nu)$ gives the required size bound after weighted summation, even with $8$ in place of $16$.
+
+On $D=U/C$ write $b_g=T_g-I$. Its rank equals the rectangular rank in the objective. For any fixed subspace $F\Le D$, enlarge $W$ by the inverse image of $F$ in $U$. The dimension penalty increases by $\dim F/8$ and the rank drops by $\dim(F\cap\operatorname{im}b_g)$. Thus the expected intersection dimension is at most $\dim F/8$.
+
+For $F'\Le D^*$ shrink $U$ to the inverse image of $(F')^\circ$. Restriction of rows to this space kills their intersection with $F'$, so the same argument bounds its expected dimension by $\dim F'/8$. By Lemma~\ref{lem:111-rank-difference}, for each $c\in\mathcal C$,
+\[
+ \mathbb E_g\operatorname{rank}(b_g-b_c)
+      \Ge\mathbb E_g\operatorname{rank}b_g+\tfrac34\operatorname{rank} b_c.
+\]
+Left multiplication by $T_c^{-1}$ makes the left side the expected rank of $b_{c^{-1}g}$, so $b_c=0$. Thus $\mathcal C$ acts trivially on every $D_\nu$.
+
+Elements with equal labels in the stated range have difference of displacement at most $DX^{-7\mathscr R}$. This difference lies in $\mathcal C$ by Lemma~\ref{lem:25-5-kernel} applied to $H$ with its generators $Z'\subseteq V_{X^{26}}$. The specified generators of $N_H$ have identity label since $N_H\Le\operatorname{Rad}H$. Each is therefore trivial on every $D_\nu$, as is $N_H$ itself. No such triviality on the full $M_\nu$ is needed.
+\end{proof}
+\fi

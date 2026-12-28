@@ -1,0 +1,257 @@
+\chapter{A stabilizer and its orbit}\label{ch:initial-orbit}
+\ifoutline\else
+We need a lower bound on the size of the generating set of the extremal pair before we start reducing ranks. We will prove a statement about arbitrary nonabelian finite simple groups of log order at most $X$. In a fixed polynomial number of steps, either the group is covered or the ball has log size at least $\exp((\log X)^{.525})$.
+
+Suppose that both alternatives fail. We follow the action of a subgroup on all its large factors. If two growth tests pass, we take the stabilizer of a class of factors and work on a single orbit. We will show that either a change of subgroup gives a strict drop in a centralizer chain or this one orbit detects the full action on short words.
+\fi
+
+\section{Growth tests and transfers}\label{sec:pp-28-1}
+\ifoutline\else
+For this chapter and the next, up to the application to the extremal pair, $X$ is independent of $Z$. We use the notion of a large simple group from Definition~\ref{def:61-large} at this $X$. The constants chosen below provide room for two applications of the local model theorem.
+
+% PP Pseudo-Proofs/28_start/1_data.md#28_start/1_data::def::setup
+\begin{definition}\label{def:28-1-setup}
+Here $X$ is any large integer, $K=\log X$ and $e(c)=\lceil\exp(K^c)\rceil$. Powers of generating sets at real radii use integer parts. We put $x^g=gxg^{-1}$, $x^E=\{x^g:g\in E\}$ and $[x,y]=xyx^{-1}y^{-1}$. Keep the fixed dimension cutoff of Definition~\ref{def:61-large}, including the bound for exceptional groups.
+
+Use $C_{\mathrm{soc}}$ from Lemma~\ref{lem:61-small}. Fix the integers
+\[
+ \begin{gathered}
+ m_*=10^{12},\qquad c_2=4m_*+C_{\mathrm{soc}}+10,\qquad
+ a_X=c_2+1000+3001\cdot1000+10,\\
+ C_0>100(a_X+C_{\mathrm{soc}}+10^4),\qquad
+ Q=X^{C_0},\qquad A_*=100C_0+10^4.
+ \end{gathered}
+\]
+Take $B_*$ from Lemma~\ref{lem:74-large-window} for error $X^{-1000}$ and fix an integer $C>A_*+B_*+10$. The following constants and lengths are local to this proof.
+\[
+ \begin{gathered}
+ a=4C_{\mathrm{soc}}+2000,\qquad b=a+10m_*(a+1),\\
+ c=\max\{1000,\lceil1000(a+1)/9\rceil\},\qquad
+ C_R=b+3001c+11,\\
+ U=e(.474),\qquad M=e(.53),\qquad M_0=e(.473),\qquad
+ \nu_B=\lceil K^2\rceil.
+ \end{gathered}
+\]
+In particular $M^{C_R}=X^{o(1)}$. The exponent $a_X$ is an absolute constant.
+\end{definition}
+
+% PP Pseudo-Proofs/28_start/1_data.md#28_start/1_data::as::failure
+\leavevmode\phantomsection\label{hyp:28-1-failure}%
+Suppose that the asserted alternatives fail for the chosen $C$. Along a sequence $X\to\infty$ let $G$ be nonabelian finite simple with $h(G)\Le X$ and let $1\in S=S^{-1}$ generate $G$ with
+\begin{equation}\label{eq:29-failure}
+ \Delta(G,S)>X^C,\qquad \log h(S^{X^C})<K^{.525}.
+\end{equation}
+
+% PP Pseudo-Proofs/28_start/1_data.md#28_start/1_data::lem::parent
+\begin{lemma}\label{lem:28-1-parent}
+The group $G$ is large. On $S^{X^{A_*}}$ there is a local unitary model of dimension $d_+\Le X^3$ and error at most $X^{-1000}$ such that $\log(2d_+)=O(K^{.525})$. Its absolute trace gap is at least $\gamma=10^{-36}/4$, and its distance from every unit scalar is at least $5\cdot10^{-5}$ at nonidentity elements.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:29-failure} the group cannot be small. Small factors have diameter at most $X^{C_{\mathrm{soc}}/100}$ by Lemma~\ref{lem:61-small}. For the remaining classical group, Lemma~\ref{lem:12-comparison} gives $D_0(S)\Ge\Delta(G,S)/(200X)>X^{A_*+B_*}$. Use Lemma~\ref{lem:74-large-window} with $R=X^{A_*}$ and $A_t=S^{\lfloor t\rfloor}$. Each word has displacement at most its length by the normalization in Section~\ref{def:74-word-data}. The resulting bound on the dimension is $O(1+h(S^{X^C})/K)$. This gives all the assertions.
+\end{proof}
+
+% PP Pseudo-Proofs/28_start/1_data.md#28_start/1_data::def::action
+\leavevmode\phantomsection\label{def:28-1-action}%
+For $H\Le G$ use the radical quotient $q_H:H\to H/\operatorname{Rad}H$ and its socle $A_H$. In Section~\ref{def:25-4-parts} take dimension threshold one, so $A^+(H)$ is the product of all large socle factors. Write $\alpha_H=\alpha_H^+$ for the conjugation action on it, including permutations, and $P^+(H)$ for the stable derived group of $q_H^{-1}(A^+(H))$.
+
+Call $1\in Y=Y^{-1}$ auxiliary if it generates $H$ and lies in $S^{X^{120}}$. Use its conditional inner generating sets $S_i$ at $Q$. Choose the set $\mathcal C$ lifting socle generators by Lemma~\ref{lem:63-base} already at the scale $X^{C_{\mathrm{soc}}}$, so it lies in $Y^{X^{C_{\mathrm{soc}}/10}}$ and also works at $Q$.
+
+% PP Pseudo-Proofs/28_start/1_data.md#28_start/1_data::def::trial
+\begin{definition}\label{def:28-1-trial}
+A \emph{current pair} consists of $H\Le G$ and an auxiliary generating set $Y\subseteq S^{X^2}$ with nontrivial image under $\alpha_H$. Write
+\[
+ \alpha=\alpha_H,\qquad \Sigma=\alpha(Y),\qquad f=h(\Sigma)>0.
+\]
+The pair \emph{passes} if
+\begin{equation}\label{eq:29-tests}
+ h(\Sigma^U)\Le2f,\qquad
+ h(\Sigma^{M^{C_R}})\Le f\exp(K^{.085}).
+\end{equation}
+A \emph{transfer} consists of another generating set $Y'$ and a witness $x$ such that
+\begin{equation}\label{eq:29-transfer}
+ \begin{gathered}
+  1\in Y'=(Y')^{-1}\subseteq Y^{e(.24)},\qquad
+  H'=\langle Y'\rangle\Le H,\qquad f'=h(\alpha_{H'}Y')\Ge f/K^3,\\
+  x\in Y^{Q^{1/4}},\qquad \alpha(x)\ne1,\qquad
+  [\alpha(x),\alpha(H')]=1.
+ \end{gathered}
+\end{equation}
+Only the length of the new generators enters the next step. We use the witness in a chain in the original group.
+\end{definition}
+\fi
+
+\section{Counting transfers by centralizers}\label{sec:pp-28-2}
+\ifoutline\else
+The subgroup $P^+(H)$ has two uses. Its short generators let us check commutation in $\alpha_H(H)$ by a test in a quotient of $H$. The inclusions $P^+(H')\Le P^+(H)$ for $H'\Le H$ give a single centralizer chain in $G$ counting all transfers, even when the actions vary.
+
+% PP Pseudo-Proofs/28_start/2_chains.md#28_start/2_chains::lem::records
+\begin{lemma}\label{lem:28-2-records}
+For any auxiliary set $Y$ of $H$, within $Y^{Q^{1/5}}$ the image under $q_H$ of any nonempty fiber of $\alpha_H$ has log size at most $K^{1.2}$. If $A^+(H)=1$, then $h(q_H H)\Le K^{1.2}$.
+\end{lemma}
+\begin{proof}
+Let $I$ be the union of orbits on small factors visible in the sense of Section~\ref{def:63-coordinates}. Every element of their product lifts over the radical in $Y^Q$ by Lemma~\ref{lem:63-visible}. Take $s=X^{120}Q$ in the original word metric. The model of Lemma~\ref{lem:28-1-parent} extends to radius $sX^{300}$. By Lemma~\ref{lem:84-visible-size}, with $l=\log(2d_+)$,
+\[
+ \log(|I|!)+\sum_{i\in I}h(T_i)
+              \ll l^2\log(2+l)=O(K^{1.05}\log K).
+\]
+Record the permutation on $I$ and all isomorphisms there. For fixed destinations each source has at most $|T_i|\,|\operatorname{Out}(T_i)|$ possibilities. By Kohl's bound \citep[Theorem~1]{Kohl} this adds at most $O(\sum_{i\in I}h(T_i))$ in the logarithm.
+
+If two words with the same records and the same action on the large factors have left difference $z$ with $q_H(z)\ne1$, some $c\in\mathcal C$ has $q_H([z,c])\ne1$ by Section~\ref{def:63-socle}. This socle element has a lift of length at most
+\[
+ 4Q^{1/5}+2Q^{1/10}<Q^{1/4},
+\]
+and is supported only on small factors outside $I$. This contradicts visibility. In the absence of large factors, every coordinate is visible by $\mathcal C$, so the records determine the full radical quotient action, which is faithful. The cost in either case is at most $K^{1.2}$.
+\end{proof}
+
+% PP Pseudo-Proofs/28_start/2_chains.md#28_start/2_chains::lem::chains
+\begin{lemma}\label{lem:28-2-chains}
+Use the trace gap $\gamma$ and dimension $d_+$ of the original model and write $n=\lceil 10^6\gamma^{-2}K\rceil$.
+\begin{enumerate}
+\item For any auxiliary set $Y$ of $H$, in $\alpha_H(H)$ a chain of intersections with centralizers of individual elements, starting with any subset, has fewer than $n$ strict drops when tests and witnesses of strict drops all lift in $Y^Q$.
+\item In a descending sequence of subgroups with current pairs, the number of transfers is $O(\log(2d_+))=O(K^{.525})$. Changes of generators within the same subgroup are allowed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Testing in a quotient.} For every auxiliary generating set the model from Lemma~\ref{lem:28-1-parent} restricts to $Y^{Q^{10}}$ since $X^{120}Q^{10}<X^{A_*}$. Apply part~3 of Lemma~\ref{lem:25-9-all-large}.
+
+\noindent\textup{(2)}\enspace \emph{Counting in the original group.} Write $P=P^+(H)$ for the current pair. For a transfer $H\to H'$ with witness $x$ as in \eqref{eq:29-transfer}, the elements $[x,y]$ for $y\in Y'$ have $Y$-length at most $2Q^{1/4}+2e(.24)<Q^4$. They centralize $P$ by part~2 of Lemma~\ref{lem:25-9-all-large}. As $C_H(P)$ is normal, $[x,H']\Le C_H(P)$.
+
+By Lemma~\ref{lem:25-4-nesting}, $P'=P^+(H')\Le P$, so $[x,P']\Le Z(P)$. Thus $a\mapsto[a,x]$ on $P'$ is a homomorphism into $Z(P)$ by $[ab,x]=a[b,x]a^{-1}[a,x]$. Perfectness gives $[x,P']=1$.
+
+Since $\alpha_H(x)\ne1$, some generator of $P$ in $Y^{Q^3}$ from part~1 of Lemma~\ref{lem:25-9-all-large} fails to commute with $x$. It commutes with every earlier witness by nesting. This gives a strict drop at every transfer in a chain of ordinary centralizers with tests and strict witnesses of $S$-length at most $r=X^{120}Q^4$.
+
+Use Lemma~\ref{lem:73-short-chain} with $u=v=r$ and $m_0=\lceil10^4\gamma^{-2}\log(2d_+)\rceil$. We have $100X^{-1000}\Le\gamma$ and $10(1+m_0)r\Le X^{A_*}$, so there are fewer than $m_0$ transfers.
+\end{proof}
+\fi
+
+\section{The stabilizer of a class of factors}\label{sec:pp-28-3}
+\ifoutline\else
+Apply the preorder on large factors from Lemma~\ref{lem:25-9-classes}. The number of maximal classes bounds the cost of passing to a setwise stabilizer. Inside a maximal class we choose a coordinate where the diameter in the conditional generators is large.
+
+% PP Pseudo-Proofs/28_start/3_orbit.md#28_start/3_orbit::lem::slow
+\begin{lemma}\label{lem:28-3-slow}
+For a passing pair write $I$ for the nonempty set of large factor indices. There are an integer $Q^{.21}\Le R\Le Q^{.22}$, a class $C_1\subseteq I$ with $O(K)$ translates in $H$, a coordinate $i\in C_1$ and $c_1\in Y^{Q^{1/4}}$ with the following properties.
+\begin{enumerate}
+\item Every element of $Y^R$ whose radical image is in $A_H$ has support containing either all of $C_1$ or none of it. We have $q_H(c_1)\in A_H$. The set of large indices in its support is nonempty and contained in $C_1$.
+\item We have $\Delta(T_i,S_i)>Q^2$. If an element of $Y^{Q^{.15}}$ acts trivially on $T_i$, it acts trivially on each $T_j$ with $j\in C_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The model of Lemma~\ref{lem:28-1-parent} restricts to $Y^{Q^{10}}$, since $X^{120}Q^{10}<X^{A_*}$. Apply Lemma~\ref{lem:25-9-classes} to these letters. Use its radius $R$ and take any maximal class $C_1$. The equivalence relation is mutual implication of occurrence at this radius, so the first support assertion holds. The same lemma supplies $c_1$ and bounds the number of maximal classes, which are permuted by $H$.
+
+If every large factor in the support of $q_H(c_1)$ had conditional diameter at most $Q^2$, the small factors there would also satisfy this by Section~\ref{hyp:63-range}. By Lemma~\ref{lem:63-isolate} a large factor in the support would have lifts over the radical in $Y^{Q^4}$. Use Proposition~\ref{prop:46-simple-section} with $s=X^{120}Q^4$ in the original metric. The model from Lemma~\ref{lem:28-1-parent} covers $sX^{300}$, so this contradicts largeness. Fix a coordinate $i$ violating that diameter bound.
+
+For $y$ as in the statement and $c\in\mathcal C$, $q_H([y,c])$ is in the socle and trivial at $i$. The length bound $2Q^{.15}+2Q^{1/10}<R$ makes it trivial on $C_1$. For each $j\in C_1$, conjugation by $q_H(y)$ followed by projection to $T_j$ thus agrees with the original projection on $q_H(\mathcal C)$. These homomorphisms agree on the full socle, forcing the source to be $j$ and the isomorphism to be the identity.
+\end{proof}
+
+% PP Pseudo-Proofs/28_start/3_orbit.md#28_start/3_orbit::def::orbit
+\begin{definition}\label{def:28-3-orbit}
+For a passing pair use the data from Lemma~\ref{lem:28-3-slow}. Put
+\[
+ \begin{gathered}
+     B=\operatorname{Stab}_H(C_1),\qquad
+     \mathscr S=B\cap Y^{\nu_B},\qquad
+     O=Bi\subseteq C_1,\qquad D=\prod_{j\in O}T_j.
+ \end{gathered}
+\]
+The stabilizer is setwise. Identify the centerless product $D$ with its inner automorphism group. Write $\theta:B\to L$ for the conjugation action on $D$ and its image, and let
+\[
+ \Omega=\theta(\mathscr S),\qquad V_s=\Omega^{\lfloor s\rfloor}.
+\]
+Here $D$ is local notation for the product in this orbit.
+\end{definition}
+
+% PP Pseudo-Proofs/28_start/3_orbit.md#28_start/3_orbit::lem::orbit
+\begin{lemma}\label{lem:28-3-orbit}
+\begin{enumerate}
+\item For every integer $l\Ge1$ we have $B\cap Y^l\subseteq\mathscr S^l$. In particular $\mathscr S$ generates $B$. Also $h(\alpha\mathscr S)\Ge f-O(\log K)$.
+\item We have $D\Le L\Le\operatorname{Aut}(D)$, $C_L(D)=1$, and each nontrivial normal subgroup of $L$ contains $D$. Both $L$ and $\alpha B$ have trivial soluble radical.
+\item We have
+\[
+ D\not\subseteq V_{X^{a_X}},\qquad
+ 2f\Ge(1-o(1))K^{.474},\qquad
+ h(V_s)\Le h(\Sigma^{\nu_B s})\quad(s\Ge1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:28-3-slow} the index of $B$ is $O(K)$. Choose a representative of $Y$-length $O(K)$ for every right coset $Bg$, using the connected coset graph and choosing $1$ for $B$. If a prefix has representative $r$ and the prefix extended by $y$ has representative $r'$, then $ry(r')^{-1}\in B$ has length $O(K)\Le\nu_B$. Multiplying these elements for a word ending in $B$ gives the word itself.
+
+Choose one representative in $Y$ per value of $\alpha$. Sort these representatives by left cosets $gB$. Left division by one member of the largest class gives distinct actions in $\alpha(B\cap Y^2)$ at loss $O(\log K)$ in log size.
+
+The preimage of the socle lies in $B$. Hence $\alpha B$ contains the inner group of the full large product and $L$ contains $D$. The centralizer of the inner automorphism group of a centerless group in its automorphism group is trivial. Thus a nontrivial normal subgroup has a nontrivial commutator with the inner automorphism group, so contains a nontrivial normal subgroup of that product. Such a subgroup contains a whole coordinate by Lemma~\ref{lem:41-coordinate-kernels}. This excludes a soluble normal subgroup in both cases. In $L$, transitivity gives every coordinate.
+
+If $D\subseteq V_{X^{a_X}}$, every element of the inner factor $T_i$ has a lift in $B$ of $Y$-length at most $\nu_B X^{a_X}<Q$. By Section~\ref{def:63-coordinates} this would give $S_i=T_i$, contrary to Lemma~\ref{lem:28-3-slow}.
+
+The action $\theta$ factors through $\alpha$ on $B$, giving the last volume comparison. For $j=\lfloor U/\nu_B\rfloor$ the ball $V_j$ is proper in $L$ and contains a geodesic of length $j$. The first inequality of \eqref{eq:29-tests} now gives $2f\Ge h(V_j)\Ge\log(j+1)=(1-o(1))K^{.474}$.
+\end{proof}
+\fi
+
+\section{The kernel on one orbit}\label{sec:pp-28-4}
+\ifoutline\else
+We compare $\alpha$ and $\theta$ on the stabilizer $B$. Given a short element in $\ker\theta$ outside $\ker\alpha$, we can try to pass either to a subgroup generated by its conjugates or to one centralizing their images. We first shorten the tests needed for the second choice.
+
+% PP Pseudo-Proofs/28_start/4_kernel.md#28_start/4_kernel::lem::tests
+\begin{lemma}\label{lem:28-4-tests}
+Write $n=O(K)$ for the strict upper bound in part~1 of Lemma~\ref{lem:28-2-chains}.
+\begin{enumerate}
+\item For $y\in B\cap Y^{X^{20}}$, fewer than $n$ tests $y^{g_j}$ with $g_j\in\mathscr S^n$ suffice on $B\cap Y^{X^{20}}$ to test centralization of $y^B$ in the action $\alpha$. In particular if $\alpha(y)\ne1$, some $g\in\mathscr S^n$ gives $\alpha([y,y^g])\ne1$.
+\item For $J\Le B$ and $z\in Y^{X^2}\cap\operatorname{Rad}J$, if $z^g\in J$ for every $g\in\mathscr S^{\lceil K^9\rceil}$ then $\alpha(z)=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Propagation.} Apply Lemma~\ref{lem:7-3-orbit-tests} in $\alpha B$ to the images of $\mathscr S$, $\{y\}$ and $B\cap Y^{X^{30}}$ as alphabet, initial tests and candidates, with $m=n$ and $L=\lceil2X\rceil$. The log order is at most $X<L\log2$. The tests and the required conjugates of smaller candidates have $Y$-length at most $X^{20}+2(n+L)\nu_B<X^{30}<Q$. Hence Lemma~\ref{lem:28-2-chains} provides the strict drop bound. If $y$ itself passes, its image generates an abelian normal subgroup under conjugation, trivial by part~2 of Lemma~\ref{lem:28-3-orbit}.
+
+\noindent\textup{(2)}\enspace \emph{The radical.} Apply Lemma~\ref{lem:7-3-radical-test} with $H=B$, $A=\mathscr S$, $\beta=\alpha|_B$ and $m=n$. Part~1 of Lemma~\ref{lem:28-3-orbit} gives $B\cap Y^{X^2}\subseteq\mathscr S^{X^2}$. Since $\mathscr S^{X^{12}}\subseteq B\cap Y^{X^{20}}$ by $\nu_B X^{12}<X^{20}$, part~1 above gives the commutator criterion.
+\end{proof}
+
+% PP Pseudo-Proofs/28_start/4_kernel.md#28_start/4_kernel::as::stuck
+\leavevmode\phantomsection\label{hyp:28-4-stuck}%
+Take a passing pair for which no transfer is possible. Use the class, witness and orbit action from the preceding construction.
+
+% PP Pseudo-Proofs/28_start/4_kernel.md#28_start/4_kernel::lem::kernel
+\begin{lemma}\label{lem:28-4-kernel}
+We have
+\begin{equation}\label{eq:29-kernel}
+ \mathscr S^{e(.23)}\cap\ker\theta\subseteq\ker\alpha,
+       \qquad h(V_1)\Ge(1-o(1))f.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Possible successor sets.} Suppose $\theta(x)=1$ and $\alpha(x)\ne1$ for some $x\in\mathscr S^{e(.23)}$. For a set $W\subseteq\mathscr S^{e(.23)+2n+4}$, where $n$ is as in Lemma~\ref{lem:28-4-tests}, let
+\[
+ Y'=\{1\}\cup
+    \bigcup_{g\in\mathscr S^{\lceil K^{10}\rceil}}
+             (W\cup W^{-1})^g,\qquad H'=\langle Y'\rangle.
+\]
+We have $Y'\subseteq Y^{e(.24)}$. When $W\subseteq\ker\theta$, normality in $B$ gives $Y'\subseteq\ker\theta$. Then all of $Y'$ act trivially on $T_i$ and so, by Lemma~\ref{lem:28-3-slow}, on every coordinate in $C_1$. Thus $\alpha(H')$ centralizes $\alpha(c_1)\ne1$, giving the required witness for a transfer. If instead $\alpha(W)$ centralizes $\alpha(x^B)$, all conjugates used do so as well, and we can take $x$ as the witness.
+
+Indeed $\nu_B(e(.23)+2n+4+2\lceil K^{10}\rceil)\Le e(.24)<Q^{.15}$, and both possible witnesses have $Y$-length at most $Q^{1/4}$. In both cases $Y'$ is auxiliary since $X^2 e(.24)<X^{120}$.
+
+In either case $h(q_{H'} Y')\Ge h(\alpha W)$ for nonempty $W$. Indeed any left difference of elements of $W$ in $\operatorname{Rad}H'$ has $Y$-length at most $X^2$, and all its $\mathscr S^{\lceil K^9\rceil}$-conjugates belong to $H'$. Apply part~2 of Lemma~\ref{lem:28-4-tests}.
+
+\noindent\textup{(2)}\enspace \emph{When $f\Ge K^3$.} First take $W=x^{\mathscr S^{n+1}}$, which is in $\ker\theta$. If $h(\alpha W)<f/K^{1.5}$, take one $s\in\mathscr S$ per value of $\alpha$ and record
+\[
+ \alpha\bigl((x^{g_j})^s\bigr),
+\]
+for the fewer than $n$ tests from Lemma~\ref{lem:28-4-tests} for $x^B$. Since $(x^{g_j})^s=x^{sg_j}\in W$, this costs at most $nf/K^{1.5}=o(f)$ in log size. Replace $W$ by the largest record class left divided by one of its members. Its elements have $\mathscr S$-length at most two and centralize the tested conjugates in the action. Hence they centralize $\alpha(x^B)$ there, and by Lemma~\ref{lem:28-3-orbit} we have $h(\alpha W)\Ge f/2$.
+
+Either choice gives a witness and $h(\alpha W)\Ge f/K^{1.5}$. By Lemma~\ref{lem:28-2-records} applied to its own action,
+\[
+ f'\Ge h(q_{H'}Y')-K^{1.2}
+     \Ge f/K^{1.5}-K^{1.2}\Ge f/K^3.
+\]
+This gives a transfer.
+
+\noindent\textup{(3)}\enspace \emph{When $f<K^3$.} Take $W=\{x\}$. If $A^+(H')\ne1$, then $\alpha_{H'}Y'$ generates a nonabelian group, so $f'\Ge\log3>f/K^3$ and again there is a transfer. Otherwise $H'$ has no large section by Lemma~\ref{lem:25-4-nesting} since $U^+(H')=\operatorname{Rad}H'$ is soluble, and $h(q_{H'}H')\Le K^{1.2}$ by Lemma~\ref{lem:28-2-records}. Consider
+\[
+ A_j=\langle\alpha(x^{\mathscr S^j})\rangle
+           \qquad(0\Le j\Le\lceil K^4\rceil).
+\]
+If two consecutive groups agree, the first is a nontrivial normal subgroup of $\alpha B$. By the proof of part~2 of Lemma~\ref{lem:28-3-orbit} it contains a whole large factor. This gives a large section of $H'$ since $A_j\Le\alpha H'$.
+
+Otherwise at each strict increase choose one conjugate with image outside the preceding group. Form products in the order chosen, using each once or omitting it. All $2^{\lceil K^4\rceil}$ images are distinct, by cancelling after the last different choice. Left differences of these products have $Y$-length at most $X^2$ and all their $\mathscr S^{\lceil K^9\rceil}$-conjugates belong to $H'$ since $\lceil K^4\rceil+\lceil K^9\rceil\Le\lceil K^{10}\rceil$. By Lemma~\ref{lem:28-4-tests} the products also have distinct images in $q_{H'}H'$, contradicting its order bound.
+
+Thus the kernel inclusion holds. Left differences in $\mathscr S$ have length at most two in these generators, and $\theta$ factors through $\alpha$. So $h(V_1)=h(\alpha\mathscr S)\Ge f-O(\log K)=(1-o(1))f$ by Lemma~\ref{lem:28-3-orbit}.
+\end{proof}
+\fi

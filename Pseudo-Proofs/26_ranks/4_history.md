@@ -61,7 +61,7 @@ $$
  B_{i,E,s}=\sum_{l<i}D_{l,E,s}.
 $$
 
-We also use $B_{m+1,E,s}$ after a sequence of $m$ charges. The conjugation by $y_i$ fixes the image algebras at $\Delta_i$ pointwise by [equality](1_actions.md#26_ranks/1_actions::lem::equality) and normality of $\widehat P_{\Delta_i}$.
+We also use $B_{m+1,E,s}$ after a sequence of $m$ charges, with $\Gamma_{m+1}=\Delta_m$ if there are no intervening restrictions. The conjugation by $y_i$ fixes the image algebras at $\Delta_i$ pointwise by [equality](1_actions.md#26_ranks/1_actions::lem::equality) and normality of $\widehat P_{\Delta_i}$.
 
 ---
 

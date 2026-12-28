@@ -5,12 +5,11 @@ imports:
   - ../1_foundations/3_classical.md
   - ../4_sections/6_simple.md
   - ../6_diameter/1_record.md
-  - ../6_diameter/5_diameter.md
 ---
 
 # Small projective degrees and soluble kernels
 
-We use natural dimensions as in [support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support). The standard field parameter is $q$ even when the natural scalar field has order $q^2$. All module arguments in positive characteristic take place over the algebraic closure of a finite field. We may increase the absolute cutoffs in the definition of a large factor<sup>[large](../6_diameter/1_record.md#6_diameter/1_record::def::large)</sup> once and for all. The proof of [diameter](../6_diameter/5_diameter.md#6_diameter/5_diameter::thm::diameter) works with these cutoffs.
+We use natural dimensions as in [support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support). The standard field parameter is $q$ even when the natural scalar field has order $q^2$. All module arguments in positive characteristic take place over the algebraic closure of a finite field. We may increase the absolute cutoffs in the definition of a large factor<sup>[large](../6_diameter/1_record.md#6_diameter/1_record::def::large)</sup> once and for all. The uniform bounds in [small](../6_diameter/1_record.md#6_diameter/1_record::lem::small) allow these fixed cutoffs.
 
 ---
 
@@ -72,3 +71,15 @@ Let $P$ be a large factor at scale $X$ with $\log|P|\le X$, of natural dimension
 Lift the preimage of $T$ to the natural cover of $P$ and take its stable derived subgroup $J$. It maps onto $T$ with soluble kernel. Since $J$ is perfect, its commutation up to scalars with a lift of $x$ implies actual commutation. Use the generalized eigenspaces of that lift and, on each, the kernels of successive powers after subtracting the eigenvalue. Each successive quotient embeds into the ordinary eigenspace by the previous power, so has dimension at most $n-p(x)$.
 
 Refine to a composition series for $J$. Some simple constituent is nontrivial, since a perfect subgroup acting trivially on all constituents would be upper unitriangular and thus trivial. By [scalar_kernel](#12_coordinates/1_modules::lem::scalar_kernel) it gives a projective representation of $T$, nontrivial by perfectness. As $n\le X$ for large $X$, [projective_degree](#12_coordinates/1_modules::lem::projective_degree) gives the result. $\blacksquare$
+
+---
+
+<a id="12_coordinates/1_modules::lem::section"></a>`lem::section` << [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [1_foundations/3_classical::def::support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support)
+
+**Lemma (Natural dimension under passage to a section).**
+Let a finite group $U$ have a faithful projective representation of degree $m\le X$ over a finite field. If a large factor $T$ is a section of $U$, its defining characteristic is the characteristic of the field, and $n_T\le m$.
+
+**Proof.**
+Restrict a map from a subgroup onto $T$ to a minimal subgroup $J$ still mapping onto $T$. It is perfect, since its derived group still maps onto $T$. For each Sylow subgroup $B$ of the kernel $R$, conjugacy in $R$ gives $J=R N_J(B)$. Thus $N_J(B)$ still maps onto $T$ and equals $J$. So $R$ is nilpotent.
+
+Take the inverse image of $J$ in the finite general linear group and then its stable derived subgroup. This is perfect, maps onto $T$ and has soluble kernel over $T$. Extend scalars to the algebraic closure. Some composition factor has nontrivial action, since otherwise this perfect matrix group would be unitriangular. On that constituent the kernel acts by scalars by [scalar_kernel](#12_coordinates/1_modules::lem::scalar_kernel), and perfectness excludes scalar action of the entire group. Apply [projective_degree](#12_coordinates/1_modules::lem::projective_degree) to the resulting nontrivial irreducible projective representation of $T$. $\blacksquare$

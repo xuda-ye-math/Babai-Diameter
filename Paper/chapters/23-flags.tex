@@ -1,0 +1,503 @@
+\chapter{Actions on a flag}\label{ch:flags}
+\ifoutline\else
+An element acting trivially on the layers of a flag can still move most of the ambient space. For example, a single unipotent Jordan block of size $b$ fixes each successive quotient in its standard flag, but its difference from the identity has rank $b-1$. Thus a bound on the sum of the layer ranks need not bound the rank on the original space.
+
+We will replace the element by a short word. We require one word to work for a whole family of flags, with a nonidentity image in at least one of the given classical factors. In this chapter we construct such words when we can use a power, interpolate along a unipotent subgroup, or take sufficiently many differences in a group of small nilpotency class. The next chapter treats the passage to derived groups.
+\fi
+
+\section{Ranks on successive quotients}\label{sec:pp-24-1}
+\ifoutline\else
+We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$. For word length we adjoin the inverses of the generators and the identity. When bounding rank by the number of generators we count just the original list. For a group equipped with a length function we will distinguish that length from word length in a specified set of generators.
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::def::flag_data
+\leavevmode\phantomsection\label{def:24-1-flag-data}%
+Let $X$ be a sufficiently large integer, $K=\log X$ and $p$ a prime. Let $P$ be a normal subgroup of a finite group $\widehat\Gamma$ and let $\ell$ be a nonnegative symmetric subadditive length on $\widehat\Gamma$ with $\ell(1)=0$. Consider a homomorphism
+\[
+ \pi=(\pi_i)_i:P\longrightarrow\prod_{i\in I}T_i,\qquad
+             \log |P|\Le 2X,\qquad \log|\pi(P)|\Le X.
+\]
+The factors $T_i$ form a finite list of nonabelian classical simple groups in characteristic $p$ with natural dimensions $n_i\Le X$. Use the natural covers by matrices modulo scalars, of types $\mathrm{SL}$, $\mathrm{SU}$, $\mathrm{Sp}$ and $\Omega$, using the symplectic realization in odd orthogonal dimension in even characteristic. For $\mathrm{SL}$ assume $n_i\Ge6$. In all other types assume Witt index at least ten.
+
+An index is active if $\pi_i(P)\ne1$. For each active $i$ there is a symmetric set $\mathcal A_i\subseteq\widehat\Gamma$ containing $1$ with $\ell(a)\Le X^3$ for $a\in\mathcal A_i$. For each $a\in\mathcal A_i$ there is $t_a\in T_i$ with $\pi_i(x^a)=t_a\pi_i(x)t_a^{-1}$ for every $x\in P$. These $t_a$ must generate $T_i$. We call them the inner letters at $i$. On every coordinate $j$ we require
+\begin{equation}\label{eq:flag-orders}
+ \operatorname{ord}(\pi_j(x^a))=\operatorname{ord}(\pi_j(x))
+                  \qquad(x\in P,\ a\in\mathcal A_i).
+\end{equation}
+In particular $\pi_i(P)=T_i$ at each active index, by simplicity and invariance under the inner generators. Thus $\log|T_i|\Le X$ there. Conjugation by words in these sets preserves the set of nonidentity coordinates.
+
+Take a finite family of linear representations of $\widehat\Gamma$ over fields of characteristic $p$, on spaces $E$ with $\dim E\Le X^2$. Each has a $\widehat\Gamma$-invariant flag
+\[
+ 0=E_0\subseteq E_1\subseteq \cdots\subseteq E_b=E.
+\]
+The length $b$ may depend on $E$. By a layer we mean a quotient $M=E_i/E_{i-1}$, counted with its position. On an invariant subquotient $Q$ write
+\[
+ r_Q(x)=\operatorname{rank}(x-I\mid Q),\qquad
+ e_F(Q)=\dim[F,Q],\qquad [F,Q]=\sum_{x\in F}(x-I)Q,
+\]
+for $x\in\widehat\Gamma$ and a subgroup $F\Le\widehat\Gamma$. We suppress the name of the representation. Write $\rho_E(y)=\sum_M r_M(y)$ for the sum along the flag. For $y\in P$ with $\pi(y)\ne1$ put $L_0=\ell(y)+1$ and
+\begin{equation}\label{eq:flag-words}
+ \mathcal W(y)=
+ \{v\in P:\ \pi(v)\ne1,\quad r_E(v)\Le144\rho_E(y)
+                            \text{ for every }E\}.
+\end{equation}
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::def::control
+\begin{definition}\label{def:24-1-control}
+Fix $0<\gamma<1$. We say there is control at $B\Ge1$ if
+\begin{equation}\label{eq:flag-kernel}
+ x\in P,\quad\ell(x)\Le B,\quad\pi(x)=1
+                         \quad\Longrightarrow\quad x\in Z(P),
+\end{equation}
+and the following local model is available. There is a homomorphism $\tau:P\to G$ to a finite group with increasing balls $V_a$, with $\pi$ factoring through $\tau$. For some $D_{\mathrm{wr}}\Ge1$ one has
+\begin{equation}\label{eq:flag-model-radius}
+ \tau(x)\in V_{D_{\mathrm{wr}}(\ell(x)+1)}
+                          \qquad(x\in P,\ \ell(x)\Le B).
+\end{equation}
+On $V_{D_{\mathrm{wr}}B}$ there is a local unitary model of dimension at most $X^3$, error at most $X^{-1000}$ and trace gap $\gamma$. All sufficiently large scale conditions may depend on $\gamma$. The multiplier $D_{\mathrm{wr}}$ is used when testing a word in the model. Output lengths will be measured by $\ell$.
+\end{definition}
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::def::round
+\leavevmode\phantomsection\label{def:24-1-round}%
+We first seek an element of \eqref{eq:flag-words} for flags of length at most $\lceil K^{1/3}\rceil$. For \emph{one round} we take the preceding data, a specified $y\in P$ with $\pi(y)\ne1$, and an integer $1\Le m\Le\lceil K^{1/3}\rceil$ bounding all flag lengths. Require control at $B=X^{10000}L_0$. When we use an initial subgroup $H_0$, it is generated by two conjugates of $y$ by words in the sets $\mathcal A_i$, each conjugate of length at most $X^9 L_0$. In particular $\pi_i(H_0)=1$ whenever $\pi_i(y)=1$.
+
+The following size comparisons hold uniformly for this choice of $m$ and every fixed $C>0$.
+\[
+ m^2\log(2m)=o(K),\qquad K^{Cm}=X^{o(1)},\qquad
+                 50^{4m}=X^{o(1)}.
+\]
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::lem::rank_descent
+\begin{lemma}\label{lem:24-1-rank-descent}
+For the invariant flags of this section the following bounds hold.
+\begin{enumerate}
+\item If $F$ is generated by $x_1,\ldots,x_c$, then $[F,Q]=\sum_{j=1}^c(x_j-I)Q$. If those generators are conjugates of $y$ or $y^{-1}$, then on every layer $M$ one has $e_F(M)\Le c\,r_M(y)$.
+\item If a flag on $E$ has at most $m$ layers, then $\operatorname{rank}((x-I)^m\mid E)\Le\rho_E(x)$. If $x$ has order prime to $p$, then $r_E(x)=\rho_E(x)$.
+\item Let $F$ have at most $c$ generators and $F_1\Le F'$. If $Q_0\subseteq Q$ are successive prefixes of the flag with layer $M=Q/Q_0$, then
+\begin{equation}\label{eq:flag-prefix-rank}
+ e_{F_1}(Q)\Le e_F(Q_0)+c\,e_F(M).
+\end{equation}
+Thus for subgroups $F_0,\ldots,F_m$ with $F_{j+1}\Le F_j'$ and at most $c$ generators for each $F_j$, if $m$ bounds the flag length, then $e_{F_m}(E)\Le c\sum_M e_{F_0}(M)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The equality follows from $uv-I=(u-I)v+(v-I)$ and $u^{-1}-I=-(u-I)u^{-1}$. Conjugation by $\widehat\Gamma$ preserves every layer and rank there.
+
+The image of $x-I$ projects onto the image on the top layer. Choose a complement to the kernel of this projection in the image. Its contribution after the remaining $m-1$ powers has dimension at most the top layer rank. The kernel lies in the preceding prefix, where induction applies. The zero prefix starts the induction. If $x$ has order prime to $p$, its action splits the flag by averaging projections over its cyclic group, giving the equality.
+
+Put $U=[F,Q]$. This is $F$-invariant. The map $x\mapsto x-I$ modulo maps into $[F,U]$ is additive on products in $F$, since $(x-I)(z-I)Q\subseteq[F,U]$. Consequently $[F_1,Q]\subseteq[F,U]$. The projection of $U$ onto $M$ has image $[F,M]$. On its kernel the generating differences take values in $[F,Q_0]$. On a complement they contribute dimension at most $c\,e_F(M)$ by the first part. This proves \eqref{eq:flag-prefix-rank}. Apply it from the top down, decreasing the subgroup index by one at each step and bounding all layer contributions by those for $F_0$. The final prefix is zero.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::lem::short_series
+\begin{lemma}\label{lem:24-1-short-series}
+Let $A$ be a finite group with $\log|A|\Le2X$, given with a generating set. Put
+\[
+ d_*=\lceil4\log_2(2X)\rceil+1.
+\]
+The last term $A^{(\infty)}$ of the derived series is $A^{(d_*)}$, and each derived group has generators of length at most $X^{11}$. If $A$ is soluble of exponent dividing $e$, then every element is a word of length at most $4X\cdot X^{11}e$. More precisely, every element is an ordered product of powers of at most $4X$ specified words of length at most $X^{11}$.
+\end{lemma}
+\begin{proof}
+Since $A/A^{(\infty)}$ is soluble, the derived length estimate in Lemma~\ref{lem:41-derived-words} with size bound $2X$ gives the assertion about the last term. The generator length there is $O(X4^{d_*})<X^{11}$ for large $X$.
+
+In the soluble case, for each consecutive abelian quotient select generators among the images of the indicated words, adding a generator only when the generated subgroup grows. Each addition at least doubles its order. The number of choices over all quotients is at most $\log_2|A|\Le4X$. Represent the first abelian image in the chosen order, cancel on the left and proceed down the series. Exponents can be reduced modulo $e$.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::lem::trace_test
+\begin{lemma}\label{lem:24-1-trace-test}
+Let a finite group $A$ with a generating set act on a finite abelian group $V$ of log order at most $2X$. Use a composition series of $V$ as a $\mathbb Z[A]$-module, whose factors are elementary abelian. If the action is nontrivial on a simple factor, there is an absolutely irreducible subquotient of a scalar extension of that factor and a word in $A$ of length at most $X^4$ with an eigenvalue different from one on it.
+\end{lemma}
+\begin{proof}
+Let the factor have characteristic $q$. Extend scalars to an algebraic closure of $\mathbb F_q$. If every irreducible subquotient has trivial action, the group acts by upper unitriangular matrices. It then has a nonzero common fixed vector over the extension and hence over $\mathbb F_q$, by solving the linear equations there. This contradicts simplicity and nontriviality. Choose a nontrivial irreducible subquotient $V_1$ of dimension $n\Le\log_2|V|\Le4X$ over the algebraic closure.
+
+The linear span $\mathcal A$ of the group matrices is the whole endomorphism algebra. Indeed, for linearly independent vectors $v_1,\ldots,v_j$, the tuples $(a v_1,\ldots,a v_j)$ for $a\in\mathcal A$ form a submodule of $V_1^j$. For $j=1$ they exhaust $V_1$. By induction the projection onto the first $j-1$ components is full. The kernel is either the last copy of $V_1$ or zero.
+
+In the latter case the last component is an equivariant linear function of the others. Every commuting endomorphism is scalar since an eigenspace is invariant. Thus this function is a scalar linear combination of the components, contradicting independence at $a=I$. Taking a basis proves the span assertion.
+
+Some matrix of the group has trace different from $n$ in this field. Otherwise $\operatorname{tr}((g-I)h)=0$ for every pair in the group, forcing $g=I$ by the span assertion and nondegeneracy of the trace pairing. The augmented vectors $(g,1)$ of words of length at most $n^2$ span the augmented vectors of the whole group. Indeed the space starts with dimension one and has dimension at most $n^2+1$, and equality of consecutive spans gives invariance under multiplication by every letter. The functional $(g,c)\mapsto\operatorname{tr}(g)-nc$ therefore detects a word of length at most $n^2<X^4$. Its eigenvalues cannot all be one.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::lem::prime_groups
+\begin{lemma}\label{lem:24-1-prime-groups}
+For $q$ prime and $q\ne p$ let $d_q$ be the largest power of $q$ at most $X^2$, allowing $1$. If $A$ is a $q$-subgroup of $\prod_i T_i$, then $A$ has an abelian normal subgroup $D$ containing $x^{d_q}$ for every $x\in A$.
+
+The derived length of $A$ is at most $1+\lfloor 2K/\log q\rfloor$. For $z\in Z(A)\cap A'$ one has $z^{d_q}=1$.
+\end{lemma}
+\begin{proof}
+Each coordinate group acts faithfully by conjugation on the endomorphism space of its natural module, since exactly the scalars act trivially. The dimension in each coordinate is at most $X^2$. Work over an algebraic closure. We show that a finite $q$-group acting linearly in characteristic different from $q$ is monomial in a suitable basis, meaning it permutes the basis lines.
+
+Averaging projections gives complete reducibility. On each irreducible summand pass to the faithful image. If this is abelian it acts by scalars. Otherwise choose a maximal abelian normal subgroup $B$. Its centralizer equals $B$. Indeed a nontrivial centralizer modulo $B$ would be a nontrivial normal subgroup of the quotient group and would contain a nonidentity central element of that quotient by conjugacy class counting. A lift would enlarge $B$ by a cyclic group modulo $B$, remaining abelian and normal.
+
+In particular $B$ cannot consist entirely of scalars. There are at least two character spaces of $B$, permuted transitively by irreducibility. By induction on group order a stabilizer acts monomially on one of these spaces. Transporting its basis to the remaining spaces gives the desired basis.
+
+Use the kernel $D$ of the simultaneous permutation action in these bases. It embeds into a product of diagonal groups, and every permutation cycle has length dividing $d_q$. A permutation $q$-group of degree $n$ has derived length at most $\lfloor\log_q n\rfloor$. Restrict to orbits and argue by induction on $n$. In a nontrivial transitive action a central permutation of order $q$ has all cycles of length $q$. The induced action on these cycles has degree $n/q$, and its kernel is abelian since it acts on each cycle by rotations. This proves the derived length bound.
+
+Finally $z$ acts on each irreducible summand as a scalar with determinant one, since it is central and in the derived group. Each such scalar has $q$-power order dividing the dimension of the summand, hence dividing $d_q$. Faithfulness gives the last assertion.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/1_data.md#24_flags/1_data::lem::small_orders
+\begin{lemma}\label{lem:24-1-small-orders}
+In one round take $p>X^{10}$ and an initial subgroup $H_0$. Suppose $w\in H_0$ has $\ell(w)+1\Le X^{3000}L_0$, $\pi(w)\ne1$, and each coordinate of $\pi(w)$ has order at most $X^2$ prime to $p$. There is $v\in\mathcal W(y)$ with $\ell(v)+1\Le X^{20}(\ell(w)+1)$.
+\end{lemma}
+\begin{proof}
+Let $d$ be the largest of the coordinate orders and fix an index $i$ attaining it. For two elements of $P$ with nonidentity $i$-th coordinates, we may conjugate the second by a word in $\mathcal A_i$ of length at most $\lceil2X\rceil$ in those letters so that their commutator still has nonidentity $i$-th coordinate. This follows from Lemma~\ref{lem:11-normal-generation} in $T_i$. Each such conjugator has $\ell$-length at most $3X^4$.
+
+For each distinct coordinate order $a$ that does not divide $d$, use one leaf $w^a$. It is trivial wherever the order is $a$ and nontrivial at $i$, since $a<d$. Pair the leaves in a balanced binary tree using the commutators just described, duplicating leaves to reach a power of two. By \eqref{eq:flag-orders}, every coordinate killed at a leaf stays trivial on the path to the root. The resulting $b_0\in P$ is nontrivial at $i$ and supported only on coordinates with order dividing $d$. If there are no such leaves put $b_0=w$. There are at most $X^2$ different orders before padding. Each level changes the length bound $l$ to at most $4l+12X^4$. Thus $\ell(b_0)\Le X^{10}(\ell(w)+1)$.
+
+Take a commutator of $b_0$ with a conjugate to make its $i$-th coordinate nonidentity, then conjugate this commutator to make it fail to commute with $w$ there. This gives $b=[b_1,b_2]$ with each $b_j$ a conjugate of $b_0$ and $\pi_i([w,b])\ne1$. Each $[w^d,b_j]$ has trivial projection, and all these tests as well as $v=[w,b]$ have length plus one at most $X^{20}(\ell(w)+1)$. Thus \eqref{eq:flag-kernel} gives $[w^d,b_j]\in Z(P)$. Consequently $w^d$ fixes $b$ by conjugation.
+
+Write $w=w_p w_{p'}$ as the product of its commuting parts of $p$-power order and of order prime to $p$. Both are powers of $w$, by the Chinese remainder theorem. As $p\nmid d$, $w_p$ is a power of $w^d$, so $v=[w_{p'},b]$. A commutator has rank of its difference from $I$ at most twice that for its first input, by writing it as a product with a conjugate of the inverse. By Lemma~\ref{lem:24-1-rank-descent},
+\[
+ r_E(v)\Le2r_E(w_{p'})\Le 2\sum_M e_{H_0}(M)
+                                \Le 4\rho_E(y).
+\]
+Only $w$ is needed to write $v$ together with $b$. The possibly long power defining $w_{p'}$ enters just in estimating ranks.
+\end{proof}
+\fi
+
+\section{Shortening conjugators in a classical group}\label{sec:pp-24-2}
+\ifoutline\else
+Fix an index where the image of $y$ is nonidentity. We first obtain elementary matrices there as products of conjugates, with no length bound on the conjugators. A linear span argument will shorten these conjugators when $p\Le X^{10}$. For larger $p$ we use polynomials in several variables, with a degree bound in each variable separately.
+
+% PP Pseudo-Proofs/24_flags/2_classical.md#24_flags/2_classical::lem::elementary
+\begin{lemma}\label{lem:24-2-elementary}
+In an active coordinate let $T=T_i$ have natural dimension $n$, and let $Y$ be a lift of a nonidentity element to the natural matrix cover. There is a copy of $\mathrm{SL}_3$ over the prime field in the cover with the following property. Consider the four matrices
+\[
+ I\pm E_{12},\qquad I+E_{23},\qquad I+E_{31}.
+\]
+Each is a product of at most eight conjugates of $Y$ or $Y^{-1}$ by elements of the cover, with equally many positive and negative signs. Here $E_{ij}$ is a matrix unit. In the linear case the copy acts on three basis vectors, fixing the rest. In the form-preserving cases it acts also by inverse transpose on the three dual basis vectors of hyperbolic pairs.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{The linear group.} In the linear case choose an elementary shear $s$ not commuting with $Y$, since commuting with every off-diagonal matrix unit forces a matrix to be scalar. The element $u=[Y,s]$ has
+\[
+ 0<\operatorname{rank}(u-I)\Le2.
+\]
+Choose $e\in\ker(u-I)$ outside $\operatorname{im}(u-I)$, possible since $n\Ge6$. There is a linear functional $f$ vanishing on $e$ with $fu^{-1}\ne f$, since the nonzero image of $u^{-1}-I$ equals the image of $u-I$. Direct multiplication gives
+\[
+ [u,I+ef]=I+e(fu^{-1}-f).
+\]
+This is a nonidentity shear. A change of basis makes it any of the displayed shears, and the determinant of that basis change can be adjusted on a spare coordinate.
+
+\noindent\textup{(2)}\enspace \emph{Elementary isometries.} For a preserved form write $\langle x,y\rangle$ with the first entry conjugate linear, using trivial conjugation except in the unitary case. Write $\langle y,x\rangle=\epsilon\overline{\langle x,y\rangle}$ with $\epsilon=-1$ in the symplectic case and $\epsilon=1$ otherwise. Use the polar form in the orthogonal case, requiring singular vectors to have quadratic value zero. All vectors are singular in the symplectic case. For orthogonal independent singular vectors $e,v$ put
+\[
+ R(e,v)x=x+v\langle e,x\rangle-\epsilon e\langle v,x\rangle.
+\]
+This lies in the cover. Indeed, take $e=e_1,\ v=f_2$ in hyperbolic coordinates with $\langle e_i,f_j\rangle=\delta_{ij}$. It acts as $I-E_{12}$ on the first half and by inverse conjugate transpose on the other. This action preserves the quadratic form as well in the orthogonal case. The special linear subgroup on the two halves belongs to the cover, since in the orthogonal case its elementary generators are commutators of such generators on three indices.
+
+To justify this choice of coordinates, extend the independent list of mutually orthogonal singular vectors by hyperbolic partners. Pair the first vector to one and the others to zero by nondegeneracy. Add a multiple of the first vector to make this partner singular, using the surjective trace from the quadratic field extension in the unitary case. The trace is a nonzero linear map over the fixed field, since the polynomial $t+t^q$ does not vanish everywhere on $\mathbb F_{q^2}$. Split off this plane and continue.
+
+A space containing a hyperbolic plane is spanned by singular vectors. Each vector perpendicular to the plane becomes singular after addition of a vector of the plane with the required opposite value, by the same calculation.
+
+If $Y$ commuted with all $R(e,v)$ it would preserve their two-dimensional difference images $\langle e,v\rangle_{\mathrm{span}}$. Each singular line is the intersection of two such planes, since intersecting a maximal totally singular subspace with the perpendicular of a given vector loses at most one dimension. Thus all singular lines would be eigenlines. Independent orthogonal singular vectors have the same eigenvalue, by considering their sum. Any two remaining singular lines have a common perpendicular singular line distinct from both. The spanning assertion would force $Y$ to be scalar.
+
+\noindent\textup{(3)}\enspace \emph{Obtaining a shear.} Choose $s=R(e_0,v_0)$ with $u=[Y,s]\ne I$. Now $\operatorname{rank}(u-I)\Le4$. In its kernel we can choose a hyperbolic pair $e,f$. Indeed each of the two paired totally singular halves of dimension at least ten meets the kernel in codimension at most four, so their intersections have a nonzero pairing. The complement $L=\langle e,f\rangle_{\mathrm{span}}^{\perp}$ is preserved by $u$, and $u$ acts nontrivially there. Choose a singular $v\in L$ with $w=uv-v\ne0$. Multiplication of $R(e,uv)R(e,v)^{-1}$ gives
+\[
+ a=[u,R(e,v)],\qquad
+ ax=x+w\langle e,x\rangle-\epsilon e\langle w,x\rangle
+                    +c e\langle e,x\rangle,
+\]
+for a scalar $c$. Take a singular $t\in L\cap w^\perp$ independent of $w$. There is a singular $z\in L\cap t^\perp$ with $\langle z,w\rangle\ne0$. Indeed, split off a hyperbolic pair containing $t$ to see that $(L\cap t^\perp)/\langle t\rangle_{\mathrm{span}}$ is nondegenerate and spanned by singular vectors. The image of $w$ is nonzero. There is ample dimension in each of these choices, since taking perpendiculars to three vectors in the original totally singular half loses at most three dimensions.
+
+Put $b=R(t,z)$, so $b$ fixes $e,f$ and $bw=w-\epsilon t\langle z,w\rangle$. Conjugating $a$ by $b$ replaces $w$ by $bw$ with unchanged $c$. The nonzero difference $bw-w$ is singular and perpendicular to $w$, so direct substitution yields
+\[
+ [b,a]=R(e,bw-w).
+\]
+In hyperbolic coordinates this is the desired shear on the first half and its dual on the second. Signed permutations and scalings of the first half give the required choices, correcting the determinant on a spare index. Finally $[Y,s]$ uses two conjugates of opposite signs. Each subsequent commutator with a fixed matrix doubles their number and preserves sign balance, giving at most eight.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/2_classical.md#24_flags/2_classical::lem::small_characteristic
+\begin{lemma}\label{lem:24-2-small-characteristic}
+In one round with $p\Le X^{10}$ there is $v\in\mathcal W(y)$ with $\ell(v)+1\Le X^{30} L_0$. Neither short kernel centrality nor the model is needed for this conclusion.
+\end{lemma}
+\begin{proof}
+Choose $i$ with $\pi_i(y)\ne1$, and let $n=n_i$. On the natural matrix cover put
+\[
+ J(L)=\operatorname{tr}L\operatorname{tr}(L^{-1})
+      =\operatorname{tr}(\operatorname{Ad} L).
+\]
+Here $\operatorname{Ad}$ acts on all matrices by conjugation. If the projective image has $p$-power order, then a $p$-power of $L$ is scalar. All eigenvalues coincide, so $J(L)=n^2$ in characteristic $p$.
+
+Use Lemma~\ref{lem:24-2-elementary}. In the linear case multiply $I+E_{12}$ by $I\pm E_{21}$, the latter available by conjugation. Both the product and its inverse have trace $n\pm1$. For a preserved form multiply $I\pm E_{12}$, $I+E_{23}$ and $I+E_{31}$ in that order, with the corresponding actions on the dual space. On the first half the trace increases by $\pm1$, and the inverse has unchanged trace because the reversed order has no three-term cycle. On the other half these changes are interchanged. Thus again both full traces are $n\pm1$. At least one sign gives $(n\pm1)^2\ne n^2$ since the two differences are $1+2n$ and $1-2n$.
+
+Fix the resulting sequence of at most 24 signed conjugates. For each position take the augmented vector
+\[
+ \bigl(\operatorname{Ad}(gY^{\pm1}g^{-1}),1\bigr),
+\]
+in dimension $n^4+1$, with $Y$ lifting $\pi_i(y)$. The conjugation action on the first coordinate factors through $T_i$. The spans of the orbits under inner words of length at most $j$ stabilize by $j=n^4$, since the span starts with dimension one and equality at consecutive steps gives invariance. For a list of these vectors $(A_j,c_j)$ consider the expression
+\[
+ \operatorname{tr}\Bigl(\prod_j A_j\Bigr)-n^2\prod_j c_j.
+\]
+It is multilinear. Since it is nonzero for one list, it is nonzero for some list using at most $n^4$ letters in each conjugator. Lift the conjugators to words in $\mathcal A_i$. The product $z\in P$ of the corresponding conjugates of $y^{\pm1}$ has $\ell(z)\Le24(\ell(y)+2n^4X^3)$, and its projection at $i$ has order other than a power of $p$.
+
+Take $p^a$ the least power of $p$ at least $m$ and set $v=z^{p^a}$. Its projection remains nonidentity. Since $p^a\Le pm$, the length bound follows. In each representation,
+\[
+ r_E(v)=\operatorname{rank}((z-I)^{p^a}\mid E)
+            \Le\rho_E(z)\Le24\rho_E(y),
+\]
+by Lemma~\ref{lem:24-1-rank-descent} and subadditivity of rank of differences from the identity on products.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/2_classical.md#24_flags/2_classical::def::directions
+\leavevmode\phantomsection\label{def:24-2-directions}%
+Assume $p>X^{10}$ and fix an active coordinate of natural dimension $n$. Work over an algebraic closure of the natural field. In the span argument a rational vector, matrix or scalar means one defined over the original finite scalar field. Let $\mathcal G$ be $\mathrm{SL}_n$ in both linear and unitary cases, $\mathrm{Sp}_n$ in the symplectic case and $\mathrm{SO}_n$ in the orthogonal case.
+
+The space $\mathfrak g$ of tangent matrices at $I$ consists of the trace-zero matrices for $\mathrm{SL}_n$, and of the skew-adjoint matrices for the other two groups. Indeed these are the linear terms of the defining equations, and local coordinates will also be given below. For matrices put $\operatorname{ad}_A(B)=AB-BA$.
+
+% PP Pseudo-Proofs/24_flags/2_classical.md#24_flags/2_classical::lem::span
+\begin{lemma}\label{lem:24-2-span}
+For $0\ne A\in\mathfrak g$, the conjugates of $A$ by the finite natural cover span $\mathfrak g$ over the algebraic closure. A basis can be taken using at most $n^2$ inner generating letters per conjugator.
+\end{lemma}
+\begin{proof}
+Let $\mathcal M$ be the span. If a polynomial family of matrices preserves $\mathcal M$ by conjugation on the prime field and the conjugation polynomial has degree less than $p$, its coefficients preserve $\mathcal M$ by interpolation. In particular, for such a family $C(t)$ with $C(0)=I$, differentiation at zero gives stability under $\operatorname{ad}_{C'(0)}$.
+
+\noindent\textup{(1)}\enspace \emph{Linear and unitary cases.} For the linear group the families $I+tR$, with $R$ a rational rank-one square-zero matrix, suffice. Their directions span the trace-zero matrices by the matrix units off the diagonal and the matrices $(e_i+e_j)(e_i^*-e_j^*)$. Here $e_i^*$ are the dual basis vectors. In the unitary case use an orthonormal basis, a nonzero $\theta$ in the quadratic field with $\overline\theta=-\theta$, and rational isotropic vectors $v$. Consider the matrices
+\[
+ I+t\theta v\overline v^{\mathsf T}.
+\]
+They belong to the special unitary group for $t$ in the fixed field. An orthonormal basis exists by diagonalization and surjectivity of the norm, which follows from cyclicity of the finite multiplicative group. To diagonalize, a nondegenerate Hermitian space has a vector of nonzero norm, since evaluation on all $x+a y$ would otherwise annihilate every pairing by varying $a$. Split off such vectors in turn.
+
+For $v=e_i+c e_j$ with $c^{q+1}=-1$, where the fixed field has order $q$, the direction divided by $\theta$ is
+\[
+ E_{ii}-E_{jj}+c E_{ji}-c^{-1}E_{ij}.
+\]
+The functions $1,c,c^{-1}$ are linearly independent on these $q+1>2$ scalars. The directions therefore span all trace-zero matrices. In both cases the conjugation polynomials have degree at most two. It follows that $\mathcal M$ is stable under brackets with every trace-zero matrix.
+
+The nonzero trace-zero matrix $A$ cannot be scalar since $p>n$. If $A_{ji}\ne0$ for $i\ne j$, then $\operatorname{ad}_{E_{ij}}^2(A)=-2A_{ji}E_{ij}$. For a diagonal nonscalar $A$ a single bracket with a suitable $E_{ij}$ suffices. From $E_{ij}$ we obtain $E_{ii}-E_{jj}$ by bracketing with $E_{ji}$. Bracketing with this diagonal gives all off-diagonal units incident to $i$ or $j$, since $2$ is invertible. Further brackets give all remaining units off the diagonal and all diagonal differences.
+
+\noindent\textup{(2)}\enspace \emph{Symplectic case.} Use $I+tR_u$ where $R_u x=u\langle u,x\rangle$, first with rational vectors $u$. Identifying matrices with bilinear forms via the nondegenerate form, these directions span all symmetric forms, by using basis vectors and their pairwise sums. This is the symplectic tangent space. Thus $\mathcal M$ is stable under all these brackets over the algebraic closure. We have
+\[
+ \operatorname{ad}_{R_u}^2(A)=-2\langle u,Au\rangle R_u.
+\]
+The symmetric form $(u,v)\mapsto\langle u,Av\rangle$ is nonzero, so some $u_0$ has nonzero diagonal value. For arbitrary $u$, the diagonal value at $u+t u_0$ is nonzero for all but finitely many scalars $t$. Interpolating the matrix $R_{u+t u_0}$ at zero gives $R_u\in\mathcal M$, as required.
+
+\noindent\textup{(3)}\enspace \emph{Orthogonal case.} Identify $a\wedge b$ with $x\mapsto a\langle b,x\rangle-b\langle a,x\rangle$. For nonzero rational singular $e$ and rational $b\perp e$ put $R=e\wedge b$. As $R^3=0$, the exponential is
+\[
+ I+tR+t^2R^2/2.
+\]
+This gives an additive one-parameter group of isometries with determinant one. For rational $t$ it lies in $\Omega$. To see this, complete $e$ to a hyperbolic pair and add a multiple of $e$ to $b$ to make it perpendicular to the pair. Negation on that plane and the identity on its complement give a special isometry sending $R$ to $-R$. Its commutators with the additive group yield the whole group since $2$ is invertible. Interpolation in degree at most four gives stability under $\operatorname{ad}_R$.
+
+The set of directions giving this stability is a linear subspace closed under the matrix Lie bracket, by the Jacobi identity. Take a rational hyperbolic basis $e_i,f_i$ on the hyperbolic part, and an orthogonal basis on its orthogonal complement. The directions already include all basis wedges involving one hyperbolic vector, except $e_i\wedge f_i$. For distinct $i,j$ consider the wedges
+\[
+ (e_i+e_j)\wedge(f_i-f_j),\qquad
+ (e_i+f_j)\wedge(f_i-e_j).
+\]
+They supply the differences and sums of the missing terms for $i\ne j$. The bracket of $e_i\wedge b$ with $f_i\wedge c$ supplies, up to sign, $b\wedge c$ for two distinct vectors in the orthogonal complement basis. Hence the whole orthogonal tangent space stabilizes $\mathcal M$ by brackets.
+
+Over the algebraic closure take an orthonormal basis and write $J_{ij}=E_{ij}-E_{ji}$. On the basis $J_{ab}$ for $a<b$, the map $-\operatorname{ad}_{J_{ij}}^2$ projects onto the coordinates with exactly one of $a,b$ in $\{i,j\}$. This follows by multiplying the matrix units. These projections distinguish any two distinct pairs by taking one index in their symmetric difference and one outside their union. Products of the projections and their complements can thus isolate one nonzero coordinate of $A$. From one $J_{ab}$ all follow by bracketing, since $\operatorname{ad}_{J_{ij}}(J_{jk})=J_{ik}$ for distinct indices.
+
+In every case the orbit spans the whole space. Successive word spans under the inner generators stabilize within $n^2$ steps. Scalars in the natural cover do not affect conjugation.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/2_classical.md#24_flags/2_classical::lem::substitution
+\begin{lemma}\label{lem:24-2-substitution}
+Suppose $\mathcal C(t)\in\mathcal G$ and $\mathcal C(t)^{-1}$ are polynomial in $t$ of degree at most $2n$, with $\mathcal C(0)=I$ and $\mathcal C'(0)\ne0$. There are $a\Le n^2$ conjugators $g_j$ of inner letter length at most $n^2$ with the following property. Put
+\[
+ B(t_1,\ldots,t_a)=\prod_{j=1}^a g_j \mathcal C(t_j)g_j^{-1}.
+\]
+If a polynomial of degree at most $D$ in the entries of a tuple of elements of $\mathcal G$ and their inverses is nonzero somewhere on that tuple space, then upon substituting independent copies of $B$ it remains a nonzero polynomial of degree at most $2nD$ in each parameter.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Local coordinates.} Choose conjugators by Lemma~\ref{lem:24-2-span} so that the derivatives at zero form a basis of $\mathfrak g$. For $\mathrm{SL}_n$ take all entries except the bottom right one as coordinates near $I$, solving the determinant equation for the last entry when its cofactor is nonzero. For the groups preserving a bilinear form use
+\[
+ Z=(g-I)(g+I)^{-1},\qquad g=(I+Z)(I-Z)^{-1}.
+\]
+These are inverse rational maps on the indicated sets of invertibility. The adjoint of $Z$ is $-Z$, and conversely such a $Z$ gives an isometry of determinant one since $\det(I+Z)=\det(I-Z)$. The linear term of the coordinate change at $I$ is division by two on the tangent space. Thus in either chart the map $B$, centered at $I$, has an invertible linear term. Its formal power series inverse is obtained one homogeneous term at a time by solving with that linear term.
+
+If the substituted polynomial vanished identically, the formal inverse in each variable group would make the rational expression in chart coordinates identically zero as a series at the identity. Its denominators have nonzero constant terms, so its numerator would be the zero polynomial. Hence the original function would vanish at every tuple in the charts.
+
+\noindent\textup{(2)}\enspace \emph{Paths from the identity.} Each group element is joined to $I$ by a rational matrix function of one parameter, defined at $0,1$, with the prescribed values at these parameters. For $\mathrm{SL}_n$ write it as a product of elementary shears and multiply each shear parameter by the variable. Row elimination gives this factorization, since in two coordinates
+\[
+ (I+a E_{12})(I-a^{-1}E_{21})(I+a E_{12})
+              =\begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix},
+\]
+and products of these matrices give reciprocal diagonal scalings.
+
+In the symplectic case use transvections $I+tR_u$. If two nonzero vectors $v,w$ pair nontrivially, a transvection in direction $w-v$ sends $v$ to $w$. Otherwise use an intermediate vector pairing nontrivially with both, available over the infinite field. After a first vector $e$ has been fixed, two possible partners with $\langle e,v\rangle=\langle e,w\rangle=1$ can be matched by the same construction in this affine hyperplane. Both forbidden pairing conditions cut out proper affine hyperplanes, and the directions of the transvections now lie in $e^\perp$. Induction on the orthogonal complement of the pair gives the factorization.
+
+In the special orthogonal case match consecutive vectors of an orthonormal basis by reflections. For $v,w$ of the same nonzero norm, at least one of $v-w,v+w$ is nonsingular. Its reflection sends $v$ to $w$ or $-w$, and in the latter case reflection in $w$ finishes. Continuing in the perpendicular gives an even number of reflections by determinant one. In each consecutive pair of reflections in directions $a,b$, replace $b$ by $(1-t)a+t b$. The reflection is rational in the direction with only the norm in the denominator, and each pair is the identity at zero.
+
+Along such paths to an arbitrary tuple, the charts are valid except for finitely many parameter values because they are valid at zero. The rational function must vanish identically along the paths, hence at one as well, a contradiction. Finally each parameter occurs in just one factor of $B$ and just one factor of its inverse, giving the degree bound.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/2_classical.md#24_flags/2_classical::lem::unipotent_words
+\begin{lemma}\label{lem:24-2-unipotent-words}
+In one round take $p>X^{10}$ and an index $i$ with $\pi_i(y)\ne1$. Suppose one of the following holds.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item There is $x\in P$ with $\ell(x)\Le X^{2000}L_0$ such that $\pi_i(x)$ is a nonidentity $p$-element.
+\item There are $s,b\in P$ with lengths at most $X^{2000}L_0$ and a $p$-element $u\in T_i$ such that
+\[
+ \pi_i([s^j,b])=[u^j,\pi_i(b)]\quad(j\in\mathbb Z),
+      \qquad [u,\pi_i(b)]\ne1.
+\]
+\end{itemize}
+Then some $v\in\mathcal W(y)$ satisfies $\ell(v)+1\Le X^{2200}L_0$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{A polynomial curve.} Write $n=n_i$. In the first case put $u=\pi_i(x)$. Choose a unipotent lift $I+N$ of $u$ in the natural cover by taking the $p$-part of any lift. Set
+\[
+ F(t)=\sum_{j=0}^{n-1}\binom{t}{j}N^j.
+\]
+This is a polynomial matrix of determinant one and gives the integer powers of $I+N$ on the prime field. Its inverse is $F(-t)$ and in the symplectic and orthogonal cases it preserves the form, by interpolation in degree at most $2(n-1)<p$. In the first case take $\mathcal C=F$. In the second case lift $\pi_i(b)$ to $B_0$ in the natural cover and use
+\[
+ \mathcal C(t)=F(t)B_0 F(-t)B_0^{-1}.
+\]
+The derivative of $F$ at zero is $\log(I+N)$, given by the finite sum $\sum_{j=1}^{n-1}(-1)^{j-1}N^j/j$. This matrix is nonzero. In the second case the derivative of $\mathcal C$ is its difference from its conjugate by $B_0$. If the difference vanished, $B_0$ would commute with $I+N$ by the inverse truncated exponential, contradicting the commutator hypothesis. The two finite series are inverse by the usual polynomial identities modulo degree $n$ with denominators prime to $p$. Hence Lemma~\ref{lem:24-2-substitution} applies.
+
+\noindent\textup{(2)}\enspace \emph{A nonzero word.} Choose three products of conjugates of $y^{\pm1}$ which at the indicated coordinate give the three elementary matrices with positive signs in Lemma~\ref{lem:24-2-elementary}. Initially allow arbitrary inner conjugators there. Starting with these three words $a_0,b_0,c_0$, take
+\[
+ a_{j+1}=[a_j,b_j],\qquad b_{j+1}=[b_j,c_j],
+                           \qquad c_{j+1}=[c_j,a_j].
+\]
+On the three-dimensional space each round again yields the edges of a directed triangle, with coefficients $\pm1$. This follows from $[I+sE_{ij},I+tE_{jk}]=I+stE_{ik}$ on three distinct indices and inversion when the order is reversed. Thus after $m$ rounds $a_m$ is nonscalar there.
+
+\noindent\textup{(3)}\enspace \emph{Finite specialization.} Treat the at most 24 initial conjugating positions as independent matrix variables in $\mathcal G$, using the same variable whenever a position recurs. Use a fixed lift of $\pi_i(y)$. A linear functional on matrices vanishing on scalars and nonzero at the exhibited $a_m$ gives a polynomial in the conjugators and their inverses of degree at most $D=16\cdot4^m$.
+
+Indeed the expanded word has at most $8\cdot4^m$ conjugated factors. By Lemma~\ref{lem:24-2-substitution} we obtain a nonzero polynomial of degree at most $2nD<p$ in each parameter. Successive univariate interpolation supplies a nonzero value with all parameters integers between $0$ and $2nD$.
+
+Use the corresponding products of curve values in the coordinate. Every curve factor at an integer $j$ is realized projectively by $x^j$ or $[s^j,b]$. Lift the fixed conjugators of that curve by words in $\mathcal A_i$. Only the resulting conjugation action is needed, so scalar choices of lifts have no effect. There are at most $n^2$ factors per initial conjugator. Each costs at most
+\[
+ 2n^2 X^3 + 2(2nD+1)X^{2000}L_0,
+\]
+in $\ell$. Since $D=X^{o(1)}$, the resulting $v=a_m$ lies in $P$ with $\pi_i(v)\ne1$ and $\ell(v)+1\Le X^{2200}L_0$.
+
+\noindent\textup{(4)}\enspace \emph{The rank bound.} Finally take $F_j=\langle a_j,b_j,c_j\rangle$ for these actual words. We have $F_{j+1}\Le F_j'$ and $e_{F_0}(M)\Le24 r_M(y)$ on each layer, by bounding the three difference images by the sum of the individual ranks of their factors. Hence Lemma~\ref{lem:24-1-rank-descent} gives $r_E(v)\Le72\rho_E(y)$ simultaneously.
+\end{proof}
+\fi
+
+\section{Differences in a nilpotent group}\label{sec:pp-24-3}
+\ifoutline\else
+For $h$ in a group put $\partial_h z=[h,z]$, so $\partial_h^2 z=[h,[h,z]]$. On an abelian subgroup normalized by $h$ the operation is the additive operator $h-1$ for conjugation. In a group of class three we want the same linear difference after taking logarithms in a representation. We arrange this by combining two words whose cubic terms cancel.
+
+% PP Pseudo-Proofs/24_flags/3_differences.md#24_flags/3_differences::def::orbit_word
+\begin{definition}\label{def:24-3-orbit-word}
+For elements $x,y$ write
+\[
+ S(x,y)=x^{-1}y^2x^{-1},\qquad
+ T(x,y)=S(x,y)^8 S(x^2,y^2)^{-1}.
+\]
+Given $z,h$, set $W_0=z$ and $W_{j+1}=T(W_j,W_j^h)$. For every symmetric subadditive length $\ell$ we have
+\begin{equation}\label{eq:flag-orbit-cost}
+ \ell(W_{j+1})\Le40(\ell(W_j)+\ell(h)),\qquad
+ \ell(W_j)\Le50^j(\ell(z)+\ell(h)).
+\end{equation}
+Indeed each copy of $S(W_j,W_j^h)$ costs at most $4\ell(W_j)+4\ell(h)$ and the squared arguments cost at most twice this. The second estimate follows by summing the geometric series.
+\end{definition}
+
+% PP Pseudo-Proofs/24_flags/3_differences.md#24_flags/3_differences::lem::exact_log
+\begin{lemma}\label{lem:24-3-exact-log}
+Suppose a finite $p$-group of nilpotency class at most three acts on a space of dimension $a<p$ in characteristic $p>3$. On this representation one has
+\begin{equation}\label{eq:orbit-logarithm}
+ \log T(x,y)=12(\log y-\log x),
+\end{equation}
+for any two group elements. The logarithm is the polynomial $\sum_{j=1}^{a-1}(-1)^{j-1}(x-I)^j/j$.
+\end{lemma}
+\begin{proof}
+The assertion is immediate in dimension zero. In positive dimension the matrices are simultaneously upper unitriangular after a change of basis. Indeed in a nontrivial image take a central element of order $p$. Its nonzero fixed space is invariant and proper. Applying induction there and on the quotient gives the assertion. Products of $a$ strictly upper triangular matrices vanish. Thus the usual single-variable exponential and logarithm polynomials truncated before degree $a$ are inverse by formal substitution.
+
+Write $A=\log x$, $B=\log y$. All left-nested fourfold matrix Lie brackets of $A,B$ are zero, where the matrix bracket here means $[U,V]_{\mathrm{Lie}}=UV-VU$. To check this, take a fourfold group commutator on $\exp(t_i U_i)$ with $U_i\in\{A,B\}$. For all $t_i$ in the prime field these are integer powers, and the group commutator is the identity.
+
+Its entries have total degree less than $a$, since each homogeneous term of degree $j$ contains $j$ strictly upper triangular factors. Thus the identity holds polynomially. The coefficient of $t_1t_2t_3t_4$ is the corresponding fourfold Lie bracket, by retaining the term linear in each new variable at each commutator. In particular triple Lie brackets commute with $A$ and $B$.
+
+Set $C=[A,B]_{\mathrm{Lie}}$ and $F(t)=\exp(-tA)\exp(2tB)\exp(-tA)$. Writing $\operatorname{ad}_U(V)=[U,V]_{\mathrm{Lie}}$, direct differentiation gives
+\[
+ \begin{aligned}
+     F'F^{-1}
+      &=-A+\exp(-t\operatorname{ad}_A)(2B)
+             +\exp(-t\operatorname{ad}_A)\exp(2t\operatorname{ad}_B)(-A)\\
+      &=2(B-A)+t^2[2B-A,C]_{\mathrm{Lie}}.
+ \end{aligned}
+\]
+The formula for conjugation by an exponential follows by multiplying the two exponential polynomials and using the binomial expansion of left multiplication minus right multiplication. Here all Lie terms after the double bracket vanish. In the first exponential term the linear and quadratic contributions are $-2tC$ and $t^2[A,C]_{\mathrm{Lie}}$. In the last term they are $2tC$ and $2t^2[B-A,C]_{\mathrm{Lie}}$.
+
+The two coefficients in the final derivative commute. Hence
+\[
+ F(t)=\exp\bigl(2t(B-A)+t^3[2B-A,C]_{\mathrm{Lie}}/3\bigr).
+\]
+Both sides solve the same differential equation with initial value $I$ and degree less than $a$, so comparing successive coefficients proves the equality. The logarithms at $t=1,2$ commute. Eight times the first minus the second cancels the cubic term and gives the asserted logarithm.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/3_differences.md#24_flags/3_differences::lem::orbit_rank
+\begin{lemma}\label{lem:24-3-orbit-rank}
+In one round let $p>X^{10}$ and take an initial subgroup $H_0$. For $h,z\in H_0$ put
+\[
+ U=\langle z^{h^i}:i\in\mathbb Z\rangle,\qquad l=4m.
+\]
+If $U$ has class at most three, then
+\begin{equation}\label{eq:flag-orbit-rank}
+ r_E(W_l)\Le2\sum_M e_{H_0}(M)\Le4\rho_E(y)
+                                  \quad\text{for every }E.
+\end{equation}
+For any homomorphism $\phi$ from $U$ to an abelian group one has $\phi(W_l)=12^l\phi(\partial_h^l z)$ in additive notation.
+\end{lemma}
+\begin{proof}
+The abelianization of $U$ carries conjugation by $h$. On it, $T(x,y)$ is $12(y-x)$, so the abelianization gives the identity before applying any $\phi$.
+
+Write the finite nilpotent group $U$ as the direct product $U_p\times U_{p'}$ of its Sylow $p$-subgroup and all other Sylow subgroups together. Both are characteristic and normalized by $h$. On a given $E$ the average over $U_{p'}$ splits
+\[
+ E=E_{\mathrm{fix}}\oplus E_a,\qquad
+ E_{\mathrm{fix}}=E^{U_{p'}},\qquad E_a=[U_{p'},E].
+\]
+This splitting respects the flag and gives the same decomposition $M=M_0\oplus M_a$ with $M_0=M^{U_{p'}}$ on each layer, since the averaging idempotent preserves every prefix. The intersections of the prefixes with $E_{\mathrm{fix}}$ give an $h$-invariant flag with layers $M_0$ by this same averaging. The summands $M_a$ and $(h-I)M_0$ lie in $[H_0,M]$ and have zero intersection. Thus
+\[
+ \dim E_a+\sum_M r_{M_0}(h)\Le\sum_M e_{H_0}(M).
+\]
+On $E_{\mathrm{fix}}$ only the $p$-part of each word remains. Put $A=h\mid E_{\mathrm{fix}}$. By \eqref{eq:orbit-logarithm} and conjugation equivariance,
+\[
+ \log(W_l\mid E_{\mathrm{fix}})=12^l(\operatorname{Ad}_A-I)^l
+                                \log(z\mid E_{\mathrm{fix}}).
+\]
+On $E_{\mathrm{fix}}$ the logarithm has the rank of the difference from the identity since the remaining polynomial factor has constant term one. For any matrix $Z$ the product $((\operatorname{Ad}_A-I)^l Z) A^l$ is the $l$-th power of left multiplication by $A-I$ minus right multiplication by $A-I$, applied to $Z$. These two multiplications commute. Grouping the terms with at least $m$ left factors and then the remaining terms with at least $m$ right factors gives total rank at most $2\operatorname{rank}((A-I)^m)$. By Lemma~\ref{lem:24-1-rank-descent} this is at most $2\sum_M r_{M_0}(h)$. Adding $\dim E_a$ proves the result.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/3_differences.md#24_flags/3_differences::def::lifted_generators
+\leavevmode\phantomsection\label{def:24-3-lifted-generators}%
+In one round with $p>X^{10}$ and an initial $H_0$, take $M\Le\pi(H_0)$ with a generating set and specified lifts in $H_0$ of length at most $X^{30}L_0$. We include inverses and the identity with their lifts. Relative length in $M$ is word length in this generating set. An expression in it always lifts by the specified letters. Equalities in $M$ need not give equalities of those expressions in $H_0$.
+
+We also allow a homomorphism $\psi:M\to M_*$ onto a group satisfying
+\begin{equation}\label{eq:23-kernel}
+ x\in\ker\psi,\qquad |x|_{\mathrm{rel}}\Le X^{1000}
+                           \quad\Longrightarrow\quad x=1.
+\end{equation}
+In particular the identity homomorphism is allowed.
+
+% PP Pseudo-Proofs/24_flags/3_differences.md#24_flags/3_differences::lem::two_tests
+\begin{lemma}\label{lem:24-3-two-tests}
+Use these lifted generators and the homomorphism $\psi$. Let $h,z\in M$ have relative length at most $X^{400}$ and put $l=4m$. Either of the following conditions suffices for a $v\in\mathcal W(y)$ with $\ell(v)+1\Le X^{5000}L_0$.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item The orbit of $\psi(z)$ under $\psi(h)$ consists of pairwise commuting elements, and $\partial_h^l z\ne1$ in $M$.
+\item There is $D\triangleleft M_*$ with $D'\Le Z(D)$, generated by images of words of relative length at most $X^{400}$. We have $\psi(z)\in D$, and $\psi(\partial_h^l z)$ is nonidentity modulo $Z(D)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Lift $h,z$ by their expressions to $\widetilde h,\widetilde z\in H_0$. The group $U$ generated by the full orbit of $\widetilde z$ under $\widetilde h$ is generated already by
+\[
+ \widetilde z^{\widetilde h^i},
+    \qquad 0\Le i\Le \lceil4X\rceil+2.
+\]
+Indeed, the first time adding the next conjugate does not enlarge the subgroup, conjugation by $\widetilde h$ stabilizes it by finiteness. Every strict enlargement doubles the order at least, and $\log|P|\Le2X$.
+
+In the first case the pair commutators of these generators vanish under $\psi\pi$, and in the second case the triple commutators do. The corresponding expressions projecting to $M$ have relative length at most $X^{405}$, so \eqref{eq:23-kernel} gives the same identities in $M$. In particular $\pi(U)$ is abelian in the first case. The specified commutators of the lifts have length at most $X^{435}L_0$ and belong to $Z(P)$ by \eqref{eq:flag-kernel}. Hence $U$ modulo $U\cap Z(P)$ has class at most two. Indeed the pair commutators there commute with every generator. Thus $U$ has class at most three.
+
+Let $A$ be $\pi(U)$ in the first case and $D/Z(D)$ in the second. Write $\phi:U\to A$ for the natural homomorphism given in the first case by $\pi$ and in the second by $\psi\pi$ followed by reduction. Put $\delta=\phi(\partial_{\widetilde h}^l\widetilde z)\ne0$. By Lemma~\ref{lem:24-3-orbit-rank}, if $12^l\delta\ne0$, then $v=W_l$ has nonidentity projection and satisfies \eqref{eq:flag-orbit-rank}.
+
+Otherwise take the largest $j<l$ with $12^j\delta\ne0$ and set
+\[
+ w=(\partial_{\widetilde h}^l\widetilde z)^{12^j}.
+\]
+In the first case $\pi(w)$ is nonidentity of order dividing $12$. In the second, $\psi\pi(w)$ is noncentral in $D$ and its twelfth power is central there. Choose a lift $a$ of one of the given generators of $D$ with $\psi\pi([w,a])\ne1$. This commutator in $D$ has twelfth power one by the class bound. The same holds for $\pi([w,a])$ by the short kernel condition on $\psi$.
+
+All the expressions just used, including the twelfth powers, are of relative length at most $X^{410}$. Indeed \eqref{eq:flag-orbit-cost} bounds the length of $W_l$ by $50^l$ times the sum of the initial lengths, and $w$ costs at most $3\cdot 2^l12^l X^{400}$. Their actual lifts have length at most $X^{440}L_0$. Apply Lemma~\ref{lem:24-1-small-orders} to $w$ in the first case or $[w,a]$ in the second. The required bound follows in every case.
+\end{proof}
+
+% PP Pseudo-Proofs/24_flags/3_differences.md#24_flags/3_differences::lem::prime_coordinates
+\begin{lemma}\label{lem:24-3-prime-coordinates}
+Use the lifted generators. Suppose $M$ is nonabelian nilpotent and every nontrivial coordinate image of $M$ is a $q_i$-group for a prime $q_i\ne p$ that may depend on the coordinate. Then there is $v\in\mathcal W(y)$ with $\ell(v)+1\Le X^{5000}L_0$.
+\end{lemma}
+\begin{proof}
+Choose the last nonidentity derived group $A=M^{(j+1)}$ and put $D=M^{(j)}$. There are generating sets of $A,D$ of relative length at most $X^{11}$ by Lemma~\ref{lem:24-1-short-series}. Choose noncommuting $h,k$ among the generators of $D$. Their conjugations on the abelian group $A$ commute since $D'=A$. If either of the operators $(h-1)^{4m}$ and $(k-1)^{4m}$ on $A$ is nonzero, test it on a generator of $A$ and apply Lemma~\ref{lem:24-3-two-tests} with $\psi$ the identity.
+
+Otherwise choose $a,b\Ge0$ with largest sum for which
+\[
+ z=\partial_h^a\partial_k^b[h,k]\ne1.
+\]
+The choice exists with $a,b<4m$ by commutation of the operators. Thus $z$ belongs to the center and derived group of $\langle h,k\rangle$. By Lemma~\ref{lem:24-1-prime-groups} its order in each coordinate is prime to $p$ and at most $X^2$. It has relative length at most $10\cdot2^{8m}X^{11}<X^{13}$. Use its indicated lift in Lemma~\ref{lem:24-1-small-orders} to finish.
+\end{proof}
+\fi

@@ -6,7 +6,7 @@ imports:
   - 3_differences.md
   - 5_corrections.md
   - ../1_foundations/1_notation.md
-  - ../21_closures/1_tower.md
+  - ../7_local/3_chains.md
 ---
 
 # Short conjugates in the nonsoluble case
@@ -63,7 +63,7 @@ For the perfect lift of the preceding lemma, either $\widetilde a$ centralizes $
 
 **Proof.**
 
-1. **Short centralizer tests.** Write $C=C_{\widetilde W}(\widetilde N)$ and $\rho:\widetilde W\to\widetilde W/C$. For $0\le j\le k_0$ let $D_j$ be the set of words $u$ of $\widetilde S$-length at most $X^{110}$ such that $\rho(u)$ commutes with every $\rho(\widetilde a^g)$ for $g\in\widetilde S^j$. All commutators tested have length at most $X^{120}$ in $\widetilde S$. By [perfect_lift](#24_flags/6_short_conjugates::lem::perfect_lift), each test has the same answer in the quotient
+1. **Short centralizer tests.** Write $C=C_{\widetilde W}(\widetilde N)$ and $\rho:\widetilde W\to\widetilde W/C$. Take the images under $\rho$ of $\widetilde a$ as initial test, $\widetilde S$ as alphabet and $\widetilde S^{\lfloor X^{110}\rfloor}$ as candidates. Test the conjugates through $k_0$ steps. All commutators tested have length at most $X^{120}$ in $\widetilde S$. By [perfect_lift](#24_flags/6_short_conjugates::lem::perfect_lift), each test has the same answer in the quotient
 
    $$
               \tau(\widetilde W)/C_{\tau(\widetilde W)}(\tau(\widetilde N)).
@@ -71,11 +71,9 @@ For the perfect lift of the preceding lemma, either $\widetilde a$ centralizes $
 
    Both tests and witnesses of strict drops lift into the ball of radius $u_*=D_{\rm wr} X^{160}L_0$ for the model. Indeed all words of $\widetilde S$-length at most $X^{120}$ have $\ell$-length at most $X^{150} L_0$. The same ball contains generators for $\tau(\widetilde N)$.
 
-   The model of dimension at most $X^3$ with trace gap $\gamma$ is available on $V_{u_*(2X)^2}$ with error at most $X^{-1000}$. This meets the hypotheses of [quotient_chain](../21_closures/1_tower.md#21_closures/1_tower::lem::quotient_chain) with size parameter $2X$, restricting the balls to $\tau(\widetilde W)$ if necessary. A strict drop $D_j\supsetneq D_{j+1}$ supplies a test failing on a former witness in that quotient. Hence there are at most $O_\gamma(K)$ such drops.
+   The model of dimension at most $X^3$ with trace gap $\gamma$ is available on $V_{u_*(2X)^2}$ with error at most $X^{-1000}$. This meets the hypotheses of [quotient_chain](../7_local/3_chains.md#7_local/3_chains::lem::quotient_chain) with size parameter $2X$, restricting the balls to $\tau(\widetilde W)$ if necessary. The same tests and witnesses give the same strict drops there, so in any order there are at most $O_\gamma(K)<k_0$.
 
-2. **An abelian normal closure.** Choose $j<k_0$ with $D_j=D_{j+1}$. By hypothesis and the equivalences above, $\widetilde a$ belongs to $D_j$. If $u\in D_j$, conjugation by a letter $s\in\widetilde S$ keeps it in $D_j$ whenever the new word stays in the length bound. Indeed $\rho(u)$ commutes with all tests at level $j+1$, including the level $j$ tests conjugated by $s^{-1}$.
-
-   Consequently every conjugate of $\widetilde a$ by at most $\lceil4X\rceil$ letters stays in $D_j$ and commutes with $\widetilde a$ modulo $C$. These conjugates generate its normal closure by [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation). In the quotient, $\rho(\widetilde a)$ is therefore central in its normal closure, and this normal closure $A$ is abelian.
+2. **An abelian normal closure.** Apply [orbit_tests](../7_local/3_chains.md#7_local/3_chains::lem::orbit_tests) in $\rho(\widetilde W)$ with $m=k_0$ and $L=\lceil4X\rceil$. Its log order is at most $2X<L\log2$, and the conjugates of $\widetilde a$ through $L$ steps have length at most $X^{80}+2L<X^{110}$. By the hypothesis and [perfect_lift](#24_flags/6_short_conjugates::lem::perfect_lift), $\rho(\widetilde a)$ passes every test. It therefore commutes with all its conjugates, which generate an abelian normal subgroup $A$. By [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) the conjugates through $L$ steps already generate $A$.
 
    Write $J=\rho(\widetilde N)$, a perfect normal subgroup. If $[J,A]=1$, then $[\widetilde a,\widetilde N]\le C\cap\widetilde N=Z(\widetilde N)$. Perfectness gives $[\widetilde a,\widetilde N]=1$ by the homomorphism argument above.
 

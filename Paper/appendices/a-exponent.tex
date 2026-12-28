@@ -1,78 +1,78 @@
 \chapter{The exponent and the length estimates}\label{app:exponent}
 \ifoutline\else
-We separate two choices in the proof of Theorem~\ref{thm:uniform}. The first is the power of $K$ used in the weight for the group order. The second is the number of times we decrease the rank. The former determines the exponent in the diameter bound. The latter is independent of the order of the group.
+We collect the numerical comparisons behind Theorem~\ref{thm:uniform}. There are two separate iterations. The first finds many elements in a ball of polynomial radius. The second uses this initial volume to restrict the group and decrease a rank bound. Only the second iteration returns an element to the original group.
 \fi
 
 \section{The group order and the scale of the models}\label{sec:two-scales}
 \ifoutline\else
-Fix $0<t\Le10^{-6}$ and take the constants of Definition~\ref{def:25-1-weight}. Here $Z_b$ is an upper bound for the log order, $K_b=\log Z_b$ and $K$ is the logarithm of the larger parameter $X_{\mathrm{int}}$ in \eqref{eq:internal-scale}, with $Z_b$ in place of $X$. Thus $K_b=o(K)$.
-
-\begin{proposition}\label{prop:sufficient}
-Under Assumption~\ref{as:alternating}, as $Z_b$ tends to infinity through the integers,
+Write $Z$ for the bound on the log order and $X$ for the internal parameter in \eqref{eq:25-scale}. The relation between them is
 \[
- \max_{\log|T|\Le Z_b}\log\Delta(T)
-      \Le (100R+o_t(1))K^{3/2+500t},
+ B_0=\log Z,\qquad \ell=1+\log(1+B_0),\qquad
+ B_0\ell\Le K=\log X\Le B_0\ell+\exp(-B_0\ell).
 \]
-where the maximum is over nonabelian finite simple groups.
-\end{proposition}
-\begin{proof}
-For the small groups at scale $X_{\mathrm{int}}$, Lemma~\ref{lem:141-polynomial-sections} gives $O(K)$. For the large groups, Proposition~\ref{prop:34-3-impossible} gives $\log D_0(J)\Le\Phi(T,\log|J|)$ for every symmetric generating set $J$ containing $1$, once $Z_b$ is sufficiently large. Otherwise we could make the extremal choices in Section~\ref{sec:pp-25-1} along a sequence of such $Z_b$.
+This choice allows a fixed power of $Z$ to enter a word length without affecting the estimates at scale $X$. In fact, for any fixed $c>0$,
+\[
+ \frac{\log Z^c}{K/\sqrt\ell}\Le\frac c{\sqrt\ell}\longrightarrow0.
+\]
+In particular the multiplier $s_0$ in \eqref{eq:28-flat} adds only $o(K/\sqrt\ell)$ to the logarithm of the quotient radius, even with the factor $1000(J_*+1)$ in its exponent.
 
-Write $b=\log|T|$, $u=\log|J|$. In \eqref{eq:uniform-weight} we have $0\Le\log u\Le\log b\Le K_b$. The three terms therefore satisfy
-\begin{equation}\label{eq:three-terms}
- \begin{aligned}
-  100R(K/w)(K+\log b)&\Le100R(1+K_b/K)K^{3/2+500t},\\
-  2^{40}RK\min(\log n_T,10w)&\Le 10\cdot 2^{40}RK^{3/2-500t},\\
-  (K/L)(K-\log u)&\Le K^{3/2+498t}.
- \end{aligned}
-\end{equation}
-The second and third bounds are smaller than the first by factors of order $K^{1000t}$ and $K^{2t}$, respectively. Lemma~\ref{lem:12-comparison} adds at most $K+\log 200$ on passing to log diameter. Symmetrizing and adjoining $1$ give the same conclusion for every generating set.
-\end{proof}
+There are two terms in the logarithm of the weight in \eqref{eq:25-weight}. For $b=\log|T|\Le Z$ we have $1+\log(1+\log n_T)\Le\ell$ eventually and $1\Le s\Le b$, so $\log(b/s)\Le B_0\Le K$. The respective bounds, apart from absolute factors, are $Kv\ell$ and $K^2/L$. More explicitly,
+\[
+ \frac{Kv\ell}{B_0^{3/2}}\ll
+   \frac{\ell^{2.4999}}{B_0^{.0001}},
+ \qquad
+ \frac{K^2/L}{B_0^{3/2}}\ll
+   \frac{\ell^{1.4996}}{B_0^{.0004}}.
+\]
+Both tend to zero. The constants defining the weight and the number of rank levels are fixed before $Z$ tends to infinity. For \eqref{eq:target} take $Z=\lceil\log |G|\rceil$, so that $B_0=\log Z$ is the logarithm in that bound. The term $\log(200X)$ contributed by \eqref{eq:diameter-comparison}, with $X$ still the internal parameter, is $O(K)=o(B_0^{3/2})$.
 
-For $w=K^\delta$ the first two powers in \eqref{eq:three-terms} are $2-\delta$ and $1+\delta$. Their maximum is smallest at $\delta=1/2$. The choice $\delta=1/2-500t$ also has to allow the changes of generators below. Both $J_*$ and $R$ depend on $t$, so one cannot set $t=0$ in Proposition~\ref{prop:sufficient}. In \eqref{eq:uniform-exponent} we first fix $t$ in terms of $\varepsilon$ and only then let the order tend to infinity.
+The initial volume estimate in Chapter~\ref{ch:growth} uses the two tests \eqref{eq:29-tests}, with the parameters local to that chapter. Under \eqref{eq:29-failure} each transfer loses at most $3\log K$ in $\log f$, where $f=h(\alpha_H Y)$. There are $O(K^{.525})$ transfers, and each failure gains at least $\log2$ or $K^{.085}$. Before the first possible exit from the permitted radii, the contributions to the logarithm of the $S$-length bound on the current generators, including one more step, are bounded as follows.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Operation} & \textbf{Count} & \textbf{Log multiplier} & \textbf{Total}\\
+\midrule
+Transfer & $O(K^{.525})$ & $O(K^{.24})$ & $O(K^{.765})$\\
+Failure of test 1 & $O(K^{.525}\log K)$ & $O(K^{.474})$ & $O(K^{.999}\log K)$\\
+Failure of test 2 & $O(K^{.440}\log K)$ & $O(K^{.53})$ & $O(K^{.970}\log K)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their sum is $o(K)$. This is why the process in Proposition~\ref{prop:28-9-initial} cannot leave the range where the count of transfers applies. At the extremal pair the conclusion gives $K^{.525}\Le k+CL$ for a fixed $C$. As $.5004<.524<.525$, this yields \eqref{eq:30-start-volume}.
 \fi
 
-\ifoutline\else\clearpage\fi
 \section{Forward lengths and the support contradiction}\label{sec:reverse-cost}
 \ifoutline\else
-In this section $X$ again denotes the internal parameter, as in \eqref{eq:ambient-scales}. The starting log size of labels is $h$, with $k=\log h$. At each stage $G$ in Definition~\ref{def:34-2-procedure} counts the gains in the logarithm of the log size. By \eqref{eq:total-rank-cost} the losses from restrictions are
+We now use the parameters of the rank iteration. The number of charged restrictions at a level is bounded in \eqref{eq:27-charges} by a constant times $u/\sigma$. Since $\log n\Le B_0$, the dependence on the exponents is
 \[
- O_t\bigl((1+K^{\delta+.4t})\log K\bigr)=o(L_-).
+ \frac{u}{\sigma}
+    =\bigl(K^{.20}+K^{-.4999}\log n\bigr)K^{.4t}
+    \ll K^{.5001004},\qquad t=10^{-6}.
 \]
-Thus \eqref{eq:growth-balance} gives $G\Le FL+o(L_-)$ up to and including any first crossing of $K^{\delta+4t}$. This excludes a crossing, since $F$ is fixed and $L=K^{\delta+2t}$.
+Multiplication by the fixed number $J_*=\lceil24/t\rceil$ of nonterminal levels and by the loss $20\log K$ per restriction still gives $o(L_-)$, since $.5001004<.50025$. The loss at the change of level is at most $\log(4\lambda^2)$, where $\lambda=\log K$. The upper bound on $\log f_{\mathrm{cur}}$ in \eqref{eq:36-log-volume} now allows at most $26L$ in total gains.
 
-The following bounds on log length include the next test. In \eqref{eq:first-test-cost} the power of $K$ is $\delta+4t+.5+450t=1-46t$. In \eqref{eq:second-test-cost} the two summands come from the last attempt and from the increase already recorded in $G$.
-
+The two failures in \eqref{eq:36-tests} have different costs. For the longer interval we use the larger increase of $\log f_{\mathrm{cur}}$. With the notation of \eqref{eq:iteration-scales} and Definition~\ref{def:34-1-tests} we obtain the following bounds, including one possible additional operation.
 \begin{center}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Operation} & \textbf{Range of $k$} & \textbf{Bound on log length}\\
+\textbf{Operation} & \textbf{Count} & \textbf{Radius factor} & \textbf{Total log cost}\\
 \midrule
-First tests, steps and searches & All & $O_t(K_b+K^{1-46t})$\\
-Second test & $K^{.5+100t}<k\Le K^{.75+400t}$ & $O_t(K^{\eta_m}+K^{1-21t})$\\
-Second test & $K^{.75+400t}<k<K^{1-250t}$ & $O_t(K^{\eta+2t}+K^{1-96t})$\\
+Restriction & $O_t(K^{.5001004})$ & $2U$ & $O_t(K^{.9901004})$\\
+Failure of test 1 & $O(K^{.5004})$ & $\Le3T$ & $O(K^{.9994})$\\
+Failure of test 2 & $O(K^{.5004-.108})$ & $\Le3R_+$ & $O(K^{.9124})$\\
+Sampling entry and exit & $O_t(1)$ & $20s_0$ & $O_t(\log Z)$\\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{center}
+For each fixed $d<1$ we have $K^d=o(K/\sqrt\ell)$. This gives \eqref{eq:36-radii} and in particular keeps the radii below $X^2$.
 
-Here $\eta_m=.75+410t$ and $\eta+2t<1-248t$ by Definition~\ref{def:33-1-choices}. Every entry in the last column is $o(K)$, including the term $K_b$ from starting a search. Thus all the forward changes together cost $X^{o(1)}$ in length.
-
-\begin{lemma}\label{lem:reverse-cost}
-Let $J_*=\lceil24/t\rceil$, let $C\Ge1$ be fixed and suppose
+In reverse order we apply \eqref{eq:28-transfer} exactly once per change of level. The charges within a level cost no extra factors in this return. Lemma~\ref{lem:34-3-last} starts with $1+\lambda_{\mathrm{ret}}\Le D_1X^{C_0+61}$. Each return costs a factor $X^{30000}$, and conversion to displacement costs $X^{F+C_0}$ by Definition~\ref{def:25-7-length}. By \eqref{eq:25-loss} and \eqref{eq:25-extremal} we have
 \[
- 0\Le r_{J_*}\Le nK^{-tJ_*/10},\qquad
- 0\Le r_j\Le C(r_{j+1}+nK^{-10})\quad(0\Le j<J_*).
+ F+2C_0+61+30000J_*<\mathscr R,\qquad D_1=DX^{-10\mathscr R}.
 \]
-For any fixed $0\Le a<1.39$, we have $K^a r_0=o(nK^{-1.01})$.
-\end{lemma}
-\begin{proof}
-Iteration gives
+Consequently the displacement stays below $DX^{-9\mathscr R}$. The rank recurrence has an absolute multiplicative constant and an additive term $O(nK^{-10})$ at each change. Its initial value on the last level is at most
 \[
- r_0\Le C^{J_*}nK^{-tJ_*/10}+nK^{-10}\sum_{i=1}^{J_*}C^i.
+ \rho_{J_*}=nK^{-.1tJ_*}\Le nK^{-2.4}.
 \]
-Since $tJ_*/10\Ge2.4$ and $2.4-a>1.01$, both terms have the required bound.
-\end{proof}
-
-In \eqref{eq:reverse-rank} we use $a=0$. The same word has length at most $DX^{-9R}$ by \eqref{eq:reverse-length}, since $C_0+61+30000J_*+o(1)<R$. The support lower bound holds throughout the larger ball of radius $DX^{-7R}$. Neither comparison requires a bound on $C^{J_*}$ independent of $t$.
+After $J_*$ changes the bound is $O_t(nK^{-2.4})$, which is $o(nK^{-1.01})$ as required for the contradiction with \eqref{eq:25-support}.
 \fi

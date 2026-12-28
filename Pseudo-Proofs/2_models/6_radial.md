@@ -1,12 +1,12 @@
 ---
 namespace: 2_models/6_radial
 imports:
-  - ../1_foundations/1_notation.md
   - 1_window.md
   - 2_selection.md
   - 3_walk.md
   - 4_smoothing.md
   - 5_transfer.md
+  - ../1_foundations/1_notation.md
 ---
 
 # Radial concentration and separated displacements
@@ -78,7 +78,7 @@ Since $e^x\ge1+x$, this proves $\mathbb E_{j-1}F_s(Y_j-q)\le F_{s+1}(Y_{j-1}-q)$
 <a id="2_models/6_radial::def::segment"></a>`def::segment` << [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure), [2_models/3_walk::def::step_law](3_walk.md#2_models/3_walk::def::step_law), [2_models/3_walk::def::center](3_walk.md#2_models/3_walk::def::center), [2_models/4_smoothing::def::averages](4_smoothing.md#2_models/4_smoothing::def::averages), [2_models/4_smoothing::def::spectral_cut](4_smoothing.md#2_models/4_smoothing::def::spectral_cut)
 
 **Definition (A random segment).**
-Under failure of separation retain the same $\mu,z$ for all $Q^{20}\le l\le Q^{30}$. For $y\sim\mu$ center the truncated displacement by setting
+In the stage admitting a successful selection retain the same $\mu,z$ for all $Q^{20}\le l\le Q^{30}$. For $y\sim\mu$ center the truncated displacement by setting
 
 $$
        b'_y=b_y\mathbf1_{\{\|b_y\|\le10\sqrt F\}},\qquad
@@ -176,7 +176,7 @@ $$
 
 by [drift](3_walk.md#2_models/3_walk::lem::drift). The cocycle identity in [alphabet](1_window.md#2_models/1_window::def::alphabet) identifies the resulting sum with $\beta_z(H_M)$.
 
-Every conjugating law is dominated by $10e^{b+X^2}\nu$ by [domination](3_walk.md#2_models/3_walk::lem::domination). By the tail bound for the [geometric](2_selection.md#2_models/2_selection::def::geometric) walk and $b\le X^8/2$, with probability $1-o(1)$ every conjugator can be written with at most $nX^{12}$ letters. Indeed the union bound costs only $M l$ times $10\exp(b+X^2-X^{12}/2)$. Hence each step has length at most $2nX^{12}+Q^2\le Q^{205}$ by [witnesses](1_window.md#2_models/1_window::lem::witnesses).
+Every conjugating law is dominated by $10e^{b+X^2}\nu$ by [domination](3_walk.md#2_models/3_walk::lem::domination). By the tail bound for the [geometric](2_selection.md#2_models/2_selection::def::geometric) walk and $b\le X^{700}$, with probability $1-o(1)$ every conjugator can be written with at most $nX^{705}$ letters. Indeed the union bound costs only $M l$ times $10\exp(b+X^2-X^{705}/2)$. Hence each step has length at most $2nX^{705}+Q^2\le Q^{205}$ by [witnesses](1_window.md#2_models/1_window::lem::witnesses).
 
 Since $\mathbb E\|Z_l\|^2=Ms^2\le R_l^2$, Markov's inequality and the error estimates give probability at least $1/2$ for the joint event
 
@@ -192,17 +192,17 @@ Take a maximal $10^{-3}R_l$-separated subset of these actual displacements and c
 
 ---
 
-<a id="2_models/6_radial::lem::volume"></a>`lem::volume` << [2_models/1_window::as::window](1_window.md#2_models/1_window::as::window), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure), [2_models/1_window::def::projections](1_window.md#2_models/1_window::def::projections), [2_models/1_window::def::alphabet](1_window.md#2_models/1_window::def::alphabet)
+<a id="2_models/6_radial::lem::volume"></a>`lem::volume` << [2_models/2_selection::def::entry](2_selection.md#2_models/2_selection::def::entry), [2_models/2_selection::def::energies](2_selection.md#2_models/2_selection::def::energies), [2_models/1_window::as::window](1_window.md#2_models/1_window::as::window), [2_models/1_window::as::failure](1_window.md#2_models/1_window::as::failure), [2_models/1_window::def::projections](1_window.md#2_models/1_window::def::projections), [2_models/1_window::def::alphabet](1_window.md#2_models/1_window::def::alphabet)
 
-**Lemma (Volume forced by failure).**
-Under failure of separation at rank $r$,
+**Lemma (A drop at every stage).**
+Under failure of separation, at any stage satisfying the [entry](2_selection.md#2_models/2_selection::def::entry) estimates one has
 
 $$
-                     \log|V_{RQ^{250}}|\ge 10^{-5}r u .
+                       F_{I_0}(b_q^-,2X^{-100})<Q^{-1000}B_q.
 $$
 
 **Proof.**
-Use [separated](#2_models/6_radial::lem::separated) at every $l=10^{16j}Q^{20}$ with integer $j\ge0$ and $l\le Q^{30}$. There are $\lfloor10u/(16\log10)\rfloor+1$ scales. The same center and energy work at all scales, so successive $R_l$ have ratio $10^8$.
+Otherwise [selection](2_selection.md#2_models/2_selection::lem::selection) gives a successful selection for this stage, with the pair of laws from [uniform_laws](2_selection.md#2_models/2_selection::lem::uniform_laws). Use [separated](#2_models/6_radial::lem::separated) at every $l=10^{16j}Q^{20}$ with integer $j\ge0$ and $l\le Q^{30}$. There are $\lfloor10u/(16\log10)\rfloor+1$ scales. The same center and energy work at all scales, so successive $R_l$ have ratio $10^8$.
 
 Multiply one representative per scale in decreasing order of $l$. If two choices first differ at scale $l$, cancel the common prefix. The displacement vectors at this scale differ by at least $10^{-3}R_l$. Appending the two suffixes changes the comparison by at most
 
@@ -211,4 +211,11 @@ $$
                   =200R_l/(10^8-1)<10^{-3}R_l,
 $$
 
-using the cocycle identity. Thus the group products are distinct. Each product has alphabet length $O(uX^{10} Q^{235})<Q^{250}$, hence lies in $V_{RQ^{250}}$. Each scale contributes at least $r/2000$ to the logarithm of the count, giving the stated bound. $\blacksquare$
+using the cocycle identity. Thus the group products are distinct. Each product has alphabet length $O(uX^{10} Q^{235})<Q^{250}$, hence $S$-length at most $Q^{2152}$. Each scale contributes at least $r/2000$ to the logarithm of the count. This gives
+
+$$
+                h\ge\frac r{2000}\,\frac{10u}{16\log10}
+                     >10^{-5} r u\ge2h,
+$$
+
+contrary to the choice of rank in [failure](1_window.md#2_models/1_window::as::failure). $\blacksquare$

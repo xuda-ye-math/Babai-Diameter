@@ -1,12 +1,12 @@
 """Check the proof-to-chapter correspondence and emit the writing index."""
 import argparse
 from collections import Counter
-from pathlib import Path
 import re
 
 from page_map import PAPER, PROOFS, POINTER
 
 MAIN = '34_diameter/4_diameter::thm::main'
+ALTERNATING = '6_diameter/1_record::prop::alternating'
 HEAD = re.compile(r'^\\section\{(.+?)\}\\label\{([^}]+)\}', re.M)
 PART = re.compile(r'^\\part\{(.+?)\}|^\\input\{chapters/(\d+)-([^}]+)\}', re.M)
 
@@ -47,10 +47,11 @@ def graph():
 
 
 def outline(modules):
-    """Match each module to one or more real sections, apart from introductory statements."""
+    """Match each proof file to its section and each deferred statement to its proof."""
     layout = '\n'.join((PAPER / f).read_text(encoding='utf-8') for f in ('main.tex', 'extensions.tex'))
     parts, chapters, rows = [], [], []
-    intro = {}
+    intro = set()
+    order = {}
     locations = {}
     for part, number, slug in PART.findall(layout):
         if part:
@@ -67,73 +68,76 @@ def outline(modules):
         if len(pointers) != text.count('% PP ') or '% Plan ' in text:
             raise ValueError(f'Unresolved source marker in {tex}')
         for path, anchor, label in pointers:
+            if path not in modules or anchor.split('::')[0] + '.md' != path:
+                raise ValueError(f'Inconsistent source path for {anchor} in {tex}')
+            if anchor not in modules[path] and anchor.split('::')[1] not in ('eq', 'ineq'):
+                raise ValueError(f'Unknown proof source {anchor} in {tex}')
             if label in locations:
                 raise ValueError(f'Duplicate source label {label}')
             at = text.index(r'\label{' + label + '}')
             line = text.count('\n', 0, at) + 1
             locations[label] = (path, anchor, f'{tex}#L{line}')
         if chapter == 1:
-            intro = {k: p for p, k, _ in pointers}
+            intro = {k for _, k, _ in pointers}
+            if len(pointers) != 2 or intro != {MAIN, ALTERNATING}:
+                raise ValueError('Expected Proposition 1 and Theorem 1 in Chapter 1')
             continue
         headers = list(HEAD.finditer(text))
         for j, h in enumerate(headers):
             end = headers[j+1].start() if j+1 < len(headers) else len(text)
             links = POINTER.findall(text[h.end():end])
+            if len({p for p, _, _ in links}) != 1:
+                raise ValueError(f'Expected one source in {tex} section {j + 1}')
             path, = {p for p, _, _ in links}
+            for _, key, _ in links:
+                if key in modules[path]:
+                    if key in order:
+                        raise ValueError(f'Duplicate source assignment for {key}')
+                    order[key] = len(order)
             ids = {a for _, a, _ in links if a in modules[path]}
             if not ids:
                 raise ValueError(f'No mathematical items in {tex} section {j + 1}')
             line = text[:h.start()].count('\n') + 1
             rows.append((chapter, j + 1, line, h[1], path, ids))
-    # A hypothesis stated only in the introduction belongs to its source section.
-    # A deferred result is counted at the proof, even if it has two pointers.
-    for k, path in intro.items():
-        matches = [r for r in rows if r[4] == path]
-        if k not in modules[path] or not matches:
-            raise ValueError(f'Unresolved introductory item {k}')
-        if not any(k in r[5] for r in matches):
-            if len(matches) != 1 or '::as::' not in k:
-                raise ValueError(f'No proof section for {k}')
-            matches[0][5].add(k)
-    return parts, chapters, rows, locations
+    if set(order) != {k for items in modules.values() for k in items}:
+        raise ValueError('The sections do not cover all source items')
+    return parts, chapters, rows, locations, order
 
 
 def render():
     modules, deps, used = graph()
-    parts, chapters, rows, locations = outline(modules)
+    parts, chapters, rows, locations, order = outline(modules)
+    for key, position in order.items():
+        for dep in deps[key]:
+            if dep in order and order[dep] >= position:
+                raise ValueError(f'Forward dependency of {key} on {dep}')
     owners = {}
     results = []
-    for title, statement, proof in (
-            ('主定理', 'thm:uniform', 'proof:uniform'),
-            ('中间界', 'thm:diameter', 'proof:diameter'),
-            ('初步界', 'prop:preliminary', 'proof:preliminary')):
+    for title, expected, statement, proof in (
+            ('交错群命题', ALTERNATING, 'prop:alternating', 'proof:alternating'),
+            ('主定理', MAIN, 'thm:uniform', 'proof:uniform')):
         path, key, start = locations[statement]
         path2, key2, end = locations[proof]
         if (path, key) != (path2, key2) or key not in modules[path]:
             raise ValueError(f'Different statement and proof sources for {statement}')
-        if statement == 'thm:uniform' and key != MAIN:
-            raise ValueError('Unexpected main theorem')
+        if key != expected:
+            raise ValueError(f'Unexpected source for {statement}')
         code = '·'.join(x.split('_')[0] for x in path.split('/'))
         results.append(f'| {title} | [陈述]({start}) | [证明]({end}) '
                        f'| [{code}](../Pseudo-Proofs/{path}#{key}) |')
     nsections = Counter(row[4] for row in rows)
     lengths = Counter(row[0] for row in rows)
-    if set(nsections) != set(modules):
-        raise ValueError(f'Unassigned modules: {set(modules) - nsections.keys()}')
+    if nsections != Counter({path: 1 for path in modules}):
+        raise ValueError('Each numbered proof file must correspond to exactly one section')
     for ch, j, _, _, path, ids in rows:
         for key in ids:
-            if key in owners:
-                raise ValueError(f'Duplicate assignment for {key}')
             owners[key] = (ch, j)
-    missing = {k for keys in modules.values() for k in keys} - owners.keys()
-    if missing:
-        raise ValueError(f'Unassigned items: {missing}')
     needed_items = used & owners.keys()
     needed_modules = {k.split('::')[0] for k in needed_items}
     out = [
         '# PP 与论文逐节对照',
         '',
-        '[结构与审读计划](WRITING-PLAN.md) · [LaTeX 入口](main.tex) · [PP 阅读器](../Pseudo-Proofs/dependencies.html)',
+        '[结构与审读记录](WRITING-PLAN.md) · [论文入口](main.tex) · [证明源](../Pseudo-Proofs/README.md)',
         '',
         f'从 [PP 34·4](../Pseudo-Proofs/34_diameter/4_diameter.md#{MAIN}) 回溯，'
         f'{len(modules)} 个编号文件中用到 {len(needed_modules)} 个，'
@@ -143,16 +147,15 @@ def render():
         '| --- | --- | --- | --- |',
         *results,
         '',
-        '下表按正文次序排列，三项直径界按证明所在节计。[第 1 章](chapters/01-introduction.tex)陈述主定理和中间界。'
-        '新主定理的证明在 §37.4 结束。PP 14·1 分在 §7.6 和 §15.1。',
+        '第 1 章先列 Thomas 和 Eberhard 的交错群命题，再陈述无条件的主定理。两项结果各在证明所在节计一次。'
+        '交错群命题的推导见 §7.1，主定理的证明在 §36.4 结束。',
         '',
-        '章节链接定位 TeX。分数为主定理所用条目数与该节条目总数。末列列出这些条目直接引用的其他论文章号。'
-        '只有部分条目被引用时，表后列出具体条目。',
+        '第 2–36 章的每一节对应一个编号文件。章节链接定位 TeX 源码。'
+        '末列列出该节条目在证明源中直接引用的其他论文章号，同章引用从略。',
         '',
         ' · '.join(f'[第 {i} 编](#part-{i})' for i in range(1, len(parts)+1)),
         '',
     ]
-    partial = []
     prev_part = prev_ch = 0
     for ch, j, line, title, path, ids in rows:
         tex, name, part = chapters[ch-1]
@@ -161,26 +164,18 @@ def render():
             prev_part = part
         if ch != prev_ch:
             out += [f'### [{ch}　{name}]({tex})', '',
-                    '| 论文章节 | PP | 采用 / 全部 | 直接前章 |',
+                    '| 论文章节 | PP | 条目数 | 直接引用的前章 |',
                     '| --- | --- | ---: | --- |']
             prev_ch = ch
-        needed = used & ids
-        upstream = {owners[d][0] for k in needed for d in deps[k] if d in owners} - {ch}
+        upstream = {owners[d][0] for k in ids for d in deps[k] if d in owners} - {ch}
         if any(c > ch for c in upstream):
             raise ValueError(f'Forward chapter reference at {ch}.{j}')
         direct = '、'.join(map(str, sorted(upstream))) or '–'
         code = '·'.join(x.split('_')[0] for x in path.split('/'))
         out.append(f'| [{ch}.{j}　{title}]({tex}#L{line}) | [{code}](../Pseudo-Proofs/{path}) '
-                   f'| {len(needed)} / {len(ids)} | {direct} |')
-        if 0 < len(needed) < len(ids):
-            links = '、'.join(
-                f'[`{k.split("::")[-1]}`](../Pseudo-Proofs/{path}#{k})'
-                for k in modules[path] if k in needed
-            )
-            partial.append(f'- §{ch}.{j}（PP {code}）　{links}')
+                   f'| {len(ids)} | {direct} |')
         if j == lengths[ch]:
             out.append('')
-    out += ['## 只用到部分条目的小节', '', *partial, '']
     return '\n'.join(out)
 
 

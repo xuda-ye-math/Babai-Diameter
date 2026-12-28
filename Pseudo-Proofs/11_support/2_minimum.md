@@ -1,10 +1,10 @@
 ---
 namespace: 11_support/2_minimum
 imports:
+  - 1_counting.md
   - ../1_foundations/1_notation.md
   - ../7_local/2_trace.md
   - ../7_local/3_chains.md
-  - 1_counting.md
 ---
 
 # Minimum support on two word scales
@@ -123,21 +123,6 @@ $$
    $$
 
    Cancel $H(s)>0$ to obtain the claim. $\blacksquare$
-
----
-
-<a id="11_support/2_minimum::cor::short_support"></a>`cor::short_support` << [as::window](#11_support/2_minimum::as::window)
-
-**Corollary (Small model dimension).**
-Under [window](#11_support/2_minimum::as::window), suppose $v\ge1$, $R\ge vX^{12}$ and $\log(2d)=O(\lambda^{110})$. For all sufficiently large $X$,
-
-$$
-                     p(x)\ge N\lambda^{-1100}
-                              \qquad(1\ne x\in B_v).
-$$
-
-**Proof.**
-Here $m=o(K)$. The function $a^{999/1000}\log(\mathrm e/a)$ is increasing for $0<a\le1/2$, as differentiation shows. At $a=\lambda^{-1100}$ its product with $m$ is $O(\lambda^{110-1100\cdot .999}\log\lambda)=o(1)$. Smaller positive values of $a$ are therefore excluded by [support_test](#11_support/2_minimum::lem::support_test). $\blacksquare$
 
 ---
 

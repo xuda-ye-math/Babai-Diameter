@@ -1,11 +1,11 @@
 ---
 namespace: 2_models/5_transfer
 imports:
-  - ../1_foundations/1_notation.md
   - 1_window.md
   - 2_selection.md
   - 3_walk.md
   - 4_smoothing.md
+  - ../1_foundations/1_notation.md
 ---
 
 # Transferring projection estimates along random paths
@@ -60,7 +60,7 @@ Indeed, the equality follows by conjugating back by $U_g$. At a fixed length $j$
 $$
        \mathbb E_{\omega_\tau} b(g)^2
           \ll Q^{12} X^{12}/(\alpha l)+a_1 e^2
-          \ll X^{12}Q^{-7.95}+X^{20}Q^{-8}=o(Q^{-7}).
+          \ll X^{12}Q^{-7.95}+X^{120}Q^{-12}=o(Q^{-7}).
 $$
 
 $\blacksquare$
@@ -99,7 +99,7 @@ $$
 $$
 
 **Proof.**
-Fix $k$ with $\mathbb P_\tau(J=k)>0$ and condition on $J=k$. Let $D_k$ be the relative entropy of the conditional path with respect to $k$ independent steps of law $\sigma$. Write $p_j$ for the law of $g_j$ and $q_j$ for the joint law of $(g_j,s_{j+1})$ at this fixed length. Put $q_j^\leftarrow(g,s)=q_j(sg,s^{-1})$. Its first marginal is $p_{j+1}$.
+Fix $k\le nX^{705}$ with $\mathbb P_\tau(J=k)>0$ and condition on $J=k$. Let $D_k$ be the relative entropy of the conditional path with respect to $k$ independent steps of law $\sigma$. Write $p_j$ for the law of $g_j$ and $q_j$ for the joint law of $(g_j,s_{j+1})$ at this fixed length. Put $q_j^\leftarrow(g,s)=q_j(sg,s^{-1})$. Its first marginal is $p_{j+1}$.
 
 Expanding the logarithm of a conditional path density gives the sum over steps of the expected relative entropies of the next letters given their full past. Replacing each full past by $g_j$ can only decrease that sum, by convexity of $x\log x$. Thus
 
@@ -107,7 +107,9 @@ $$
  \sum_{j<k}D_{\rm KL}(q_j\Vert p_j\otimes\sigma)\le D_k .
 $$
 
-Symmetry of $\sigma$ and the bijection $(g,s)\mapsto(sg,s^{-1})$ preserve the edge entropy and expected log letter probability. The reverse sum with $p_{j+1}$ in place of $p_j$ exceeds the forward sum by $H(p_k)-H(p_0)\le X$, where $H(p)=-\sum_g p(g)\log p(g)$. This follows by cancellation of successive marginal entropies. Also $\mathbb E D_k\le b+2X^2$ by [occupation](3_walk.md#2_models/3_walk::lem::occupation), since averaging the conditional relative entropies omits only the nonnegative relative entropy of the length.
+Symmetry of $\sigma$ and the bijection $(g,s)\mapsto(sg,s^{-1})$ preserve the edge entropy and expected log letter probability. The reverse sum with $p_{j+1}$ in place of $p_j$ exceeds the forward sum by $H(p_k)-H(p_0)\le X$, where $H(p)=-\sum_g p(g)\log p(g)$. This follows by cancellation of successive marginal entropies. The bound on $H(p_k)$ uses the original length of each [alphabet](1_window.md#2_models/1_window::def::alphabet) letter.
+
+The endpoint has $S$-length at most $nX^{705}Q^{1902}\le Q^{2103}$, so its support has size at most $e^X$. Also $\mathbb E D_k\le b+2X^2$ by [occupation](3_walk.md#2_models/3_walk::lem::occupation), since averaging the conditional relative entropies omits only the nonnegative relative entropy of the length.
 
 Pairing distributions with functions by summation, the reversal changes the sign of $\Delta_s f(g)$. Subtract the forward and reverse product laws and telescope their difference. This yields
 
@@ -133,19 +135,19 @@ $$
 
 To see this, split $p-q=(\sqrt p-\sqrt q)(\sqrt p+\sqrt q)$ pointwise and apply Cauchy–Schwarz. The sum of squared differences of square roots is at most the relative entropy, by $-\log x\ge 2(1-\sqrt x)$ applied to $x=q/p$.
 
-Apply the inequality to both sums. Each squared increment is bounded by $8e^2(b(g)^2+e^2)$ at its starting point. Both orientations and both product laws therefore use only the marginal laws at times $0,\ldots,k$. Sum by Cauchy–Schwarz over steps and lengths. The occupation measure bounds the averaged total by a constant times $e^2n X^{12}(\mathbb E_{\omega_\tau}b(g)^2+e^2)$. Consequently
+Apply the inequality to both sums. Each squared increment is bounded by $8e^2(b(g)^2+e^2)$ at its starting point. Both orientations and both product laws therefore use only the marginal laws at times $0,\ldots,k$. Sum by Cauchy–Schwarz over steps and the retained lengths, using their full path probabilities without renormalizing. The averaged conditional entropy can only decrease on this restriction. The occupation measure bounds the averaged total by a constant times $e^2n X^{705}(\mathbb E_{\omega_\tau}b(g)^2+e^2)$. For discarded lengths use $|f|\le r$ and the tail in [occupation](3_walk.md#2_models/3_walk::lem::occupation). Consequently
 
 $$
  \begin{aligned}
  |\mathbb E_\tau f(g_J)-f(1)|
    &\ll e\sqrt r+e^2+
-       \sqrt{(b+2X^2+X)n X^{12}}\,e
+       r e^{-X^{704}}+\sqrt{(b+2X^2+X)n X^{705}}\,e
                       \sqrt{\mathbb E_{\omega_\tau} b(g)^2+e^2}\\
-   &\ll e\sqrt r+e^2+X^{20}Q^{-3/2}\le Q^{-1},
+   &\ll e\sqrt r+e^2+r e^{-X^{704}}+X^{762.5} Q^{-3.5}\le Q^{-1},
  \end{aligned}
 $$
 
-using [path_angle](#2_models/5_transfer::lem::path_angle) and $\sqrt n\,e=X^{10}Q^2$. $\blacksquare$
+using [path_angle](#2_models/5_transfer::lem::path_angle) and $\sqrt n\,e=X^{60}$, $b\le X^{700}$ and $X^{762.5}\le Q^{.7625}$. $\blacksquare$
 
 ---
 

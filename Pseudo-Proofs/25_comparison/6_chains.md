@@ -2,52 +2,48 @@
 namespace: 25_comparison/6_chains
 imports:
   - 1_weight.md
-  - ../1_foundations/1_notation.md
   - 2_windows.md
-  - 3_records.md
   - 4_restriction.md
-  - ../4_sections/1_setup.md
   - 5_perfect.md
-  - ../21_closures/1_tower.md
+  - ../1_foundations/1_notation.md
+  - ../7_local/3_chains.md
 ---
 
 # Passing short centralizer tests to subgroups
 
-Write the action on the factors reached by short words as a single homomorphism. A chain bound in the quotient by the centralizer of the associated perfect subgroup applies to this action on the entire range of words used below. It gives both short conjugators for the reverse argument and a comparison of radical quotients for the forward argument.
+Write the action on the factors reached by short words as a single homomorphism. A chain bound in the quotient by the centralizer of the associated perfect subgroup applies to this action on the entire range of words used below. A bound on the number of strict drops will give a short list of tests for an entire conjugacy orbit.
 
 ---
 
 <a id="25_comparison/6_chains::def::tests"></a>`def::tests` << [25_comparison/5_perfect::def::perfect](5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal), [25_comparison/2_windows::def::separated](2_windows.md#25_comparison/2_windows::def::separated), [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts)
 
 **Definition (Action used for the tests).**
-For $H\le P$ generated in $B_{X^{F+20}}$, let
+For $H\le P$ generated in $V_{X^{F+20}}$, let
 
 $$
    \beta_H:H\longrightarrow \operatorname{Aut}(q_H(P_H))
 $$
 
-be the conjugation action. Its image contains the inner group. Write $a_*=DX^{-7R}/10$ and $m_*=\lceil 10^8\gamma^{-2}162K\rceil$. We always assume $n>e^{10w}$ here.
+be the conjugation action. Its image contains the inner group. Write $a_*=DX^{-7\mathscr R}/10$ and $m_*=\lceil 10^6\gamma^{-2}K\rceil$. We always assume $\log n>20a$ here.
 
 ---
 
 <a id="25_comparison/6_chains::lem::chain"></a>`lem::chain` << [def::tests](#25_comparison/6_chains::def::tests), [25_comparison/5_perfect::def::perfect](5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal)
 
 **Lemma (Short chains and propagation).**
-For tests and candidates lifting to $H\cap B_{a_*}$, a chain of intersections with centralizers in $\beta_H(H)$ has fewer than $m_*$ strict drops. Suppose $A=A^{-1}\subseteq H$ contains $1$ and lies in $B_{X^{F+20}}$, and $x\in H\cap B_{a_*/2}$. One can choose fewer than $m_*$ conjugates $x^{g_j}$, $g_j\in A^{m_*}$, with the following property. If $b\in H\cap B_{a_*/2}$ commutes in this action with them all, then $b$ commutes in the action with $x^g$ for all $g\in\langle A\rangle$.
+For tests and candidates lifting to $H\cap V_{a_*}$, a chain of intersections with centralizers in $\beta_H(H)$ has fewer than $m_*$ strict drops. Suppose $A=A^{-1}\subseteq H$ contains $1$ and lies in $V_{X^{F+20}}$, and $x\in H\cap V_{a_*/2}$. One can choose fewer than $m_*$ conjugates $x^{g_j}$, $g_j\in A^{m_*}$, with the following property. If $b\in H\cap V_{a_*/2}$ commutes in this action with them all, then $b$ commutes in the action with $x^g$ for all $g\in\langle A\rangle$.
 
 **Proof.**
-For two lifts of length at most $a_*$ the commutator has length at most $4a_*$. Thus commuting in this action is equivalent by [kernel](5_perfect.md#25_comparison/5_perfect::lem::kernel) to commuting modulo $C_H(P_H)$. By [normal](5_perfect.md#25_comparison/5_perfect::lem::normal) the group $P_H$ is generated in $B_{a_*}$. The model in [windows](2_windows.md#25_comparison/2_windows::lem::windows) covers $B_{a_*X^2}$, so [quotient_chain](../21_closures/1_tower.md#21_closures/1_tower::lem::quotient_chain) gives the bound, using lifts of each test and each removed candidate.
+For two lifts of length at most $a_*$ the commutator has length at most $4a_*$. Thus commuting in this action is equivalent by [kernel](5_perfect.md#25_comparison/5_perfect::lem::kernel) to commuting modulo $C_H(P_H)$. By [normal](5_perfect.md#25_comparison/5_perfect::lem::normal) the group $P_H$ is generated in $V_{a_*}$. The model in [windows](2_windows.md#25_comparison/2_windows::lem::windows) covers $V_{a_*X^2}$, so [quotient_chain](../7_local/3_chains.md#7_local/3_chains::lem::quotient_chain) gives the bound, using lifts of each test and each removed candidate.
 
-In $H\cap B_{a_*}$ take the successive sets of elements commuting in the action with all $x^g$, $g\in A^j$, for $0\le j\le m_*$. Each conjugate is in $B_{a_*}$ by [size](1_weight.md#25_comparison/1_weight::lem::size). There is equality of consecutive sets at some $j<m_*$. The earlier set can be specified by fewer than $m_*$ tests by adjoining one at a time and omitting redundant ones. By equality this set is closed under conjugation by $A$ whenever the result stays in the ball. Starting from $b$ one may therefore conjugate by $A^{\lceil2X\rceil}$ and still commute in the action with $x$.
-
-For the final extension, the subgroups generated by $x^{A^i}$ stabilize by $i=\lceil2X\rceil$, since strict growth doubles their order and equality gives invariance under $A$. Thus the tested conjugates suffice for all $g\in\langle A\rangle$, also when $x$ lies outside $\langle A\rangle$. $\blacksquare$
+Apply [orbit_tests](../7_local/3_chains.md#7_local/3_chains::lem::orbit_tests) in $\beta_H(H)$ to the images of $A$ as alphabet, $\{x\}$ as initial tests and $H\cap V_{a_*}$ as candidates. Take $m=m_*$ and $L=\lceil2X\rceil$. By [size](1_weight.md#25_comparison/1_weight::lem::size), both $x^{A^{m_*}}$ and $b^{A^L}$ lie in $V_{a_*}$, since $2(m_*+L)X^{F+20}<a_*/2$. The image group has log order at most $X$. Lifting the list of tests proves the claim. $\blacksquare$
 
 ---
 
 <a id="25_comparison/6_chains::lem::triple"></a>`lem::triple` << [def::tests](#25_comparison/6_chains::def::tests), [25_comparison/2_windows::def::action](2_windows.md#25_comparison/2_windows::def::action), [25_comparison/5_perfect::def::perfect](5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal)
 
 **Lemma (Three conjugates in the perfect subgroup).**
-Let $x\in P_\Gamma$ satisfy $q_\Gamma(x)\ne1$ and $|x|_Y\le D X^{-8R}$. There are $d\in Y$, $g_1,g_2\in Y^{\lceil K^2\rceil}$ such that
+Let $x\in P_\Gamma$ satisfy $q_\Gamma(x)\ne1$ and $\ell_P(x)\le D X^{-8\mathscr R}$. There are $d\in Y$, $g_1,g_2\in Y^{\lceil K^2\rceil}$ such that
 
 $$
          u=[d,x],\qquad z=[[u,u^{g_1}],u^{g_2}]
@@ -59,7 +55,7 @@ There is also $a=x^g$ with $g\in Y^{\lceil2X\rceil}$ such that $q_\Gamma([a,z])\
 **Proof.**
 The image of $x$ acts nontrivially on the centerless product $q_\Gamma(P_\Gamma)$. Some generator $d$ fails to centralize it there, since the action contains the inner group. In particular $q_\Gamma(u)\ne1$. The subgroup generated by the conjugates of $q_\Gamma(u)$ contains each simple coordinate on which it is nontrivial. Thus $u$ cannot commute in the action with all its conjugates.
 
-By [chain](#25_comparison/6_chains::lem::chain) some $g_1$ of $Y$-length at most $m_*\le K^2$ gives $q_\Gamma([u,u^{g_1}])\ne1$. The new element is in the same normal closure in the product, which has trivial center. Apply the same argument with this new candidate and the same test $u$ to choose $g_2$. The parent lengths in both tests are at most $100X^F(DX^{-8R}+K^2+1)<a_*/2$.
+By [chain](#25_comparison/6_chains::lem::chain) some $g_1$ of $Y$-length at most $m_*\le K^2$ gives $q_\Gamma([u,u^{g_1}])\ne1$. The new element is in the same normal closure in the product, which has trivial center. Apply the same argument with this new candidate and the same test $u$ to choose $g_2$. The parent lengths in both tests are at most $100(DX^{-8\mathscr R}+X^{F+20}(K^2+1))<a_*/2$.
 
 Finally $z$ belongs to the normal closure of $x$ in $\Gamma$. Its image lies in a nontrivial subproduct and cannot centralize that subproduct. Apply [normal_generation](../1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation) to choose $a$. Membership in $P_\Gamma$ follows throughout from normality. $\blacksquare$
 
@@ -68,49 +64,9 @@ Finally $z$ belongs to the normal closure of $x$ in $\Gamma$. Its image lies in 
 <a id="25_comparison/6_chains::lem::radical"></a>`lem::radical` << [def::tests](#25_comparison/6_chains::def::tests), [25_comparison/5_perfect::def::perfect](5_perfect.md#25_comparison/5_perfect::def::perfect), [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal)
 
 **Lemma (Radicals tested by conjugates).**
-Suppose $H=\langle A\rangle$, $1\in A=A^{-1}\subseteq B_{X^{F+20}}$. Let $J\le H$ and $z\in A^2\cap\operatorname{Rad}J$ satisfy $z^g\in J$ for every $g\in A^{\lceil K^9\rceil}$. Then $\beta_H(z)=1$.
+Suppose $H=\langle A\rangle$, $1\in A=A^{-1}\subseteq V_{X^{F+20}}$. Let $J\le H$ and $z\in A^2\cap\operatorname{Rad}J$ satisfy $z^g\in J$ for every $g\in A^{\lceil K^9\rceil}$. Then $\beta_H(z)=1$.
 
 **Proof.**
-Write $d=\lceil4\log_2(2X)\rceil$ and $r=d m_*$. The group $U=\langle z^g:g\in A^r\rangle$ is soluble. Indeed $g^{-1}Ug\le J$ for every $g\in A^r$ since $2r\le K^9$. Thus
+Apply [radical_test](../7_local/3_chains.md#7_local/3_chains::lem::radical_test) with $\beta=\beta_H$ and $m=m_*$. Indeed $A^{X^{12}}\subseteq V_{a_*/2}$ by [size](1_weight.md#25_comparison/1_weight::lem::size). If $w\in A^{X^{12}}$ commutes in the action with all $w^a$ for $a\in A^{m_*}$, then [chain](#25_comparison/6_chains::lem::chain) gives commutation with the full orbit. Thus the image of $w$ generates an abelian normal subgroup under conjugation.
 
-$$
-           z^g\in U\cap(\operatorname{Rad}J)^g
-                             \le\operatorname{Rad}U.
-$$
-
-All the generators lie in this radical.
-
-For any $w\in A^{X^{12}}$ with $\beta_H(w)\ne1$ there exists $a\in A^{m_*}$ with $\beta_H([w,w^a])\ne1$. Otherwise [chain](#25_comparison/6_chains::lem::chain) would show that $\beta_H(w)$ commutes with all its conjugates. Their generated group would then be abelian and normal in $\beta_H(H)$. Such a subgroup intersects the inner product trivially since the product is semisimple. Hence it centralizes that product, and must itself be trivial in its automorphism group.
-
-If $\beta_H(z)\ne1$, start at $w_0=z$ and take $w_{j+1}=[w_j,w_j^{a_j}]$ with nontrivial image as just proved. The length recurrence $s_{j+1}\le4s_j+4m_*$ gives
-
-$$
-       s_j\le 4^j(2+2m_*)\le X^{12}\quad(0\le j\le d).
-$$
-
-Each leaf of this iterated commutator at depth $j$ is a conjugate of $z$ by at most $jm_*$ letters. Consequently $w_d\in U^{(d)}=1$ by [derived_words](../4_sections/1_setup.md#4_sections/1_setup::lem::derived_words). This is impossible. $\blacksquare$
-
----
-
-<a id="25_comparison/6_chains::cor::transfer"></a>`cor::transfer` << [def::tests](#25_comparison/6_chains::def::tests), [25_comparison/3_records::def::cost](3_records.md#25_comparison/3_records::def::cost), [25_comparison/4_restriction::def::parts](4_restriction.md#25_comparison/4_restriction::def::parts), [25_comparison/1_weight::as::extremal](1_weight.md#25_comparison/1_weight::as::extremal)
-
-**Corollary (Common radical estimate).**
-Suppose $A=A^{-1}\subseteq B_{X^{F+2}}$ contains $1$ and generates $H$. For any partition $\mathscr P$ of $A$, there exist a stable $J\le H$ and a symmetric generating set $Z'$ containing $1$, with
-
-$$
- \begin{gathered}
- Z'\subseteq A^{\lfloor e^{7w}\rfloor},\qquad
- J\le\langle D(\mathscr P)^H\rangle,\\
- \log|q_H A|\le
-       \log|\alpha_J Z'|+\log|\mathscr P|+O(E_{\rm rec}+Ke^{7w}).
- \end{gathered}
-$$
-
-Here $D(\mathscr P)$ is the union of within-class left differences. If the initial partition is trivial its contribution is zero.
-
-**Proof.**
-Apply [refine](4_restriction.md#25_comparison/4_restriction::lem::refine) with $l=\lceil K^9\rceil$ and take $J=H_j(\mathscr Q)$, with the displayed conjugates there as generators. Since $2T+2<e^{7w}$ eventually, $Z'\subseteq B_{X^{F+3}}$.
-
-For any class $W$ of $\mathscr Q$, fix $w_0\in W$. We have $w_0^{-1}W\subseteq Z'$. In any fiber of $w\mapsto q_J(w_0^{-1}w)$ on $W$, all left differences belong to $\operatorname{Rad}J$ and their conjugates by $A^l$ belong to $J$. By [radical](#25_comparison/6_chains::lem::radical) the action $\beta_H$ is constant on the fiber. By [accounted](5_perfect.md#25_comparison/5_perfect::lem::accounted) there are at most $\exp(O(E_{\rm rec}))$ different $q_H$-images there.
-
-Now the record argument on $J$ with letters $Z'$ bounds $\log |q_J Z'|\le\log|\alpha_J Z'|+O(E_{\rm rec})$. Indeed, apply [accounted](5_perfect.md#25_comparison/5_perfect::lem::accounted) to each fiber of $\alpha_J$. Summing counts over fibers and over the classes of $\mathscr Q$ proves the estimate. $\blacksquare$
+By [normal](5_perfect.md#25_comparison/5_perfect::lem::normal) the inner group of $q_H(P_H)$ is a product of nonabelian simple groups. The abelian normal subgroup intersects this product trivially, so centralizes it. An automorphism of a centerless group commuting with all inner automorphisms fixes every element. This proves the required commutator criterion. $\blacksquare$

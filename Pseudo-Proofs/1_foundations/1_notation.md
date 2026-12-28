@@ -27,13 +27,7 @@ Left translation identifies paths from $x$ to $y$ in the undirected Cayley graph
 <a id="1_foundations/1_notation::def::scale"></a>`def::scale`
 
 **Definition (Ambient scale).**
-We use an integer $X\ge\log |G|$. A subgroup, quotient or section of $G$ keeps the same ambient upper bound $X$. Asymptotic statements are along sequences with $X\to\infty$. When the additional parameter $u>0$ is used in a scale comparison it satisfies
-
-$$
-               \log X=o(u),\qquad u\le (\log X)^3,\qquad Q=e^u .
-$$
-
-In particular $X^A=Q^{o(1)}$ for every fixed $A$, and $u\log X=o(X)$. The symbol $\ll$ denotes a bound up to a positive constant. Constants are absolute unless a dependence is specified. A uniform $o$ estimate over a family means that the supremum of the absolute error divided by the stated scale tends to zero.
+Unless a local volume bound is specified, $X$ is an integer with $X\ge\log |G|$. A subgroup, quotient or section inherits this order bound. When only the size of a specified ball is bounded, we say so explicitly. Write $h(A)=\log|A|$ for a nonempty finite set. All generating sets used as alphabets are symmetric and contain $1$. Asymptotic statements are along sequences with $X\to\infty$. The symbol $\ll$ denotes a bound up to a positive constant. Constants are absolute unless a dependence is specified. A uniform $o$ estimate over a family means that the supremum of the absolute error divided by the stated scale tends to zero.
 
 ---
 
@@ -94,10 +88,48 @@ taking an empty maximum to be zero. The minimum exists by compactness. For any f
 
 ---
 
+<a id="1_foundations/1_notation::lem::short_closure"></a>`lem::short_closure` << [def::diameter](#1_foundations/1_notation::def::diameter), [def::balls](#1_foundations/1_notation::def::balls)
+
+**Lemma (Generation from local volume).**
+Let $(V_t)$ be increasing balls in a finite group $G$. Let $L\ge1$ be an integer and $r,t>0$.
+
+1. If $\log|V_{Lt}|<L\log2$, then every $A\subseteq V_t$ has a subset of fewer than $L$ elements generating $\langle A\rangle$.
+2. Suppose $H=\langle B\rangle$, where $B\subseteq V_r$ is symmetric and contains $1$. Let $A\subseteq H\cap V_t$. If $\log|V_{L(t+2Lr)}|<L\log2$, then the conjugates $a^g$ with $a\in A$ and $g\in B^L$ generate the normal closure of $A$ in $H$.
+
+**Proof.**
+
+1. **Generators.** Whenever $a_i\notin\langle a_1,\ldots,a_{i-1}\rangle$ for $1\le i\le L$, all products $a_1^{e_1}\cdots a_L^{e_L}$ with $e_i\in\{0,1\}$ are distinct. Indeed, in an equality cancel the suffix following the last difference. This expresses the element at that index as a product of earlier elements and their inverses. Thus the process of adjoining elements of $A$ outside the current subgroup must finish before $L$ choices, since all these products would belong to $V_{Lt}$.
+
+2. **Conjugates.** Put $H_i=\langle a^g:a\in A,\ g\in B^i\rangle$. If $H_i=H_{i+1}$, conjugating $H_i$ by each element of $B$ gives a subgroup of $H_i$. Symmetry shows that $H_i$ is normal in $H$, hence is the required closure.
+
+   Otherwise strict growth from $H_0$ through $H_L$ would give conjugates $a_i'\in H_i\setminus H_{i-1}$ of radius at most $t+2Lr$ for $1\le i\le L$. The $2^L$ products just considered would lie in $V_{L(t+2Lr)}$, a contradiction. $\blacksquare$
+
+---
+
 <a id="1_foundations/1_notation::lem::normal_generation"></a>`lem::normal_generation` << [def::scale](#1_foundations/1_notation::def::scale), [def::diameter](#1_foundations/1_notation::def::diameter)
 
 **Lemma (Short normal generation).**
 Let $G$ have a symmetric generating set $S$ containing $1$, with $\log|G|\le X$. For any subset $E\subseteq G$, the conjugates $gEg^{-1}$ with $|g|_S\le\lceil2X\rceil$ together generate the normal closure of $E$. If $G$ is nonabelian simple and $x,y\ne1$, there is such a $g$ with $[x,gyg^{-1}]\ne1$.
 
 **Proof.**
-Let $H_i$ be the subgroup generated using conjugators of length at most $i$. If $H_i=H_{i+1}$, every generator normalizes $H_i$, so the normal closure has been reached. Every strict inclusion at least doubles the order. There are at most $X/\log 2<2X$ strict inclusions when $X>0$, and the trivial group is immediate. In the simple case the normal closure of $y$ is all of $G$. An element centralizing all the indicated conjugates would belong to the trivial center. $\blacksquare$
+For the trivial group the conclusion is immediate. Otherwise take $V_t=G$ for all $t$, and use part 2 of [short_closure](#1_foundations/1_notation::lem::short_closure) with $L=\lceil2X\rceil$ and $B=S$. Indeed $\log|G|\le X<L\log2$. In the simple case the normal closure of $y$ is all of $G$, so an element centralizing all these conjugates would belong to the trivial center. $\blacksquare$
+
+---
+
+<a id="1_foundations/1_notation::lem::polar"></a>`lem::polar` << [def::model](#1_foundations/1_notation::def::model), [def::norms](#1_foundations/1_notation::def::norms)
+
+**Lemma (Compression to an almost invariant subspace).**
+Let $\pi$ be a local unitary model of error $\epsilon$ on $\Omega$. Let $E$ be a nonzero orthogonal projection with $\|E\pi(x)-\pi(x)E\|\le\eta<1$ for every $x\in\Omega$. On the range of $E$, write $T_x=E\pi(x)E$. The unitary polar factors $\sigma(x)$ of $T_x$ give a local unitary model of error at most $\epsilon+4\eta^2$, with $\|\sigma(x)-T_x\|\le\eta^2$.
+
+**Proof.**
+Both off-diagonal blocks of $\pi(x)$ have norm at most $\eta$. Thus for $x,y,xy\in\Omega$,
+
+$$
+ \begin{aligned}
+  0\preceq I-T_x^*T_x&=E\pi(x)^*(I-E)\pi(x)E\preceq\eta^2 I,\\
+  \|T_{xy}-T_xT_y\|&\le\epsilon+\|E\pi(x)(I-E)\pi(y)E\|
+                      \le\epsilon+\eta^2.
+ \end{aligned}
+$$
+
+The singular values lie in $[\sqrt{1-\eta^2},1]$, so the invertible $T_x$ differs from its polar factor by at most $\eta^2$. Uniqueness preserves identity and inversion. Replacing three contractions by their polar factors adds at most $3\eta^2$ to the product error. $\blacksquare$

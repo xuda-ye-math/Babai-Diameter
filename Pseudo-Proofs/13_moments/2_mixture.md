@@ -1,13 +1,13 @@
 ---
 namespace: 13_moments/2_mixture
 imports:
-  - ../5_caps/1_moments.md
   - 1_tests.md
+  - ../5_caps/1_moments.md
 ---
 
-# Mixing an extremal state with a residual vector
+# Reducing the coefficients while keeping the state density bounded
 
-We continue with the retained tests<sup>[retained](1_tests.md#13_moments/1_tests::def::retained)</sup>. Two large averages estimate the same conditional expectation. Their agreement rules out an intermediate value of the minimum $t$ without placing any condition on centralizers of exceptional differences.
+We start at the normalized identity. Whenever conjugating the current state fails to reduce the retained coefficients sufficiently, we mix in a residual component first. Its cost in density is proportional to the current maximum coefficient, so the costs are summable.
 
 ---
 
@@ -20,27 +20,30 @@ $$
            M_E=|E|^{-1}\sum_{y\in E}\pi(y),\qquad B_E=M_E^*M_E.
 $$
 
-Each $B_E$ is a positive contraction. Fix $0<c<1$ and set $\delta=c^2/10^8$, $\theta=\delta/100$.
+Each $B_E$ is a positive contraction. For a unit matrix vector $v$ let $\mathsf T(v)$ be the horizontal concatenation of $\pi(g)v/\sqrt{|D|}$ over $g\in D$. The associated state is the average of unitary conjugates of $vv^*$, so $\beta(\mathsf T(v))\le\beta(v)$.
+
+Fix $0<c<1$ and put $\delta=c^2/10^8$ and $\theta=\delta/100$. Fix $0<\zeta<\theta$ with $3\zeta<c_\theta$ in [two_moments](../5_caps/1_moments.md#5_caps/1_moments::lem::two_moments), and put $\eta=\zeta/4$.
 
 ---
 
 <a id="13_moments/2_mixture::lem::cap"></a>`lem::cap` << [def::averages](#13_moments/2_mixture::def::averages), [13_moments/1_tests::as::screen](1_tests.md#13_moments/1_tests::as::screen), [13_moments/1_tests::def::retained](1_tests.md#13_moments/1_tests::def::retained)
 
 **Lemma (An average for one vector).**
-Suppose $t\ge e^{-2W}$. For any unit matrix vector $v$ with $t(v)\le10t/c$, some admissible $E$ satisfies
+Suppose $e^{-2W}\le t\le1$ and $v$ is a unit matrix vector with bounded $\beta(v)$. If $t(v)\le 10t/c$ and $t(\mathsf T(v))\ge(1-\eta)t$, some admissible $E$ satisfies
 
 $$
                      \|M_E v\|_2^2\ge(1-2\theta)t .
 $$
 
 **Proof.**
-Let $0<\zeta<\theta$ satisfy $3\zeta<c_\theta$ in [two_moments](../5_caps/1_moments.md#5_caps/1_moments::lem::two_moments). Choose a fixed integer $J$ with $(1-\zeta)^{-J}>100/c$. Take the horizontal concatenation of $\pi(g)v/\sqrt{|D|}$ over $g\in D$. This is a unit matrix vector. By minimality of $t$ and local multiplication some $x\in\mathcal X$ satisfies
+Choose a fixed integer $J$ with $(1-\zeta)^{-J}>100/c$. Expanding a coefficient realizing $t(\mathsf T(v))$ gives some $x\in\mathcal X$ with
 
 $$
- \left|\mathbb E_{g\in D} F_v(g^{-1}xg)\right|\ge t-2\epsilon.
+ \left|\mathbb E_{g\in D} F_v(g^{-1}xg)\right|
+     \ge (1-\eta)t-2\sqrt{\beta(v)}\epsilon\ge(1-\zeta/3)t.
 $$
 
-Thus a fraction at least $\zeta t/4\ge e^{-4W}$ of the $g$ have $|F_v(g^{-1}xg)|\ge (1-\zeta/2)t$, since coefficients have modulus at most one. By [test_probabilities](1_tests.md#13_moments/1_tests::lem::test_probabilities), on some translate $Ak\subseteq C_3$, independent uniform samples $Y,Y'$ give
+Indeed $g,x,xg,g^{-1}xg$ belong to $C_4$ and the product error is applied to $v$. Since coefficients have modulus at most one, a fraction at least $\zeta t/6\ge e^{-4W}$ of the $g$ have $|F_v(g^{-1}xg)|\ge(1-\zeta/2)t$. By [test_probabilities](1_tests.md#13_moments/1_tests::lem::test_probabilities) and one more multiplication with error $o(t)$, on some translate $Ak\subseteq C_3$, independent uniform samples $Y,Y'$ give
 
 $$
  Z=|\langle\pi(Y)v,\pi(Y')v\rangle|,\qquad
@@ -64,7 +67,7 @@ By [two_moments](../5_caps/1_moments.md#5_caps/1_moments::lem::two_moments) some
 <a id="13_moments/2_mixture::lem::agreement"></a>`lem::agreement` << [def::averages](#13_moments/2_mixture::def::averages), [13_moments/1_tests::as::screen](1_tests.md#13_moments/1_tests::as::screen), [13_moments/1_tests::def::retained](1_tests.md#13_moments/1_tests::def::retained)
 
 **Lemma (Agreement at near equality).**
-Suppose $t\ge e^{-2W}$ and take a unit $\gamma$ attaining $t$. For admissible $E,F$ put $q_E=\|M_E\gamma\|_2^2$ and similarly for $F$. Uniformly for $k\in V_2$,
+Let $\gamma$ be a unit matrix vector with bounded $\beta(\gamma)$ and $t=t(\gamma)\ge e^{-2W}$. For admissible $E,F$ put $q_E=\|M_E\gamma\|_2^2$ and similarly for $F$. Uniformly for $k\in V_2$,
 
 $$
             \|M_E\pi(k)\gamma\|_2^2\le (1+o(1))t.
@@ -87,7 +90,7 @@ $$
 
 Indeed fixing $U$ and the two observations fixes the $Y_i$. By [posterior](1_tests.md#13_moments/1_tests::lem::posterior) the conditional mean $\xi_0=\mathbb E(\pi(U)\gamma\mid L_1,L_2)$ satisfies $\mathbb E\|\xi_0\|_2^2\le(1+o(1))t$, by taking the inner product of two conditionally independent samples.
 
-Write $E_1=E$, $E_2=F$ and $W_i=\pi(L_i)^*M_{E_i}\gamma$. These vectors are functions of the observations and are independent given $U$. Since $\pi(L_i)\pi(U)=\pi(Y_i)+O(\epsilon)$ in operator norm,
+Write $E_1=E$, $E_2=F$ and $W_i=\pi(L_i)^*M_{E_i}\gamma$. These vectors are functions of the observations and are independent given $U$. Since $L_i^{-1}=UY_i^{-1}$, replacing $\pi(L_i)^*$ by $\pi(U)\pi(Y_i)^*$ on $M_{E_i}\gamma$ costs at most $\sqrt{\beta(\gamma)}\epsilon$ by [retained](1_tests.md#13_moments/1_tests::def::retained). Thus
 
 $$
  \begin{aligned}
@@ -104,16 +107,22 @@ The vector error is in Hilbert–Schmidt norm. Consequently $\mathbb E\|W_i-\xi_
 
 <a id="13_moments/2_mixture::lem::mixture"></a>`lem::mixture` << [def::averages](#13_moments/2_mixture::def::averages), [13_moments/1_tests::as::screen](1_tests.md#13_moments/1_tests::as::screen), [13_moments/1_tests::def::retained](1_tests.md#13_moments/1_tests::def::retained)
 
-**Lemma (Excluding intermediate coefficients).**
-For any fixed $0<\alpha<1$ the inequalities $e^{-2W}\le t\le1-\alpha$ cannot hold along an infinite sequence satisfying the screen assumptions.
+**Lemma (Descent with bounded density).**
+For fixed $0<\alpha<1$, if $t(\gamma_0)\le1-\alpha$ for some unit matrix vector with $\beta(\gamma_0)=1$, then for sufficiently large parameters there is a unit matrix vector $\gamma_*$ with
+
+$$
+         t(\gamma_*)<e^{-2W},\qquad \beta(\gamma_*)=O_\alpha(1).
+$$
 
 **Proof.**
-Take $c=\alpha^2/4$ in [averages](#13_moments/2_mixture::def::averages). Suppose the inequalities hold. Choose a minimizing $\gamma$ and take $E$ from [cap](#13_moments/2_mixture::lem::cap) for $\gamma$. Write $B=B_E$. By [agreement](#13_moments/2_mixture::lem::agreement) at $k=1$,
+Take $c=\alpha^2/4$ in [averages](#13_moments/2_mixture::def::averages) and set $B_*=\exp(3\delta/(c\eta))$. All asymptotic estimates in this proof are taken uniformly up to density $B_*/c$. Consider a current vector $\gamma$ with $\beta(\gamma)\le B_*$ and $e^{-2W}\le t=t(\gamma)\le1-\alpha$.
+
+If $t(\mathsf T(\gamma))<(1-\eta)t$, take $\gamma'=\mathsf T(\gamma)$. Otherwise choose $E$ by [cap](#13_moments/2_mixture::lem::cap) for $\gamma$ and write $B=B_E$. By [agreement](#13_moments/2_mixture::lem::agreement) at $k=1$ we have $q_E\le(1+o(1))t$. Hence
 
 $$
   b=\|(I-B)\gamma\|_2^2
         \ge (1-q_E)^2\ge c,\qquad
-               \xi=(I-B)\gamma/\sqrt b.
+               \xi=(I-B)\gamma/\sqrt b .
 $$
 
 For every admissible $F$ we have $\|M_F\xi\|_2^2\le2(q_F+\|B\gamma\|_2^2)/b\le 10t/c$. If $q_F\ge(1-\lambda)t$ for $2\theta\le\lambda<1$, write $I-B=(I-B_F)+(B_F-B)$. Use $B_F(I-B_F)^2\preceq B_F-B_F^2$ and [agreement](#13_moments/2_mixture::lem::agreement) to obtain
@@ -126,10 +135,21 @@ $$
 
 Also $t(\xi)\le10t/c$. Indeed for $x\in\mathcal X$, the cross term $|\langle B\gamma,\pi(x)\gamma\rangle|$ is at most $\sqrt{q_E}\|M_E\pi(x)\gamma\|_2\le(1+o(1))t$ by [agreement](#13_moments/2_mixture::lem::agreement). The other cross term uses $x^{-1}\in V_2$. The term with $B\gamma$ on both sides is bounded by $q_E$. Expand $F_\xi(x)$ and divide by $b$.
 
-Now concatenate $\sqrt{1-\delta}\,\gamma$ and $\sqrt\delta\,\xi$ horizontally. The resulting unit vector still has test maximum at most $10t/c$. By [cap](#13_moments/2_mixture::lem::cap) some admissible $F$ gives
+Concatenate $\sqrt{1-\delta}\,\gamma$ and $\sqrt\delta\,\xi$ horizontally into a unit vector $y$. Then $t(y)\le10t/c$. Since $0\preceq B\preceq I$, we have $\beta(\xi)\le\beta(\gamma)/b$, hence $\beta(y)\le B_*/c$. If $t(\mathsf T(y))\ge(1-\eta)t$, by [cap](#13_moments/2_mixture::lem::cap) some admissible $F$ gives
 
 $$
-       (1-\delta)q_F+\delta\|M_F\xi\|_2^2\ge(1-2\theta)t.
+       (1-\delta)q_F+\delta\|M_F\xi\|_2^2\ge(1-2\theta)t .
 $$
 
-The crude bound gives $q_F\ge(1-\lambda)t$ with $\lambda=20\delta/c$. Since $2\theta\le\lambda<1$, the sharper bound gives $\|M_F\xi\|_2^2<t/10$. Together with $q_F\le(1+o(1))t$ this contradicts the display, as $2\theta=\delta/50$. $\blacksquare$
+The crude bound gives $q_F\ge(1-\lambda)t$ with $\lambda=20\delta/c$. Since $2\theta\le\lambda<1$, the sharper bound gives $\|M_F\xi\|_2^2<t/10$. Together with $q_F\le(1+o(1))t$ this contradicts the display, as $2\theta=\delta/50$.
+
+Thus in this case take $\gamma'=\mathsf T(y)$. We have $1-b\le2q_E\le3t$, so both choices give
+
+$$
+ \begin{aligned}
+   t(\gamma')&<(1-\eta)t,\\
+   \beta(\gamma')&\le(1+3\delta t/c)\beta(\gamma).
+ \end{aligned}
+$$
+
+Indeed in the second case the density ratio is at most $1-\delta+\delta/b$. Starting with $\gamma_0$, the sum of the values of $t$ before all steps of any finite prefix is at most $1/\eta$. The product bound on the densities therefore gives at most $B_*$ after each step. This proves inductively that every required step is available. Within $O_\alpha(W)$ steps the geometric decrease gives the assertion. Each step uses the same domain of group elements. $\blacksquare$

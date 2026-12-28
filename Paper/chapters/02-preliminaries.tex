@@ -1,8 +1,12 @@
 \chapter{Word length and displacement}\label{sec:preliminaries}
 
+\ifoutline\else
+If each generator moves a vector by at most one, word length bounds displacement. Conversely, slow growth at one scale gives a vector for which small displacement implies a bound on word length.
+\fi
+
 \section{Word balls and local unitary models}\label{sec:11}
 \ifoutline\else
-All groups are finite. We allow equality in $N\triangleleft H$. We write $1$ for the group identity and $I$ for the identity operator. We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
+Groups are finite unless specified otherwise. We allow equality in $N\triangleleft H$. We write $1$ for the group identity and $I$ for the identity operator. We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
 
 % PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::def::diameter
 \leavevmode\phantomsection\label{def:11-diameter}%
@@ -12,15 +16,15 @@ For a generating set $S$ of $G$, let $|g|_S$ be the length of a shortest word fo
  \Delta(G,S)=\max_{g\in G}|g|_S,\quad
  \Delta(G)=\max_{\langle S\rangle=G}\Delta(G,S).
 \]
-We may replace $S$ by $\{1\}\cup S\cup S^{-1}$ without changing the word balls. We take this convention whenever we optimize over the size of a generating set.
+A walk from $x$ to $y$ in the undirected Cayley graph reads a word for $x^{-1}y$, and conversely. Hence $\Delta(G,S)$ is the graph diameter. We may replace $S$ by $\{1\}\cup S\cup S^{-1}$ without changing the word balls. We do so whenever we optimize over the size of a generating set.
+
+The set product $A^s$ uses $\lfloor s\rfloor$ factors for real $s\Ge0$, with $A^0=\{1\}$. Thus $B_s=S^s$ when $1\in S=S^{-1}$. In statements about tuples, $A^j$ denotes the Cartesian power.
 
 % PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::def::scale
 \leavevmode\phantomsection\label{def:11-scale}%
-In the proof, $X$ may be any integer upper bound on $\log|G|$. We keep this upper bound when passing to a subgroup, quotient or section. All limits are taken as $X\to\infty$. In the preliminary bound we use $u>0$ and $Q$ satisfying
-\begin{equation}\label{eq:scales}
- \log X=o(u),\qquad u\Le(\log X)^3,\qquad Q=e^u.
-\end{equation}
-In particular $X^A=Q^{o(1)}$ for every fixed $A$, and $u\log X=o(X)$. The symbol $\ll$ allows a constant factor. All constants are absolute unless specified. A uniform $o$ estimate over a family means that the supremum of the absolute error divided by the stated scale tends to zero.
+For a nonempty finite set $A$ put $h(A)=\log|A|$. Unless we specify a local volume bound, $X$ is an integer upper bound on $\log|G|$. We keep this bound on passing to a subgroup, quotient or section. When we use a generating set as an alphabet it is symmetric and contains $1$.
+
+All asymptotic statements refer to sequences with $X\to\infty$. The symbol $\ll$ allows a positive constant factor. Constants are absolute unless a dependence is specified. A uniform $o$ estimate over a family means that the supremum of the absolute error divided by the stated scale tends to zero.
 
 % PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::def::balls
 \leavevmode\phantomsection\label{def:11-balls}%
@@ -32,7 +36,7 @@ There is no generation requirement. In particular, a word of length $m\Ge 1$ on 
 
 % PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::def::norms
 \leavevmode\phantomsection\label{def:11-norms}%
-On complex Hilbert spaces the inner product is linear in its second argument. For matrices we use the ordinary trace $\operatorname{tr}$, the operator norm $\|\cdot\|$ and the unnormalized Hilbert--Schmidt norm
+On complex Hilbert spaces the inner product is linear in its second argument. For matrices we use the ordinary trace $\operatorname{tr}$, the operator norm $\norm{\cdot}$ and the unnormalized Hilbert--Schmidt norm
 \[
 \norm{A}_2^2=\operatorname{tr}(A^*A),\qquad
        \langle A,B\rangle=\operatorname{tr}(A^*B).
@@ -44,7 +48,7 @@ The adjoint is written $A^*$. Matrix inequalities between self-adjoint matrices 
 Let $\Omega=\Omega^{-1}\subseteq G$ contain $1$. A local unitary model of dimension $d\Ge1$ and error at most $\epsilon$ on $\Omega$ is a map $\pi:\Omega\to\mathrm U(d)$ with
 \[
 \pi(1)=I,\qquad \pi(x^{-1})=\pi(x)^*,\qquad
- \|\pi(xy)-\pi(x)\pi(y)\|\Le\epsilon
+ \norm{\pi(xy)-\pi(x)\pi(y)}\Le\epsilon
                      \quad(x,y,xy\in\Omega).
 \]
 Separation from the identity or from the scalar matrices is a separate hypothesis. If $g_1,\ldots,g_j$ and all their initial products belong to the domain, the corresponding product error is at most $(j-1)\epsilon$ for $j\Ge1$, by induction using unitarity.
@@ -58,8 +62,28 @@ f_\rho(x)=\operatorname{tr}(\rho\pi(x)),\qquad
     T(C)=\min_{\rho}\ \max_{x\in C\setminus\{1\}}|f_\rho(x)|
                       \quad(C\subseteq\Omega),
 \]
-taking an empty maximum to be zero. The minimum exists by compactness. For any factorization $\rho=\gamma\gamma^*$, including rectangular $\gamma$, this coefficient equals $\langle\gamma,\pi(x)\gamma\rangle$ and $\|\gamma\|_2=1$.
+taking an empty maximum to be zero. The minimum exists by compactness. For any factorization $\rho=\gamma\gamma^*$, including rectangular $\gamma$, this coefficient equals $\langle\gamma,\pi(x)\gamma\rangle$ and $\norm{\gamma}_2=1$.
 \end{definition}
+
+A bound on the size of a single ball can replace a bound on the order of a group in two elementary generation arguments.
+
+% PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::lem::short_closure
+\begin{lemma}\label{lem:1-1-short-closure}
+Let $(V_t)$ be increasing balls in $G$. Fix an integer $L\Ge1$ and real $r,t>0$.
+\begin{enumerate}
+  \item If $h(V_{Lt})<L\log2$, every $A\subseteq V_t$ has a subset of fewer than $L$ elements generating $\langle A\rangle$.
+  \item Suppose $1\in B=B^{-1}\subseteq V_r$, $H=\langle B\rangle$ and $A\subseteq H\cap V_t$. If $h(V_{L(t+2Lr)})<L\log2$, the conjugates $a^g$ with $a\in A$ and $g\in B^L$ generate the normal closure of $A$ in $H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose elements of $A$ successively outside the subgroup generated by their predecessors. If we can make $L$ choices, all $2^L$ products
+\[
+ a_1^{e_1}\cdots a_L^{e_L},\qquad e_i\in\{0,1\},
+\]
+are distinct. Indeed, in an equality cancel the suffix following the last difference. This expresses the element at that index as a product of earlier elements and their inverses. The products belong to $V_{Lt}$, proving the first assertion.
+
+For the second put $H_i=\langle a^g:a\in A,\ g\in B^i\rangle$. If $H_i=H_{i+1}$, conjugation by each element of $B$ preserves $H_i$, so $H_i$ is the required normal closure. Otherwise strict growth at every step up to $L$ gives a conjugate in $H_i\setminus H_{i-1}$ of radius at most $t+2Lr$ for each $1\Le i\Le L$. The preceding argument puts $2^L$ distinct products in $V_{L(t+2Lr)}$, a contradiction.
+\end{proof}
 
 % PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::lem::normal_generation
 \begin{lemma}\label{lem:11-normal-generation}
@@ -67,19 +91,40 @@ Let $G$ have a symmetric generating set $S$ containing $1$, with $\log|G|\Le X$.
 \end{lemma}
 
 \begin{proof}
-Let $H_i$ be the subgroup generated using conjugators of length at most $i$. If $H_i=H_{i+1}$, every generator normalizes $H_i$, so the normal closure has been reached. Every strict inclusion at least doubles the order. There are at most $X/\log 2<2X$ strict inclusions when $X>0$, and the trivial group is immediate. In the simple case the normal closure of $y$ is all of $G$. An element centralizing all the indicated conjugates would belong to the trivial center.
+For a nontrivial group apply part~2 of Lemma~\ref{lem:1-1-short-closure} with every ball equal to $G$, $B=S$ and $L=\lceil2X\rceil$. Indeed $\log|G|\Le X<L\log2$. The trivial group is immediate. In the simple case the normal closure of $y$ is $G$, so any element centralizing all the indicated conjugates belongs to the trivial center.
+\end{proof}
+
+A compression need not be unitary. Taking its polar factor costs a quadratic error in the failure of invariance.
+
+% PP Pseudo-Proofs/1_foundations/1_notation.md#1_foundations/1_notation::lem::polar
+\begin{lemma}\label{lem:1-1-polar}
+Let $\pi$ be a local unitary model of error $\epsilon$ on $\Omega$. Suppose a nonzero orthogonal projection $E$ satisfies
+\[
+ \norm{E\pi(x)-\pi(x)E}\Le\eta<1\qquad (x\in\Omega).
+\]
+On the range of $E$ let $T_x=E\pi(x)E$. The unitary polar factors $\sigma(x)$ of $T_x$ form a local unitary model of error at most $\epsilon+4\eta^2$, with $\norm{\sigma(x)-T_x}\Le\eta^2$.
+\end{lemma}
+\begin{proof}
+Both off-diagonal blocks of $\pi(x)$ have norm at most $\eta$. For $x,y,xy\in\Omega$,
+\[
+ \begin{aligned}
+ 0\preceq I-T_x^*T_x&=E\pi(x)^*(I-E)\pi(x)E\preceq\eta^2 I,\\
+ \norm{T_{xy}-T_xT_y}&\Le\epsilon+\norm{E\pi(x)(I-E)\pi(y)E}\Le\epsilon+\eta^2.
+ \end{aligned}
+\]
+The singular values of $T_x$ lie in $[\sqrt{1-\eta^2},1]$. Thus $T_x$ is invertible and differs from its polar factor by at most $1-\sqrt{1-\eta^2}\Le\eta^2$. Uniqueness preserves the identity and inversion. Replacing the three contractions by their polar factors adds at most $3\eta^2$ to the second bound.
 \end{proof}
 \fi
 
-\section{The extremal generating set}\label{sec:12}
+\section{Displacement and diameter}\label{sec:12}
 \ifoutline\else
-We choose a generating set for which a nearly invariant vector also controls the growth of its displacement balls. In the regular representation we use counting measure.
+In the regular representation we use counting measure.
 
 % PP Pseudo-Proofs/1_foundations/2_displacement.md#1_foundations/2_displacement::def::displacement
 \begin{definition}\label{def:12-displacement}
 For a real orthogonal representation $U$ of $G$ and a vector $v$ let
 \[
-\ell(g)=\|(U_g-I)v\|,\qquad V_s=\{g\in G:\ell(g)\Le s\}.
+\ell(g)=\norm{(U_g-I)v},\qquad V_s=\{g\in G:\ell(g)\Le s\}.
 \]
 Unitarity gives $\ell(g^{-1})=\ell(g)$ and $\ell(gh)\Le\ell(g)+\ell(h)$, so these sets form increasing balls. A nonidentity element may have displacement zero.
 \end{definition}
@@ -88,89 +133,55 @@ Unitarity gives $\ell(g^{-1})=\ell(g)$ and $\ell(gh)\Le\ell(g)+\ell(h)$, so thes
 \begin{definition}\label{def:12-inverse-gap}
 For a nontrivial finite group $G$ use the real left regular representation $(U_g f)(x)=f(g^{-1}x)$ on the orthogonal complement of the constants. For a symmetric generating set $S$ containing $1$ put
 \[
-D_0(S)^{-1}=\min_{\norm{w}=1}\max_{s\in S}\|(U_s-I)w\|.
+D_0(S)^{-1}=\min_{\norm{w}=1}\max_{s\in S}\norm{(U_s-I)w}.
 \]
 Compactness gives a minimum, and an invariant unit vector in this space is impossible. The minimum is therefore positive.
 \end{definition}
 
+We first choose the vector using only the size of a word ball. The support of the function before subtracting its mean will also let us recover a bound on word length.
+
+% PP Pseudo-Proofs/1_foundations/2_displacement.md#1_foundations/2_displacement::lem::cutoff
+\begin{lemma}\label{lem:1-2-cutoff}
+Let $S$ generate $G$ and let $L,b\Ge1$ be integers with $2Lb<\Delta(G,S)$ and $h(B_{Lb})<L\log2$. There is a unit vector $w$ orthogonal to the constants such that
+\[
+ \max_{s\in S}\norm{(U_s-I)w}\Le3/b,\qquad
+ \norm{(U_g-I)w}<1\ \Longrightarrow\ |g|_S\Le2Lb.
+\]
+\end{lemma}
+\begin{proof}
+Some $0\Le j<L$ satisfies $|B_{(j+1)b}|\Le2|B_{jb}|$, since otherwise the size would more than double at every step. Put
+\[
+ f(g)=\min\{b,\max\{0,(j+1)b-|g|_S\}\},\qquad
+ w=(f-\bar f)/\norm{f-\bar f},
+\]
+where $\bar f$ denotes the constant mean. The support of $f$ is disjoint from its left translate by any element of length greater than $2Lb$. Such an element exists, so the support has at most half the points of $G$. Cauchy--Schwarz gives
+\[
+ \norm{f-\bar f}^2=\norm{f}^2-|G|\bar f^2\Ge\tfrac12\norm{f}^2\Ge b^2|B_{jb}|/2.
+\]
+A letter changes $f$ by at most one at each point. The union of the two supports has size at most $4|B_{jb}|$, giving the first bound since $\sqrt8<3$. A disjoint translate changes $f$ by $\sqrt2\norm{f}$ in norm. Subtracting the mean leaves this difference unchanged and $\norm{f-\bar f}\Le\norm{f}$, proving the implication.
+\end{proof}
+
 % PP Pseudo-Proofs/1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison
 \begin{lemma}\label{lem:12-comparison}
-For $X\Ge\max(1,\log|G|)$ and every such $S$,
-\[
-\sqrt 2 D_0(S)\Le\Delta(G,S)\Le 200X D_0(S).
-\]
-\end{lemma}
-
-\begin{proof}
-Write $\Delta=\Delta(G,S)$. The average over $G$ of $U_g w$ vanishes for every unit vector in the representation. Hence the mean squared displacement is $2$. Each displacement is at most $\Delta$ times the largest generator displacement, proving the first inequality.
-
-Since $D_0(S)^{-1}\Le2$, the second inequality holds for $\Delta\Le100X$. Otherwise let $b=\lfloor\Delta/(20X)\rfloor$. For some $0\Le i\Le\lceil2X\rceil$ one has $|B_{(i+1)b}|\Le2|B_{ib}|$, since repeated doubling would exceed $|G|$. Put
-\[
-f(g)=\min\{b,\max\{0,(i+1)b-|g|_S\}\}.
-\]
-The support lies in $B_{(i+1)b}$, and a translate by an element of maximal word length is disjoint from it, since $2(i+1)b<\Delta$. Thus the support has size at most $|G|/2$. Subtracting the mean gives $f_0$ with
-\[
-\norm{f_0}^2
-     =\norm{f}^2-\frac{(\sum_g f(g))^2}{|G|}
-     \Ge \tfrac12\norm{f}^2\Ge \tfrac12 b^2 |B_{ib}|.
-\]
-For $s\in S$ the difference $U_s f_0-f_0$ equals $U_s f-f$. It is bounded in modulus by one and supported on at most $4|B_{ib}|$ points. Thus $D_0(S)^{-1}\Le\sqrt8/b$. Since $b\Ge\Delta/(25X)$, this suffices.
-\end{proof}
-
-% PP Pseudo-Proofs/1_foundations/2_displacement.md#1_foundations/2_displacement::def::extremum
-\leavevmode\phantomsection\label{def:12-extremum}%
-Let $P$ be a nonabelian finite simple group and put $B=\log|P|$. Fix positive $F_*$ and $L$. For each symmetric generating set $A$ containing $1$, define
-\begin{equation}\label{eq:cost}
- F(A)=F_*+L\log\frac{B}{\log|A|}.
+Let $G$ be nontrivial and let $S=S^{-1}$ contain $1$ and generate $G$. For $X\Ge\max(1,\log|G|)$,
+\begin{equation}\label{eq:diameter-comparison}
+ \sqrt 2 D_0(S)\Le\Delta(G,S)\Le 200X D_0(S).
 \end{equation}
-Suppose $\Lambda=\max_A D_0(A)e^{-F(A)}>1$ and take a maximizing set $S$. Write
-\[
- h=\log|S|,\qquad D=\lfloor e^{F(S)}\rfloor,\qquad
- D_+=\Bigl\lceil\exp\bigl(\max_A F(A)\bigr)\Bigr\rceil.
-\]
-Multiply a minimizing unit vector for $D_0(S)^{-1}$ by $D_0(S)$ to obtain $v$. Use its displacement balls. Then $S\subseteq V_1$ and $\norm{v}=\Lambda e^{F(S)}\Ge D$.
-
-% PP Pseudo-Proofs/1_foundations/2_displacement.md#1_foundations/2_displacement::lem::growth
-\begin{lemma}\label{lem:12-growth}
-For an extremal generating set,
-\[
-S=V_1,\qquad \log|V_s|\Le h s^{1/L}\quad(s\Ge1).
-\]
 \end{lemma}
-
 \begin{proof}
-For $s\Ge1$ the set $V_s$ contains $S$ and therefore generates $P$. Testing the inverse displacement constant with $v/\norm{v}$ gives
+Write $\Delta=\Delta(G,S)$. For any unit vector in the representation the mean of its translates vanishes. Its mean squared displacement is therefore $2$. Each displacement is at most $\Delta$ times the largest generator displacement. Taking a minimizing vector proves the lower bound.
+
+Since $D_0(S)^{-1}\Le2$, the upper bound holds for $\Delta\Le100X$. Otherwise take $b=\lfloor\Delta/(20X)\rfloor$ and $L=\lceil2X\rceil$. Then
 \[
-\Lambda e^{F(V_s)}\Ge D_0(V_s)\Ge \norm{v}/s
-                          =\Lambda e^{F(S)}/s.
+ 2Lb\Le6Xb<\Delta,\qquad h(B_{Lb})\Le X<L\log2.
 \]
-Substitution in \eqref{eq:cost} gives $L\log(\log|V_s|/h)\Le\log s$. At $s=1$ equality of the sets follows from containment and equality of their sizes.
+Lemma~\ref{lem:1-2-cutoff} gives $D_0(S)^{-1}\Le3/b$. Now $b\Ge\Delta/(25X)$, as required.
 \end{proof}
-
-% PP Pseudo-Proofs/1_foundations/2_displacement.md#1_foundations/2_displacement::lem::movement
-\begin{lemma}\label{lem:12-movement}
-In the extremal setting assume $\log|P|\Le X$. For any symmetric generating set $S'\subseteq S$, $1\ne x\in P$ and vector $z$ of norm at most $\norm{v}/4$ in the representation, some $g$ satisfies
-\[
-|g|_{S'}\Le\lceil 2X\rceil,\qquad
-       \|(U_{gxg^{-1}}-I)(v+z)\|\Ge \frac{3D}{4D_+}.
-\]
-\end{lemma}
-
-\begin{proof}
-Apply Lemma~\ref{lem:11-normal-generation} with $S'\cup\{1\}$. The indicated conjugates, their inverses and the identity form a generating set $Y$. We have $D_0(Y)\Le\Lambda D_+$. Consequently the maximum displacement on this set is at least
-\[
-\frac{\|v+z\|}{D_0(Y)}\Ge\frac{3\norm{v}}{4\Lambda D_+}
-                 =\frac{3e^{F(S)}}{4D_+}\Ge\frac{3D}{4D_+}.
-\]
-Inversion preserves displacement, so a conjugate achieves the bound.
-\end{proof}
-
-\Needspace{13\baselineskip}
 \fi
 
 \section{Support and representation degrees}\label{sec:13}
 \ifoutline\else
-For a classical simple group $P$ take the natural cover $\widetilde P$ of type $\mathrm{SL}$, $\mathrm{SU}$, $\mathrm{Sp}$ or $\Omega$ on its natural module of dimension $a$. In even characteristic use the symplectic realization for odd-dimensional orthogonal groups. We only need sufficiently large $a$. The natural action of the cover is irreducible, the kernel of $\widetilde P\to P$ consists of scalars and $a^2\ll\log|P|$ \citep[Chapters 1 and 3]{Wilson}.
+For a classical simple group $P$ take the natural cover $\widetilde P$ of type $\mathrm{SL}$, $\mathrm{SU}$, $\mathrm{Sp}$ or $\Omega$ on its natural module of dimension $a$ over the full scalar field. In even characteristic use the symplectic realization for odd-dimensional orthogonal groups. We only need sufficiently large $a$. The natural action of the cover is irreducible, the kernel of $\widetilde P\to P$ consists of scalars and $a^2\ll\log|P|$ \citep[Chapters 1 and 3]{Wilson}.
 
 % PP Pseudo-Proofs/1_foundations/3_classical.md#1_foundations/3_classical::def::support
 \begin{definition}\label{def:13-support}
@@ -181,19 +192,7 @@ For $x\in P$ with lift $Y$, define its \emph{support} by
 where $\lambda$ ranges over the algebraic closure of the scalar field. We say $x$ has \emph{large support} if $p(x)>\delta a$, where $\delta=2^{-32}$.
 \end{definition}
 
-Support is independent of the lift and invariant under conjugation and inversion. It vanishes exactly at $1$. The rank inequality for products gives $p(xy)\Le p(x)+p(y)$ by using the product of the two minimizing scalars. If $p(x)<a/2$, the eigenspace of dimension greater than $a/2$ is unique. Frobenius fixes its eigenvalue. Rescaling $Y$ over the scalar field therefore gives $\operatorname{rank}(Y-I)=p(x)$. The rescaled matrix represents the same projective map, though it may lie outside the cover.
-
-% PP Pseudo-Proofs/1_foundations/3_classical.md#1_foundations/3_classical::lem::centralizer
-\begin{lemma}\label{lem:13-centralizer}
-For large enough $a$, any $x$ of large support satisfies
-\[
-\log|C_P(x)|\Le (1-\delta/4)\log|P|.
-\]
-\end{lemma}
-
-\begin{proof}
-By Larsen and Tiep \citep[Corollary~6.7]{LarsenTiep}, the class of a lift has at least $|\widetilde P|^{\delta/3}$ elements. Each fiber over the projective class has size at most $a$, since scalar matrices in the cover have determinant one. As $\log a=o(\log|P|)$, the projective class has size at least $|P|^{\delta/4}$. Apply orbit--stabilizer.
-\end{proof}
+Support is independent of the lift and invariant under conjugation and inversion. It vanishes exactly at $1$. The rank inequality for products gives $p(xy)\Le p(x)+p(y)$ by using the product of the two minimizing scalars. If $p(x)<a/2$, the eigenspace of dimension greater than $a/2$ is unique. The Frobenius of the full scalar field fixes its eigenvalue. Rescaling $Y$ over the scalar field therefore gives $\operatorname{rank}(Y-I)=p(x)$. The rescaled matrix represents the same projective map, though it may lie outside the cover.
 
 % PP Pseudo-Proofs/1_foundations/3_classical.md#1_foundations/3_classical::lem::degree
 \begin{lemma}\label{lem:13-degree}
@@ -209,7 +208,7 @@ By the classification \citep[Chapters 1 and 3]{Wilson} it suffices to consider g
 
 % PP Pseudo-Proofs/1_foundations/3_classical.md#1_foundations/3_classical::lem::simultaneous
 \begin{lemma}\label{lem:13-simultaneous}
-Let $P$ be classical of sufficiently large natural dimension $a$, with any generating set. For any list $x_1,\ldots,x_k$ of nonidentity elements of $P$ and any $z\ne1$ there is a word $g$ of length at most $a^{4k}$ such that
+Let $P$ be a classical simple group of sufficiently large natural dimension $a$, with any generating set. For any list $x_1,\ldots,x_k$ of nonidentity elements of $P$ and any $z\ne1$ there is a word $g$ of length at most $a^{4k}$ such that
 \[
 [x_i,gzg^{-1}]\ne1
            \quad\text{for at least } k/3\text{ indices }i.
@@ -217,8 +216,8 @@ Let $P$ be classical of sufficiently large natural dimension $a$, with any gener
 \end{lemma}
 
 \begin{proof}
-For each $i$ put $C_P(x_i)$ in a maximal subgroup. The action on its cosets is faithful and primitive, with nonalternating simple socle $P$. For a uniform $g$, the probability of $gzg^{-1}$ belonging to that subgroup is the fixed point ratio of $z$, at most $4/7$ by \citep[Corollary~2.4]{Burness}. Thus some conjugator succeeds on a set $I$ of at least $k/3$ indices.
+For each $i$ put $C_P(x_i)$ in a maximal subgroup. The action on its cosets is faithful and primitive, with nonalternating simple socle $P$. For a uniform $g$, the probability of $gzg^{-1}$ belonging to that subgroup is the fixed point ratio of $z$, at most $4/7$ by Burness \citep[Corollary~2.4]{Burness}. Thus some conjugator succeeds on a set $J$ of at least $k/3$ indices.
 
-Choose lifts $Y_i,Z$ of $x_i,z$. At a conjugate $Z'$ of $Z$, success means the matrices $Y_i Z'$ and $Z'Y_i$ are not proportional. For each $i\in I$ fix a two-row minor of these vectorized columns which is nonzero at the chosen conjugate. Their product is a linear functional of $(Z')^{\otimes 2|I|}$. Conjugation on endomorphisms factors through $P$. Starting at $Z^{\otimes 2|I|}$, the spans of the orbit under words of length at most $j$ stabilize within $a^{4|I|}$ steps, the ambient dimension. Equality at consecutive steps implies invariance under all letters. If the functional vanished on all these words, it would vanish on the entire orbit, contrary to the choice of the minors.
+Choose lifts $Y_i,Z$ of $x_i,z$. At a conjugate $Z'$ of $Z$, success means the matrices $Y_i Z'$ and $Z'Y_i$ are not proportional. For each $i\in J$ fix a two-row minor of these vectorized columns which is nonzero at the chosen conjugate. Their product is a linear functional of $(Z')^{\otimes 2|J|}$. Conjugation on endomorphisms factors through $P$. Starting at $Z^{\otimes 2|J|}$, the spans of the orbit under words of length at most $j$ stabilize within $a^{4|J|}$ steps, the ambient dimension. Equality at consecutive steps implies invariance under all letters. If the functional vanished on all these words, it would vanish on the entire orbit, contrary to the choice of the minors.
 \end{proof}
 \fi

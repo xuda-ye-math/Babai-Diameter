@@ -1,0 +1,216 @@
+\chapter{The diameter bound}\label{ch:diameter}
+\ifoutline\else
+Suppose that for arbitrarily large $Z$ some eligible pair satisfies $\log D_J>\Phi(T,h(J))$. Choose a maximizing pair $(P,S)$ as in Chapter~\ref{ch:comparison}. By \eqref{eq:30-start-volume} and Proposition~\ref{prop:33-2-small}, we may assume
+\[
+ k>K^{.524},\qquad \log n>20a.
+\]
+We will use the restrictions of Chapter~\ref{ch:coordinate} to pass through the rank levels of Chapter~\ref{ch:rank-levels}. At the last level a short commutator acts with small rank. Returning through the levels gives a nonidentity element of $P$ of smaller support than \eqref{eq:25-support} allows.
+\fi
+
+\section{Testing the volume before and after a restriction}\label{sec:pp-34-1}
+\ifoutline\else
+There are two occasions on which we compare volumes. For a rank test we use the current table to obtain a restriction. After a reduction we need a sample for the next level. We then keep the probes fixed and compare the volumes on a larger interval.
+
+% PP Pseudo-Proofs/34_diameter/1_passage.md#34_diameter/1_passage::def::tests
+\begin{definition}\label{def:34-1-tests}
+Use the constants of Definition~\ref{def:29-1-passing}. Put $R_+=R^{A_0+2}$. In a position $(\Gamma,N)$ where the table at radius $r$ generates, set
+\[
+ f(w)=h(\alpha_\Gamma Y(w)),\qquad f=f(r).
+\]
+For an ordinary test set $\eta=1$. At a sampling test use $\Gamma=H,\ N=N_H,\ r=s r_H$ as in Definition~\ref{def:27-2-flat}, and set $\eta=3$. Compare
+\begin{equation}\label{eq:36-tests}
+ f(\eta Tr)\Le2f,\qquad
+ f(\eta R_+ r)\Le f\exp(K^{.108}).
+\end{equation}
+If either comparison fails, multiply the radius by the corresponding factor, choosing one failure if both fail. In a sampling test multiply $s$ alone, keeping $r_H$ unchanged. Use the whole table at the enlarged radius. A failure of type one or two increases $\log f$ by at least $\log2$ or $K^{.108}$ respectively. This convention will be used only when $f>0$ and all radii fit in $[1,X^2]$.
+\end{definition}
+
+% PP Pseudo-Proofs/34_diameter/1_passage.md#34_diameter/1_passage::lem::passing
+\begin{lemma}\label{lem:34-1-passing}
+Suppose $\log n>20a$, $k>K^{.524}$, $1\Le r=X^{o(1)}$ and $f\Ge h e^{-4L_-}$. If both comparisons hold, the table $Y(\eta r)$ is a passing table, of log label size $f_*$ between $f$ and $2f$.
+\end{lemma}
+\begin{proof}
+All the enlarged radii are $X^{o(1)}$. Quotient representatives have the stated bounds and radical images are injective on the quotient ball by Lemma~\ref{lem:25-8-representatives}. The table at $\eta r$ generates. Monotonicity and the first comparison give the bounds on $f_*$.
+
+Apply \eqref{eq:26-volume} at the two larger radii and use \eqref{eq:36-tests} to get
+\[
+ \begin{aligned}
+ h\bigl((\alpha_\Gamma Y(\eta r))^T\bigr)&\Le f(\eta Tr)\Le2f_*,\\
+ h(B_N(\eta R_+r))&\Le f(\eta R_+r)+O(E)
+                          \Le f_*\exp(K^{.108})+O(E).
+ \end{aligned}
+\]
+Together with $f_*\Ge f$ this proves \eqref{eq:31-passing} for $r_N=\eta r$.
+\end{proof}
+
+% PP Pseudo-Proofs/34_diameter/1_passage.md#34_diameter/1_passage::lem::restriction
+\begin{lemma}\label{lem:34-1-restriction}
+Use the hypotheses of Lemma~\ref{lem:34-1-passing} and an input at level $j<J_*$ with its history of charges. If both ordinary comparisons pass, one can take a step with subgroup $H$ and generators $Z'$. The position on $H$ at radius $r_H=2Ur$ has log label size at least $f K^{-20}$. Either the restriction carries a charge greater than $\sigma\rho_j$ at the same level, or we have a low step with a reduction and can start sampling.
+\end{lemma}
+\begin{proof}
+Take the measured rank of Definition~\ref{def:26-6-test} based on the current history. It gives a trial by Lemma~\ref{lem:26-6-invariant} and Definition~\ref{def:26-7-trial}. The ordinary table is passing by Lemma~\ref{lem:34-1-passing}. Apply Proposition~\ref{prop:33-1-progress}, then Lemma~\ref{lem:26-7-reduce}. The step has $1\in Y_N\subseteq Z'\subseteq Y^U$ and $h(\alpha_H Z')\Ge f K^{-20}$. Form the new position using the old $N$ as its incoming soluble subgroup. By Lemma~\ref{lem:25-8-representatives} its table generates $H$ and covers $\alpha_H Z'$ at radius $2Ur$.
+
+With a charge, keep the family restricted to the new group, as allowed by Definition~\ref{def:26-1-entry} and Lemma~\ref{lem:25-5-normal}. In the other case keep the low-step generators $Z'$ for the reduction, even after taking the new table. Their images have quotient displacement at most $r_H$.
+\end{proof}
+
+% PP Pseudo-Proofs/34_diameter/1_passage.md#34_diameter/1_passage::prop::change
+\begin{proposition}\label{prop:34-1-change}
+After a reduction fix the generators $Z'$ and the probes. At a sampling radius $r=sr_H$ with integer $s\Ge s_0=\lceil Z^{1000(J_*+1)}\rceil$, write $b=f(r)$. Assume the hypotheses of Lemma~\ref{lem:34-1-passing} for this radius. If both sampling comparisons pass, there is an input at level $j+1$ on a subgroup $J\Le H$. The new generating set at radius $20sr_H$ has log label size at least $b/(4\lambda^2)$. The estimate \eqref{eq:28-transfer} holds for the return from $\widehat P_J$ to the family at the start of level $j$, under the hypotheses of Proposition~\ref{prop:27-5-passage}.
+\end{proposition}
+\begin{proof}
+The first comparison gives flatness in \eqref{eq:28-flat}, since $b\Ge he^{-4L_-}>K^{1/2}$. The sampling probes in Lemma~\ref{lem:27-3-tested} use the original generators $Z'$. They remain fixed as $s$ increases. Use Proposition~\ref{prop:27-5-passage} with the whole sampling table $Y_*=Y_H(3sr_H)$, obtaining $\mathcal A\subseteq Y_*$ with distinct $\alpha_H$ labels of log size at least $b/(2\lambda^2)$. It supplies the next family on
+\[
+ J=\langle Z_{\mathrm{new}}\rangle,\qquad
+ Z_{\mathrm{new}}=\mathcal A^{-1}\mathcal A\cup Y_{N_H},
+\]
+and the claimed reverse estimate.
+
+By Lemma~\ref{lem:34-1-passing}, $Y_*$ passes with log label size $b\Le f_*\Le2b$. Apply Lemma~\ref{lem:32-1-retention} to $\mathcal A$ as a subset of $Y_*$. That lemma uses only the table. In Definition~\ref{def:26-7-trial} we may take the empty rank sum at level $j$. We obtain
+\[
+ h(\alpha_J Z_{\mathrm{new}})\Ge
+  b/(2\lambda^2)-2b/K^{.119}-O(E)\Ge b/(4\lambda^2),
+\]
+by Definition~\ref{def:25-3-cost}. The new generators lie in $Y_*^2$, including the kernel generators. Using $N_H$ as incoming subgroup, Lemma~\ref{lem:25-8-representatives} gives generation and label coverage already at radius $12sr_H$. Enlarging to $20sr_H$ preserves both properties. The input rank bound holds throughout $J$ and thus survives this change of generators.
+\end{proof}
+\fi
+
+\section{The iteration through the rank levels}\label{sec:pp-34-2}
+\ifoutline\else
+It remains to check that we can always perform the tests at the required radii. We bound the log size of the current action from above, by displacement in $P$, and from below, by counting changes to the table. The resulting bounds on the numbers of failed tests apply to every initial segment of the iteration.
+
+% PP Pseudo-Proofs/34_diameter/2_forward.md#34_diameter/2_forward::def::procedure
+\begin{definition}\label{def:34-2-procedure}
+Assume $\log n>20a$ and $k>K^{.524}$. Start at $\Gamma=P$, $N=1$ and radius $2$ with the natural module and weight one as in Definition~\ref{def:26-1-entry}. Stop upon reaching level $J_*$. At any earlier level use the following rules.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item At an ordinary position, make the comparisons \eqref{eq:36-tests} with $\eta=1$. On failure increase the radius there. On success take the restriction in Lemma~\ref{lem:34-1-restriction}, using the current deterministic test. If charged, add the witness to the history, restrict the family and continue at radius $r_H$ in $H$.
+\item On a reduction, keep $Z'$, the test and its probes fixed. Go directly to sampling at $s=s_0$ and radius $sr_H$, using $\eta=3$ in \eqref{eq:36-tests}. On failure use the indicated larger $s$ for the same kernel. On success use Proposition~\ref{prop:34-1-change}. Start the next level at radius $20sr_H$ with its new family and empty history.
+\end{itemize}
+At any stage $f_{\mathrm{cur}}$ denotes the log label size of the standard table at the current radius, so it equals $b$ during sampling. For $i=1,2$ let $g_i$ count the radius increases made in response to comparison $i$, including ordinary and sampling tests. When both comparisons fail, count only the comparison chosen for the update.
+\end{definition}
+
+% PP Pseudo-Proofs/34_diameter/2_forward.md#34_diameter/2_forward::lem::prefix
+\begin{lemma}\label{lem:34-2-prefix}
+After any finite sequence of these operations for which the local estimates have applied,
+\begin{equation}\label{eq:36-log-volume}
+ k+g_1\log 2+g_2 K^{.108}-O_t(K^{.5001004}\log K)
+                       \Le\log f_{\mathrm{cur}}\Le k+25L.
+\end{equation}
+Including all comparisons and the next possible update, the logarithm of the largest required quotient radius is
+\begin{equation}\label{eq:36-radii}
+ O_t\bigl(\log Z+K^{.9994}+K^{.9124}\bigr)=o(K/\sqrt\ell).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The initial table contains $S$ by Lemma~\ref{lem:25-8-representatives}, so $f_{\mathrm{cur}}\Ge h$ there. At any subsequent position the actual table lies in $V_{X^{25}}$, whence $f_{\mathrm{cur}}\Le H(X^{25})\Le h e^{25L}$ by \eqref{eq:25-growth}.
+
+Each charged restriction has a witness as in Definition~\ref{def:26-4-history}, with measured rank above $\sigma\rho_j$. Enlarging the radius leaves the parent subgroup and both algebras unchanged. Thus \eqref{eq:27-charges} bounds the number of charged restrictions at a level by $O_t(K^{.5001004})$, uniformly for all prefixes. There are at most $J_*$ further restrictions giving reductions, and at most $J_*$ changes of level.
+
+Every restriction loses at most $20\log K$ from the log of the volume parameter by Lemma~\ref{lem:34-1-restriction}. Starting the sample at $s_0$ can only increase that parameter. A successful sample costs at most an additional $\log(4\lambda^2)$ by Proposition~\ref{prop:34-1-change}. Summing these losses and the gains from failed comparisons proves \eqref{eq:36-log-volume}. In particular,
+\[
+ \log f_{\mathrm{cur}}\Ge k-o(L_-),\qquad
+ g_1\log2+g_2K^{.108}\Le26L,
+\]
+for sufficiently large $Z$, since $.5001004<.50025<.5004$.
+
+The radii increase by at most $3T$ and $3R_+$ on failures, by $2U$ per restriction, and by $s_0$ and $20$ at entry to and exit from sampling. Include one extra factor of every kind for the next operation. Since $J_*$ is fixed, $\log s_0=O_t(\log Z)$ and $\log(2U)=O(K^{.499})$, the logarithm in question is bounded by a constant times
+\[
+ \log Z+(1+L+K^{.5001004})K^{.499}
+                 +(1+L K^{-.108})K^{.52}.
+\]
+The two sums of exponents are bounded by $.5004+.499=.9994$ and $.5004-.108+.52=.9124$. This proves \eqref{eq:36-radii} by \eqref{eq:25-weight-size}.
+\end{proof}
+
+% PP Pseudo-Proofs/34_diameter/2_forward.md#34_diameter/2_forward::prop::forward
+\begin{proposition}\label{prop:34-2-forward}
+On the extremal sequence the iteration reaches an input at level $J_*$. There and at the start of each earlier level the generating set is a standard table of radius $X^{o(1)}$, and its log label size is at least $h e^{-4L_-}$. Every change of level comes with the return assertion of Proposition~\ref{prop:34-1-change}.
+\end{proposition}
+\begin{proof}
+The initial inequalities hold by \eqref{eq:30-start-volume} and Proposition~\ref{prop:33-2-small}. The action of $P$ on itself by conjugation is faithful. Thus $Y(2)$ generates and has log label size at least $h$. The natural family is an input by Definition~\ref{def:26-1-entry}.
+
+For any completed prefix, \eqref{eq:36-log-volume} gives $f_{\mathrm{cur}}\Ge h e^{-o(L_-)}$ and \eqref{eq:36-radii} puts all radii needed for the next step in $[1,X^{o(1)}]$. Enlarging a table preserves generation. On restriction or change the new table generates by Lemma~\ref{lem:25-8-representatives}, using the generators constructed before applying the volume bounds at the new position. Thus the next tests and the indicated operation on success are justified, including the lower bound for the next log label size by the same prefix estimate. In particular the sample and its parent table satisfy the hypotheses of Proposition~\ref{prop:34-1-change} whenever that operation is used.
+
+These estimates apply uniformly to the iteration. Otherwise choose one first invalid operation for each member of a subsequence. The bounds of Lemma~\ref{lem:34-2-prefix} on the preceding prefixes put those operations within the asymptotic hypotheses of the local results, a contradiction. Finally for each sufficiently large $Z$ the prefix bounds limit the number of failures of either kind and the number of charges. There is at most one reduction at each of the $J_*$ nonterminal levels. Every nonterminal position therefore has a successor, and the iteration must terminate.
+\end{proof}
+\fi
+
+\section{Returning an element to the natural module}\label{sec:pp-34-3}
+\ifoutline\else
+At the last level we take a commutator with one of the generators in the final table. Its rank is controlled by the bound on the whole group in \eqref{eq:rank-input}. To return this element to $P$ we use the same displacement $\ell_P$ at every level. This avoids a change of word metric each time the subgroup changes.
+
+% PP Pseudo-Proofs/34_diameter/3_reverse.md#34_diameter/3_reverse::lem::last
+\begin{lemma}\label{lem:34-3-last}
+At the final input $(\Gamma,Y,\mathscr E)$ of Proposition~\ref{prop:34-2-forward} there is a $\widehat z\in\widehat P_\Gamma$ with
+\[
+ q_\Gamma(z)\ne1,\qquad
+ 1+\lambda_{\mathrm{ret}}(\widehat z)\Le D_1 X^{C_0+61},
+ \qquad r_{\mathscr E}(\widehat z)\Le\rho_{J_*}.
+\]
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:25-5-terminal} there exists $x\in P_\Gamma$ with $q_\Gamma(x)\ne1$ and $|x|_Y\Le D_1 X^{C_0+60}$. Its image cannot commute with every generator modulo the radical, since $q_\Gamma(P_\Gamma)$ is centerless by Lemma~\ref{lem:25-5-normal}. Take $y\in Y$ with $q_\Gamma([x,y])\ne1$. Lift $x$ to $\widehat P_\Gamma$ and $y$ to $\widehat\Gamma$. Then $\widehat z=[\widehat x,\widehat y]\in\widehat P_\Gamma$ by normality. Each letter of $Y$ has displacement at most $X^{25}$ and hence normalized length at most one by Definition~\ref{def:25-7-length}. This gives the length estimate.
+
+For either side of a space $E$, equivariance in Definition~\ref{def:26-1-family} gives
+\[
+ \operatorname{rank}(\theta_s(\widehat z)-I)
+  =\operatorname{rank}\bigl(\theta_s(\widehat x)-T_y\theta_s(\widehat x)\bigr)
+  \Le s_{A_s}(y).
+\]
+The equality follows by right multiplication by the invertible $T_y\theta_s(\widehat x)$. Use $R_E(\widehat z)=\theta_1(\widehat z)\theta_2(\widehat z)$, subadditivity of rank distance and \eqref{eq:rank-input} at $J_*$.
+\end{proof}
+
+% PP Pseudo-Proofs/34_diameter/3_reverse.md#34_diameter/3_reverse::prop::impossible
+\begin{proposition}\label{prop:34-3-impossible}
+For every sufficiently large $Z$, every eligible pair $(T,J)$ of Definition~\ref{def:25-1-weight} satisfies $\log D_J\Le\Phi(T,h(J))$.
+\end{proposition}
+\begin{proof}
+Suppose the assertion fails for arbitrarily large $Z$, and choose the maximizing pairs of Section~\ref{hyp:25-1-extremal}. Start with Lemma~\ref{lem:34-3-last} and use the changes of Proposition~\ref{prop:34-2-forward} in reverse order. Write $\Gamma_j,\mathscr E_j$ for the group and family at the start of level $j$. At each change the new group is $\Gamma_{j+1}$ and the group after the reduction is some $H\Le\Gamma_j$.
+
+Each application of \eqref{eq:28-transfer} multiplies one plus the normalized length by at most $X^{30000}$. Including all $J_*$ uses, the displacement of each projected element is therefore at most
+\[
+ D_1 X^{F+2C_0+61+30000J_*}\Le DX^{-9\mathscr R},
+\]
+by \eqref{eq:25-loss} and $\ell_P(x)=X^{F+C_0}\lambda_{\mathrm{ret}}(\widehat x)$. This verifies inductively the required bound $DX^{-8\mathscr R}$ before each application.
+
+Given $\widehat x_{j+1}\in\widehat P_{\Gamma_{j+1}}$ with nontrivial radical image, Proposition~\ref{prop:27-5-passage} returns $\widehat x_j\in\widehat P_H$ with $q_H(x_j)\ne1$. By Lemma~\ref{lem:25-5-normal} this puts $\widehat x_j$ in $\widehat P_{\Gamma_j}$ with $q_{\Gamma_j}(x_j)\ne1$. The return estimate is already for $\mathscr E_j$. Thus $r_j=r_{\mathscr E_j}(\widehat x_j)$ satisfies $r_j\ll r_{j+1}+nK^{-10}$, even when there were several charges within level $j$. As $J_*$ is fixed,
+\[
+ r_0\ll_t \rho_{J_*}+nK^{-10}
+    \ll_t nK^{-2.4}=o(n K^{-1.01}).
+\]
+The first family is the natural module of the cover with weight one. Consequently the nonidentity element $x_0\in P$ has projective support at most $r_0$, by using the scalar $1$ in the minimization. Since $x_0\in V_{DX^{-7\mathscr R}}$, this contradicts \eqref{eq:25-support}.
+\end{proof}
+\fi
+
+\ifoutline\else\Needspace{26\baselineskip}\fi
+\section{The diameter in terms of the group order}\label{sec:pp-34-4}
+\ifoutline\else
+If $v=L=\sqrt K$, the bounds $Kv\ell$ and $K^2/L$ for the two terms in \eqref{eq:25-weight-size} would exceed $B_0^{3/2}$ by factors asymptotic to $\ell^{5/2}$ and $\ell^{3/2}$, respectively. Decreasing $v$ reduces the dimension term in \eqref{eq:25-weight} but increases the bound on the number of charged restrictions. Increasing $L$ reduces the other term but permits more failed volume tests. For the first test a failure can multiply the radius by $3T$. The choices in \eqref{eq:25-scale} and \eqref{eq:iteration-scales} give
+\[
+ \frac{K\log K}{v\sigma}=o(L_-),\qquad
+ L\log(3T)=o(K/\sqrt\ell).
+\]
+In Lemma~\ref{lem:34-2-prefix} the first estimate controls the total loss in $\log f_{\mathrm{cur}}$ from charged restrictions. The second bounds the total increase in the logarithm of the radius from failures of the first test. With these choices the powers of $K$ in both bounds for $\Phi$ are strictly below $3/2$.
+
+% PP Pseudo-Proofs/34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main
+\phantomsection\label{proof:uniform}
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Let $X=\lceil\log |G|\rceil$ as in the theorem. Adjoin the identity and inverses to $S$ without changing the diameter. Apply Definition~\ref{def:25-1-scales} with $Z=X$, so that the internal parameter and its logarithm are
+\[
+ \begin{gathered}
+ B_0=\log X,\qquad \ell=1+\log(1+B_0),\\
+ X_{\mathrm{int}}=\lceil\exp(B_0\ell)\rceil,\qquad K=\log X_{\mathrm{int}}.
+ \end{gathered}
+\]
+If $G$ is small at $X_{\mathrm{int}}$, Lemma~\ref{lem:61-small} applied to a single factor gives $\log\Delta(G,S)\ll K$. For alternating groups the polynomial estimate of Proposition~\ref{prop:alternating} also gives this directly.
+
+Otherwise $(G,S)$ is eligible for the bound $Z=X$. For sufficiently large $X$, Proposition~\ref{prop:34-3-impossible} gives $\log D_S\Le\Phi(G,h(S))$. By \eqref{eq:diameter-comparison} and \eqref{eq:25-weight-size},
+\[
+ \begin{aligned}
+ \log\Delta(G,S)&\Le\log(200 X_{\mathrm{int}})+\Phi(G,h(S))\\
+                &\ll K+Kv\ell+K^2/L\\
+                &= K+K^{1.4999}\ell+K^{1.4996}\\
+                &\ll B_0^{3/2}.
+ \end{aligned}
+\]
+Here $K=B_0\ell+o(1)$ and $\ell=O(\log B_0)$ as $X\to\infty$. In the small case $K\ll B_0\ell\ll B_0^{3/2}$ as well. All constants are absolute. Increasing $C$ to include the finitely many smaller orders proves \eqref{eq:target}. Exponentiating and using $(\log X)^{3/2}=(\log X)(\log X)^{1/2}$ gives the first form, and taking logarithms gives the converse.
+\end{proof}
+\fi

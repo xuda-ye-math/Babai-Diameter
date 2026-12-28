@@ -18,13 +18,13 @@ Before a restriction we choose a three-layer flag on each side using only the pr
 <a id="26_ranks/6_charge::def::test"></a>`def::test` << [26_ranks/4_history::def::history](4_history.md#26_ranks/4_history::def::history), [26_ranks/1_actions::def::family](1_actions.md#26_ranks/1_actions::def::family), [26_ranks/2_weights::def::measured](2_weights.md#26_ranks/2_weights::def::measured), [26_ranks/1_actions::def::entry](1_actions.md#26_ranks/1_actions::def::entry)
 
 **Definition (Current flag and measured rank).**
-After each charged restriction independently choose $g_i$ uniformly in $\Delta_i$ for the mathematical construction in [history](4_history.md#26_ranks/4_history::def::history). In each block $(E,s)$ form the two covers $L_i,L_i'$ for the prefix $B_1,\ldots,B_i$ by [cover](5_covers.md#26_ranks/5_covers::lem::cover). From their laws set
+Before the $i$-th charge, take independent uniform $g_l\in\Delta_l$ for $l<i$ in the construction of [history](4_history.md#26_ranks/4_history::def::history). In each block $(E,s)$ form the two covers $L_i,L_i'$ for the prefix $B_1,\ldots,B_i$ by [cover](5_covers.md#26_ranks/5_covers::lem::cover). From their laws set
 
 $$
     W_i=C(L_i),\qquad U_i=C(L_i')^\circ
 $$
 
-as in [deterministic](5_covers.md#26_ranks/5_covers::lem::deterministic). At the next test use the layers $F$ of
+as in [deterministic](5_covers.md#26_ranks/5_covers::lem::deterministic). At index $i$ use the layers $F$ of
 
 $$
                        0\le W_i\cap U_i\le U_i\le E.
@@ -36,7 +36,9 @@ $$
            \ell_i(y)=\sum_{E,s}a_E\sum_{F} L_{A_{i,F}}(y),
 $$
 
-using $\lambda_E$ throughout, with zero layers omitted. The first and last layers are the ends. Changes of group or letters without a charge leave this choice of $W_i,U_i$ in place and use the current algebras. For an input before the first charge, $W_1=0$ and $U_1=E$.
+using $\lambda_E$ throughout, with zero layers omitted. The first and last layers are the ends. Changes of group or letters without a charge leave this choice of $W_i,U_i$ in place and use the current algebras. Before the first charge, $W_1=0$ and $U_1=E$.
+
+The test at index $i$ uses the distribution of $g_1,\ldots,g_{i-1}$ only. No actual restriction or witness depends on any realization. In particular one can fix a history first and then average over a product of uniform measures without conditioning on the choice of restrictions.
 
 ---
 
@@ -56,7 +58,7 @@ $$
                     \sum_\nu\omega_\nu\dim M_\nu\le14n .
 $$
 
-When the group is equipped with a current action, these operators on short words are determined by the current labels as in [equality](1_actions.md#26_ranks/1_actions::lem::equality).
+When the group is equipped with a current action, these operators at small parent displacement are determined by the current labels as in [equality](1_actions.md#26_ranks/1_actions::lem::equality).
 
 **Proof.**
 Each realized prefix is closed under independent multiplication by the current side by [total](4_history.md#26_ranks/4_history::lem::total). The distribution of the whole prefix is invariant under conjugation by the current group because $\Gamma_i\le\Delta_l$ for each $l<i$ and these earlier conjugators were chosen independently. Thus [cover](5_covers.md#26_ranks/5_covers::lem::cover) and [deterministic](5_covers.md#26_ranks/5_covers::lem::deterministic) give invariance under the group and the chosen side. Use [modules](1_actions.md#26_ranks/1_actions::lem::modules) for the other side. The same two lemmas give monotonicity and the bound $4\cdot8\cdot2\rho$ by [total](4_history.md#26_ranks/4_history::lem::total).
@@ -65,17 +67,21 @@ For each side the sum of the three maxima $s_{A_{i,F}}(y)$ is bounded by the max
 
 ---
 
-<a id="26_ranks/6_charge::prop::sum"></a>`prop::sum` << [def::test](#26_ranks/6_charge::def::test), [26_ranks/4_history::def::history](4_history.md#26_ranks/4_history::def::history), [26_ranks/1_actions::def::entry](1_actions.md#26_ranks/1_actions::def::entry), [25_comparison/1_weight::def::scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales)
+<a id="26_ranks/6_charge::prop::sum"></a>`prop::sum` << [def::test](#26_ranks/6_charge::def::test), [26_ranks/4_history::def::history](4_history.md#26_ranks/4_history::def::history), [26_ranks/1_actions::def::entry](1_actions.md#26_ranks/1_actions::def::entry), [25_comparison/1_weight::def::scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales), [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal)
 
 **Proposition (The charge for a level).**
 For $m$ successive charged restrictions as above,
 
 $$
        \sum_{i=1}^m\ell_i(x_i)
-                  \ll \rho\big(1+w+\log(2+mn/\rho)\big).
+                  \ll \rho\big(1+u+\log(2+mn/\rho)\big).
 $$
 
-In particular if $\ell_i(x_i)>\sigma\rho$ at every charge, then $m\ll w/\sigma$.
+In particular if $\ell_i(x_i)>\sigma\rho$ at every charge, then
+
+$$
+         m\ll u/\sigma=O(K^{.5001004}).
+$$
 
 **Proof.**
 
@@ -101,9 +107,9 @@ In particular if $\ell_i(x_i)>\sigma\rho$ at every charge, then $m\ll w/\sigma$.
    The sum of all potential increases is at most a constant times
 
    $$
-              q_*(1+w)+\sum_{i,E,s,F}a_E q\log(d_E/q).
+              q_*(1+u)+\sum_{i,E,s,F}a_E q\log(d_E/q).
    $$
 
-   Ignoring zero terms and applying concavity with weights $a_E q/q_*$ bounds the sum with the logarithm by $q_*\log(4mn/q_*)$ when $q_*>0$. This is $O(\rho(1+\log(2+mn/\rho)))$ since $u\log(1/u)$ is bounded above for $0<u\le64$. The potential stays nonnegative. Together with steps 1 and 2 this proves the first assertion.
+   Ignoring zero terms and applying concavity with weights $a_E q/q_*$ bounds the sum with the logarithm by $q_*\log(4mn/q_*)$ when $q_*>0$. This is $O(\rho(1+\log(2+mn/\rho)))$ by setting $z=q_*/\rho$ and bounding $z\log(1/z)$ above for $0<z\le64$. The potential stays nonnegative. Together with steps 1 and 2 this proves the first assertion.
 
-4. **Number of charges.** For $m\le\lceil K^2\rceil$ the logarithm in the result is $O(\log K)=o(w)$ since $\rho\ge nK^{-3}$. Thus $m\ll w/\sigma=o(K^2)$ if every charge is above the threshold. Applying this to prefixes rules out reaching the cutoff. $\blacksquare$
+4. **Number of charges.** For $m\le\lceil K^2\rceil$ the logarithm in the result is $O(\log K)=o(u)$ since $\rho\ge nK^{-3}$. Thus $m\ll u/\sigma=o(K^2)$ if every charge is above the threshold. Applying this to prefixes rules out reaching the cutoff. To get the displayed power use $u=O(K^{.5001})$ and $\sigma=K^{-.4t}$ with $t=10^{-6}$. $\blacksquare$

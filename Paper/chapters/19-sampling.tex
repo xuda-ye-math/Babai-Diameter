@@ -1,0 +1,700 @@
+\chapter{Measurements of translates}\label{ch:sampling}
+\ifoutline\else
+We need a product of short words whose conjugation action has two properties. For one prescribed matrix the random conjugate should concentrate near its mean. In other spaces we want the mean to be nearly invariant under a further random difference. A single law on the letters will give both estimates.
+
+The matrix on which concentration is needed depends on the averaging law. We choose a sequence of laws, minimizing a sum of trace powers at each step, and stop when the minimizing matrix changes little. Estimates on the derivative then allow us to restrict the commuting set while retaining control of both the matrix and the projections used to measure it.
+\fi
+
+\section{A common law for several actions}\label{sec:pp-20-1}
+\ifoutline\else
+First we approximate the powers of a positive contraction by a common family of resolvents. The sum of the absolute coefficients for the $j$th power is at most a constant depending on $l$ times $(j+1)^{-1/2}$. This permits the same law to control the errors at all positions in a product.
+
+% PP Pseudo-Proofs/20_measurements/1_translates.md#20_measurements/1_translates::lem::powers
+\begin{lemma}\label{lem:22-10-powers}
+For $l\Ge2$ and an integer $N\Ge1$ with $\log(2+N)\Le e^l$, there are real $t_a\Ge e^{-Cl}$, $1\Le a\Le M\Le e^{Cl}$, and real $c_{ja}$ for $0\Le j\Le N$ such that
+\begin{equation}\label{eq:resolvent-approximation}
+ \begin{aligned}
+   \sum_a|c_{ja}|&\Le e^{Cl}/\sqrt{j+1},\\
+   \sup_{0\Le x\Le1}\sqrt x
+       \biggl|(1-x)^j-\sum_a c_{ja}\frac{\sqrt{t_a}}{1+t_a x}\biggr|
+       &\Le e^{-l}/\sqrt{j+1}.
+ \end{aligned}
+\end{equation}
+Here $C$ is absolute and the zeroth power is identically one.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Fourier transforms for the large powers.} Choose $B=C_0l$ with $C_0$ a sufficiently large absolute constant. First suppose $j\Ge2B$. Put
+\[
+ g_j(u)=e^{u/2}(1-e^u)_+^j,\qquad h(u)=\frac{e^{u/2}}{1+e^u}.
+\]
+For $\widehat f(\zeta)=\int_{\mathbb R}f(u)e^{-i\zeta u}\,\D u$ we have
+\[
+ \widehat h(\zeta)=\frac{\pi}{\cosh(\pi\zeta)},\qquad
+ \widehat g_j(\zeta)=\frac{j!}{\prod_{b=0}^j(b+1/2-i\zeta)}.
+\]
+For the first identity integrate on a rectangle up to height $2\pi i$ and let its width tend to infinity. The vertical integrals vanish by exponential decay, the top integral is $e^{2\pi\zeta}$ times the bottom integral in the limit, and the only pole at $\pi i$ has residue $-i e^{\pi\zeta}$. For the second identity substitute $x=e^u$ and integrate by parts repeatedly. At zero, $\widehat g_j(0)\ll(j+1)^{-1/2}$ by $(1-x)^j\Le e^{-jx}$. Therefore
+\[
+ \int_{|\zeta|>B}|\widehat g_j(\zeta)|\,\D\zeta
+              \Le e^{-2l}/\sqrt{j+1}.
+\]
+Indeed in the quotient by $\widehat g_j(0)$ the factors $2\Le b\Le B/2$ are bounded by $1/\sqrt2$ and the factors $b=0,1$ together by $O(1/(1+\zeta^2))$.
+
+\noindent\textup{(2)}\enspace \emph{Truncation and a common grid.} Define the real function
+\[
+ a_j(v)=\frac1{2\pi}\int_{-B}^{B}
+        \frac{\widehat g_j(\zeta)}{\widehat h(\zeta)}
+                             e^{i\zeta v}\,\D\zeta.
+\]
+Conjugate symmetry makes $a_j$ real. The logarithmic derivative on the real axis satisfies
+\[
+ \biggl|\frac{\widehat g_j'(\zeta)}{\widehat g_j(\zeta)}\biggr|
+ \Le\sum_{b=0}^j(b+1/2)^{-1}\ll\log(j+2)\ll e^l.
+\]
+Thus $\widehat g_j/\widehat h$ and its derivative are bounded by $e^{O(l)}/\sqrt{j+1}$ on $[-B,B]$. Differentiating in $v$ and integrating by parts in $\zeta$ gives
+\[
+ |a_j(v)|+|a_j'(v)|+|v a_j(v)|\Le e^{C_2l}/\sqrt{j+1},
+\]
+for an absolute $C_2$. By Fubini, $a_j*h$ is the frequency truncation of $g_j$ to $[-B,B]$. For the inversion step one can first insert $e^{-\varepsilon\zeta^2/2}$ in the full inverse integral. By the Gaussian integral this convolves $g_j$ with the centered normal density of variance $\varepsilon$, so continuity gives $g_j$ as $\varepsilon\downarrow0$. The integrable transform allows the same limit inside the integral.
+
+For $u\Le0$ restrict the convolution integral in $v$ to
+\[
+ -e^{(C_2+8)l}\Le v\Le (2C_2+16)l.
+\]
+On the left use the bound for $v a_j(v)$ and the integral of $h$. On the right use $h(u-v)\Le e^{-v/2}$. The omitted tails are $O(e^{-8l}/\sqrt{j+1})$. A common uniform grid with mesh comparable to $e^{-(3C_2+30)l}$ approximates the integral by a Riemann sum within the same bound, using the interval length, the derivative estimate and boundedness of $h,h'$.
+
+This uses at most $e^{O(l)}$ points. The weights, the mesh times $a_j(v_a)$, have absolute sum $\Le e^{O(l)}/\sqrt{j+1}$. With $x=e^u$ and $t_a=e^{-v_a}$,
+\[
+ h(u-v_a)=\sqrt x\frac{\sqrt{t_a}}{1+t_a x}.
+\]
+The estimates give the claim on $(0,1]$, and at zero the weighted inequality is automatic.
+
+\noindent\textup{(3)}\enspace \emph{Interpolation for the small powers.} For $0\Le j<2B$ interpolate $F(t)=(1+tx)^{-1}$ at $m=\lceil C_3l\rceil$ equally spaced nodes in $[1/32,1/16]$, including the endpoints. For the interpolation polynomial $p(t)$ of degree less than $m$,
+\[
+ F(t)-p(t)=\frac{(-x)^m\prod_a(t-t_a)}
+                      {(1+tx)\prod_a(1+t_a x)}.
+\]
+This follows by multiplying by $1+tx$, using the roots and evaluating at $-1/x$ when $x>0$. Thus on $|t|=1/8$ the error is at most $2(3/16)^m$. Take the sum
+\[
+ \sum_{b=0}^j\binom jb[t^b]p(t).
+\]
+By the Cauchy coefficient estimate this differs from $(1-x)^j$ by at most $2\cdot9^j(3/16)^m$. Take $C_3$ sufficiently large. Each Lagrange basis polynomial on this circle is bounded by $e^{O(m)}$, since its denominator has modulus $[32(m-1)]^{1-m}(a-1)!(m-a)!$ and $(a-1)!(m-a)!\Ge (m-1)!/2^{m-1}$.
+
+The combined coefficients of $F(t_a)$ thus have absolute sum $e^{O(l)}$, which also permits division by $\sqrt{t_a}$ and inclusion of the factor $1/\sqrt{j+1}$ by enlarging the absolute constant. Unite the two grids.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/1_translates.md#20_measurements/1_translates::lem::sampling
+\begin{lemma}\label{lem:22-10-sampling}
+Take a finite nonempty set of labels with uniform law $\nu$, and unitaries $U_g$ on $\mathbb C^d$ indexed by these labels. Let $R_g$ denote $Z\mapsto U_g Z U_g^*$ on the real Hilbert space of matrices with inner product $\operatorname{Re}\operatorname{tr}(Z^*Z')$. Suppose $M$ is a positive contraction, $l\Ge2$, $\log(2+N)\Le e^l$, $N$ a positive integer and $\ell\Ge1$. There is a law $\mu$ with relative entropy
+\[
+ D(\mu\Vert\nu)\Le e^{Cl}d/\ell,
+\]
+for an absolute constant $C$. For independent $g_i,h_i$ of law $\mu$ put $G=\prod_{i=1}^N U_{g_i}^*U_{h_i}$, $A=\mathbb E_\mu R_g$, $B=A^*A$. Then
+\begin{equation}\label{eq:sample-concentration}
+ \begin{aligned}
+         GMG^*&=Q+Y+Z,\qquad Q=B^NM=\mathbb E GMG^*,\\
+       \mathbb E e^{\langle D_1,Y\rangle}
+             &\Le\exp\bigl(e^{Cl}\ell\norm{D_1}_2^2/2\bigr)
+                            \qquad\text{for every }D_1,\\
+       \mathbb E\norm{Z}_2^2&\Le e^{-2l}d,
+ \end{aligned}
+\end{equation}
+with $Y,Z$ centered. Here $Q$ is a positive contraction and $G^*$ has the same law as $G$.
+
+For any family of unitaries $V_g$ on a Hilbert space and $C_1=(\mathbb E_\mu V_g)^*(\mathbb E_\mu V_g)$ we also have, for any vector $T_0$,
+\begin{equation}\label{eq:sample-averaging}
+ \begin{aligned}
+    \mathbb E\Bigl(\prod_{i=1}^N V_{g_i}^*V_{h_i}\Bigr)T_0&=C_1^N T_0,\\
+   \mathbb E_{g,h\sim\mu}\norm{(V_g^*V_h-I) C_1^N T_0}^2
+                           &\Le2\norm{T_0}^2/(2N+1),
+ \end{aligned}
+\end{equation}
+with independent $g,h$.
+\end{lemma}
+\begin{proof}
+\textup{(1)} Use \eqref{eq:resolvent-approximation} with accuracy parameter $2l$. Minimize, over laws $\mu$ and matrices $Q_a,D_a$,
+\[
+ \ell D(\mu\Vert\nu)+\sum_a\bigl(\norm{M-Q_a}_2^2+
+             t_a\mathbb E_\mu\norm{R_g Q_a-D_a}_2^2\bigr).
+\]
+For fixed $\mu$ the quadratic minimum occurs at
+\[
+ D_a=A Q_a,\qquad Q_a=(I+t_a(I-B))^{-1}M,
+\]
+by first minimizing over $D_a$ and then differentiating in $Q_a$. These choices are continuous in $\mu$ since $0\Le B\Le I$, so the full minimum exists. Compare to $Q_a=D_a=0$, $\mu=\nu$ to get the entropy bound, using $\norm{M}_2^2\Le d$.
+
+\noindent\textup{(2)} With $Q_a,D_a$ fixed at the minimum, $\mu$ is proportional to $\nu$ times the weight $\exp(-\sum_a t_a\norm{R_g Q_a-D_a}_2^2/\ell)$. Indeed the entropy and expectation terms equal $\ell$ times the relative entropy to the normalized weighted law minus $\ell$ times the log normalizer. Change one $D_a$ to $D_a+H$ and minimize in the law again. By minimality, comparing the two normalizers gives
+\[
+ \mathbb E_\mu\exp((2t_a/\ell)\langle H,R_g Q_a-AQ_a\rangle)
+                        \Le\exp(t_a\norm{H}_2^2/\ell).
+\]
+Changing instead $Q_a$ to $Q_a+H$ gives
+\[
+ \mathbb E_\mu\exp((2t_a/\ell)\langle H,R_g^*D_a-A^*D_a\rangle)
+                        \Le\exp((1+t_a)\norm{H}_2^2/\ell).
+\]
+Here the deterministic linear term cancels using $M-Q_a=t_a(Q_a-A^*D_a)$. Say a centered vector has parameter $v$ if the exponential moment tested against $H$ is at most $\exp(v\norm{H}_2^2/2)$. The two centered vectors inside the tests, after multiplication by $\sqrt{t_a}$, have parameters bounded by $e^{O(l)}\ell$, since $t_a^{-1}\Le e^{O(l)}$.
+
+For $S=R_g^*R_h$ with independent labels use
+\[
+ (S-B)Q_a=R_g^*(R_h Q_a-D_a)+(R_g^*D_a-A^*D_a).
+\]
+Conditioning first on $g$ gives the same bound for the parameter of $\sqrt{t_a}(S-B)Q_a$. Put
+\[
+ T_j=\sum_a c_{ja}\sqrt{t_a} Q_a,\qquad W_j=B^j M-T_j.
+\]
+H\"older's inequality with weights proportional to $|c_{ja}|$ bounds the parameter of $(S-B)T_j$ by $e^{O(l)}\ell/(j+1)$. The weighted approximation from Lemma~\ref{lem:22-10-powers} applied to $I-B$ gives
+\[
+ \mathbb E\norm{(S-B)W_j}_2^2=\langle W_j,(I-B^2)W_j\rangle
+       \Le 2\langle W_j,(I-B)W_j\rangle\Le2e^{-4l}d/(j+1).
+\]
+\noindent\textup{(3)} Writing $S_i=R_{g_i}^*R_{h_i}$ we have the exact expansion
+\[
+ GMG^*-B^NM=\sum_{i=1}^N
+         S_1\cdots S_{i-1}(S_i-B)(T_{N-i}+W_{N-i}).
+\]
+Take the $T$ terms as $Y$ and the $W$ terms as $Z$. Each is a sum of martingale differences for the successive choices. Conditional exponential estimates for $Y$ multiply, since earlier isometries preserve the test norm. Their parameters sum to at most $e^{O(l)}\ell(1+\log N)=e^{O(l)}\ell$.
+
+The $Z$ terms are orthogonal in mean square, with total squared norm in expectation at most $2e^{-4l}d(1+\log N)\Le e^{-2l}d$. Inversion of $G$ interchanges the pairs in reverse order. The other expectation formula is immediate by independence and its squared difference estimate follows from
+\[
+ 2\langle T_0,C_1^{2N}(I-C_1)T_0\rangle
+                 \Le2\norm{T_0}^2/(2N+1),
+\]
+by spectral calculus.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/1_translates.md#20_measurements/1_translates::lem::translate
+\begin{lemma}\label{lem:22-10-translate}
+Let $V_s$ be increasing balls in a group and let $\mu$ be a law on $V_r$ of relative entropy at most $h_1$ from the uniform law. Suppose $\log |V_{r+\rho}|-\log |V_r|\Le h_2$. If $B\subseteq V_r$ has $\mu(B)\Ge1/4$, then for any finite nonempty family of labels with values $x\in V_\rho$, one can keep labels of log loss at most $4(h_1+\log2)+h_2$ and find a common $z\in V_{r+\rho}$ with $zx\in B$ on all retained labels.
+\end{lemma}
+\begin{proof}
+Condition on membership in $B$ and use Lemma~\ref{lem:93-calculus} to obtain
+\[
+ h_1\Ge\log |V_r|-\mathsf H(\mu)
+     \Ge\mu(B)\log(|V_r|/|B|)-\log2.
+\]
+For each label the $|B|$ possible left translators lie in $V_{r+\rho}$. Average over this ball and use the size bounds.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/1_translates.md#20_measurements/1_translates::def::sampling_scale
+\begin{definition}\label{def:22-10-sampling-scale}
+Return to the short model of Definition~\ref{def:22-1-detection-data}. Take $\rho,N,\Lambda$ from \eqref{eq:18-scales}. For $g\in V_{4L}$ write $U_g=\pi(g)$. We use actual matrix products for the unitaries $G$ of Lemma~\ref{lem:22-10-sampling}. A corresponding group element is the product with each factor $U_g^* U_h$ replaced by $g^{-1}h$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/1_translates.md#20_measurements/1_translates::lem::local_law
+\begin{lemma}\label{lem:22-10-local-law}
+Fix $C_h,C_l\Ge1$. There is a common $r$ with $\rho\Le r\Le\rho e^{(C_h+2)W}$, and for each positive contraction $M$ a law $\mu$ on $V_r$ such that
+\begin{equation}\label{eq:sampling-cost}
+ \log|V_{r+\rho}|-\log|V_r|\Le f e^{-C_h W},\qquad
+           D(\mu\Vert\operatorname{Unif}(V_r))\Le f e^{-C_hW}.
+\end{equation}
+In particular \eqref{eq:sample-concentration} and \eqref{eq:sample-averaging} hold with $l=C_l W$ and $\ell=e^{O_{C_h,C_l}(W)}$. Each product $G$ has a corresponding group element in $V_{2Nr}$, with Hilbert--Schmidt model error at most $2N\varepsilon\sqrt d$. For every fixed $c>0$ we have $e^{cW}Nr\Le e^{\mathcal L_{1.8}}<L$.
+\end{lemma}
+\begin{proof}
+Take consecutive intervals of length $\rho$ starting at $\rho$ up to $\lceil e^{(C_h+1)W}\rceil\rho+\rho$. These endpoints are all at most $L$, by Lemma~\ref{lem:22-1-comparisons}. The total increase is at most $\log |V_{4L}|\Le3f$. Choose an interval with the indicated bound. Apply Lemma~\ref{lem:22-10-sampling} on its left ball.
+
+Here $\log(2+N)\Le e^{C_lW}$, $d/f\Le e^W$, so taking $\ell=e^{(CC_l+C_h+2)W}$ with the absolute constant of that lemma suffices. The radius assertion follows from $\mathcal L_{1.75}+O(\mathcal L_{1.7}+W)=o(\mathcal L_{1.8})$, and local multiplication on prefixes proves the error bound.
+\end{proof}
+\fi
+
+\section{A sum of trace powers}\label{sec:pp-20-2}
+\ifoutline\else
+Keep the short model of Definition~\ref{def:22-1-detection-data} and the sampling rule in Definition~\ref{def:22-10-sampling-scale}. We iterate an averaging map on each of two positive operators and take a geometric average of the iterates. Only products of the fixed length $N$ will be interpreted as words in the group.
+
+% PP Pseudo-Proofs/20_measurements/2_design.md#20_measurements/2_design::def::geometry
+\begin{definition}\label{def:22-11-geometry}
+Let $H=\mathbb C^d$ and $\mathscr H=H\otimes\bar H$, identified with matrix vectors by $u\otimes\bar v\leftrightarrow uv^*$. Use $\operatorname{tr}$ on $H$, $\operatorname{Tr}$ on $\mathscr H$, and partial traces specified on simple tensors by $\operatorname{Tr}_2(A\otimes B)=(\operatorname{tr}B)A$ and $\operatorname{Tr}_1(A\otimes B)=(\operatorname{tr}A)B$. Write $|Y\rangle\langle Y|$ for a matrix vector's outer product and $\widehat U=U\otimes\bar U$, which acts by $Y\mapsto UYU^*$.
+
+Take two families of projections $P_a,Q_b$ on $H$, mutually orthogonal within each family, and a bipartite graph $\mathcal R$ on their indices. Each rank and each degree is at most $r_b\Le e^{C_bW}$ with $C_b$ fixed. Set $\Pi=\sum_a P_a$. Either family may be empty. Fix $C_D,C_t,C_h\Ge1$ and put
+\begin{equation}\label{eq:design-parameters}
+ D_*=e^{C_D W},\quad B_*=D_*^2,\quad \tau=e^{-C_t W},
+   \quad p=\lceil\mathcal H/W\rceil,\quad \alpha=e^{C_\alpha\mathcal H},
+\end{equation}
+with another fixed constant $C_\alpha\Ge1$. A feasible matrix satisfies $V=V\Pi$, $\norm{V}\Le D_*$. For $D_a(V)=VP_aV^*$ define two operators
+\begin{equation}\label{eq:design-operators}
+ \mathcal E(V)=\sum_a |D_a(V)\rangle\langle D_a(V)|,\qquad
+ \mathcal J(V)=\sum_{(a,b)\in\mathcal R}D_a(V)\otimes\overline{Q_b}.
+\end{equation}
+To control the operator and both of its partial traces at once, put
+\[
+ \mathfrak b(T_0)=\max\bigl(\norm{T_0},\norm{\operatorname{Tr}_1 T_0},\norm{\operatorname{Tr}_2 T_0}\bigr)
+       \qquad (T_0\Ge0\text{ on }\mathscr H).
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/2_design.md#20_measurements/2_design::def::design
+\begin{definition}\label{def:22-11-design}
+Choose the common radius in Lemma~\ref{lem:22-10-local-law} for $C_h$ and $C_l=5C_t$. Given laws $\mu_i$ on this ball put $U=\pi(g)^*\pi(h)$ with independent $g,h$ of law $\mu_i$ and define on operators on $\mathscr H$
+\[
+ \mathcal P_i(T_0)=\mathbb E\widehat U T_0\widehat U^*,\qquad
+ \mathcal G_i=z\sum_{m\Ge0}(1-z)^m\mathcal P_i^m,\qquad z=1/N.
+\]
+With $\mathcal B$ ranging over the two operators $\mathcal E,\mathcal J$ define
+\begin{equation}\label{eq:trace-objective}
+ R_{i,\mathcal B}(V)=\mathcal G_i(\mathcal B(V)),\qquad
+ \Phi_j(V)=\norm{V-\Pi}_2^2+
+            \frac{\alpha}{2p}\sum_{i\Le j,\mathcal B}\operatorname{Tr}
+                                             R_{i,\mathcal B}(V)^p.
+\end{equation}
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/2_design.md#20_measurements/2_design::lem::convex
+\begin{lemma}\label{lem:22-11-convex}
+The two operators $\mathcal B(V)$ are positive semidefinite with $\mathfrak b(\mathcal B(V))\Le e^{O(W)}$ and trace $\Le d e^{O(W)}$, uniformly on the feasible set. The same holds for $R_{i,\mathcal B}$. The constants in these bounds depend only on $C_D,C_b$. The objective after subtraction of $\norm{V-\Pi}_2^2$ is convex over real lines.
+\end{lemma}
+\begin{proof}
+In the first expression of \eqref{eq:design-operators}, factor out $V\otimes\bar V$ and its adjoint, leaving a sum of outer products of orthogonal vectors $P_a$ of squared norms at most $r_b$. The partial traces are $\sum_a D_a^2$ and its conjugate, bounded in norm by $D_*^4$ because $\sum_a D_a\Le D_*^2 I$. For $\mathcal J$ factor out $V\otimes I$ and its adjoint, leaving a projection.
+
+Its first-space marginal is $\sum_{a,b\sim a}\operatorname{rank}(Q_b)D_a$, bounded by $r_b^2D_*^2I$. The other is $\sum_{a,b\sim a}\operatorname{tr}(D_a)\overline{Q_b}$ with the same bound. Partial trace gives the trace bounds. Unitary averages preserve all these bounds and positivity.
+
+The map $\mathcal P_i$ is a positive self-adjoint contraction in Hilbert--Schmidt inner product. Indeed it equals $\mathcal U^*\mathcal U$ with $\mathcal U$ the mean action $T_0\mapsto\widehat{\pi(g)}T_0\widehat{\pi(g)}^*$. Thus $\mathcal G_i$ is self-adjoint.
+
+As a map on matrix vectors $\mathcal E(V)$ sends positive semidefinite matrices to positive semidefinite matrices. This property is preserved by $\mathcal G_i$, since each summand is an average of conjugations of the map by unitary conjugations, and is also preserved by composition.
+
+Along a real line write $R=R_{i,\mathcal B}(V)$. The second derivative of $\operatorname{Tr} R^p$ is
+\[
+ p\sum_{k=0}^{p-2}\operatorname{Tr}(R^k R' R^{p-2-k}R')
+             +p\operatorname{Tr}(R^{p-1}R'').
+\]
+Each term of the sum is a squared norm before multiplication by $p$. For $\mathcal J$, $R''$ is positive semidefinite, since $D_a''=2V' P_a(V')^*$. For $\mathcal E$ write $S=\mathcal G_i(R^{p-1})$, moving the average to the other side of the trace. Then $S$ is positive semidefinite and preserves positive semidefinite matrices. We have
+\[
+ \operatorname{Tr}(R^{p-1}R'')
+    =2\sum_a \bigl(\langle D_a',S D_a'\rangle+
+                    \operatorname{Re}\langle D_a'',S D_a\rangle\bigr)
+               \Ge0.
+\]
+Here the first summand uses operator positivity and the second uses positivity of both matrices in the inner product. This proves convexity.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/2_design.md#20_measurements/2_design::def::optimum
+\begin{definition}\label{def:22-11-optimum}
+Set $V^{(0)}=\Pi$. At step $i$ use Lemma~\ref{lem:22-10-local-law} with $M=V^{(i-1)}(V^{(i-1)})^*/B_*$ to choose $\mu_i$. Let $V^{(i)}$ minimize $\Phi_i$ of \eqref{eq:trace-objective} on the feasible set. This exists by compactness and is unique by Lemma~\ref{lem:22-11-convex}. Stop at the first $j$ with
+\begin{equation}\label{eq:trace-stopping}
+ \norm{V^{(j)}-V^{(j-1)}}_2\Le\tau^4\sqrt d.
+\end{equation}
+Write $V=V^{(j)}$, $M=VV^*/B_*$, $D_a=D_a(V)$ and abbreviate $R_{i,\mathcal B}(V)$ by $R_{i,\mathcal B}$. The final law means $\mu_j$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/2_design.md#20_measurements/2_design::lem::stopping
+\begin{lemma}\label{lem:22-11-stopping}
+We have $j\Le2\tau^{-8}$. For $G$ sampled from the final law as in Lemma~\ref{lem:22-10-sampling},
+\[
+ GMG^*=Q+Y+Z,\qquad Q=\mathbb E GMG^*,\qquad
+               \mathbb E\norm{Z}_2^2\Le25\tau^8 d,
+\]
+where $Y$ is centered and for every matrix $D_1$,
+\[
+ \mathbb E\exp(\operatorname{Re}\operatorname{tr}(D_1^*Y))
+               \Le\exp(e^{O(W)}\norm{D_1}_2^2/2).
+\]
+One may replace $V$ in $M$ by its restriction to a union of blocks omitting total rank at most $\tau^8d$, with the mean adjusted and the bound for the remainder enlarged to $64\tau^8d$. The exponential moment constant depends only on $C_h,C_t$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:22-11-convex}, at a minimizer $V^{(i-1)}$ the value of $\Phi_{i-1}$ at any feasible point exceeds its minimum by at least the squared distance to the minimizer. Indeed the first directional derivative towards that point is nonnegative and the quadratic term contributes the squared distance beyond the tangent.
+
+Since the added terms of $\Phi_i$ are nonnegative, each unsuccessful step increases the minimum by more than $\tau^8 d$. All minima are at most $d$ by comparison with zero.
+
+By \eqref{eq:trace-stopping} the normalized matrices $M$ at the last two steps differ by at most $2\tau^4\sqrt d$ in Hilbert--Schmidt norm, using $D_*\Ge1$. The contraction from the preceding step has the asserted concentration by \eqref{eq:sample-concentration} and Lemma~\ref{lem:22-10-local-law}, with remainder of root mean square at most $\tau^5\sqrt d$.
+
+Change the matrix and its mean, costing at most $4\tau^4\sqrt d$. Deleting input blocks subtracts from $M$ a positive contraction of rank at most $\tau^8d$, with the further change to the centered variable at most $2\tau^4\sqrt d$. These changes affect only the remainder.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/2_design.md#20_measurements/2_design::lem::tail
+\begin{lemma}\label{lem:22-11-tail}
+Fix $C_\theta\Ge1$ and set $\theta=e^{-C_\theta W}$. For $C_\alpha$ sufficiently large in terms of $C_D,C_b,C_\theta$, there are projections $J_{\mathcal B}$ on $\mathscr H$ of rank at most
+\[
+ m_*=d\exp(-C_\alpha\mathcal H/2),
+\]
+such that
+\[
+ \mathbb E_G\widehat G\,\mathcal B(V)\,\widehat G^*
+              \Le 2\theta I+e^{O(W)} J_{\mathcal B}
+              \qquad(\mathcal B=\mathcal E,\mathcal J).
+\]
+Here $G$ uses the final law. The right coefficient depends only on $C_D,C_b$. The inequality continues to hold on deleting any input blocks from $V$.
+\end{lemma}
+\begin{proof}
+Write $T_0=\mathcal B(V)$, $\mathcal P=\mathcal P_j$, $R=R_{j,\mathcal B}$, and $b_*=e^{O(W)}\Ge1$ for the bound on $\norm{T_0}$ in Lemma~\ref{lem:22-11-convex}. The left side is $\mathcal P^N(T_0)$. We first compare this operator with nearby integer powers.
+
+On $1/2\Le s\Le3/2$ approximate $\mathcal P^{Ns}(T_0)$ by an operator-valued polynomial $B(s)$ of degree $m=\lceil200K\rceil$. For each eigenvalue $0<x\Le1$ of the map $\mathcal P$ expand $x^{Ns}$ at $s=1$ to degree $m$.
+
+Its modulus on $|s-1|=3/4$ is at most one, so the Taylor remainder on the real interval is $\Le3(2/3)^{m+1}$. Use zero for $x=0$. The spectral theorem on the Hilbert space of operators and $\norm{T_0}_2\Le d b_*$ bound the approximation error in operator norm by $e^{-20K}$.
+
+On this interval $\sup_s\norm{B'(s)}\ll m^3\sup_s\norm{B(s)}$. In fact for a scalar matrix coefficient use the finite cosine expansion after $s=1+\tfrac12\cos u$. Orthogonality bounds each cosine coefficient by twice the supremum and $|\sin(hu)|\Le h|\sin u|$ bounds the derivative in $s$ of its $h$th cosine by $2h^2$.
+
+Take the supremum over unit test vectors. On the grid $Ns\in\mathbb Z$ the original operator has norm at most $b_*$ since it is an average of unitary conjugates. The mesh $1/N=o(m^{-3})$ therefore gives $\sup_s\norm{B(s)}\Le2b_*$. For every integer $h$ with $0\Le h-N\Le c\theta N/(K^3b_*)$, $c>0$ sufficiently small,
+\[
+ \mathcal P^h(T_0)\Ge\mathcal P^N(T_0)-\theta I.
+\]
+The geometric weights on these integers sum to at least a constant times $\theta/(K^3 b_*)$, and all other terms are positive. Hence
+\[
+ \mathcal P^N(T_0)\Le\theta I+C' K^3 b_*\theta^{-1}R.
+\]
+By the objective at zero, $\operatorname{Tr} R^p\Le2p d/\alpha$. The dimension of the spectral subspace of $\mathcal P^N(T_0)$ above $2\theta$ is at most
+\[
+ (C' K^3 b_* \theta^{-2})^p\, 2p d/\alpha\Le m_*,
+\]
+by the min-max principle, using $pW=(1+o(1))\mathcal H$ and $\log K=o(W)$. Take that subspace as $J_{\mathcal B}$. Since $\norm{\mathcal P^N(T_0)}\Le b_*$ this proves the claim. Deleting blocks removes positive summands in either expression before averaging.
+\end{proof}
+\fi
+
+\section{The derivative at the minimum}\label{sec:pp-20-3}
+\ifoutline\else
+We now keep the minimizing matrix $V$ and the laws $\mu_i$ of Definition~\ref{def:22-11-optimum} fixed. We compute the contribution of each term of \eqref{eq:trace-objective} to the derivative. The test of approximate commutation will involve the square roots of the positive operators $c_{\mathcal B}\alpha S_\nu$ defined below.
+
+% PP Pseudo-Proofs/20_measurements/3_derivative.md#20_measurements/3_derivative::def::gradients
+\begin{definition}\label{def:22-12-gradients}
+For each $\nu=(i,\mathcal B)$, $1\Le i\Le j$, $\mathcal B=\mathcal E$ or $\mathcal J$, use
+\[
+ S_\nu=\mathcal G_i(R_{i,\mathcal B}^{p-1}),\qquad
+ A_\nu=\sqrt{c_{\mathcal B}\alpha S_\nu},\qquad
+           c_{\mathcal E}=1,\quad c_{\mathcal J}=1/2.
+\]
+Define the contribution to the derivative on block $P_a$ by
+\[
+ \begin{aligned}
+    B_{\nu a}&=(A_\nu^2 D_a)VP_a &&(\mathcal B=\mathcal E),\\
+    B_{\nu a}&=\sum_{b\sim a}
+       \operatorname{Tr}_2\bigl(A_\nu^2(I\otimes\overline{Q_b})\bigr)VP_a
+                                           &&(\mathcal B=\mathcal J).
+ \end{aligned}
+\]
+In the first line $A_\nu^2 D_a$ is the operator $A_\nu^2$ applied to the matrix vector $D_a=VP_aV^*$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/3_derivative.md#20_measurements/3_derivative::lem::stationarity
+\begin{lemma}\label{lem:22-12-stationarity}
+There is $L_0\Ge0$ on $H$ such that
+\begin{equation}\label{eq:trace-stationarity}
+ \Pi=V+\sum_{\nu,a} B_{\nu a}+L_0 V,\qquad
+ L_0(VV^*-B_*I)=0,\qquad \norm{L_0 V}_1\Le d/D_*.
+\end{equation}
+Let $q_{\nu a}=\operatorname{Re}\operatorname{tr}((VP_a)^*B_{\nu a})$. For orthonormal bases $(e_{bh})_h$ of the images of $Q_b$ these numbers are
+\[
+ \begin{aligned}
+      q_{\nu a}&=\norm{A_\nu D_a}_2^2 &&(\mathcal B=\mathcal E),\\
+      q_{\nu a}&=\sum_{b\sim a,h}\norm{A_\nu(VP_a\otimes\bar e_{bh})}_2^2
+                                           &&(\mathcal B=\mathcal J).
+ \end{aligned}
+\]
+In the last line the norm is for a map from $H$ to $\mathscr H$, with $VP_a\otimes\bar e_{bh}$ sending $x$ to $VP_a x\otimes\bar e_{bh}$. We have
+\[
+ \begin{gathered}
+          \sum_\nu q_{\nu a}\Le \operatorname{rank}P_a,\qquad
+          \sum_{\nu,a} q_{\nu a}=
+             \alpha\sum_{i,\mathcal B}c_{\mathcal B}
+                         \operatorname{Tr}R_{i,\mathcal B}^p\Le d,\\
+          \mathfrak b(A_\nu^2)\Le e^{O(\mathcal H)},\qquad
+                       \norm{A_\nu}_2^2\Le d e^{O(W)}.
+ \end{gathered}
+\]
+The implied constants in the last line may depend on $C_D,C_b,C_\alpha$. We allow this dependence also when using these bounds in the rest of this section.
+\end{lemma}
+\begin{proof}
+In differentiation at $V$ replace the objective by the following function of a feasible $X_0$, keeping $A_\nu$ fixed,
+\begin{equation}\label{eq:fixed-objective}
+ \Psi(X_0)=\norm{X_0-\Pi}_2^2+
+   \tfrac12\sum_{\nu=(i,\mathcal E),a}\norm{A_\nu D_a(X_0)}_2^2
+   +\sum_{\nu=(i,\mathcal J),a,b\sim a,h}
+                     \norm{A_\nu(X_0P_a\otimes\bar e_{bh})}_2^2.
+\end{equation}
+Indeed the derivative of a trace power contribution is $\tfrac\alpha2\operatorname{Tr}(S_\nu\,\D\mathcal B)$ by self-adjointness of $\mathcal G_i$. Both sums are the corresponding linear functionals of $\mathcal B(X_0)$. The first is convex by the positivity argument in Lemma~\ref{lem:22-11-convex} applied with fixed $S_\nu$, and the second is a squared norm. Their derivative at $V$ in direction $Y$ equals
+\[
+ 2\operatorname{Re}\operatorname{tr}
+      \Bigl(Y^*\sum_{\nu,a} B_{\nu a}\Bigr).
+\]
+For the first use $\D D_a=YP_aV^*+VP_aY^*$ and positivity of $A_\nu^2 D_a$ as a matrix. For the second the sum over $e_{bh}$ is the partial trace, a positive matrix since its quadratic form is a sum of positive forms. Thus $V$ also minimizes $\Psi$.
+
+Put $Z=\Pi-V-\sum B_{\nu a}$. The one-sided derivative condition means $V$ maximizes $\operatorname{Re}\operatorname{tr}Z^*X_0$ over the feasible set. Since $Z=Z\Pi$ we can maximize over the whole operator norm ball by replacing $X_0$ by $X_0\Pi$.
+
+In a singular value decomposition of $Z$, each right singular unit vector with nonzero singular value must be mapped by $V$ to $D_*$ times its paired left vector. Otherwise the maximum $D_*\norm{Z}_1$ would not be attained. Hence $Z=L_0V$ with $L_0=(ZZ^*)^{1/2}/D_*$, and $VV^*$ acts by $B_*$ on the support of $L_0$.
+
+Multiply \eqref{eq:trace-stationarity} on the right by $P_a$ and take the inner product with $VP_a$. The expressions for $q_{\nu a}$ follow by cyclicity and the partial trace. They are nonnegative, as is $\operatorname{tr}((VP_a)^*L_0 VP_a)$.
+
+Subtracting $\norm{VP_a}_2^2$ from $\operatorname{Re}\operatorname{tr}((VP_a)^*P_a)$ leaves at most $\operatorname{rank}P_a$ by completing the square. Summing bounds $B_*\operatorname{tr}L_0\Le d$, so $\norm{L_0V}_1=D_*\operatorname{tr}L_0\Le d/D_*$. Moving $\mathcal G_i$ back under the trace gives the stated sum of the $q_{\nu a}$.
+
+For $R=R_{i,\mathcal B}$ use $R^{p-1}\Le\norm{R}^{p-2}R$. The operator and both marginal bounds on $A_\nu^2$ follow from Lemma~\ref{lem:22-11-convex}, $pW=O(\mathcal H)$ and the definition of $\alpha$, since $\mathcal G_i$ averages unitary conjugations on both factors. By trace preservation and H\"older,
+\[
+ \operatorname{Tr}S_\nu=\operatorname{Tr}R^{p-1}
+      \Le (2d/\alpha)^{(p-2)/(p-1)}(d e^{O(W)})^{1/(p-1)}
+      \Le d e^{O(W)}/\alpha.
+\]
+By \eqref{eq:design-parameters}, $\log\alpha/(p-1)\sim C_\alpha W$, yielding the required Hilbert--Schmidt bound.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/3_derivative.md#20_measurements/3_derivative::lem::tensor
+\begin{lemma}\label{lem:20-3-tensor}
+For a self-adjoint $A$ on $\mathscr H$ suppose both partial traces of $A^2$ are bounded above by $mI$. Then for unitaries $U,U'$ on $H$,
+\[
+ \norm{[A,\widehat U-\widehat U']_{\mathrm{add}}}_2
+              \Le 4\sqrt m\norm{U-U'}_2.
+\]
+\end{lemma}
+\begin{proof}
+Put $D=U-U'$ and expand the difference as $D\otimes\bar U+U'\otimes\bar D$. We have
+\[
+ \norm{(D\otimes\bar U)A}_2^2=
+       \operatorname{tr}(D^*D\operatorname{Tr}_2 A^2)\Le m\norm{D}_2^2.
+\]
+Use the other partial trace for the second term and adjoints for multiplication from the other side.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/3_derivative.md#20_measurements/3_derivative::lem::derivative_average
+\begin{lemma}\label{lem:22-12-derivative-average}
+For each $\nu=(i,\mathcal B)$ take independent $g,h$ of law $\mu_i$ and put $U=\pi(g)^*\pi(h)$. We have
+\[
+ \mathbb E\norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2
+               \Le d e^{-\mathcal L_{1.73}}.
+\]
+For an arbitrary nonempty finite family of labels with group values $x\in V_\rho$ one may keep labels at log cost
+\[
+ O\bigl(j(f e^{-C_hW}+1)\bigr),
+\]
+such that, for all retained pairs $x,y$, all unitaries $U$ within Hilbert--Schmidt distance $e^{-70Z_*}\sqrt d$ of $\pi(x^{-1}y)$ and all $\nu$,
+\begin{equation}\label{eq:19-commutation}
+ \norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2
+             \Le d e^{-\mathcal L_{1.71}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $S=S_\nu$, $R=R_{i,\mathcal B}$, $\mathcal P=\mathcal P_i$ and $T=S+e^{-20K}I$. For $x,y>0$,
+\[
+ (x-y)(\log x-\log y)\Ge4(\sqrt x-\sqrt y)^2,
+\]
+by Cauchy--Schwarz on the integral of $1/\sqrt s$ between them. Sum in a spectral basis of $T$ with weights the squared entries of $\widehat U$. Using that $U$ and $U^{-1}$ have the same law gives
+\[
+ 2\mathbb E\norm{[\sqrt T,\widehat U]_{\mathrm{add}}}_2^2
+         \Le\operatorname{Tr}((S-\mathcal P S)\log T).
+\]
+Indeed each of the two mixed products in the expansion has mean $\operatorname{Tr}((\mathcal P T)\log T)$, and $\mathcal P$ preserves the identity. Since $S=zR^{p-1}+(1-z)\mathcal P S$, the trace norm of $S-\mathcal P S$ is at most $2z(1-z)^{-1}\operatorname{Tr}S$. By Lemmas~\ref{lem:22-12-stationarity} and~\ref{lem:22-1-comparisons}, $\norm{\log T}=O(K)$ and $\norm{\sqrt T-\sqrt S}_2^2\Le d^2e^{-20K}$. Multiplying by $c_{\mathcal B}\alpha$ and restoring the original square root gives
+\[
+ \mathbb E\norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2
+   \ll K d e^{O(W)}/N+\alpha d^2 e^{-20K}
+              \Le d e^{-\mathcal L_{1.73}},
+\]
+since $d\Le e^{2K}$ and $\log\alpha=O(\mathcal H)=o(K)$.
+
+For each $\nu$ choose a fixed $g_0$ such that at least half the $\mu_i$ mass of $h$ satisfies the pointwise squared bound $d e^{-\mathcal L_{1.72}}$ for $\pi(g_0)^*\pi(h)$. Apply Lemma~\ref{lem:22-10-translate} with \eqref{eq:sampling-cost} to obtain a common left translator for the retained labels. The difference of two resulting unitaries in the group sense is $\pi(z_0x)^*\pi(z_0y)$ for this translator $z_0$, within Hilbert--Schmidt distance $\varepsilon\sqrt d$ of $\pi(x^{-1}y)$ by local multiplication on $V_{4L}$.
+
+Commutator norms with unitary products are bounded by sums of the individual norms. Applying Lemma~\ref{lem:20-3-tensor} with $m=e^{O(\mathcal H)}$ from Lemma~\ref{lem:22-12-stationarity} shows that the replacement of this difference by $U$ costs at most
+\[
+ 4\sqrt m(\varepsilon+e^{-70 Z_*})\sqrt d\Le e^{-60 Z_*}\sqrt d,
+\]
+in the tensor commutator. This proves the required bound. Make the restrictions successively for the $2j$ indices.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/3_derivative.md#20_measurements/3_derivative::lem::midpoint
+\begin{lemma}\label{lem:22-12-midpoint}
+Suppose the unitary $U$ preserves each $P_a,Q_b$ and satisfies \eqref{eq:19-commutation} for all $\nu$. Write $V^\sharp=UVU^*$. Then
+\[
+ \begin{aligned}
+ &\norm{V^\sharp-V}_2^2+
+ \sum_{\nu=(i,\mathcal E),a}\norm{A_\nu(D_a(V^\sharp)-D_a)}_2^2\\
+ &\quad+\sum_{\nu=(i,\mathcal J),a,b\sim a,h}
+     \norm{A_\nu((V^\sharp-V)P_a\otimes\bar e_{bh})}_2^2
+                                  \Le d e^{-\mathcal L_{1.69}}.
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Use the objective $\Psi$ in \eqref{eq:fixed-objective} with its coefficients fixed. Its first term is unchanged. In the other terms replacing $V$ by $V^\sharp$ gives the same sums of squares as replacing each $A_\nu$ by $A_\nu\widehat U$. For $\mathcal J$ use $Ue_{bh}$ as bases of the same subspaces and absorb $U^*$ on the input. Using $\widehat U A_\nu$ would give the original values. For either operator, the squared error in the vectors of the sums of squares is bounded by
+\[
+ \norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2\,
+                      \norm{\mathcal B(V)}.
+\]
+This follows by summing outer products of the input vectors, which gives $\mathcal E(V)$ or $\mathcal J(V)$, respectively. The original sum of squared norms is at most $d$ by Lemma~\ref{lem:22-12-stationarity}. Using Lemma~\ref{lem:22-11-convex}, the bound on $j$ in Lemma~\ref{lem:22-11-stopping} and Cauchy--Schwarz yields
+\[
+ 0\Le\Psi(V^\sharp)-\Psi(V)\Le d e^{-\mathcal L_{1.70}}.
+\]
+For $V_{\mathrm{mid}}=(V+V^\sharp)/2$ we have $0\Le D_a(V_{\mathrm{mid}})\Le(D_a+D_a(V^\sharp))/2$. The map $D\mapsto\norm{A_\nu D}_2^2$ for $\mathcal E$ is nondecreasing on the positive cone. For $D_2\Ge D_1\Ge0$ the difference is the real part of $\langle D_2-D_1,A_\nu^2(D_2+D_1)\rangle$, nonnegative by preservation of positive matrices.
+
+Thus the average of each ordinary term at the two endpoints minus its value at $V_{\mathrm{mid}}$ is at least $\norm{A_\nu(D_a(V^\sharp)-D_a)}_2^2/8$. The rectangle terms and initial quadratic give the corresponding squared differences divided by four by the parallelogram identity. Use $\Psi(V_{\mathrm{mid}})\Ge\Psi(V)$ and the last estimate to conclude.
+\end{proof}
+\fi
+
+\section{Measuring a translate}\label{sec:pp-20-4}
+\ifoutline\else
+We turn from the minimizing matrix to the measurement of a translate. Throughout this section $G$ denotes the matrix product of Definition~\ref{def:22-10-sampling-scale} with the final law $\mu_j$. Thus $G$ is exactly unitary. A group word enters only when we compare $G$ to the model of that word.
+
+% PP Pseudo-Proofs/20_measurements/4_measurements.md#20_measurements/4_measurements::def::measurement
+\begin{definition}\label{def:22-13-measurement}
+Let $\mathcal T^0$ be a positive contraction on $\mathscr H$ with both partial traces $I$. Put
+\begin{equation}\label{eq:mean-measurement}
+ \mathcal T=\mathbb E_G\widehat G^*\mathcal T^0\widehat G,
+\end{equation}
+where $G$ is sampled using the final law. Define the cuts and the partial trace by
+\begin{equation}\label{eq:measurement-cuts}
+ R=\mathbf1_{[u,\infty)}(\mathcal T),\qquad
+ Q=\operatorname{Tr}_2R,\qquad
+ E_h=\mathbf1_{[\sigma,\infty)}(Q),\qquad F=I-E_h,
+\end{equation}
+where $u\in[1/(3\Lambda),2/(3\Lambda)]$ and $\sigma\in[1/\Lambda,2/\Lambda]$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/4_measurements.md#20_measurements/4_measurements::lem::complete
+\begin{lemma}\label{lem:22-13-complete}
+If $T_0\Ge0$ on $\mathscr H$ has $\mathfrak b(T_0)\Le b$ with $b>0$ and $d\Ge2$, there exists a positive contraction $\mathcal T^0$ with both partial traces $I$ such that $T_0\Le4b\mathcal T^0$.
+\end{lemma}
+\begin{proof}
+Write $Z=T_0/(4b)$, $A=I-\operatorname{Tr}_2 Z$, $B=I-\operatorname{Tr}_1 Z$. Both are between $3I/4$ and $I$ with equal trace. Take $\mathcal T^0=Z+(A\otimes B)/\operatorname{tr}A$. Its norm is at most $1/4+4/(3d)\Le1$ and its two partial traces are the required identities.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/4_measurements.md#20_measurements/4_measurements::lem::cuts
+\begin{lemma}\label{lem:22-13-cuts}
+The thresholds in \eqref{eq:measurement-cuts} can be chosen so that
+\[
+ \mathfrak b(R)\Le\beta=3\Lambda^2,\quad
+ \operatorname{rank}R\Le\beta d,\quad
+ \operatorname{tr}(F Q)\Le2d/\Lambda,\qquad
+                  \mathcal T\Le\Lambda^{-1}I+R.
+\]
+For every unitary $U$ satisfying
+\[
+ \norm{[\mathcal T,\widehat U]_{\mathrm{add}}}_2
+             \Le e^{-\mathcal L_{1.68}}\sqrt d,
+\]
+the same cuts give
+\[
+ \norm{[R,\widehat U]_{\mathrm{add}}}_2+
+ \norm{[Q,U]_{\mathrm{add}}}_2+\norm{[E_h,U]_{\mathrm{add}}}_2
+                        \Le e^{-\mathcal L_{1.64}}\sqrt d.
+\]
+\end{lemma}
+\begin{proof}
+Both partial traces of $\mathcal T$ are $I$ by the form of the conjugation. Thus $R\Le3\Lambda\mathcal T$ gives the rank and marginal bounds. The other two operator estimates follow directly by the thresholds.
+
+Here is the choice ensuring uniformity. Put $\epsilon=e^{-\mathcal L_{1.68}}$. At most $4\Lambda d$ eigenvalues of $\mathcal T$ are within $\sqrt\epsilon$ of the interval for $u$, by trace. Pick $u$ by averaging so at most $24\Lambda^2\sqrt\epsilon\,d$ eigenvalues are within $\sqrt\epsilon$ of $u$. In a spectral basis the squared norm of $[R,\widehat U]_{\mathrm{add}}$ is bounded by
+\[
+ 48\Lambda^2\sqrt\epsilon\,d+\epsilon d.
+\]
+Indeed the entries with a near row or column use the unit norm of each row or column. At all other entries across the cut divide the commutator entry for $\mathcal T$ by an eigenvalue difference of magnitude at least $\sqrt\epsilon$.
+
+Put $R'=\widehat U R\widehat U^*$. Partial trace contracts the trace norm of a self-adjoint operator by decomposing it into its positive and negative parts. Since the difference has rank at most $2\beta d$,
+\[
+ \norm{Q-UQU^*}_2^2\Le 2\beta\norm{\operatorname{Tr}_2(R-R')}_1
+                  \Le 2\beta\sqrt{2\beta d}\,\norm{R-R'}_2.
+\]
+Both commutators are then at most $\epsilon_1\sqrt d$ for $\epsilon_1=e^{-\mathcal L_{1.66}}$. Average over the interval for $\sigma$ to keep at most $2\Lambda\sqrt{\epsilon_1}d$ eigenvalues within $\sqrt{\epsilon_1}$ of it.
+
+The entry estimate for the second cut is $4\Lambda\sqrt{\epsilon_1}d+\epsilon_1d$ for the squared norm of the commutator. These estimates imply the assertion since $\log\Lambda=\mathcal L_{1.5}$ and the scales satisfy Lemma~\ref{lem:22-1-comparisons}.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/4_measurements.md#20_measurements/4_measurements::def::shifts
+\begin{definition}\label{def:22-13-shifts}
+For these cuts, a distribution of unitary matrices $U$ is said to test the subspace $E_h H$ if it satisfies the following conditions.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item For every point of its support,
+\[
+ \norm{[R,\widehat U]_{\mathrm{add}}}_2+\norm{[E_h,U]_{\mathrm{add}}}_2
+                           \Le e^{-\mathcal L_{1.64}}\sqrt d.
+\]
+\item For any event of mass at least $1/2$ in the sampling space, and any finite nonempty family of labels with values $y\in V_\rho$, one can keep labels at log loss $O(f e^{-C_hW}+1)$, find a common unitary $U_0$, and select a unitary $U_y$ in the event for each retained label such that $\norm{U_0\pi(y)-U_y}_2\Le e^{-90Z_*}\sqrt d$.
+\end{itemize}
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/4_measurements.md#20_measurements/4_measurements::lem::shifts
+\begin{lemma}\label{lem:22-13-shifts}
+For any $\mathcal T^0$ the cuts of Lemma~\ref{lem:22-13-cuts} admit a distribution testing $E_h H$. Moreover, for any nonempty finite family of labels with values $x\in V_\rho$, one can keep labels at log loss $O(f e^{-C_hW}+1)$ so that
+\[
+ \norm{[\mathcal T,\widehat U]_{\mathrm{add}}}_2
+                    \Le e^{-\mathcal L_{1.68}}\sqrt d,
+\]
+whenever $\norm{U-\pi(x^{-1}y)}_2\Le e^{-70Z_*}\sqrt d$ for two retained labels and $U$ is unitary.
+\end{lemma}
+\begin{proof}
+On the space of operators on $\mathscr H$ let $V_g$ be conjugation by $\widehat{\pi(g)}$. The product $G$ is symmetric in law under inversion, so \eqref{eq:mean-measurement} expresses $\mathcal T$ as the average of the products of $N$ independent differences $V_g^*V_h$ acting on $\mathcal T^0$. By \eqref{eq:sample-averaging} and $\norm{\mathcal T^0}_2^2\Le d$,
+\[
+ \mathbb E_{g,h\sim\mu_j}\norm{(V_g^*V_h-I)\mathcal T}_2^2
+                                         \Le2d/(2N+1).
+\]
+Fix $g_0$ for which a set $B$ of $h$ of mass at least $1/2$ has the norm on the left at most $e^{-\mathcal L_{1.7}}\sqrt d$. This is possible by the bound on the second moment and the size of $N$. Take $U=\pi(g_0)^*\pi(h)$ with $h$ conditioned on $B$. Lemma~\ref{lem:22-13-cuts} now gives the first condition.
+
+Every event of conditional probability at least half has original probability at least $1/4$. Apply Lemma~\ref{lem:22-10-translate} with Lemma~\ref{lem:22-10-local-law} to the corresponding values of $h$, obtaining a left translator $z_0$. For each retained $y$ take $h=z_0y$ and $U_0=\pi(g_0)^*\pi(z_0)$. Local multiplication gives the second requirement.
+
+Applying this argument with the whole event to a family of labels gives a common left translator. Differences of the corresponding unitaries have tensor commutator norm at most $2e^{-\mathcal L_{1.7}}\sqrt d$ and are within Hilbert--Schmidt distance $\varepsilon\sqrt d$ of the model differences. Since $0\Le\mathcal T^2\Le\mathcal T$ and both partial traces of $\mathcal T$ are $I$, Lemma~\ref{lem:20-3-tensor} shows that moving the unitary by at most $2e^{-70Z_*}\sqrt d$ costs at most $8e^{-70Z_*}\sqrt d$. This proves the uniform restriction.
+\end{proof}
+\fi
+
+\section{Two sets of phases}\label{sec:pp-20-5}
+\ifoutline\else
+Take the short model and a single commuting test set $B^+$ as in Definition~\ref{def:22-7-activity}. We will use its elements both as labels to be recovered and as phases for independent conjugations. We choose the labels first and then fix the blocks in the objective.
+
+% PP Pseudo-Proofs/20_measurements/5_phase_samples.md#20_measurements/5_phase_samples::def::input
+\begin{definition}\label{def:22-14-input}
+Use sets $\mathcal A\subseteq\Psi\subseteq B^+$ with $b_{\mathcal A}=h(\mathcal A)\Ge b-h_*$. For $y\in\mathcal A$ and $x\in\Psi$ put
+\[
+ D_y=\pi(y),\qquad Z_x=\pi(x)=\operatorname{diag}(\chi_i(x)).
+\]
+Take the uniform law $\mu$ on $\Psi$ and require the matching bound with constant $L_0=e^{O(W)}$. Use the graph \eqref{eq:phase-graph} at a threshold $\delta_1$, retaining $\mathcal A$ for the label set and $b$ for $h(B^+)$. More explicitly, the first blocks are the coordinate lines $P_i$ with $d_\mu(\chi_i,1)\Ge\delta_1$. Join $i$ to $j$ when $d_\mu(\chi_i\bar\chi_j,1)\Le\delta_1/100$. Use these edges for $\mathcal R$ and the incident column lines for the second blocks $Q_j$. The degree and rank requirements of Definition~\ref{def:22-11-geometry} hold for a fixed $C_b$ by Lemma~\ref{lem:22-9-degree}. Put $\Pi=\sum_a P_a$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/5_phase_samples.md#20_measurements/5_phase_samples::lem::select
+\begin{lemma}\label{lem:20-5-select}
+Such sets exist with $\Pi$ projecting onto the span of the coordinate vectors with $v_i\Ge\theta$, where
+\[
+ v_i=1-|\mathbb E_\Psi\chi_i|^2,\qquad
+ 10^{-7}\gamma\Le\theta\Le2\cdot10^{-7}\gamma,\qquad
+ \#\{i:|v_i-\theta|\Le e^{-40W}\}
+                    \Le2\cdot10^7\gamma^{-1} e^{-40W}d.
+\]
+Moreover $\norm{(\pi(p_0)-I)(I-\Pi)}_2\Le\sqrt{\gamma d}/100$ for $p_0\in\partial\mathcal A$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:22-8-restrict} to $B^+$ with $c=10$ to obtain $\Psi$, losing at most $d e^{-10W}=h_*$ by Lemma~\ref{lem:22-1-comparisons}. Choose $\theta$ by averaging on the indicated interval. Take $\delta_1=\sqrt{2-2\sqrt{1-\theta}}$ to get the stated active coordinates. For $M=\mathbb E_\Psi Z_x$,
+\[
+ \mathbb E_\Psi\norm{(Z_x-M)(I-\Pi)}_2^2
+   =\sum_{i:v_i<\theta}v_i\Le 2\cdot10^{-7}\gamma d.
+\]
+Take $\mathcal A$ where this squared norm is at most $4\cdot10^{-7}\gamma d$, keeping at least half the labels. For $p_0=x^{-1}y$ with $x,y\in\mathcal A$, use the difference $Z_y-Z_x$, multiply by $Z_x^*$ on the left and add the model error $\varepsilon\sqrt d$. This gives the assertion. We keep the uniform law on $\Psi$ for the independent conjugations.
+\end{proof}
+
+% PP Pseudo-Proofs/20_measurements/5_phase_samples.md#20_measurements/5_phase_samples::def::parameters
+\begin{definition}\label{def:22-14-parameters}
+Fix $C_m=C_D=100$ and put
+\begin{equation}\label{eq:recovery-parameters}
+ C_u=3010,\qquad C_t=20 C_u,\qquad C_{\mathrm{del}}=30(C_t+C_D).
+\end{equation}
+Use the optimum of Definition~\ref{def:22-11-optimum}, with $C_h$ chosen sufficiently large in terms of these constants and the input bounds. The choice of $C_\alpha$ may follow these choices. In estimates used to choose $C_\alpha$ we indicate explicitly when constants are independent of it.
+
+A label difference means the unitary $D_{y_0}^*D_y$ or $Z_{x_0}^*Z_x$, respectively. Its group value is $y_0^{-1}y$ or $x_0^{-1}x$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_measurements/5_phase_samples.md#20_measurements/5_phase_samples::lem::prepare
+\begin{lemma}\label{lem:22-14-prepare}
+For any sufficiently large fixed $C'$ depending only on the input and the constants through $C_{\mathrm{del}}$, one may choose $C_h$ so that there are restrictions $\mathcal A_1\subseteq\mathcal A$ and $\Psi_1\subseteq\Psi$ with log losses at most $de^{-C'W}$. These restrictions have the following properties.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item All their label differences $U$ preserve each $P_a,Q_b$ and satisfy
+\begin{equation}\label{eq:prepared-differences}
+ \norm{[A_\nu,\widehat U]_{\mathrm{add}}}_2^2
+        \Le d e^{-\mathcal L_{1.71}},\qquad
+ \norm{[V,U]_{\mathrm{add}}}_2\Le \sqrt d\,e^{-\mathcal L_{1.68}}.
+\end{equation}
+\item One can omit some first blocks, of total rank at most $d e^{-C_{\mathrm{del}}W}$, writing $\Pi'$ for the sum of the others and $V'=V\Pi'$. A random diagonal unitary $\xi$ independent of all other choices is obtained as a product of $e^{O(W)}$ differences from $\Psi_1$. It has a group value in $V_{r_* e^{O(W)}}$, with Hilbert--Schmidt model error at most $e^{-90Z_*}\sqrt d$.
+
+For a contraction $Z$ we have $\norm{\operatorname{Cov}(\xi^*Z\xi)}\Le e^{O(W)}$. Write $\mathcal P_{\mathcal R}'$ for the coordinate projection onto the union of rectangles on the remaining rows. For every $T_0\Ge0$ on matrix vectors supported in these rows, with $T_{ii}$ its diagonal row compressions,
+\[
+ \norm{\mathbb E_\xi\widehat\xi^* T_0\widehat\xi}_2^2
+  \Le e^{-30K}\norm{T_0}_2^2+
+   e^{O(W)}\Bigl(\norm{\mathcal P_{\mathcal R}'T_0\mathcal P_{\mathcal R}'}_2^2+
+                              \sum_i\norm{T_{ii}}_2^2\Bigr).
+\]
+\item For $U$ any label difference from $\mathcal A_1$, or any realization of $\xi$,
+\[
+ \norm{[U,V']_{\mathrm{add}}}_2\Le e^{-\mathcal L_{1.67}}\sqrt d.
+\]
+\end{itemize}
+The constants in $O(W)$ here are independent of $C_\alpha$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:22-12-derivative-average} separately to the two label sets. Their values lie in $V_{r_*}\subseteq V_\rho$ and their unitary differences have Hilbert--Schmidt error at most $\varepsilon\sqrt d$ from the model of the corresponding quotient. By Lemma~\ref{lem:22-11-stopping}, $j\Le2e^{8C_tW}$. Take $C_h>C'+8C_t+10$ to keep each loss below $de^{-(C'+1)W}$, using $f\Le d$ and $e^{O(W)}=d^{o(1)}$.
+
+On the retained phase labels apply Lemma~\ref{lem:22-8-restrict} with $c=C'+2$. This keeps the claimed total cost and gives a matching bound $e^{O(W)}$ on $\Psi_1$. We make the two restrictions separately and need no inclusion between $\mathcal A_1$ and $\Psi_1$. The estimates in \eqref{eq:prepared-differences} follow from the restriction and Lemma~\ref{lem:22-12-midpoint}, since $e^{-\mathcal L_{1.69}/2}\Le e^{-\mathcal L_{1.68}}$.
+
+Apply Lemma~\ref{lem:22-9-robust} directly from $\Psi$ to $\Psi_1$. The number of exceptional rows is at most $e^{O(W)}de^{-C'W}$, with the coefficient using the matching constant on $\Psi$ and the original threshold.
+
+Each deleted row is one first block. Thus $C'$ can be chosen before $C_h$ to give the stated rank bound. The two estimates use $V'$ with the sampling laws held fixed. The objective and its derivatives remain the original ones.
+
+Fix a label of $\Psi_1$ and use it as $y$ in Lemma~\ref{lem:22-9-dephase}. The product there, of length $e^{O(W)}$, provides $\xi$ and the estimate on $T_0$. Its covariance bound follows from Lemma~\ref{lem:22-8-phase-covariance} applied with the new matching constant.
+
+Telescoping on the actual differences gives the model error since all prefixes are in $V_{r_* e^{O(W)}}\subseteq V_L$. All factors preserve $\Pi'$, so commutation with $V'$ costs at most the sum of the bounds for $V$. All these exponents can be fixed independently of $C_\alpha$.
+\end{proof}
+\fi

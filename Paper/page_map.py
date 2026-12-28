@@ -11,8 +11,8 @@ PROOFS = PAPER.parent / 'Pseudo-Proofs'
 POINTER = re.compile(
     r'^% PP Pseudo-Proofs/([^#\n]+)#([^\n]+)\n[^%]*?\\label\{([^}]+)\}', re.M)
 SECTION = re.compile(r'^\\section\{.+\}\\label\{([^}]+)\}', re.M)
-PREFIX = {'lem': 'Lemma', 'prop': 'Proposition', 'cor': 'Corollary',
-          'thm': 'Theorem', 'def': 'Definition', 'as': 'Assumption'}
+ENVIRONMENT = re.compile(
+    r'\\begin\{(maintheorem|mainproposition|theorem|lemma|corollary|proposition|definition|assumption)\}')
 
 
 def locations(pdf):
@@ -82,28 +82,28 @@ def make_map(pdf):
             elif prefix == 'proof':
                 targets[anchor].append(dict(label='Proof', page=page))
             else:
-                # The intermediate theorem was demoted to a proposition.
-                # Existing label names remain fixed, so read the printed kind.
+                # An item may be stated as prose or as a numbered result.
+                # The printed environment determines the reader label.
                 block = text[:text.index(r'\label{' + label + '}')].splitlines()[-1]
-                env = re.search(r'\\begin\{(maintheorem|theorem|lemma|corollary|proposition|definition|assumption)\}', block)
+                env = ENVIRONMENT.search(block)
                 if dest.startswith('section*'):
                     name = 'Section'
                 elif env:
-                    name = env[1].replace('maintheorem', 'theorem').capitalize()
+                    name = env[1].removeprefix('main').capitalize()
                 else:
-                    name = PREFIX[prefix]
+                    raise ValueError(f'Cannot identify the statement at {label}')
                 targets[anchor].append(dict(label=f'{name} {num}', page=page))
             found.add(anchor)
-        # The introduction collects statements from several files. A proof
-        # section instead has one source, which can span several sections.
+        # Chapter 1 collects the two statements. Each later section has one source.
         sections = SECTION.split(text)
         if source.name.startswith('01-'):
             continue
         for tag, body in zip(sections[1::2], sections[2::2]):
             paths = {path for path, _, _ in POINTER.findall(body)}
-            if len(paths) == 1:
-                num, page, _ = labels[tag]
-                targets[paths.pop()].append(dict(label=f'Section {num}', page=page))
+            if len(paths) != 1:
+                raise ValueError(f'Expected one source for {tag}')
+            num, page, _ = labels[tag]
+            targets[paths.pop()].append(dict(label=f'Section {num}', page=page))
     drafted = {sources[k] for k in found}
     missing = {k for k, path in sources.items()
                if k not in found and '::ref::' not in k}

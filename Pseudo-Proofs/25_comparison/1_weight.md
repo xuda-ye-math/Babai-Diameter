@@ -5,153 +5,169 @@ imports:
   - ../1_foundations/2_displacement.md
   - ../1_foundations/3_classical.md
   - ../6_diameter/1_record.md
-  - ../6_diameter/3_socle.md
-  - ../6_diameter/5_diameter.md
+  - ../6_diameter/2_socle.md
   - ../7_local/4_balls.md
   - ../12_coordinates/1_modules.md
-  - ../12_coordinates/2_sections.md
-  - ../14_extremum/1_dimension.md
 ---
 
-# The three terms in the diameter bound
+# A potential for dimension and relative density
 
-We use the preliminary diameter bound of [diameter](../6_diameter/5_diameter.md#6_diameter/5_diameter::thm::diameter) at the actual order of a group. For the new induction we allow a slightly larger ambient parameter. This gives room for local matrix models even at the largest initial volume. We charge changes in order, natural dimension and generating set separately.
+The upper bound $Z$ on log order stays fixed throughout a descent. We use a larger parameter $X$ for lengths, model errors and degree cutoffs. This leaves room to pay a fixed power of $Z$ at each change of level.
 
 ---
 
-<a id="25_comparison/1_weight::def::scales"></a>`def::scales` << [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data)
+<a id="25_comparison/1_weight::def::scales"></a>`def::scales` << [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [1_foundations/1_notation::def::diameter](../1_foundations/1_notation.md#1_foundations/1_notation::def::diameter), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large)
 
-**Definition (Two ambient parameters).**
-Fix $0<t\le10^{-6}$. For an integer $Z_b\to\infty$ use
+**Definition (Parameters).**
+Let the integer bound $Z$ tend to infinity. We also write $Z_b$ for this bound when $Z$ denotes a generating set or a matrix. Put
 
 $$
  \begin{gathered}
- K_b=\log Z_b,\quad \ell_b=1+\log(1+K_b),\quad
- X=\lceil Z_b^{\ell_b}\rceil,\quad K=\log X,\quad \lambda=\log K,\\
- \delta=\tfrac12-500t,\quad w=K^\delta,\quad
- L=K^{\delta+2t},\quad L_-=K^{\delta+1.5t},\quad \xi=e^{-w}.
+ B_0=\log Z,\qquad \ell=1+\log(1+B_0),\qquad
+ X=\lceil\exp(B_0\ell)\rceil,\qquad K=\log X,\qquad \lambda=\log K,\\
+ v=K^{.4999},\qquad a=K^{.20},\qquad
+ L_-=K^{.50025},\qquad L=K^{.5004},\qquad
+ e(c)=\lceil\exp(K^c)\rceil .
  \end{gathered}
 $$
 
-All groups in the extremal problem have log order at most $Z_b$. We use $X$ for the classification into large and small groups and for lengths and errors. The constants in asymptotic estimates may depend on $t$ and on fixed exponents of the ambient parameters. All bounds along sequences are uniform in choices satisfying the stated hypotheses.
-
-For the iteration use
+Only simple groups of log order at most $Z$ enter the maximization. Use $X$ to decide which factors are large. The fixed constants and lengths for the rank tests are
 
 $$
  \begin{gathered}
- J_*=\lceil24/t\rceil,\qquad \kappa=K^{-.3t},\qquad \sigma=K^{-.4t},
- \\
- M=\lceil\exp K^{.5+400t}\rceil,\quad u_*=\lceil\exp K^{.5+450t}\rceil,
- \quad \mathcal M=M^2,\quad L'=10M^4,\quad U=M^{50000}.
+ t=10^{-6},\quad J_*=\lceil24/t\rceil,\quad
+ \kappa=K^{-.3t},\quad \sigma=K^{-.4t},\\
+ M=e(.49),\quad L'=\lfloor M^{3/2}\rfloor,\quad
+ \mathcal M=M^2,\quad U=M^{50000},\qquad
+ T=e(.499),\quad R=e(.52).
  \end{gathered}
 $$
 
-Radii of powers of a set are rounded down. In defining a permitted length by an exponential we may round up. Products of integer lengths are taken before any further rounding.
+Use integer parts for word lengths unless a rounding is specified. The letter $T$ denoting a simple section is local to the corresponding statement. Let $F=100$.
 
 ---
 
-<a id="25_comparison/1_weight::def::weight"></a>`def::weight` << [def::scales](#25_comparison/1_weight::def::scales), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [6_diameter/1_record::as::alternating](../6_diameter/1_record.md#6_diameter/1_record::as::alternating), [6_diameter/3_socle::as::range](../6_diameter/3_socle.md#6_diameter/3_socle::as::range), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data)
+<a id="25_comparison/1_weight::def::weight"></a>`def::weight` << [def::scales](#25_comparison/1_weight::def::scales), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [6_diameter/2_socle::as::range](../6_diameter/2_socle.md#6_diameter/2_socle::as::range), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data)
 
-**Definition (Order, dimension and volume).**
-Under the alternating group assumption let $C_0\ge 10^4$ be the exponent for the section range in [polynomial_sections](../14_extremum/1_dimension.md#14_extremum/1_dimension::lem::polynomial_sections) and $C_L$ the exponent in [large_window](../7_local/4_balls.md#7_local/4_balls::lem::large_window) at accuracy $1000$. Set $Q=X^{C_0}$ and $F=100$. Choose fixed integers
+**Definition (Cost of a generating set).**
+Take the section exponent $C_{\rm soc}$ in [small](../6_diameter/1_record.md#6_diameter/1_record::lem::small). Use $Q=X^{C_0}$ with $C_0\ge C_{\rm soc}$ a sufficiently large fixed integer. Write $C_L$ for the exponent in [large_window](../7_local/4_balls.md#7_local/4_balls::lem::large_window) at error $X^{-1000}$. Fix
 
 $$
- R_0>10^6(J_*+1)(F+C_0+C_L+10^5),\quad R=2R_0.
+ R_0>10^6(J_*+1)(F+C_0+C_L+10^5),\qquad
+ \mathscr R=2R_0.
 $$
 
-Increasing these constants in this order is allowed before choosing an extremum. For a large simple group $T$ of natural dimension $n_T$ and a symmetric generating set $J$ containing $1$, put $b=\log|T|$ and $u=\log|J|$. Define
+First fix the accuracies and powers of $X$ needed for models based on $C_{\rm soc}$. Choose $C_0$ to dominate those powers, then choose $R_0$. All these choices precede the extremum and are independent of $Z$.
+
+For a large simple group $T$ of log order $b\le Z$ and natural dimension $n_T$, and any symmetric generating set $J$ containing $1$, write $s=h(J)$ and put
+
+$$
+  \Phi(T,s)=100\mathscr R K v\big(1+\log(1+\log n_T)\big)
+                         +\frac K L\log\frac b{s}.
+$$
+
+A nonabelian group cannot be generated by a single element, so $1\le\log 3\le s\le b$. The classical order formulas in [Wilson](../references.md#references::ref::Wilson) give $n_T\ll\sqrt b$, hence $n_T\le Z$ eventually. Therefore
 
 $$
  \begin{aligned}
- \Phi(T,u)
-  ={}&100R\,\frac K w(K+\log b)\\
-    &+2^{40}R K\min(\log n_T,10w)
-      +\frac K L(K-\log u).
+   K&=B_0\ell+o(1),\qquad
+   \log Z=o(K/\sqrt\ell),\\
+   100\mathscr R Kv&\le\Phi(T,s)
+       \ll Kv\ell+K^2/L\ll B_0^{3/2}.
  \end{aligned}
 $$
 
-Here $1\le u\le b\le Z_b$ and $0<\delta<1/2$. Consequently
-
-$$
- 100R K^{2-\delta}\le\Phi(T,u)
-       \ll_t K^{2-\delta}+K^{1+\delta}+K^2/L\ll_t K^{2-\delta}.
-$$
+Indeed $Kv\ell=K^{1.4999}\ell$ and $K^2/L=K^{1.4996}$. Both are $o(B_0^{3/2})$ since $\ell=O(\log B_0)$. The constants in this estimate are absolute.
 
 ---
 
-<a id="25_comparison/1_weight::as::extremal"></a>`as::extremal` << [def::weight](#25_comparison/1_weight::def::weight), [def::scales](#25_comparison/1_weight::def::scales), [6_diameter/1_record::as::alternating](../6_diameter/1_record.md#6_diameter/1_record::as::alternating), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data), [1_foundations/2_displacement::def::inverse_gap](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::inverse_gap), [1_foundations/2_displacement::def::displacement](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::displacement)
+<a id="25_comparison/1_weight::as::extremal"></a>`as::extremal` << [def::scales](#25_comparison/1_weight::def::scales), [def::weight](#25_comparison/1_weight::def::weight), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data), [1_foundations/2_displacement::def::inverse_gap](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::inverse_gap), [1_foundations/2_displacement::def::displacement](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::displacement)
 
 **Assumption (Extremal sequence for a contradiction).**
-Assume the polynomial estimate for alternating groups. Suppose there are arbitrarily large $Z_b$ for which a large simple group $T$ of log order at most $Z_b$ has a symmetric generating set $J$ containing $1$ with $D_J>\exp\Phi(T,\log|J|)$. For each such $Z_b$ choose a violating group $P$ of smallest order. Among the symmetric generating sets of $P$ containing $1$ choose $S$ maximizing $D_S\exp(-\Phi(P,\log|S|))$. Write
+Suppose for arbitrarily large $Z$ some eligible pair satisfies $D_J>\exp\Phi(T,h(J))$. For each such $Z$ maximize
+
+$$
+                       D_J\exp(-\Phi(T,h(J)))
+$$
+
+over **all** eligible pairs. The maximum exists since there are finitely many pairs up to isomorphism. For a maximizing group $P$ and generating set $S$ write
 
 $$
  \begin{gathered}
- B=\log|P|,\quad n=n_P,\quad h=\log|S|,\quad k=\log h,\quad
- D=D_S,\quad D_*=DX^{-R_0},\quad D_1=DX^{-10R},\\
- B_s=S^{\lfloor s\rfloor},\qquad H(s)=\log|V_s|,
- \qquad \rho_j=nK^{-.1tj}\quad(0\le j\le J_*),
+ B=h(P),\quad n=n_P,\quad h=h(S),\quad k=\log h,\qquad
+ u=a+\frac{\log n}v,\\
+ D=D_S,\quad D_*=DX^{-R_0},\quad D_1=DX^{-10\mathscr R},\qquad
+ \rho_j=nK^{-.1tj}\quad (0\le j\le J_*).
  \end{gathered}
 $$
 
-with $V_s$ the displacement balls for $S$. In particular $B_s\subseteq V_s$. When applying a local result with a parameter also called $D$, we write $D_{\rm par}$ for $D_S$.
+Let $\ell_P$ be the displacement in the regular representation at a minimizing unit vector for $D_S^{-1}$ scaled by $D$. Put $V_r=\{g:\ell_P(g)\le r\}$ and $H(r)=h(V_r)$. We use this one displacement even when generators and subgroups change. All ensuing asymptotic statements about the extremum are uniform along this sequence.
 
 ---
 
-<a id="25_comparison/1_weight::lem::size"></a>`lem::size` << [as::extremal](#25_comparison/1_weight::as::extremal), [def::scales](#25_comparison/1_weight::def::scales), [def::weight](#25_comparison/1_weight::def::weight), [12_coordinates/2_sections::def::selected](../12_coordinates/2_sections.md#12_coordinates/2_sections::def::selected), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data)
+<a id="25_comparison/1_weight::def::selected"></a>`def::selected` << [as::extremal](#25_comparison/1_weight::as::extremal), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [6_diameter/2_socle::def::socle](../6_diameter/2_socle.md#6_diameter/2_socle::def::socle)
+
+**Definition (Selection by natural dimension).**
+For $H\le P$ let $q_H:H\to H/\operatorname{Rad}H$ denote the quotient by the soluble radical. When $\log n>20a$, select every large simple factor $T_i$ of its socle with natural dimension $n_i\ge ne^{-u}$. Write $I(H)$ for the index set. This choice is invariant under conjugation by $H$. Indeed, by [section](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::section) applied in both directions the natural dimension of a large group is independent of its classical presentation.
+
+---
+
+<a id="25_comparison/1_weight::lem::size"></a>`lem::size` << [as::extremal](#25_comparison/1_weight::as::extremal), [def::scales](#25_comparison/1_weight::def::scales), [def::selected](#25_comparison/1_weight::def::selected), [1_foundations/3_classical::def::support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support)
 
 **Lemma (Sizes and selected factors).**
-One has
+For the extremal pair,
 
 $$
- k\le K_b=o(K),\quad
- 100R K^{2-\delta}\le\log D\ll(\log B)^2,\qquad
- \log B-w\gg K^{.75}.
+ k\le B_0=o(K),\qquad \log D>100\mathscr R Kv,\qquad
+ u=O(K^{.5001})=o(L_-).
 $$
 
-All the thresholds $D X^{-c}$ with $c$ fixed dominate every fixed power of $X$. Every large socle factor of a subgroup of $P$ modulo its radical has natural dimension at most $n$. Once $n>e^{10w}$, the selected factors at threshold $\xi B$ of every subgroup are large, have the defining characteristic of $P$ and satisfy
+All $DX^{-c}$ with $c$ fixed dominate every fixed power of $X$. Every large simple section $T$ of $P$ has the defining characteristic of $P$ and $n_T\le n$. In the selection range $u<(\log n)/10$ and
 
 $$
-  m\le e^w,\qquad \log|T_i|\ge e^{-w}B,\qquad
-  n_i\ge e^{-2w}n,\qquad \sum_i n_i\le n.
+    h(T_i)\gg e^{36a},\qquad n_i^2/n\to\infty,\qquad
+    \sum_{i\in I(H)} n_i\le n,\qquad |I(H)|\le e^u.
 $$
+
+Extend scalars to an algebraic closure of the defining field. On restriction to the stable derived group of the preimage of this product in the natural cover, each nontrivial composition factor of the natural module is projectively a natural module for one selected factor, up to duality and field twists.
 
 **Proof.**
-The first comparison follows from $h\le Z_b$ and $K\sim K_b\ell_b$. For the second use the extremal inequality and [comparison](../1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison) followed by [diameter](../6_diameter/5_diameter.md#6_diameter/5_diameter::thm::diameter) at the actual parameter $\lceil B\rceil$. In particular $B$ tends to infinity, since bounded order gives bounded diameter. Now $1-\delta/2=.75+250t$ and $w=o(K^{.75})$. For the dimension bound use [central_dimension](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::central_dimension) with $x=1$. If $n>e^{10w}$ then $n\xi^2>e^{8w}$ and $\xi B/K^2\to\infty$. Apply [stabilize](../12_coordinates/2_sections.md#12_coordinates/2_sections::lem::stabilize) and [natural](../12_coordinates/2_sections.md#12_coordinates/2_sections::lem::natural). The absolute lower factor $c_0\xi$ there exceeds $\xi^2$ eventually. $\blacksquare$
+The numerical inequalities follow from [weight](#25_comparison/1_weight::def::weight), $h\le B\le Z$ and $n\le Z$. Apply [section](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::section) to the natural projective action. In the selection range $a<(\log n)/20$ and $1/v=o(1)$, so $n_i\ge n^{.9}$. Use the classical order bound $h(T_i)\gg n_i^2$.
+
+The stable derived group in the statement maps onto the selected product with soluble kernel. By [scalar_kernel](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::scalar_kernel), the kernel acts by scalars on each composition factor and the simple groups in the product act through tensor factors. By [projective_degree](../12_coordinates/1_modules.md#12_coordinates/1_modules::lem::projective_degree) any nontrivial tensor factor for $T_i$ has dimension at least $n_i$. Since $n<n_i^2/100$ for large $Z$, there can be at most one and it is of the indicated type.
+
+Each $T_i$ must occur. Otherwise the perfect residual of its full preimage acts by scalars on every constituent, hence trivially by perfectness. It would be unitriangular while mapping onto $T_i$. Count one constituent per $T_i$ to obtain both sum and count bounds. $\blacksquare$
 
 ---
 
-<a id="25_comparison/1_weight::lem::comparison"></a>`lem::comparison` << [as::extremal](#25_comparison/1_weight::as::extremal), [def::weight](#25_comparison/1_weight::def::weight), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data), [1_foundations/3_classical::def::support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support)
+<a id="25_comparison/1_weight::lem::comparison"></a>`lem::comparison` << [as::extremal](#25_comparison/1_weight::as::extremal), [def::weight](#25_comparison/1_weight::def::weight), [6_diameter/1_record::def::large](../6_diameter/1_record.md#6_diameter/1_record::def::large), [7_local/4_balls::def::word_data](../7_local/4_balls.md#7_local/4_balls::def::word_data), [1_foundations/2_displacement::def::displacement](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::displacement)
 
-**Lemma (Comparisons at the extremum).**
-Let $T$ be large of order less than $|P|$ and dimension $n_T\le n$, or isomorphic to $P$ with its natural dimension. With $J,b,u$ as in [weight](#25_comparison/1_weight::def::weight), put $z=\log(B/b)$ and $a_T=\min(\log n_T,10w)$. Then
+**Lemma (Relative density comparison).**
+Let $T$ be any large simple section of $P$, including $P$. Use $b=h(T)$ and $s=h(J)$ for a symmetric generating set $J$ of $T$ containing $1$.
 
-1. The inverse displacement constants satisfy
+1. The displacement constants satisfy
 
    $$
    \frac{\log(D_J/D)}K
-        \le -100R z/w+2^{40}R(a_T-a_P)+\frac{k-\log u}L .
+    \le -100\mathscr R\,\frac{v\log(n/n_T)}{1+\log n}
+                 +\frac{\log(h/B)-\log(s/b)}L.
    $$
 
-2. If $u/b\ge h e^{-L}/B$, either of the following conditions implies $\Delta(T,J)\le D_1$.
-   * $b<\xi B$.
-   * $n\le e^{10w}$ and $n_T\le(1-2^{-32})n$.
+2. If $s/b\ge(h/B)e^{-L}$, either of the following conditions gives $\Delta(T,J)\le D_1$.
 
-3. If $D_J\ge DX^{-r}$, $r\ge0$, the log size $H'(s)$ of its displacement ball satisfies
+   * $n_T<ne^{-u}$.
+   * $\log n\le20a$ and $n_T\le(1-2^{-32})n$.
+
+3. If $D_J\ge DX^{-c}$, $c\ge0$, the displacement balls $V'_r$ associated to $J$ satisfy
 
    $$
-     \log H'(s)\le k+L(r+(\log s)/K) \qquad(s\ge1).
+     \log h(V'_r)\le k-\log(B/b)+L(c+\log r/K) \qquad(r\ge1).
    $$
 
-   In particular $V_1=S$, and $\log(H(s)/h)\le L(\log s)/K$.
-
-4. Under the same lower bound, $\log(D_T^+/D_J)\le K(r+k/L)$.
+   In particular $V_1=S$ and $H(r)\le h r^{L/K}$.
 
 **Proof.**
 
-1. **Potential difference.** For smaller order the choice of $P$ gives $D_J\le e^{\Phi(T,u)}$. For an isomorphic copy transport the generating set to $P$ and use maximality. Both comparisons bound $\log(D_J/D)$ by $\Phi(T,u)-\Phi(P,h)$.
-
-2. **Saving a fixed power.** The density hypothesis gives $k-\log u\le z+L$. Thus the order and volume terms together are at most $1-(100R-w/L)z/w$. For $z>w$ this is below $-10R-3$. In the second case add $2^{40}R\log(1-2^{-32})\le-256R$ to the upper bound $1$. Use $\Delta(T,J)\le200X D_J$ from [comparison](../1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison).
-
-3. **Displacement balls.** The ball at $s$ contains $J$. Testing on the minimizing vector for $J$ gives its inverse displacement constant at least $D_J/s$. Apply part 1 to the ball and discard the nonpositive first two terms. For $S$ take $r=0$ and use containment at $s=1$ to deduce equality.
-
-4. **Worst generating set.** For any generating set in the maximum defining $D_T^+$, part 1 gives the upper bound $Kk/L$ for the log ratio with $D$. Subtract the lower bound for $\log(D_J/D)$. $\blacksquare$
+1. **Potential difference.** By maximality $\log(D_J/D)\le\Phi(T,s)-\Phi(P,h)$. Bound the difference of $\log(1+y)$ at $y=\log n_T$ and $y=\log n$ by its tangent at the second argument.
+2. **Dimension saving.** The last term of part 1 is at most one. In the first case $vu=va+\log n\ge 1+\log n$. In the second, $v/(1+20a)\to\infty$ and $\log(n/n_T)$ is bounded below by a positive constant. In both cases the right side is at most $-10\mathscr R-3$. Now use $\Delta(T,J)\le200X D_J$ from [comparison](../1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison).
+3. **Test the ball.** It contains $J$. Testing with the same minimizing unit vector gives $D_{V'_r}\ge D_J/r$. Apply part 1 to $V'_r$, dropping the nonpositive dimension term by [size](#25_comparison/1_weight::lem::size). For $P,S$ take $c=0$. Since $S\subseteq V_1$ and $H(1)\le h$, the two sets coincide. $\blacksquare$

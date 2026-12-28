@@ -1,10 +1,10 @@
 ---
 namespace: 4_sections/6_simple
 imports:
-  - ../1_foundations/3_classical.md
   - 1_setup.md
   - 3_columns.md
   - 5_lifting.md
+  - ../1_foundations/3_classical.md
 ---
 
 # A simple quotient with short lifts

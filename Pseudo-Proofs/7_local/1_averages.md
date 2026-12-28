@@ -10,10 +10,10 @@ We use the operator norm and the unnormalized Hilbert–Schmidt norm<sup>[norms]
 
 ---
 
-<a id="7_local/1_averages::as::averaging"></a>`as::averaging` << [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
+<a id="7_local/1_averages::as::averaging"></a>`as::averaging` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::model](../1_foundations/1_notation.md#1_foundations/1_notation::def::model), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
 
 **Assumption (A model on increasing balls).**
-Let $X$ be sufficiently large, $\log|G|\le X$, and let $(V_t)$ be increasing balls in $G$. Fix $s\ge1$ and put
+Let $X$ be a sufficiently large integer and $(V_t)$ increasing balls in a finite group $G$. Fix $s\ge1$ and put
 
 $$
  \begin{gathered}
@@ -22,7 +22,7 @@ $$
  \end{gathered}
 $$
 
-Let $\pi$ be a local unitary model on $V_R$ of dimension $d\le X^3$ and error at most $X^{-1000}$. All constants in this module are absolute.
+Assume $\log|V_R|\le X$. Let $\pi$ be a local unitary model on $V_R$ of dimension $d\le X^3$ and error at most $X^{-1000}$. All constants in this module are absolute.
 
 ---
 
@@ -48,10 +48,10 @@ It is a contraction in both matrix norms.
 
 **Proof.**
 
-Put $L=\lfloor X^{1500}\rfloor$. If every ratio $|V_{(i+1)l}|/|V_{il}|$ for $1\le i\le L$ exceeded $1+X^{-1000}$, then
+Put $L=\lfloor X^{1500}\rfloor$. Since $(L+1)l\le R$, if every ratio $|V_{(i+1)l}|/|V_{il}|$ for $1\le i\le L$ exceeded $1+X^{-1000}$, then
 
 $$
-      \log|G|\ge\log|V_{(L+1)l}|>
+      \log|V_R|\ge\log|V_{(L+1)l}|>
             L\log(1+X^{-1000})\ge \tfrac12 L X^{-1000}>X .
 $$
 

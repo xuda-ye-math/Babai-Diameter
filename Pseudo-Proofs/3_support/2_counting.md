@@ -1,9 +1,8 @@
 ---
 namespace: 3_support/2_counting
 imports:
-  - ../1_foundations/1_notation.md
-  - ../1_foundations/3_classical.md
   - 1_subspaces.md
+  - ../1_foundations/3_classical.md
 ---
 
 # Counting elements of small support
@@ -143,25 +142,3 @@ $$
 $$
 
 Take logarithms and use $(2/3)/(9/10)<3/4$. $\blacksquare$
-
----
-
-<a id="3_support/2_counting::cor::low_support"></a>`cor::low_support` << [3_support/1_subspaces::as::natural](1_subspaces.md#3_support/1_subspaces::as::natural), [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [1_foundations/3_classical::def::support](../1_foundations/3_classical.md#1_foundations/3_classical::def::support)
-
-**Corollary (A short centralizer from small support).**
-Suppose $\log|P|\le X$, $X$ is sufficiently large, $H(1)\ge100$ and $H(X^{10})\le H(1)\log X$. If $B_1$ contains a nonidentity element of support at most $\delta a$, some $x$ large in support satisfies
-
-$$
-             \log|C_P(x)\cap B_{X^{10}}|\ge H(1)/8 .
-$$
-
-**Proof.**
-Take $x$ from [amplify](1_subspaces.md#3_support/1_subspaces::lem::amplify). Start at $b=a(1+2t_0)$ and successively multiply by $20$. Some step with $20b\le X^{10}$ has $H(20b)\le1.1H(b)$. Indeed $a\le X$, so the starting radius is $O(X^5)$ and there is room for more than $\log\log X/\log(1.1)$ steps.
-
-As $g$ ranges over $B_b$, the commutators $[x,g]$ lie in $B_{4b}$ with support at most $2p(x)\le4\delta a<2^{-16}a$. By [count](#3_support/2_counting::thm::count) the log size of their image is at most
-
-$$
-              \tfrac34 H(12b+6t_0)+2\le\tfrac34 H(20b)+2.
-$$
-
-In each fiber, left multiplication by the inverse of a fixed member embeds it in $C_P(x)\cap B_{2b}$. Subtracting the last bound from $H(b)$ leaves at least $H(b)/8$. $\blacksquare$

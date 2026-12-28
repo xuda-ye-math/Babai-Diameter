@@ -3,7 +3,7 @@ namespace: 26_ranks/3_layers
 imports:
   - 1_actions.md
   - 2_weights.md
-  - ../12_coordinates/2_sections.md
+  - ../24_flags/1_data.md
   - ../25_comparison/1_weight.md
 ---
 
@@ -42,13 +42,13 @@ $$
 
 For the vectors in this image use lifts $b_l$ with $Zb_l\in A_{\ge j+2}$. Such a lift retains its weight in $[j,j+1)$ since lifts differ in $A_{\ge j+1}$. Call the other vectors of this layer exceptional. Their number is at most $\operatorname{rank}_{M_j} Z_L$.
 
-Consider a nonzero coefficient of $b_l$ in a marked row $i$ and column $c$ at which $u_l=s_i+t_c$. The column has all row weights at least $s_i$ by feasibility. For $h=\lfloor s_i\rfloor$ its projection to the row layer $[h,h+1)$ is outside the kernel of $Z$, since its coordinate at the marked row is nonzero. Thus $Zb_l$ has in this column a nonzero entry with row and column weights summing to less than
+Consider a nonzero coefficient of $b_l$ in a marked row $i$ and column $c$ at which $u_l=s_i+t_c$. Every nonzero entry in that column has row weight at least $s_i$ by feasibility. For $h=\lfloor s_i\rfloor$ its projection to the row layer $[h,h+1)$ is outside the kernel of $Z$, since its coordinate at the marked row is nonzero. Thus $Zb_l$ has in this column a nonzero entry with row and column weights summing to less than
 
 $$
                    h+1+t_c\le u_l+1<j+2,\qquad j=\lfloor u_l\rfloor.
 $$
 
-So $b_l$ is exceptional.
+Thus $Zb_l\notin A_{\ge j+2}$ and $b_l$ is exceptional.
 
 Decrease all marked row weights and all positive exceptional matrix weights by the same sufficiently small amount. All tight constraints on a marked row are covered, since there $u_l\ge1$. The remaining strict constraints have positive slack. The row cost saved per unit decrease is at least one per mark. The matrix cost derivative per exceptional vector is at most $b_j$ on its layer. Optimality gives the first inequality. Interchange the two tensor factors to obtain the second. $\blacksquare$
 
@@ -56,12 +56,12 @@ Decrease all marked row weights and all positive exceptional matrix weights by t
 
 <a id="26_ranks/3_layers::lem::layers"></a>`lem::layers` << [26_ranks/2_weights::def::filtration](2_weights.md#26_ranks/2_weights::def::filtration), [26_ranks/2_weights::def::measured](2_weights.md#26_ranks/2_weights::def::measured), [26_ranks/1_actions::def::family](1_actions.md#26_ranks/1_actions::def::family), [25_comparison/1_weight::as::extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal)
 
-**Lemma (A flag of length proportional to $w$).**
-There is a flag on $F$ of length $O(w)$ invariant under the group and both sides such that, over its layers $G$,
+**Lemma (A flag of length proportional to $u$).**
+There is a flag on $F$ of length $O(u)$ invariant under the group and both sides such that, over its layers $G$,
 
 $$
                 \sum_G s_{A_G}(y)
-                      \le4L_A(y)+4d_E e^{-7w}\qquad(y\in\Gamma).
+                      \le4L_A(y)+4d_E e^{-7u}\qquad(y\in\Gamma).
 $$
 
 **Proof.**
@@ -76,10 +76,10 @@ $$
 
    $$
                 4\lambda_E m_A(A)\le4.4\lambda_E\dim F
-                   \le4.4n^2 e^{-6w}<(ne^{-2w})^2
+                   \le4.4n^2 e^{-6u}<(ne^{-u})^2
    $$
 
-   by [mass](2_weights.md#26_ranks/2_weights::lem::mass). A nontrivial simple constituent would have dimension at least $ne^{-2w}$ by [modules](1_actions.md#26_ranks/1_actions::lem::modules). The algebra would map onto its full matrix algebra by the irreducible matrix algebra theorem over the algebraic closure, as used in [natural](../12_coordinates/2_sections.md#12_coordinates/2_sections::lem::natural). Hence all constituents are trivial. The side acts through a unitriangular group and is perfect, so it acts trivially. All matrices in the image are scalar, giving zero contribution to $s$.
+   by [mass](2_weights.md#26_ranks/2_weights::lem::mass). A nontrivial simple constituent would have dimension at least $ne^{-u}$ by [modules](1_actions.md#26_ranks/1_actions::lem::modules). The algebra would map onto its full matrix algebra by the irreducible matrix algebra theorem over the algebraic closure, as proved in [trace_test](../24_flags/1_data.md#24_flags/1_data::lem::trace_test). Hence all constituents are trivial. The side acts through a unitriangular group and is perfect, so it acts trivially. All matrices in the image are scalar, giving zero contribution to $s$.
 
 2. **Ends.** Refine $W$ by its integer thresholds and the last quotient using the dual of the intersection flag on $(W+U)^\circ\le(F^*)_{\ge1}$. For $a\in A$ put $Z=a-T_y a$. For $b\in A$,
 
@@ -92,11 +92,11 @@ $$
 
    Multiplication descends to every $M_j$ because its defining spaces are ideals. Each of $Z_L,Z_R$ therefore has rank at most $2\operatorname{rank}_{M_j}(T_y-I)$ there. Apply [multiplication](#26_ranks/3_layers::lem::multiplication) to the two ends, where restriction to the dual intersection flag can only reduce the ranks. Use the simultaneous choice of a maximizing $a$ in [flags](1_actions.md#26_ranks/1_actions::lem::flags) to get the bound $4L_A(y)$ before shortening.
 
-3. **Shortening.** Set $h_*=\lceil20w\rceil$. Decrease all row weights at least $h_*$ by a common sufficiently small amount, and decrease all matrix weights at least $h_*$ by the same amount. This is feasible since tight constraints at those rows involve only such matrix weights. The derivative at the optimum gives
+3. **Shortening.** Set $h_*=\lceil20u\rceil$. Decrease all row weights at least $h_*$ by a common sufficiently small amount, and decrease all matrix weights at least $h_*$ by the same amount. This is feasible since tight constraints at those rows involve only such matrix weights. The derivative at the optimum gives
 
    $$
          \dim F_{\ge h_*}\le n^2 2^{-h_*}/\lambda_E
-                              \le 2d_E e^{-7w}.
+                              \le 2d_E e^{-7u}.
    $$
 
-   The same holds for the column flag. On each end keep the part at and above $h_*$ as one layer. Its dimension bounds its new contribution, giving the stated inequality and length. $\blacksquare$
+   Here $20\log 2-6>7$. The same holds for the column flag. On each end keep the part at and above $h_*$ as one layer. Its dimension bounds its new contribution, giving the stated inequality and length. $\blacksquare$

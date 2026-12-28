@@ -1,54 +1,58 @@
 ---
 namespace: 34_diameter/4_diameter
 imports:
+  - 3_reverse.md
   - ../1_foundations/1_notation.md
   - ../1_foundations/2_displacement.md
-  - 3_reverse.md
   - ../6_diameter/1_record.md
-  - ../14_extremum/1_dimension.md
   - ../25_comparison/1_weight.md
 ---
 
 # The diameter bound
 
-We now use $X$ for the actual log order rounded up. In the proof we distinguish this parameter from the larger one used in the local estimates.
+We return to the actual log order of the group. Both terms in the potential fit the exponent $3/2$.
 
 ---
 
-<a id="34_diameter/4_diameter::thm::main"></a>`thm::main` << [6_diameter/1_record::as::alternating](../6_diameter/1_record.md#6_diameter/1_record::as::alternating), [1_foundations/1_notation::def::diameter](../1_foundations/1_notation.md#1_foundations/1_notation::def::diameter), [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale)
+<a id="34_diameter/4_diameter::thm::main"></a>`thm::main` << [1_foundations/1_notation::def::diameter](../1_foundations/1_notation.md#1_foundations/1_notation::def::diameter), [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale)
 
 **Theorem (Uniform diameter bound).**
-Assume the polynomial diameter bound for alternating groups. For every nonabelian finite simple group $G$ and every generating set $S$, with $X=\lceil\log |G|\rceil$,
+Let $G$ be a nonabelian finite simple group and $S$ any generating set of $G$. Put $X=\lceil\log|G|\rceil$. Then
 
 $$
-           \boxed{\displaystyle
-              \Delta(G,S)\le X^{(\log X)^{1/2+o(1)}}.}
+                    \Delta(G,S)\le X^{O((\log X)^{1/2})}.
 $$
 
-More precisely, for every $\varepsilon>0$ there is $C_\varepsilon$ independent of $G,S$ such that
+Equivalently, there is an absolute constant $C$ such that
 
 $$
-              \log\Delta(G,S)\le C_\varepsilon(\log X)^{3/2+\varepsilon}.
+                    \log\Delta(G,S)\le C(\log X)^{3/2}.
 $$
+
+Replacing the exponent $3/2$ in the second inequality by $1$ gives $\Delta(G,S)\le X^C$, the bound conjectured by Babai.
 
 **Proof.**
-Replace $S$ by its symmetric closure including the identity. Fix $0<t\le10^{-6}$ and use [scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales) with $Z_b=X$ and internal parameter
+Adjoin the identity and inverses to $S$ without changing the diameter. Apply [scales](../25_comparison/1_weight.md#25_comparison/1_weight::def::scales) with $Z=X$, so that the internal parameter and its logarithm are
 
 $$
-      X_{\rm int}=\lceil X^{1+\log(1+\log X)}\rceil,\qquad
-             K=\log X_{\rm int}.
+ \begin{gathered}
+ B_0=\log X,\qquad \ell=1+\log(1+B_0),\\
+ X_{\rm int}=\lceil\exp(B_0\ell)\rceil,\qquad K=\log X_{\rm int}.
+ \end{gathered}
 $$
 
-The small groups at this internal parameter have diameter at most a fixed power of $X_{\rm int}$ by [polynomial_sections](../14_extremum/1_dimension.md#14_extremum/1_dimension::lem::polynomial_sections). For every sufficiently large $X$, all large groups of log order at most $X$ satisfy the bound of [weight](../25_comparison/1_weight.md#25_comparison/1_weight::def::weight) on the inverse displacement constant of every symmetric generating set containing the identity. Indeed any failure for arbitrarily large $X$ gives the sequence in [extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal), excluded by [impossible](3_reverse.md#34_diameter/3_reverse::prop::impossible).
+If $G$ is small at $X_{\rm int}$, [small](../6_diameter/1_record.md#6_diameter/1_record::lem::small) applied to a single factor gives $\log\Delta(G,S)\ll K$. This includes the known polynomial bound for [alternating](../6_diameter/1_record.md#6_diameter/1_record::prop::alternating) groups.
 
-Thus [comparison](../1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison) gives, uniformly for both classes,
+For all sufficiently large $X$, every large group in the indicated range and every such generating set have $\log D_S\le\Phi(G,h(S))$. Indeed, if this failed for arbitrarily large $Z$, choosing a maximizing pair for each such $Z$ would give the [extremal](../25_comparison/1_weight.md#25_comparison/1_weight::as::extremal) sequence ruled out by [impossible](3_reverse.md#34_diameter/3_reverse::prop::impossible).
+
+By [comparison](../1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison) and [weight](../25_comparison/1_weight.md#25_comparison/1_weight::def::weight),
 
 $$
  \begin{aligned}
-    \log\Delta(G,S)
-        &\ll_t K^{2-\delta}\\
-        &\ll_t\big((\log X)(1+\log(1+\log X))\big)^{3/2+500t}.
+ \log\Delta(G,S)&\le\log(200 X_{\rm int})+\Phi(G,h(S))\\
+                &\ll K+Kv\ell+K^2/L\\
+                &\ll B_0^{3/2}.
  \end{aligned}
 $$
 
-Take $t\le\min(10^{-6},\varepsilon/1000)$ before letting $X$ tend to infinity. The power of $1+\log(1+\log X)$ is $o((\log X)^{\varepsilon/2})$. Enlarging $C_\varepsilon$ for bounded orders gives the second assertion. Applying it for every fixed $\varepsilon>0$ to the supremum over the groups and generators at each $X$ gives the uniform $o(1)$ in the first assertion. $\blacksquare$
+All constants are absolute. Enlarge $C$ over the finitely many smaller orders. Exponentiating and using $(\log X)^{3/2}=(\log X)(\log X)^{1/2}$ gives the first form, and taking logarithms gives the converse. $\blacksquare$

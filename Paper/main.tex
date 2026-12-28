@@ -22,7 +22,7 @@
 \title{A Quasipolynomial Diameter Bound\\for Finite Simple Groups}
 \author{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
 \affil{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
-\date{27 December 2026}
+\date{28 December 2026}
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -56,7 +56,7 @@
 
 \ifnum\StopAfterPart>1
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Short lifts and the preliminary bound}\label{part:preliminary}
+\part{Short lifts and simple factors}\label{part:preliminary}
 \input{chapters/05-sections}
 \input{chapters/06-moments}
 \input{chapters/07-diameter}
@@ -64,7 +64,7 @@
 
 \ifnum\StopAfterPart>2
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Centralizers and commuting sets}\label{part:commuting}
+\part{Trace gaps and centralizers}\label{part:commuting}
 \input{chapters/08-traces}
 \input{chapters/09-soluble}
 \input{chapters/10-commuting}
@@ -72,22 +72,21 @@
 
 \ifnum\StopAfterPart>3
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Ranks, coordinates and moments}\label{part:ranks}
+\part{Ranks, support and moments}\label{part:ranks}
 \input{chapters/11-rank}
 \input{chapters/12-small-support}
-\input{chapters/13-coordinates}
-\input{chapters/14-tests}
+\input{chapters/13-tests}
 \fi
 
 \ifnum\StopAfterPart>4
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{The intermediate diameter bound}\label{part:intermediate}
-\input{chapters/15-extremum}
-\input{chapters/16-descent}
-\input{chapters/17-order}
+\part{Short words in soluble groups}\label{part:short-words}
+\input{chapters/14-shifts}
+\input{chapters/15-depth}
+\input{chapters/16-closures}
 \fi
 
-% Parts VI--XIII use the preliminary bound and the estimates of Parts III--IV.
+% The two radii, the action on a flag and the rank argument.
 \ifnum\StopAfterPart>5
   \input{extensions}
 \fi

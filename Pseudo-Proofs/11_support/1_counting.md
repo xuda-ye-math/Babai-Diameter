@@ -3,11 +3,12 @@ namespace: 11_support/1_counting
 imports:
   - ../1_foundations/3_classical.md
   - ../3_support/1_subspaces.md
+  - ../10_rank/1_slopes.md
 ---
 
 # Counting separated elements of small support
 
-A product of independently conjugated letters can encode several letters at once. To recover the first place where two inputs differ, we compare the ranks of their suffix products. We first prove an estimate that controls all possible intersections with those suffixes.
+A product of independently conjugated letters can encode several letters at once. To recover the first place where two inputs differ, we compare the ranks of their suffix products. The uniform intersection bound controls the suffixes on both the natural and the dual space.
 
 ---
 
@@ -22,90 +23,6 @@ $$
 $$
 
 where $S$ is a symmetric generating set containing the identity. When $p(x)<N/2$, the normalized representative of $x$ is the unique scalar multiple $Y$ of a lift with $\operatorname{rank}(Y-I)=p(x)$. It exists over the scalar field because the unique eigenvalue of geometric multiplicity greater than $N/2$ is fixed by Frobenius.
-
----
-
-<a id="11_support/1_counting::lem::intersection_tail"></a>`lem::intersection_tail`
-
-**Lemma (Intersections with every sufficiently large subspace).**
-Let $E$ be an $N$-dimensional vector space. Suppose $W_1,\ldots,W_b$ are independent random subspaces with finite distributions, and for every fixed $D\le E$ and each $i$,
-
-$$
-                \mathbb E\dim(D\cap W_i)\le \rho\dim D
-                          \qquad(0\le\rho\le1).
-$$
-
-For $1\le u\le N$ and $0<\theta<1$ one has
-
-$$
- \Pr\left\{\exists D\le E,\ \dim D\ge u,\quad
-            \sum_{i=1}^b\dim(D\cap W_i)\ge\theta b\dim D\right\}
- \le \frac{N}{u}\big(1+\rho(\mathrm e-1)\big)^b \exp(-\theta b).
-$$
-
-**Proof.**
-Fix the first $j$ subspaces and put $f(D)=\sum_{i=1}^j\dim(D\cap W_i)$. This function is supermodular,
-
-$$
-             f(A+B)+f(A\cap B)\ge f(A)+f(B).
-$$
-
-Indeed the sum of $A\cap W_i$ and $B\cap W_i$ lies in $(A+B)\cap W_i$, and their intersection is $(A\cap B)\cap W_i$.
-
-Starting with $V_0=0$, choose $V_l$ of greatest dimension among the maximizers defining
-
-$$
- \lambda_l=\max_{D>V_{l-1}}
-       \frac{f(D)-f(V_{l-1})}{\dim D-\dim V_{l-1}}.
-$$
-
-The maximum exists because the numerator and denominator take finitely many integer values. Stop at $E$. Consecutive slopes strictly decrease. Otherwise joining the two successive intervals would have improved the first slope or attained it at a greater dimension. Repeating each slope according to the dimension difference gives a nonincreasing sequence denoted by $s_1,\ldots,s_N$.
-
-Refine the flag to a complete flag $E_0<\cdots<E_N$, and let
-
-$$
-     I_D=\{i:\dim(D\cap E_i)-\dim(D\cap E_{i-1})=1\}.
-$$
-
-For every $D\le E$ one has
-
-$$
- \begin{aligned}
- f(D\cap V_l)-f(D\cap V_{l-1})
- &\le f((D\cap V_l)+V_{l-1})-f(V_{l-1})\\
- &\le\lambda_l\big(\dim(D\cap V_l)-\dim(D\cap V_{l-1})\big).
- \end{aligned}
-$$
-
-The first inequality uses supermodularity and the second uses the maximizing property, with zero increment allowed. Thus $f(D)\le\sum_{i\in I_D}s_i$ and $|I_D|=\dim D$. The partial sums of the $s_i$, linearly interpolated, give the least concave majorant of the points $(\dim D,f(D))$. In fact the sum over the first $\dim D$ terms dominates the sum over $I_D$, and the polygon passes through every point $(\dim V_l,f(V_l))$.
-
-Now take $W=W_{j+1}$ and $c_i=\mathbf 1_{\{i\in I_W\}}$. The inclusion $I_{D\cap W}\subseteq I_D\cap I_W$ follows by taking a vector of $D\cap W$ in $E_i\setminus E_{i-1}$ at each jump. Consequently
-
-$$
-       f(D)+\dim(D\cap W)\le\sum_{i\in I_D}(s_i+c_i).
-$$
-
-The decreasing rearrangement of $s_i+c_i$ therefore has partial sums at least those of the new slopes $s'_i$. For any real $a$, the sum of the positive parts of the numbers $s'_i-a$ is the maximum of their partial sums including the empty sum. This gives
-
-$$
-       \sum_i(s'_i-a)_+\le\sum_i(s_i+c_i-a)_+ .
-$$
-
-Integration against $\mathrm e^a\,\mathrm da$ over the real line uses $\int_{-\infty}^x(x-a)\mathrm e^a\,\mathrm da=\mathrm e^x$. With $\Phi_j=\sum_i\mathrm e^{s_i}$ we obtain
-
-$$
-                 \Phi_{j+1}\le\Phi_j+(\mathrm e-1)\sum_i c_i\mathrm e^{s_i}.
-$$
-
-Conditionally on the first $j$ subspaces, we may fix the flag. Independence gives $\mathbb E\sum_{i\le l} c_i=\mathbb E\dim(W\cap E_l)\le\rho l$ under this conditioning. Summation by parts with $w_i=\exp(s_i)$ and $w_{N+1}=0$ gives
-
-$$
-  \mathbb E\sum_i c_i w_i
-     \le \rho\sum_{l=1}^N l(w_l-w_{l+1})
-     =\rho\Phi_j.
-$$
-
-At $j=0$ all slopes are zero. Iteration gives $\mathbb E\Phi_b\le N(1+\rho(\mathrm e-1))^b$. On the event in the lemma, the mean of the first $\dim D$ final slopes is at least $\theta b$. Convexity gives $\Phi_b\ge u\exp(\theta b)$. Markov's inequality finishes the proof. $\blacksquare$
 
 ---
 
@@ -179,11 +96,12 @@ $$
     \sum_{j=1}^q\dim(F^*\cap D_{j,i})\le q\dim F^*/4
 $$
 
-hold for all subspaces on the corresponding side of dimension at least $u$. Applying [intersection_tail](#11_support/1_counting::lem::intersection_tail) conditionally, then removing the conditioning and summing over the two sides and the positions, bounds the failure probability by
+hold for all subspaces on the corresponding side of dimension at least $u$. Taking the full test spaces above gives conditional mean dimensions at most $N/50$. Apply [uniform_intersections](../10_rank/1_slopes.md#10_rank/1_slopes::lem::uniform_intersections) conditionally with $P=N/50$ and threshold $u$, since $1/50<1/8$. Remove the conditioning and sum over the two sides and all positions. By $L\le N/u$ and $q\ge100\log(2N/u)$ the failure probability is at most
 
 $$
-  2L(N/u)(1+(\mathrm e-1)/50)^q\exp(-q/4)
-       \le 2(N/u)^2\exp(-q/5)<1/2.
+   2L\cdot64\frac{N}{50u}\exp(-q/25)
+      \le\frac{128}{50}(N/u)^2(2N/u)^{-4}
+      \le\frac4{25}<\frac12.
 $$
 
 By averaging over all inputs, fix the words so that at least half the inputs are good.
@@ -215,39 +133,3 @@ $$
 $$
 
 Since $H(Ls+2Lt_0)\ge\log 2$, this proves the asserted bound. $\blacksquare$
-
----
-
-<a id="11_support/1_counting::cor::conjugate_records"></a>`cor::conjugate_records` << [as::single](#11_support/1_counting::as::single)
-
-**Corollary (Recording a list of conjugates).**
-Use [single](#11_support/1_counting::as::single). Let $K$ be sufficiently large and suppose
-
-$$
-    s\ge t_0,\qquad H(sK^{20})\le2H(s),\qquad
-    p(z)\ge NK^{-2}\quad(1\ne z\in B_{6s}).
-$$
-
-Let $K^{-2}\le\rho\le1/200$ and let $g_1,\dots,g_b\in B_s$ have supports at most $\rho N$. The logarithm of the number of lists
-
-$$
-                     (yg_i y^{-1})_{i=1}^b
-                              \qquad(y\in B_s)
-$$
-
-is $O(b\rho\log K)\,H(s)$, with an absolute constant. Consequently
-
-$$
-       \log\left|B_{2s}\cap\bigcap_{i=1}^b C_T(g_i)\right|
-               \ge (1-O(b\rho\log K))H(s).
-$$
-
-**Proof.**
-If $\rho N<1$, every test is the identity. Otherwise fix one index $i$ and take $\mathcal A=\{yg_i y^{-1}:y\in B_s\}\subseteq B_{3s}$. Distinct members have quotient in $B_{6s}$, so the separation is at least $u=\max(1,NK^{-2})$. The common support bound is $r=\rho N\ge u$. Use [separated_count](#11_support/1_counting::lem::separated_count) with $L=\lfloor1/(100\rho)\rfloor\ge2$. Then $Lr\le N/100$, $1/L\le200\rho$, and
-
-$$
-      L(3s+2t_0)\le 5Ls\le sK^{20},\qquad
-                          \log(2N/u)\le\log(2K^2).
-$$
-
-Thus $\log|\mathcal A|\ll\rho(\log K)H(s)$. The product of the individual numbers of choices bounds the total number of lists. In a largest fiber fix $y_0$ and map every $y$ in the fiber to $y_0^{-1}y$. This is an injection into the indicated intersection, giving the last inequality. $\blacksquare$

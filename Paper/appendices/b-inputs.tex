@@ -1,22 +1,27 @@
 \chapter{External results used in the proof}\label{app:inputs}
 \ifoutline\else
-The estimates below enter at different stages. In particular, the exponent for alternating groups need only be an absolute constant.
+We describe where the classification and the quantitative results on finite groups enter the proof. The two diameter estimates for alternating groups and for general simple groups have different uses. Only the first needs to be polynomial in the degree.
 \fi
 
 \section{Diameter and permutation degree}\label{sec:diameter-inputs}
 \ifoutline\else
-Assumption~\ref{as:alternating} concerns every generating set of $A_n$ for $n\Ge5$. The bounds discussed in Section~\ref{sec:earlier} supply this input \citep{ThomasEberhard,BHK}. For the other infinite families, the classification \citep[Chapters 1 and 3]{Wilson} reduces the small factors of large order to bounded Lie rank. We use the diameter bound of Pyber and Szab\'o \citep[Theorem~2]{PyberSzabo} in that range.
+Proposition~\ref{prop:alternating} is the bound of Thomas and Eberhard \citep{ThomasEberhard}. In Lemma~\ref{lem:61-small} the alternating degree is $O(X)$, and the minimum faithful permutation degree of $A_j$ is $j$ for $j\Ge5$. In that lemma we apply the proposition first to an alternating factor and then to the alternating composition factors of a transitive group. It applies again to alternating socle factors in Lemma~\ref{lem:25-9-permutation}.
 
-Lemma~\ref{lem:61-small} uses two different consequences of \citep{EMST}. The direct product estimate (Theorem~5.5) bounds the cost of handling several simple factors together. Corollary~1.5 and Lemma~7.2 treat transitive permutation groups. For the latter application, Lemma~\ref{lem:13-degree} uses the representation degree bound in \citep[p.~1064]{NikolovPyber}. Lemma~\ref{lem:141-polynomial-sections} applies the same results once the preliminary bound is available.
+For a general nonabelian simple group $T$ we use the diameter estimate of Eberhard \citep{Eberhard} in Lemma~\ref{lem:6-1-power}. The exponent $1578000/4578000$ in that version is less than $.35$. The weaker exponent $.35$ suffices in two ranges. If $\log|T|\ll(\log X)^2$, then $\log\Delta(T)\ll(\log X)^{.70}$. In Lemma~\ref{lem:28-7-tiny} we instead have $\log|T|\Le K^{1.2}$ and obtain $\log\Delta(T)\ll K^{.42}$. The comparison with the earlier growth estimate \citep{EberhardGrowth} in Chapter~\ref{sec:introduction} is for context.
 
-Proposition~\ref{prop:19-10-stable-orbits} applies Glasby's derived length bound, in the form quoted in \citep[p.~9]{EMST}, to soluble sections of permutation groups. In Lemma~\ref{lem:28-0-tiny} we use the direct product estimate again, now to lift the whole socle before selecting abelian subgroups in its factors.
+For direct products we use Dona's diameter estimate in the form given by Eberhard, Maini, Sabatini and Tracey \citep[Theorem~5.5]{EMST}. In Lemma~\ref{lem:63-isolate} we also use the length bound for a nontrivial conjugacy class quoted in their proof. For transitive permutation groups we use their Corollary~1.5. For a nonalternating simple factor $T$ of least faithful permutation degree $\mu(T)$, we use the degree estimate of Landazuri and Seitz as recorded by Nikolov and Pyber \citep[p.~1064]{NikolovPyber}. Combining Lemmas~\ref{lem:13-degree} and~\ref{lem:6-1-power} gives
+\[
+ \log|T|\ll(\log\mu(T))^2,\qquad
+ \log\Delta(T)\ll(\log\mu(T))^{.70}.
+\]
+This bounds the ratio of $\log\Delta(T)$ to $\log\mu(T)$ in the transitive group estimate.
 \fi
 
 \section{Classical groups and their sections}\label{sec:classical-inputs}
 \ifoutline\else
-Lemma~\ref{lem:13-centralizer} uses the class size estimate of Larsen and Tiep \citep[Corollary~6.7]{LarsenTiep}. The fixed point ratio estimate in \citep[Corollary~2.4]{Burness} gives the simultaneous conjugations in Lemma~\ref{lem:13-simultaneous}. These applications concern the action of the ambient group.
+By the classification \citep{Wilson}, a small simple factor in Definition~\ref{def:61-large} above the order threshold is alternating, of bounded Lie rank or in a finite list. For bounded Lie rank we apply Pyber and Szab\'o \citep[Theorem~2]{PyberSzabo}. We also use the natural covers, orders and matrix realizations of the simple groups of Lie type \citep[Chapters 3 and 4]{Wilson}.
 
-For quotients we use bounds on commutator width and the derived length of outer automorphism groups \citep[Propositions 1.18, 1.19 and 1.21]{NikolovSegal}. Kohl's estimate \citep[Theorem~1]{Kohl} controls the cost of recording an outer action in Lemmas~\ref{lem:21-7-quotient-order} and~\ref{lem:25-3-record}. It also bounds the index used to lift inner generators in Lemma~\ref{lem:25-2-slow}. Section~\ref{sec:47} uses the small-index theorem for alternating groups \citep[Theorems 5.2A and 5.2B]{DixonMortimer}. The bounds for permutation groups in \citep[Theorem~5.1]{GuralnickMarotiPyber} bound the weights of the factors in the same section.
+The fixed point ratio estimate of Burness \citep[Corollary~2.4]{Burness} gives simultaneous conjugations in Lemma~\ref{lem:13-simultaneous}. In Lemma~\ref{lem:121-projective-degree}, after determining the characteristic, we use Steinberg's tensor product and restriction theorems and L\"ubeck's list of small restricted modules \citep[Theorems 2.2, 2.3 and 5.1]{Luebeck}. This controls the natural dimension of large simple sections in Lemmas~\ref{lem:121-central-dimension} and~\ref{lem:12-1-section}.
 
-To pass to natural modules in Chapter~\ref{sec:coordinates}, one must also identify small projective representations over finite fields after extending scalars. Sections~\ref{sec:121} and~\ref{sec:122} specify where the defining characteristic and the bounds on highest weights from \citep{Luebeck} are used.
+For soluble kernels we use Glasby's bound on derived length as quoted in \citep[p.~9]{EMST}. For the layers above such kernels we use the commutator bounds for simple and quasisimple groups and the derived length of outer automorphism groups \citep[Propositions 1.18, 1.19 and 1.21]{NikolovSegal}. The latter bound removes outer actions in Lemma~\ref{lem:63-base}. Kohl's bound on their orders \citep[Theorem~1]{Kohl} controls the cost of recording them, for instance in Lemma~\ref{lem:25-3-record}. The permutation group estimate of Guralnick, Mar\'oti and Pyber \citep[Theorem~5.1]{GuralnickMarotiPyber} enters the count of visible small factors in Lemma~\ref{lem:84-visible-size}.
 \fi

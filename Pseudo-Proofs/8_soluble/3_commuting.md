@@ -1,86 +1,56 @@
 ---
 namespace: 8_soluble/3_commuting
 imports:
-  - ../1_foundations/1_notation.md
-  - ../4_sections/2_blocks.md
   - 1_extraction.md
   - 2_short.md
+  - ../1_foundations/1_notation.md
+  - ../4_sections/2_blocks.md
 ---
 
 # Extracting a large commuting set of short words
 
-Assume the trace separation and size hypotheses of [sample](1_extraction.md#8_soluble/1_extraction::as::sample). We use commutators in the group and the unnormalized Hilbert–Schmidt norm<sup>[norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)</sup> on matrices. The first calculation explains why one can record phases on a selected subset of blocks.
+All matrix errors in the first lemma are in operator norm. We use multiplicative commutators $[u,v]=uvu^{-1}v^{-1}$ and normalize a Hilbert–Schmidt inner product on $n$-dimensional unitaries by dividing by $n$.
 
 ---
 
-<a id="8_soluble/3_commuting::lem::single_block"></a>`lem::single_block` << [8_soluble/1_extraction::as::sample](1_extraction.md#8_soluble/1_extraction::as::sample), [4_sections/2_blocks::def::block_data](../4_sections/2_blocks.md#4_sections/2_blocks::def::block_data), [4_sections/2_blocks::def::phase](../4_sections/2_blocks.md#4_sections/2_blocks::def::phase)
+<a id="8_soluble/3_commuting::lem::single_block"></a>`lem::single_block` << [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
 
-**Lemma (Phases on one fixed block).**
-Let $D\triangleleft H\le G$, with $D'\le C=Z(D)$. Use the partition $\mathcal P$ and block permutations $U(y)$ for $H,D$ at base radius $2s$. Fix a block $E$ of dimension $n_E$. Write $U_E(y)$ for the restriction when $U(y)$ preserves $E$. The phases in part 1 and columns in part 2 are defined for inputs in $H\cap V_{sX^{30}}$. For the conjugation identity in part 1 and the generators in part 3 restrict the original inputs to $H\cap V_{sX^{20}}$.
+**Lemma (Phase records on a fixed block).**
+Let $L_c,T_t,U_y$ be finite families of $n$-dimensional unitaries and $0<\eta n^6\le10^{-6}$. If a multiplicative commutator is within $\eta$ of a unit scalar matrix, round that scalar to its nearest $n$-th root of unity. The rounded value is unique and differs from the scalar by at most $2\eta$.
 
-1. If $u,t$ preserve $E$ and $[u,t]\in C$, there is a unique $n_E$-th root of unity $\chi_E(u,t)$ with
-
-   $$
-         \|[U_E(u),U_E(t)]-\chi_E(u,t)I_E\|\le X^{-70}.
-   $$
-
-   For $c,t\in D$ and $u$ preserving $E$ one has
-   $\chi_E(ucu^{-1},t)=\chi_E(c,u^{-1}tu)$.
-
-2. For a family of representatives $u$ and a set of tests $t$, with every pair as in part 1, there are at most $2n_E^2$ distinct columns $(\chi_E(u,t))_t$.
-3. For sets $J_1,J_2$ of elements of $D$ the group generated under coordinatewise multiplication by the columns
-
-   $$
-                  (\chi_E(c,t))_{t\in J_2}\qquad(c\in J_1)
-   $$
-
-   has order at most $2n_E^2$.
+1. Suppose for all $y,t$ the commutators $[U_y,T_t]$ admit such rounding. The rows of rounded values indexed by $y$ generate a group of order at most $2n^2$ under coordinatewise multiplication.
+2. Suppose for all $y,c,t$ the commutators $[U_y L_c U_y^*,T_t]$ admit such rounding. The arrays of rounded values indexed by $y$, with entries indexed by $c,t$, take at most $\exp(O(\log^2(2n)))$ values.
 
 **Proof.**
+Lift all eigenvalue arguments of the commutator to within $2\eta$ of an argument of the scalar. Their sum is a multiple of $2\pi$ by the determinant. Exponentiating their mean gives the desired root, unique since different roots are separated by at least $2/n$. This also makes the choice independent of the approximating scalar.
 
-1. **Restriction and conjugation.** By [trace_blocks](1_extraction.md#8_soluble/1_extraction::lem::trace_blocks) we may use [block_action](../4_sections/2_blocks.md#4_sections/2_blocks::lem::block_action). Every element of $D$ in the domain fixes every block because it centralizes $C$. The matrix of $[u,t]$ is within $O(X^{-80})$ of $[U(u),U(t)]$ by local multiplication. It is within $X^{-75}$ of a block scalar unitary by the block action. Thus on $E$ the matrix commutator lies within $O(X^{-75})$ of a scalar unitary.
+1. **Small row group.** If this group had order greater than $2n^2$, words of length at most $2n^2$ in the rows and their inverses would already give $z=2n^2+1$ distinct rows. Balls increase strictly until they fill the group. Realize these words by products of the corresponding $U_y$ and inverses. Conjugation by any $T_t$ sends each product to within $6n^2\eta$ of its multiple by the inverse row entry, by telescoping.
 
-   Choose the eigenvalue arguments in a single arc of length $O(X^{-75})$. Their sum is a multiple of $2\pi$ by the determinant. Exponentiating their mean gives the asserted root. Distinct roots when $n_E>1$ have distance at least $2/n_E$, which proves uniqueness. The same construction applies to the conjugated inputs in the statement, whose radii are at most $3sX^{20}$.
+   For any two different rows choose a coordinate where they differ. Invariance of the normalized Hilbert–Schmidt inner product under this conjugation bounds the absolute inner product by $12n^2\eta/(2/n)=6n^3\eta$. The Gram matrix has trace $z$, rank at most $n^2$ and squared Hilbert–Schmidt norm at most $z+z^2(6n^3\eta)^2$. Thus $z^2\le n^2(z+z^2(6n^3\eta)^2)$, a contradiction.
 
-   Conjugation by $U_E(u)$ takes $[U_E(c),U_E(u^{-1}tu)]$ to within $O(X^{-80})$ of $[U_E(ucu^{-1}),U_E(t)]$. Their roots are within $O(X^{-70})$ of each other, hence equal. This only uses the restriction of $U(u)$ to $E$.
-
-2. **Counting columns.** Choose one $u$ for each column. Two different columns are distinguished by some $t$. Conjugation by $U_E(t)$ sends each of the two matrices $U_E(u)$ within operator error $X^{-70}$ of its multiple by the inverse phase. Their Hilbert–Schmidt inner product divided by $n_E$ is unchanged under conjugation. Since the phases differ by at least $2/n_E$, this normalized inner product has absolute value at most $O(n_EX^{-70})\le X^{-30}$.
-
-   The Gram matrix of the $z$ vectors $U_E(u)/\sqrt{n_E}$ has trace $z$, rank at most $n_E^2$ and squared Hilbert–Schmidt norm at most $z+z^2X^{-60}$. Hence
+2. **Conjugated tests.** Consider the row groups from part 1 for the pairs of families
 
    $$
-                      z^2\le n_E^2(z+z^2X^{-60}),
-                         \qquad z\le 2n_E^2 .
+       (L_c,\ U_y^*T_tU_y)_{c\mid(y,t)},\qquad
+       (U_yL_cU_y^*,\ T_t)_{(y,c)\mid t}.
    $$
 
-   All commutators for inputs of radius $sX^{30}$ remain in the block action domain.
-
-3. **The group of columns.** If the group had order greater than $2n_E^2$, words of length at most $2n_E^2$ in its generators and inverses would already give more than $2n_E^2$ columns. Indeed balls increase strictly until they fill the generated group. Every such word is realized by a product of elements of $D$, of radius at most $2n_E^2sX^{20}\le sX^{30}$. The phases agree with the usual phases for elements fixing all blocks by uniqueness. Along each prefix, [phase_rules](../4_sections/2_blocks.md#4_sections/2_blocks::lem::phase_rules) gives precisely the required multiplication and inverse rules. Part 2 applied to these products gives a contradiction. $\blacksquare$
+   Corresponding commutators are conjugate, so the rounded values agree. Reading just the coordinates with a given $y$ defines a homomorphism from the first row group to the second, taking the row of $c$ to the row of $(y,c)$. The images of these rows constitute the entire array for $y$. Both groups have order at most $2n^2$. Each new generator at least doubles the subgroup generated so far, so at most $\log_2(2n^2)$ generators suffice. Counting their possible images proves the bound. $\blacksquare$
 
 ---
 
 <a id="8_soluble/3_commuting::thm::commuting_sample"></a>`thm::commuting_sample` << [8_soluble/1_extraction::as::sample](1_extraction.md#8_soluble/1_extraction::as::sample)
 
 **Theorem (A short commuting sample).**
-For the soluble sample $Y$ and $S_0=Y\cup Y^{-1}\cup\{1\}$, there exists a set $A$ of pairwise commuting elements such that
+Suppose $S\subseteq S_0^2$ is symmetric with $1\in S$, $\log|S|\ge(1-o(1))b$ and $\operatorname{dl}H\le l=o(\log X)$ for $H=\langle S\rangle$. Then there exists a set $A$ of pairwise commuting elements such that
 
 $$
-         A\subseteq S_0^{\lceil\exp(C_\gamma L)\rceil},
+         A\subseteq S_0^{\lceil\exp(C_\gamma(l+\log(2k)))\rceil},
           \qquad
-         \log|A|\gg_\gamma \frac{b}{\log^2(2+d/b)},
-          \qquad L=\log\big(k^4(2+d/b)\big).
+         \log|A|\gg_\gamma \frac{b}{\log^2(2+d/b)}.
 $$
-
-Here $C_\gamma$ depends only on the fixed trace gap. The words in $A$ need only the stated length, even though the auxiliary model is supplied up to radius $sX^{400}$.
 
 **Proof.**
-
-By [derived_sample](1_extraction.md#8_soluble/1_extraction::lem::derived_sample) take $Y'\subseteq Y$ with $S=(Y')^{-1}Y'$ and $H=\langle S\rangle$ satisfying
-
-$$
-      S\subseteq S_0^2,\qquad \log|S|\ge (1-o(1))b,\qquad
-                            \operatorname{dl}(H)=O(L).
-$$
 
 Apply [short_tests](2_short.md#8_soluble/2_short::lem::short_tests) to get $p,D,T$, and set $C=Z(D)$. If $T$ is empty, $S$ centralizes $D$ and is pairwise commuting by that lemma. In that case take $A=S$. Otherwise put
 
@@ -89,7 +59,7 @@ $$
                           \ B\text{ pairwise commuting}\}.
 $$
 
-We have $a\ge\log2$ since $S$ contains the identity and a nonidentity element. In what follows $p=\exp(O_\gamma(L))=X^{o(1)}$, so all words of length at most $100(p+1)$ in $S$ lie in $V_{sX^{20}}$.
+We have $a\ge\log2$ since $S$ contains the identity and a nonidentity element. In what follows $p\le\exp(O_\gamma(l+\log(2k)))=X^{o(1)}$, so all words of length at most $100(p+1)$ in $S$ lie in $V_{sX^{20}}$.
 
 **Selecting blocks.** At base radius $2s$, use [trace_blocks](1_extraction.md#8_soluble/1_extraction::lem::trace_blocks) and [block_action](../4_sections/2_blocks.md#4_sections/2_blocks::lem::block_action) for $H,D,C$. Denote the block permutation of $U(y)$ by $\sigma(y)$. For $z\in C\cap S^{100(p+1)}$, let $\lambda_E(z)$ be the unit scalars given by the approximation
 
@@ -126,24 +96,13 @@ The group generated by $\sigma(S)$ is soluble by [local_solubility](1_extraction
 
 In any nonempty class $U_0$ choose $u_0\in U_0$ and put $U_1=U_0u_0^{-1}\subseteq S^2$. Each element of $U_1$ fixes every block in $\mathcal M$ because the preimages were recorded.
 
-**Recording conjugation on tests.** For $u\in U_1$, on each selected block record
+**Recording conjugation on tests.** For $u\in U_1$ and $c,t\in T$, the commutator $[ucu^{-1},t]$ belongs to $C$ by normality and $D'\le C$. All letters preserve each selected block $E$, since $D$ centralizes $C$. Denote the restrictions of the approximating block permutations by $U_E$. The matrix
 
 $$
-                \big(\chi_E(ucu^{-1},t)\big)_{c,t\in T}.
+          [U_E(u)U_E(c)U_E(u)^*,U_E(t)]
 $$
 
-Fix $E$. For $J_1,J_2\subseteq D$ of radius at most $sX^{20}$ denote by $F_E(J_1,J_2)$ the column group of part 3 of [single_block](#8_soluble/3_commuting::lem::single_block). Consider the two groups defined using the whole class $U_1$,
-
-$$
- \begin{aligned}
- F&=F_E(T,\{u^{-1}tu:u\in U_1,\ t\in T\}),\\
- F'&=F_E(\{ucu^{-1}:u\in U_1,\ c\in T\},T).
- \end{aligned}
-$$
-
-The normality of $D$ ensures that these tests belong to $D$. For fixed $u$, reading a column at $u^{-1}tu$ for each $t\in T$ gives a homomorphism from $F$ to $F'$. Indeed, by part 1 of [single_block](#8_soluble/3_commuting::lem::single_block), the image of the column of $c$ is the column of $ucu^{-1}$. These images constitute the record.
-
-Both groups have order at most $2n_E^2$. By successive doubling, $F$ has a generating set of at most $\log_2(2n_E^2)$ elements, so the number of possible homomorphisms has logarithm $O(\log^2(2n_E))$. This bounds the log cost on block $E$, independently of the number of tests.
+differs from $\lambda_E([ucu^{-1},t])I_E$ by $O(X^{-75})$, by the block approximations and local multiplication along at most eight letters. All prefixes are in the domain. Record the rounded scalars for all $c,t$. Part 2 of [single_block](#8_soluble/3_commuting::lem::single_block) with $\eta=X^{-70}$ gives log cost $O(\log^2(2n_E))$ since $n_E\le X^3$.
 
 In a nonempty class $W\subseteq U_1$ of this second record choose $v\in W$ and put $U_2=v^{-1}W\subseteq S^4$. For $u\in W$ and $c,t\in T$, both commutators
 
@@ -161,13 +120,9 @@ $$
                           [w,c]\in C\qquad(w\in U_2,\ c\in T).
 $$
 
-**Recording the remaining phases.** For each $w\in U_2$ record the column
+**Recording the remaining phases.** For $w\in U_2$, $c\in T$ every selected block $E$ is preserved by both letters. As before $[U_E(w),U_E(c)]$ differs from $\lambda_E([w,c])I_E$ by $O(X^{-75})$. Record the rounded values for every $c$. Part 1 of [single_block](#8_soluble/3_commuting::lem::single_block) bounds the number of rows by $2n_E^2$ on this block, even though $w$ may lie outside $D$.
 
-$$
-                        (\chi_E(w,c))_{c\in T}
-$$
-
-on each selected block $E$. Every $w$ preserves $E$. Part 2 of [single_block](#8_soluble/3_commuting::lem::single_block) bounds the number of columns by $2n_E^2$, even though $w$ may lie outside $D$. For two members $w,w'$ of one class, the commutators $[w,c]$ and $[w',c]$ lie in $C$, and $[w,c]^{-1}[w',c]$ has length at most $4p+16$. Their selected scalars differ by $O(X^{-70})$, so detection makes them identical for every $c\in T$. This implies
+For two members $w,w'$ of one class, the commutators $[w,c]$ and $[w',c]$ lie in $C$, and $[w,c]^{-1}[w',c]$ has length at most $4p+16$. Their selected scalars differ by $O(X^{-70})$, so detection makes them identical for every $c\in T$. This implies
 
 $$
             (w')^{-1}w\in S^8\cap C_H(T)=S^8\cap C_H(D).
@@ -201,30 +156,4 @@ $$
 
 For sufficiently large $u$ the last term with its implicit constant is at most $u/2$. For bounded $u$ the first term suffices after increasing the constant. In either case, and also if $a\ge b$, this gives $a\gg_\gamma b/\log^2(2+d/b)$.
 
-Take $A$ attaining the maximum defining $a$. Its words in $S_0$ have length at most $200(p+1)$, which is at most $\exp(C_\gamma L)$ for a suitable constant. $\blacksquare$
-
----
-
-<a id="8_soluble/3_commuting::cor::auxiliary_scale"></a>`cor::auxiliary_scale` << [8_soluble/1_extraction::as::sample](1_extraction.md#8_soluble/1_extraction::as::sample)
-
-**Corollary (A power of the iterated logarithm as auxiliary parameter).**
-Put $K=\log X$ and $\lambda=\log K$. Suppose the group, balls, model, trace gap and soluble set satisfy the sample conditions preceding the choice of $k$, and
-
-$$
-             d\le X^3,\qquad \log(2d)\ll\lambda^{110},
-                   \qquad b=\log|Y|\ge\lambda^{575}.
-$$
-
-Then there is a pairwise commuting subset $A$ of words in $S_0$ of length at most $\exp(O_\gamma(\lambda^{110}))$ with $\log|A|\gg_\gamma b/\lambda^{220}$. The constants may also depend on the bound for $\log(2d)/\lambda^{110}$.
-
-**Proof.**
-
-Choose $\widehat k=\lambda^{115}$ in place of $k$. For large $X$ we have $\widehat k\le K$, $d\le\exp(3\widehat k)$ and $b\ge\widehat k^5$. Since $b\ge1$,
-
-$$
-       \log\big(\widehat k^4(2+d/b)\big)
-                    \le 4\log\widehat k+\log(2+d)
-                    =O(\lambda^{110})=o(\widehat k).
-$$
-
-Apply [commuting_sample](#8_soluble/3_commuting::thm::commuting_sample) with these parameters. The same bound on $\log(2+d)$ gives the claimed size. $\blacksquare$
+Take $A$ attaining the maximum defining $a$. Its words in $S_0$ have length at most $200(p+1)$, which is at most $\exp(C_\gamma(l+\log(2k)))$ for a suitable constant. $\blacksquare$
