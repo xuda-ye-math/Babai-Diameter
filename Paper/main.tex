@@ -1,21 +1,21 @@
 \documentclass[oneside,openany]{report}
 
 % The reading copy and overview.tex use the same chapters.
-% Set StopAfterPart to an integer from 1 through 13 for a prefix without the supplements.
+% Set StopAfterPart to an integer from 1 through 7 for a prefix without the supplements.
 \newif\ifoutline
 \newif\ifpartialcopy
 \ifdefined\ShowOutline\outlinetrue\fi
 \ifdefined\StopAfterPart
-  \ifnum\StopAfterPart<1 \errmessage{Choose Part 1 to 13}\fi
-  \ifnum\StopAfterPart>13 \errmessage{Choose Part 1 to 13}\fi
+  \ifnum\StopAfterPart<1 \errmessage{Choose Part 1 to 7}\fi
+  \ifnum\StopAfterPart>7 \errmessage{Choose Part 1 to 7}\fi
   \partialcopytrue
 \else
-  \def\StopAfterPart{13}
+  \def\StopAfterPart{7}
 \fi
-\ifoutline\partialcopyfalse\def\StopAfterPart{13}\fi
+\ifoutline\partialcopyfalse\def\StopAfterPart{7}\fi
 \newcommand{\ReadingRange}{%
   \ifnum\StopAfterPart=1 Part I\else
-    Parts I--\ifcase\StopAfterPart\or I\or II\or III\or IV\or V\or VI\or VII\or VIII\or IX\or X\or XI\or XII\or XIII\fi
+    Parts I--\ifcase\StopAfterPart\or I\or II\or III\or IV\or V\or VI\or VII\fi
   \fi}
 
 \input{preamble}
@@ -46,48 +46,44 @@
 \endgroup
 \clearpage
 \pagenumbering{arabic}
-\ifoutline\else\linespread{1.065}\selectfont\fi
+\ifoutline\else
+  \linespread{1.065}\selectfont
+  \setlength{\abovedisplayskip}{7.5pt plus 2pt minus 4pt}
+  \setlength{\belowdisplayskip}{\abovedisplayskip}
+\fi
 
 \part{Word length and local models}\label{part:models}
 \input{chapters/01-introduction}
 \input{chapters/02-preliminaries}
 \input{chapters/03-models}
-\input{chapters/04-support}
 
 \ifnum\StopAfterPart>1
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Short lifts and simple factors}\label{part:preliminary}
-\input{chapters/05-sections}
-\input{chapters/06-moments}
-\input{chapters/07-diameter}
+\part{Simple sections and short words}\label{part:preliminary}
+\input{chapters/04-sections}
+\input{chapters/05-moments}
+\input{chapters/06-diameter}
+\input{chapters/07-traces}
 \fi
 
 \ifnum\StopAfterPart>2
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Trace gaps and centralizers}\label{part:commuting}
-\input{chapters/08-traces}
-\input{chapters/09-soluble}
-\input{chapters/10-commuting}
+\part{Coefficients and characters}\label{part:coefficients}
+\input{chapters/08-soluble}
+\input{chapters/09-tests}
+\input{chapters/10-shifts}
 \fi
 
 \ifnum\StopAfterPart>3
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Ranks, support and moments}\label{part:ranks}
-\input{chapters/11-rank}
-\input{chapters/12-small-support}
-\input{chapters/13-tests}
+\part{Subgroups and displacement}\label{part:states}
+\input{chapters/11-scales}
+\input{chapters/12-residuals}
+\input{chapters/13-states}
 \fi
 
+% Entropy, actions and the iteration.
 \ifnum\StopAfterPart>4
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Short words in soluble groups}\label{part:short-words}
-\input{chapters/14-shifts}
-\input{chapters/15-depth}
-\input{chapters/16-closures}
-\fi
-
-% The two radii, the action on a flag and the rank argument.
-\ifnum\StopAfterPart>5
   \input{extensions}
 \fi
 

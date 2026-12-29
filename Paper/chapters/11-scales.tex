@@ -1,0 +1,231 @@
+\chapter{A model for the original group}\label{ch:scales}
+\ifoutline\else
+We now assume that the diameter estimate fails along a sequence of classical groups of increasing dimension. Two objects will stay fixed as we pass to subgroups. A nonnegative function on the original group will control word lengths. A local unitary model on the same group will bound the information carried by successive choices of subgroups.
+\fi
+
+\section{Scales on a sequence of classical groups}\label{sec:pp-10-1}
+\ifoutline\else
+% PP Pseudo-Proofs/10_scales/1_parameters.md#10_scales/1_parameters::as::scales
+\leavevmode\phantomsection\label{hyp:10-1-scales}%
+Let $G$ run through a sequence of nonabelian finite simple classical groups of natural dimension $n\to\infty$. Let $S=S^{-1}\ni1$ generate $G$. Write
+\begin{equation}\label{eq:sizes}
+ X=\lceil\log|G|\rceil,\qquad W=\lceil\log_2(2X)\rceil,\qquad
+ Y=2^W,\qquad \ell=\log W.
+\end{equation}
+The sequence in question satisfies
+\begin{equation}\label{eq:counterexample}
+ \lambda=\frac{\log\Delta(G,S)}{W\ell}\longrightarrow\infty.
+\end{equation}
+We need a radius $P$ whose fixed powers are smaller than the diameter. At the same time we need $\log P$ to dominate $W\ell$ by a factor tending to infinity. Discarding a finite initial segment, set
+\begin{equation}\label{eq:radii}
+ \begin{aligned}
+  j&=\min\{\sqrt{\log\ell},\lambda^{1/5}\},&
+  P&=\lceil\exp(j^3 W\ell)\rceil,\\
+  R&=\lceil\exp(j\ell)\rceil,&
+  U_*&=\lceil\exp(W\ell)\rceil,\\
+  m&=\lceil\ell\sqrt j\rceil,&
+  b_*&=(\log 2) W^{\sqrt j}.
+ \end{aligned}
+\end{equation}
+The parameter $R$ gives the basic change of radius. We use $U_*$ as an upper bound on the factor by which we inspect a larger ball in one step and $b_*$ as a threshold for the logarithm of the size of a generating set. All assertions made for sufficiently large indices are uniform over the groups, subsets and choices specified at that index.
+
+% PP Pseudo-Proofs/10_scales/1_parameters.md#10_scales/1_parameters::lem::slack
+\begin{lemma}\label{lem:10-1-slack}
+The order of any section $Q$ of $G$ satisfies $h(Q)\Le X<Y\log2$, and $h(G)\asymp Y$. We have $n<P$, $j\to\infty$ and
+\[
+ \log P\sim j^3 W\ell=o(\log\Delta(G,S)),\qquad
+ \log\log P\sim\ell,\qquad
+ W\ell=o(\log P),\qquad j^2W\ell=o(\log P).
+\]
+For every fixed $c>0$, eventually $B_{P^c}\ne G$ and
+\[
+ (YU_*)^c=P^{o(1)},\qquad W^c=o(b_*),\qquad
+ R^c<U_*,\qquad c^m W^c=R^{o(1)}.
+\]
+\end{lemma}
+\begin{proof}
+The definition gives $2X\Le Y<4X$ and $X-1<h(G)\Le X$. A section has order at most $|G|$. By the order estimate in Definition~\ref{def:1-3-classical}, $n^2\ll X$. Thus $\log n=O(W)$.
+
+Both entries in the minimum defining $j$ tend to infinity. By \eqref{eq:counterexample},
+\[
+ \frac{\log P}{\log\Delta(G,S)}
+ \sim\frac{j^3}{\lambda}\Le\lambda^{-2/5},\qquad
+ \frac{j^2W\ell}{\log P}\sim\frac1j.
+\] In particular $n<P$ and $\Delta(G,S)>P^c$ eventually. Taking another logarithm gives $\ell+3\log j+\log\ell+o(1)\sim\ell$, since $j\Le\sqrt{\log \ell}$.
+
+We have $\log(YU_*)=O(W\ell)$ and $\log b_*=\sqrt j\,\ell+O(1)$. Finally $\log R\sim j\ell=o(W\ell)$ and $m+\ell=o(j\ell)$, which give the last two estimates.
+\end{proof}
+\fi
+
+\ifoutline\else\Needspace{20\baselineskip}\fi
+\section{The model and the cutoff}\label{sec:pp-10-2}
+\ifoutline\else
+% PP Pseudo-Proofs/10_scales/2_mother.md#10_scales/2_mother::def::mother
+\begin{definition}\label{def:10-2-mother}
+For fixed integers $a,b\Ge1$, the original data consist of a local unitary model $\pi_*$ of dimension $d_*$ on $B_{P^a}$ and a nonnegative vector $v_*\in\ell^2(G)$, with
+\begin{equation}\label{eq:original-data}
+ \begin{gathered}
+  W^{10}\Le d_*\Le Y^2,\qquad
+  \text{model error}\Le P^{-b},\qquad \gamma_*=10^{-36}/4,\\
+  d_*^{-1}|\operatorname{tr}\pi_*(g)|\Le1-\gamma_*
+  \quad(1\ne g\in B_{P^a}),\\
+  \operatorname{supp}v_*\subset B_{P^5},\qquad
+  \norm{v_*}\Ge P^3,\qquad
+  \max_{s\in S}\norm{(U_s-I)v_*}\Le1.
+ \end{gathered}
+\end{equation}
+\end{definition}
+
+% PP Pseudo-Proofs/10_scales/2_mother.md#10_scales/2_mother::prop::prepayment
+\begin{proposition}\label{prop:10-2-prepayment}
+Under the sequence assumption, for every fixed $a,b$ these data exist at all sufficiently large indices. A single choice works for any prescribed finite list of fixed lower bounds on the two exponents.
+\end{proposition}
+\begin{proof}
+Set $s=P^a$, $k=10^{12}$, and $Z=P^e$ for a fixed positive integer $e$ with $1000e>b+1$. Take $T=sZ^{10k}$ and $q=Z^{1000}$. We have
+\[
+ S^{Tq^{3000}}\ne G,\qquad h(S^{Tq^{3000}})\Le X\Le Z,
+\]
+by Lemma~\ref{lem:10-1-slack}, since the radius is a fixed power of $P$. Any nonidentity element normally generates $G$, which has trivial center. Thus \eqref{eq:3-window} and \eqref{eq:3-local} hold with alphabet $S^T$, local parameter $Z$ and amplification exponent $1000$. Apply Proposition~\ref{prop:27-local-model}. On $S^T$ we get separation from every unit scalar by $5\cdot10^{-5}$ at every nonidentity element, error at most $q^{-9}$ and dimension
+\[
+ d\Le100001+2\cdot10^5 Y/\log q\Le Z^3.
+\]
+Use the balls $V_t=S^t$ at local scale $Z$ in the setting of \eqref{eq:averaging}, with input radius $T$ and output radius $s$. The error is at most $Z^{-1000}$. For the simultaneous test in \eqref{eq:simultaneous}, the conjugator given by Lemma~\ref{lem:13-simultaneous} hits at least $k/3$ indices and has length at most $n^{4k}\Le Z^{4k}$. Thus Proposition~\ref{prop:72-trace-gap} gives the required absolute gap, error at most $10Z^{-1000}\Le P^{-b}$ and dimension at most $3d$. Repeat the model in direct sum until the dimension first reaches $W^{10}$. This preserves the gap and error. The dimension is at most $W^{10}+3d\Le Y^2$ for large indices, independently of the chosen exponents.
+
+For the vector apply Lemma~\ref{lem:1-2-cutoff} with $L=Y$ and block size $4P^3$. The logarithmic size condition follows from $X<Y\log2$. The required strict diameter inequality follows from Lemma~\ref{lem:10-1-slack} since $8YP^3<P^5$ eventually. Take the nonnegative vector before centering. It has norm at least $2P^3$ and the required support and displacement bounds. For a finite list take the maximum of each exponent before making these choices.
+\end{proof}
+\fi
+
+\section{Derived length from local volume}\label{sec:pp-10-3}
+\ifoutline\else
+We work in sections of the original classical group. A small ball controls the number of generators in the first part of a derived series. To control the rest we use the natural linear cover, first for groups of prime power order and then for the common kernel of the actions on chief factors.
+
+% PP Pseudo-Proofs/10_scales/3_soluble_depth.md#10_scales/3_soluble_depth::lem::prime_groups
+\begin{lemma}\label{lem:10-3-prime-groups}
+Let $V$ be a finite $p$-group that is a section of $\operatorname{GL}_n(q)$, where $p$ is prime and $n\Ge1$. There is an abelian normal subgroup $V_0$ of $V$ such that
+\[
+ \exp(V/V_0)\mid p^{\lceil\log_p n\rceil}.
+\]
+\end{lemma}
+\begin{proof}
+Take a subgroup mapping onto $V$. Its Sylow $p$-subgroup $U$ still maps onto $V$, since the index of its image divides the index of $U$ and is a power of $p$. An abelian normal subgroup of $U$ maps to one of $V$, and the exponent of the resulting quotient divides the corresponding exponent for $U$.
+
+\noindent\emph{In characteristic $p$.} The action of $U$ on the nonzero vectors has a fixed point since the size of this set is prime to $p$. Repeating the argument on successive quotients gives a basis in which every element is upper unitriangular. For $s=\lceil\log_p n\rceil$ and $T$ strictly upper triangular,
+\[
+ (I+T)^{p^s}=I+T^{p^s}=I,
+\]
+since $p^s\Ge n$. Take $V_0=1$.
+
+\noindent\emph{In any other characteristic.} Extend scalars to an algebraic closure. We show by induction on dimension that every finite-dimensional representation of a finite $p$-group over this field has a basis in which the action is monomial. This means that every group element permutes the basis lines. This is immediate in dimension one. The group order is invertible in the field. Averaging a projection onto an invariant subspace over the group gives an equivariant projection whose kernel is an invariant complement, so in the reducible case the bases on two smaller summands suffice.
+
+In the irreducible case let $B$ be the image. An abelian image is simultaneously diagonalizable because the orders are prime to the characteristic. Otherwise $B/Z(B)$ is a nontrivial $p$-group, so its center is nontrivial by the class equation. Lift a nonidentity element of that center to $x\in B$. The group $C=\langle x,Z(B)\rangle$ is abelian and normal, since each conjugate of $x$ differs from it by an element of $Z(B)$.
+
+The simultaneous eigenspaces of $C$ are permuted by $B$, and there are at least two, since $x$ is not scalar. The permutation action is transitive by irreducibility. Choose one space $E$, and let $B_E$ be its stabilizer. The action of $B_E$ on $E$ is irreducible, since a proper nonzero invariant subspace would transport to a proper nonzero invariant direct sum in the original space.
+
+Apply induction to the action of $B_E$ and transport the basis by representatives $g_i$ with $g_iE$ running over the spaces. If $g$ sends $g_i E$ onto $g_j E$, then $g_j^{-1}gg_i\in B_E$ acts monomially on $E$. Thus the union of the transported bases has the required property.
+
+The kernel of the permutation action on the $n$ basis lines is diagonal and abelian. Every cycle of a $p$-element has length a power of $p$ at most $n$, hence dividing $p^{\lceil\log_p n\rceil}$. Taking the image of the diagonal kernel as $V_0$ proves the result.
+\end{proof}
+
+A bound on the order of a ball need not bound the order of a subgroup generated in that ball. We first truncate the derived series. The volume bound then controls the number of generators of all the abelian layers of the truncated group.
+
+% PP Pseudo-Proofs/10_scales/3_soluble_depth.md#10_scales/3_soluble_depth::lem::local_depth
+\begin{lemma}\label{lem:10-3-local-depth}
+Under the scale assumptions take $u\to\infty$ with $u\Le W$, and put
+\[
+ Z=2^{\lceil u\rceil},\qquad K=\lceil\log_2(2P)\rceil.
+\]
+Assume $K\Le Z$, which holds in particular when $\log K=o(u)$. Let $(V_t)$ be increasing balls in a section $Q$ of $G$, and fix $a\Ge0$. Suppose
+\[
+ h(V_{Z^{a+2010}})\Le Z.
+\]
+Let $\pi:H\to J$ be a surjective homomorphism from $H\Le Q$ to a soluble group $J$. If the elements of $\pi(H\cap V_{Z^a})$ generate $J$, then for all sufficiently large indices
+\[
+ \operatorname{dl}J<\lceil1000u\rceil.
+\]
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Generators through a fixed depth.} Set $j_0=\lceil1000u\rceil$, $L=2Z$ and $B=J/J^{(j_0)}$. Use the composite map $\theta:H\to B$ to define balls $V'_t=\theta(H\cap V_t)$ in $B$. They satisfy the same volume bound. The symmetric set $T=V'_{Z^a}$ contains $1$ and generates $B$.
+
+Starting with $T$, we construct generating sets for $B^{(i)}$ in balls of radii
+\begin{equation}\label{eq:generator-radii}
+ t_0=Z^a,\qquad t_{i+1}=4t_i+2L Z^a,\qquad
+ t_i=Z^a\biggl(4^i+\frac{2L}{3}(4^i-1)\biggr).
+\end{equation}
+At depth $i$, the pairwise commutators of the current generators normally generate $B^{(i+1)}$ in $B$. Indeed, their normal closure is contained in $B^{(i+1)}$, and the image of $B^{(i)}$ in the quotient by this closure is abelian. The commutators belong to $V'_{4t_i}$, and conjugating by words in $T$ of length at most $L$ gives elements of $V'_{t_{i+1}}$.
+
+To check that these conjugators suffice in \eqref{eq:generator-radii}, note that $4^{j_0}\Le4 Z^{2000}$. In particular
+\[
+ L t_i=O(Z^{a+2002})\Le Z^{a+2010}
+            \qquad (0\Le i\Le j_0).
+\]
+Hence $h(V'_{L t_i})\Le Z<L\log 2$. Apply part~2 of Lemma~\ref{lem:1-1-short-closure} at each construction step using $L(4t_i+2LZ^a)=L t_{i+1}$. Part~1 of the same lemma then allows fewer than $L$ generators for each $B^{(i)}$. The conjugating alphabet remains the original $T$ throughout. Since $B^{(j_0)}=1$, this bounds the number of generators in every abelian factor $B^{(i)}/B^{(i+1)}$.
+
+\noindent\textup{(2)}\enspace \emph{Action on chief factors.} Intersect the derived series of $B$ with an arbitrary subgroup. The resulting factors embed in the corresponding abelian factors, so each is generated by at most $L$ elements. Indeed a subgroup of an abelian group generated by $L$ elements is a quotient of a subgroup of $\mathbb Z^L$, of rank at most $L$. Lifting generators through the series gives at most $L j_0\Le Z^2$ generators for each subgroup and hence for each section of $B$.
+
+Choose a chief series $1=B_0<\cdots<B_k=B$, with each $B_i/B_{i-1}$ minimal nontrivial normal in $B/B_{i-1}$. Each factor is abelian by solubility and minimality, then elementary abelian by considering its subgroup killed by a prime dividing its order. Its dimension over the prime field is at most $Z^2$. Let $C$ be the common kernel of conjugation on these factors. The group $B/C$ embeds in the product of the soluble linear images. Consequently Lemma~\ref{lem:9-1-linear-depth} gives
+\[
+ \operatorname{dl}(B/C)\Le40\log_2(2Z^2).
+\]
+We have $[C,C\cap B_i]\Le C\cap B_{i-1}$, so the intersection series is central and $C$ is nilpotent. Every proper subgroup $A<C$ is strictly contained in its normalizer in $C$. Indeed choose the first $i$ with $C\cap B_i$ not contained in $A$. Then $[A,C\cap B_i]\Le C\cap B_{i-1}\Le A$, so $C\cap B_i$ normalizes $A$.
+
+For a Sylow subgroup $V$ of $C$, the normalizer $N_C(V)$ is self-normalizing, because $V$ is its unique Sylow subgroup for that prime. Thus $N_C(V)=C$, and $C$ is the direct product of its Sylow subgroups.
+
+\noindent\textup{(3)}\enspace \emph{Size modulo an abelian subgroup.} Fix such a Sylow $p$-subgroup $V$. By taking inverse images through the successive quotient maps and the natural cover of Definition~\ref{def:1-3-classical}, $V$ is a section of a linear group of dimension $n$. By Lemma~\ref{lem:10-3-prime-groups} and $n<P$ from Lemma~\ref{lem:10-1-slack}, there is an abelian normal subgroup $V_0$ of $V$ such that $\exp(V/V_0)$ divides $p^K$.
+
+Intersect $B^{(i)}$ with $V$ and take images in $V/V_0$. The resulting series has at most $j_0$ abelian layers, each generated by at most $L$ elements by the argument in step~2. Each layer has exponent dividing $p^K$, so its order is at most $p^{KL}$. It follows that
+\[
+ \log_p |V/V_0|\Le K L j_0.
+\]
+\noindent\textup{(4)}\enspace \emph{Converting the order to depth.} For $D=V/V_0$ put $\gamma_1=D$ and $\gamma_{i+1}=[\gamma_i,D]$. The class equation gives a nontrivial center in each nontrivial quotient of $D$. Factoring out successive centers therefore gives a central series of length at most $\log_p|D|$, so $\gamma_{1+K L j_0}=1$.
+
+We recall why $[\gamma_r,\gamma_s]\Le\gamma_{r+s}$. Induct on $r$ for all $s\Ge1$, starting with the definition for $r=1$. For $r>1$ work modulo $\gamma_{r+s}$.
+
+Take $x\in\gamma_{r-1}$, $b\in D$ and $y\in\gamma_s$. By induction, $yxy^{-1}=zx$ with $z\in\gamma_{r+s-1}$ central in the quotient. Also $yby^{-1}=wb$ with $w\in\gamma_{s+1}$, and $w$ commutes with $\gamma_{r-1}$ by induction. Hence
+\[
+ y[x,b]y^{-1}=[zx,wb]=w[x,b]w^{-1}=[x,b].
+\]
+These commutators generate $\gamma_r$, completing the induction. In particular $D^{(i)}\Le\gamma_{2^i}$. Adding the abelian kernel $V_0$ and taking the maximum over Sylow subgroups yields
+\[
+ \operatorname{dl} C\Le1+\bigl\lceil\log_2(1+K L j_0)\bigr\rceil.
+\]
+This also holds if $C=1$. As $K\Le Z$ and $Lj_0\Le Z^2$, we conclude that
+\[
+ \operatorname{dl} B
+ \Le 40\log_2(2Z^2)+1+\lceil\log_2(1+Z^3)\rceil
+ \Le 42+83\lceil u\rceil<j_0,
+\]
+for large $u$. Thus $J^{(j_0-1)}=J^{(j_0)}$. As $J$ is soluble this stable term is trivial, proving the claim.
+\end{proof}
+
+% PP Pseudo-Proofs/10_scales/3_soluble_depth.md#10_scales/3_soluble_depth::cor::initial_depth
+\begin{corollary}\label{cor:10-3-initial-depth}
+Under the sequence assumption \eqref{eq:counterexample}, let $(D_v)$ be increasing balls in a section $Q$ of $G$, with parameters as in \eqref{eq:sizes} and \eqref{eq:radii}. Suppose
+\[
+ f=h(D_1)\Ge b_*,
+ \qquad h(D_v)\Le f v^{1/\ell}
+             \quad (R^{1200}\Le v\Le U_*).
+\]
+For any $B\subseteq D_{R^{1170}}$ generating a soluble group $J$, we have
+\[
+ \operatorname{dl}J\Le10^4\log f,
+\]
+for all sufficiently large indices.
+\end{corollary}
+\begin{proof}
+Put $p_0=\log f$. If $p_0\Ge W/10$, use $h(J)\Le X<Y$ from Lemma~\ref{lem:10-1-slack}. Part~1 of Lemma~\ref{lem:41-derived-words} with order parameter $Y$ gives $\operatorname{dl}J\Le4W\Le40p_0$.
+
+Suppose $p_0<W/10$ and set $u=4p_0$, $Z=2^{\lceil u\rceil}$. Then $u<W$. Since $p_0\Ge\sqrt{j}\ell+\log\log 2$ and $j\to\infty$, we have $\ell=o(p_0)$. Thus $K=\lceil\log_2(2P)\rceil\Le Z$ eventually, since $\log K\sim\ell$ by Lemma~\ref{lem:10-1-slack}.
+
+Apply the growth assumption at
+\[
+ v=\max\{R^{1200},R^{1170}Z^{2010}\}.
+\]
+Indeed $\log v=O(j\ell+p_0)=O(W)$, so $v\Le U_*$ eventually. As $j\Le\sqrt{\log\ell}$, we obtain
+\[
+ \log h(D_v)\Le p_0+\frac{\log v}{\ell}
+      \Le p_0+O(j+p_0/\ell)=p_0+o(p_0)
+      <4p_0\log2\Le\log Z.
+\]
+The balls $V_t=D_{R^{1170}t}$ therefore satisfy $h(V_{Z^{2010}})\Le Z$ and contain $B$ at radius one. Apply Lemma~\ref{lem:10-3-local-depth} with $a=0$ and the identity map on $J$. It gives $\operatorname{dl}J<\lceil4000p_0\rceil\Le10^4 p_0$.
+\end{proof}
+\fi

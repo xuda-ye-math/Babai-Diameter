@@ -5,8 +5,8 @@ import re
 
 from page_map import PAPER, PROOFS, POINTER
 
-MAIN = '34_diameter/4_diameter::thm::main'
-ALTERNATING = '6_diameter/1_record::prop::alternating'
+MAIN = '22_diameter/5_uniform::thm::main'
+ALTERNATING = '5_diameter/1_bounds::prop::alternating'
 HEAD = re.compile(r'^\\section\{(.+?)\}\\label\{([^}]+)\}', re.M)
 PART = re.compile(r'^\\part\{(.+?)\}|^\\input\{chapters/(\d+)-([^}]+)\}', re.M)
 
@@ -139,7 +139,7 @@ def render():
         '',
         '[结构与审读记录](WRITING-PLAN.md) · [论文入口](main.tex) · [证明源](../Pseudo-Proofs/README.md)',
         '',
-        f'从 [PP 34·4](../Pseudo-Proofs/34_diameter/4_diameter.md#{MAIN}) 回溯，'
+        f'从 [PP 22·5](../Pseudo-Proofs/22_diameter/5_uniform.md#{MAIN}) 回溯，'
         f'{len(modules)} 个编号文件中用到 {len(needed_modules)} 个，'
         f'{len(owners)} 个数学条目中用到 {len(needed_items)} 个。文献与证明内的公式不单列。',
         '',
@@ -148,9 +148,9 @@ def render():
         *results,
         '',
         '第 1 章先列 Thomas 和 Eberhard 的交错群命题，再陈述无条件的主定理。两项结果各在证明所在节计一次。'
-        '交错群命题的推导见 §7.1，主定理的证明在 §36.4 结束。',
+        '交错群命题的推导见 §6.1，主定理的证明在 §25.5 结束。',
         '',
-        '第 2–36 章的每一节对应一个编号文件。章节链接定位 TeX 源码。'
+        '第 2–25 章的每一节对应一个编号文件。章节链接定位 TeX 源码。'
         '末列列出该节条目在证明源中直接引用的其他论文章号，同章引用从略。',
         '',
         ' · '.join(f'[第 {i} 编](#part-{i})' for i in range(1, len(parts)+1)),

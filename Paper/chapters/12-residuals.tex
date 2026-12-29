@@ -1,0 +1,459 @@
+\chapter{Residual subgroups and their centralizers}\label{ch:residuals}
+\ifoutline\else
+Let $H$ be a subgroup of the original group. We choose the least normal subgroup $D$ for which every nonabelian composition factor of $H/D$ has small order. We study the action of $H$ on $D$ by conjugation. Its kernel contains the center of $D$. The quotient acts faithfully even on $D/Z(D)$, since $D$ is perfect.
+\fi
+
+\section{Residuals and short generators}\label{sec:pp-11-1}
+\ifoutline\else
+% PP Pseudo-Proofs/11_residuals/1_generation.md#11_residuals/1_generation::def::residual
+\begin{definition}\label{def:11-1-residual}
+For $W$ as in \eqref{eq:sizes}, let $\mathcal C$ consist of all finite groups whose nonabelian composition factors $T$ satisfy
+\begin{equation}\label{eq:class-cutoff}
+ h(T)\Le(\log 2) W^{5/2}.
+\end{equation}
+For any finite group $J$ put
+\[
+ \mathcal P(J)=\bigcap_{\substack{L\triangleleft J\\ J/L\in\mathcal C}}L.
+\]
+We call $\mathcal P(J)$ the residual of $J$. A group is perfect if it equals its commutator subgroup.
+\end{definition}
+
+% PP Pseudo-Proofs/11_residuals/1_generation.md#11_residuals/1_generation::lem::functoriality
+\begin{lemma}\label{lem:11-1-functoriality}
+The class $\mathcal C$ is closed under subgroups, quotients and extensions. The residual is characteristic, perfect, and satisfies
+\[
+ J/\mathcal P(J)\in\mathcal C,\qquad
+ \mathcal P(\mathcal P(J))=\mathcal P(J),\qquad
+ \mathcal P(L)\Le\mathcal P(J)\quad(L\Le J).
+\]
+For any homomorphism $\varphi$ on $J$ we have $\varphi(\mathcal P(J))=\mathcal P(\varphi(J))$. In particular $\mathcal P(G)=G$ on the given sequence for sufficiently large indices.
+\end{lemma}
+\begin{proof}
+A subgroup inherits a series by intersection with a composition series. Each new factor embeds in the corresponding old factor. Refinement to a composition series of the subgroup therefore preserves the cutoff, since sections of abelian groups are abelian. For an extension take composition series through the given normal subgroup. This proves extension and quotient closure. In particular every soluble group belongs to $\mathcal C$.
+
+The defining intersection is characteristic. The quotient by it embeds in a finite product of groups in $\mathcal C$, so it belongs to $\mathcal C$. For $D=\mathcal P(J)$ the subgroup $\mathcal P(D)$ is normal in $J$, and $J/\mathcal P(D)$ belongs to the class by extension. Hence $D=\mathcal P(D)$. Its abelianization must be trivial, giving perfectness.
+
+For $L\Le J$, the quotient $L/(L\cap D)$ is in the class, giving $\mathcal P(L)\Le D$. For a homomorphism, the quotient by $\varphi(D)$ is in the class, giving one inclusion. Pulling back $\mathcal P(\varphi(J))$ gives the other. Finally $G$ is simple with $h(G)\asymp Y$ by Lemma~\ref{lem:10-1-slack}, so it exceeds the cutoff.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/1_generation.md#11_residuals/1_generation::lem::centralizers
+\begin{lemma}\label{lem:11-1-centralizers}
+For $D=\mathcal P(H)$ let $N=C_H(D)$ and let $\pi:H\to H/N$ be the quotient map. Then
+\[
+ D\cap N=Z(D),\qquad N\in\mathcal C,\qquad
+ C_{H/N}(\pi D)=1.
+\]
+More generally if $D_0\Le D$ is perfect, an element $x\in H$ centralizes $D_0$ whenever $\pi x$ centralizes $\pi D_0$.
+\end{lemma}
+\begin{proof}
+We have $N\triangleleft H$ and $N/(D\cap N)$ embeds into $H/D$. Since $D\cap N=Z(D)$ is abelian, Lemma~\ref{lem:11-1-functoriality} gives $N\in\mathcal C$. If $[x,D_0]\Le N$ then for every $a\in D_0$ the commutator $[x,a]$ also belongs to $D$ by normality. Thus $[x,a]$ is in $Z(D)$. For $a,b\in D_0$ we have
+\[
+ [x,ab]=[x,a]\,a[x,b]a^{-1}.
+\]
+Thus $a\mapsto[x,a]$ is a homomorphism from $D_0$ to $Z(D)$. It is trivial by perfectness. For $D_0=D$ this gives the centralizer assertion.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/1_generation.md#11_residuals/1_generation::lem::automorphisms
+\begin{lemma}\label{lem:11-1-automorphisms}
+If $\operatorname{Rad}F=1$ and $E=\operatorname{Soc} F$ has $l$ simple direct factors, then
+\[
+ h(F)\Le h(\operatorname{Aut} F)
+       \Le 2 h(E)+\log(l!).
+\]
+\end{lemma}
+\begin{proof}
+By the centralizer property of the socle in Section~\ref{sec:pp-5-2}, $C_F(E)=1$. Hence $F$ embeds by inner automorphisms in $\operatorname{Aut} F$.
+
+Since $E$ is characteristic there is a restriction homomorphism to $\operatorname{Aut} E$. If an automorphism $\alpha$ fixes $E$ pointwise then $\alpha(x)$ and $x$ act identically on $E$ for each $x\in F$, by applying $\alpha$ to all $xex^{-1}$ with $e\in E$. Thus $\alpha(x)=x$ and the restriction map is injective.
+
+Every automorphism of $E$ permutes the simple factors. The kernel of this permutation action has order $\prod_i|\operatorname{Aut}T_i|$.
+
+For a nonabelian simple group $T$, Kohl \citep[Theorem~1]{Kohl} gives $|\operatorname{Aut} T|\Le |T|^2$. The image of the action has order at most $l!$, proving the bound.
+\end{proof}
+
+We measure word length in the given generators of the ambient group. The cutoff in \eqref{eq:class-cutoff} lets us apply a diameter estimate to a direct product without losing more than a fixed power of $Y$.
+
+% PP Pseudo-Proofs/11_residuals/1_generation.md#11_residuals/1_generation::lem::generation
+\begin{lemma}\label{lem:11-1-generation}
+Fix an integer $c\Ge1$. Let $U$ be any group with $h(U)\Le Y^c$, equipped with a symmetric generating set containing $1$. Put
+\[
+ D=\mathcal P(U),\qquad
+ F=(U/D)/\operatorname{Rad}(U/D),\qquad E=\operatorname{Soc}F.
+\]
+Then $D$ has generators of length $Y^{O_c(1)}$ in $U$. Moreover every element of $E$ lifts to an element of $U$ of length $Y^{O_c(1)}$. These bounds hold also for $U\in\mathcal C$, when $D=1$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:63-base} to $U\to F$ with $Z=Y^c$. By Lemma~\ref{lem:11-1-functoriality}, $D$ is perfect. The subgroup $U_1$ in that lemma contains $D$, has generators of length $Y^{O_c(1)}$, and maps onto $E$.
+
+Each simple factor $T$ of $E$ satisfies \eqref{eq:class-cutoff} by Lemma~\ref{lem:11-1-functoriality}. Thus Lemma~\ref{lem:6-1-power} gives
+\begin{equation}\label{eq:socle-cost}
+ \log\Delta(T)\ll h(T)^{.35}\ll W^{7/8}=o(W).
+\end{equation}
+The number of factors and their maximum rank are $O(Y^c)$. Thus the product estimate \eqref{eq:direct-diameter} gives $\Delta(E)\Le Y^{O_c(1)}$ for $E\ne1$. In the trivial case use the empty word. In particular the images of the chosen generators of $U_1$ reach every value in that many steps. This proves the lifting bound.
+
+Write $V=\ker(U_1\to E)$. By Lemma~\ref{lem:63-schreier}, $V$ also has generators of length $Y^{O_c(1)}$ measured in the original letters. Now $D\Le V$ and $V/D$ embeds in $\operatorname{Rad}(U/D)$, hence is soluble. By part~1 of Lemma~\ref{lem:41-derived-words} it has derived length at most $t=3cW+12$, including the trivial case.
+
+Perfectness gives $V^{(t)}=D$. The same lemma applied in $V$ with $Z=Y^c$ produces generators of $D$ of length $O(Y^c4^t)$ in the fixed generating set of $V$. This is polynomial in $Y$, so converting back to the original letters preserves the stated bound.
+\end{proof}
+\fi
+
+\section{A model on a centralizer quotient}\label{sec:pp-11-2}
+\ifoutline\else
+Conjugation on the matrix space of the original model detects elements outside a centralizer. We discretize a state on this one space by spectral projections. We retain the embeddings of all the resulting summands to compare data from different groups.
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::as::ambient
+\leavevmode\phantomsection\label{hyp:11-2-ambient}%
+All assertions from this point in the chapter hold for sufficiently large indices, uniformly over the indicated data. Fix one choice of \eqref{eq:original-data} with $a=b=10^7$, provided by Proposition~\ref{prop:10-2-prepayment}. Put $d=d_*$ when referring to its dimension, $\epsilon=P^{-10^7}$, and set $u_0=P^{100000}$. Write
+\begin{equation}\label{eq:matrix-action}
+ \mathcal H=\operatorname{End}(\mathbb C^d),\qquad
+ L_x A=\pi_*(x)A\pi_*(x)^*,\qquad v_x=d^{-1/2}\pi_*(x).
+\end{equation}
+Here $\mathcal H$ has the Hilbert--Schmidt inner product, $L_x$ is unitary and $v_x$ is a unit vector whenever $x$ is in the original domain. The operators $L_x$ have product error at most $2\epsilon$ by expanding the two outer factors. For $v\in\mathcal H$, the operator $vv^*$ on $\mathcal H$ sends $A$ to $v\langle v,A\rangle$.
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::def::quotient
+\begin{definition}\label{def:11-2-quotient}
+Let $U\Le H\Le G$. Put
+\begin{equation}\label{eq:residual-quotient}
+ D=\mathcal P(H),\qquad N=C_H(D),\qquad Q=H/N,\qquad q(x)=xN\quad(x\in H).
+\end{equation}
+Call these data admissible if
+\begin{equation}\label{eq:admissible}
+ D=\mathcal P(U)\ne1,\qquad H=UN,\qquad
+ U=\langle U\cap B_{P^6}\rangle.
+\end{equation}
+Write $\overline D=q(D)$. For $x\in H$ use $|x|=|x|_S$. For $\bar x\in Q$ put $|\bar x|=\min_{q(x)=\bar x}|x|$. Thus the balls are $\Omega_t=H\cap B_t$ and $q(\Omega_t)$ respectively. On a subgroup we restrict this length. Both families are increasing balls, by taking inverses and products of representatives. When discussing several quotients attach their group as a subscript.
+\end{definition}
+
+We assume the quotient data are admissible in the rest of this section. In \eqref{eq:matrix-action} we let the conjugation operators act on vectors indexed by elements of $D$. A random product detects a failure to centralize $D$. Averaging its conjugates then gives a nearly invariant state.
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::lem::ensemble
+\begin{lemma}\label{lem:11-2-ensemble}
+There is a probability law on $D\cap B_{P^{600000}}$ such that the state $\rho=\mathbb E_u v_u v_u^*$ has, for every $x\in\Omega_{3u_0}$, the following properties.
+\[
+ \begin{aligned}
+  \norm{L_x\rho L_x^*-\rho}_1 &\Le P^{-300000},\\
+  \operatorname{tr}\rho (L_x-I)^*(L_x-I)&\Le 4\epsilon^2
+                    && (x\in N),\\
+  |\operatorname{tr}(\rho L_x)|&\Le 1-\gamma_*/2+3\epsilon
+                    && (x\notin N).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:11-1-generation} to $U$ with the generators in \eqref{eq:admissible}. By Lemma~\ref{lem:10-1-slack}, this gives generators of $D$ in $B_{P^6 Y^{O(1)}}\subset B_{P^7}$. We may choose $z_1,\ldots,z_l$ among them with $l<Y$, by part~1 of Lemma~\ref{lem:1-1-short-closure} and $h(G)<Y\log2$.
+
+Take independent uniform bits $e_i$ and put $z=z_1^{e_1}\cdots z_l^{e_l}$. For each $g\in H$ and $x\in H\setminus N$ there is a first index $i$ with $[x,z_i^g]\ne1$ since $D$ is normal in $H$. Condition on all bits other than $e_i$. The right difference of the two possible products $z^g$ is $z_i^g$ conjugated by a prefix commuting with $x$, up to inversion. They cannot both commute with $x$. Hence
+\[
+ \Pr_z([x,z^g]\ne1)\Ge\tfrac12.
+\]
+There is some $3u_0\Le t\Le P^{500000}$ with
+\[
+ |\Omega_{t+3u_0}|\Le(1+P^{-350000})|\Omega_t|.
+\]
+Otherwise the increments of $h(\Omega_t)$ on successive multiples of $3u_0$ would sum to at least a constant times $P^{50000}$, contradicting $h(H)\Le X\Le Y=P^{o(1)}$. Take $g$ uniform on $\Omega_t$, independent of the bits, and put $u=z^g$. Its length is at most $2t+YP^7<P^{600000}$. This bound also leaves room for all the products below in the original model.
+
+For $x\in\Omega_{3u_0}$, the laws of $xg$ and $g$ have $\ell^1$ distance at most $2P^{-350000}$ by containment of the two supports in $\Omega_{t+3u_0}$. Local multiplication gives
+\[
+ \norm{L_xv_u-v_{xux^{-1}}}_2\Le2\epsilon.
+\]
+Two unit vectors give rank-one projections at trace norm distance at most twice their distance by \eqref{eq:vector-trace}. Replacing $xg$ by $g$ in law therefore gives the first bound. For $x\in N$ we have $xux^{-1}=u$, giving the second bound upon squaring and averaging. In the remaining case
+\[
+ \langle v_u,L_xv_u\rangle
+   = d^{-1}\operatorname{tr}\pi_*(u^{-1}xux^{-1}) + e,\qquad |e|\Le3\epsilon.
+\]
+At least half the probability mass gives a nonidentity argument of $\pi_*$. The absolute trace gap in Definition~\ref{def:10-2-mother} yields the last bound.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::prop::quotient_model
+\begin{proposition}\label{prop:11-2-quotient-model}
+On $q(\Omega_{u_0})$ there is a local unitary model $\tau=\bigoplus_j\tau_j$ of dimension $p$, with
+\[
+ |p-d^6|\Le d^2,\qquad
+ \text{error}\Le P^{-20000},\qquad
+ \text{absolute trace gap}\Ge\gamma_*/4.
+\]
+Each summand comes with an isometry $I_j$ into $\mathcal H$. For $\rho$ from Lemma~\ref{lem:11-2-ensemble} they satisfy
+\begin{equation}\label{eq:intertwiners}
+ \Bigl\lVert d^{-6}\sum_j I_j I_j^*-\rho\Bigr\rVert _1\Le d^{-4},\qquad
+ \norm{L_x I_j-I_j\tau_j(qx)}\Le P^{-20000}
+                     \quad(x\in\Omega_{u_0}).
+\end{equation}
+The latter inequality holds for every representative in the specified range.
+\end{proposition}
+\begin{proof}
+\emph{Spectral projections.} Put $a=d^2$ and $B=a^3$. For $1\Le j\Le B$ choose $\theta_j$ in the middle third of $[(j-1)/B,j/B]$ at distance at least $1/(10Ba)$ from the spectrum of $\rho$. The excluded intervals have total length at most $1/(5B)$. Let $P_j$ project onto the spectral subspace of $\rho$ for eigenvalues at least $\theta_j$ and let $I_j$ be its inclusion. Omit zero summands. We have
+\[
+ P_j\preceq3B\rho,\qquad
+ \Bigl\lVert B^{-1}\sum_j P_j-\rho\Bigr\rVert _1\Le a/B.
+\]
+Indeed $\theta_j\Ge1/(3B)$ and every eigenvalue is rounded with error at most $1/B$. Taking traces gives the bound on $p=\sum_j\operatorname{rank}P_j$.
+
+\noindent\emph{Compression.} In an eigenbasis of $\rho$, each entry of $L_x$ across a cut is bounded by the corresponding absolute commutator entry divided by the spectral gap. By Lemma~\ref{lem:11-2-ensemble} and the norm bound by $a$ times the largest entry,
+\[
+ \norm{P_jL_x-L_xP_j}
+   \Le 5Ba^2P^{-300000}\Le P^{-200000}=:\zeta
+                      \quad(x\in\Omega_{3u_0}).
+\]
+Here $d\Le Y^2=P^{o(1)}$. By Lemma~\ref{lem:1-1-polar}, the unitary polar factors $T_j(x)$ of $I_j^*L_x I_j$ have product error at most $2\epsilon+4\zeta^2$ on that domain. They preserve identity and inversion, and
+\[
+ \norm{T_j(x)-I_j^*L_x I_j}\Le\zeta^2,\qquad
+ \norm{L_x I_j-I_jT_j(x)}\Le \zeta+\zeta^2.
+\]
+If $x\in N$, positivity and the kernel estimate in Lemma~\ref{lem:11-2-ensemble} give
+\[
+ \norm{(L_x-I) I_j}^2\Le
+   \operatorname{tr}P_j(L_x-I)^*(L_x-I)
+              \Le12B\epsilon^2.
+\]
+Thus $\norm{T_j(x)-I}\Le P^{-300000}$. For $x\notin N$ we have
+\[
+ \biggl|p^{-1}\sum_j\operatorname{tr}T_j(x)
+  -\frac Bp\operatorname{tr}(\rho L_x)\biggr|
+                   \Le\zeta^2+a/p.
+\]
+Since $d\Ge W^{10}$, the normalized trace has modulus at most $1-\gamma_*/3$ for all sufficiently large indices.
+
+\noindent\emph{Descent.} Choose representatives $x\in\Omega_{u_0}$ for the quotient ball, taking $1$ at the identity and inverse representatives on inverse pairs of distinct elements. Use $T_j(x)$ on those elements. For a nontrivial involution we have $x^2\in N\cap\Omega_{2u_0}$, so
+\[
+ \norm{T_j(x)^2-I}\Le 2P^{-300000}.
+\]
+Round each eigenvalue to the closer of $1,-1$ in each block. This changes the operator norm by at most $2P^{-300000}$, since $\min\{|z-1|,|z+1|\}\Le |z^2-1|$ on the unit circle. Denote the resulting values by $\tau_j$.
+
+For representatives $x,y,v$ with $q(xy)=qv$, apply the product rule twice to $v^{-1}xy\in N\cap\Omega_{3u_0}$. Before rounding, $\norm{T_j(x)T_j(y)-T_j(v)}\Le P^{-300000}+2(2\epsilon+4\zeta^2)$. The three rounding costs still leave error at most $P^{-20000}$ and the trace gap remains at least $\gamma_*/4$. Applying the same argument to two lifts with the same image gives $\norm{\tau_j(qx)-T_j(x)}\Le 4P^{-300000}$ even for the unchosen lift $x$. This and the compression estimate imply the asserted approximate intertwining.
+\end{proof}
+
+The summands of the quotient model can have overlapping images in $\mathcal H$. We can nevertheless transfer a state to this one space by discarding its off-diagonal blocks.
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::lem::embed
+\begin{lemma}\label{lem:11-2-embed}
+Let $\omega\preceq CI/p$ be a state on the direct sum in Proposition~\ref{prop:11-2-quotient-model}. With its diagonal blocks $\omega_{jj}$ put
+\[
+ \sigma=\sum_j I_j\omega_{jj} I_j^*.
+\]
+This is a state on $\mathcal H$ satisfying $\sigma\preceq 2C\rho+E$ for some $E\succeq0$ with $\operatorname{tr} E\Le2Cd^{-4}$. If $x_1,\ldots,x_l\in\Omega_{u_0}$ and all partial products of the $q x_i$ lie in $q(\Omega_{u_0})$, then
+\[
+ \bigl|\operatorname{tr}(\sigma L_{x_1}\cdots L_{x_l})
+        -\operatorname{tr}(\omega\tau(q(x_1\cdots x_l)))\bigr|
+          \Le 2lP^{-20000}.
+\]
+\end{lemma}
+\begin{proof}
+The trace is the sum of the diagonal block traces, hence one, even if the images of the inclusions overlap. With $A=d^{-6}\sum_j I_jI_j^*$ we have $\sigma\preceq (Cd^6/p)A\preceq2CA$. Take $E=2C(A-\rho)_+$ and use the trace norm estimate in \eqref{eq:intertwiners}. For the word estimate move $I_j$ through the product one letter at a time. This costs at most $lP^{-20000}$ in operator norm, and multiplying the quotient matrices costs at most that much again. In the trace each bound is multiplied by $\operatorname{tr}\omega_{jj}$. The weights sum to one.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::cor::amplification
+\begin{corollary}\label{cor:11-2-amplification}
+On $q(\Omega_{u_0})$ one can also take a model of dimension $d'\Le Y^{C_d}$, error at most $P^{-10000}$ and absolute trace gap at least $1/2$, for an absolute integer $C_d$. Every nonidentity element in that ball has operator distance at least one from every unit scalar.
+\end{corollary}
+\begin{proof}
+Choose a fixed integer $k$ with $(1-\gamma_*/4)^k\Le1/2$. Take the $k$-fold tensor power of a separate copy of the model in Proposition~\ref{prop:11-2-quotient-model}. Normalized traces multiply and the error is at most $kP^{-20000}$ by telescoping. Since $p\Le 2Y^{12}$ we can take $C_d=13k$. For each unit scalar $\alpha$ and nonidentity image matrix $T$ the normalized squared Hilbert--Schmidt distance to $\alpha I$ is $2-2\operatorname{Re}(\bar\alpha\operatorname{tr}T)/d'\Ge1$, which is at most the squared operator distance.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::def::limit
+\begin{definition}\label{def:11-2-limit}
+Write $\gamma=\gamma_*/4$ and fix
+\begin{equation}\label{eq:chain-length}
+ M=\bigl\lceil 10^6\gamma^{-2} W\bigr\rceil.
+\end{equation}
+All chain tests below use ordinary commutators in the group.
+\end{definition}
+
+% PP Pseudo-Proofs/11_residuals/2_quotients.md#11_residuals/2_quotients::lem::chains
+\begin{lemma}\label{lem:11-2-chains}
+Work either in the original group or in any admissible quotient. Intersecting a subset of the original length ball of radius $P^{100}$ successively with centralizers of elements in that ball gives fewer than $M$ strict drops, in any order. The same statement holds upon restriction to subgroups.
+\end{lemma}
+\begin{proof}
+Use the original data or Proposition~\ref{prop:11-2-quotient-model}, in both cases with gap at least $\gamma$, error at most $P^{-20000}$ and dimension at most $2Y^{12}$. For $M$ as in \eqref{eq:chain-length}, the first $M$ strict drops would have all needed products in length $(2+4M)P^{100}\Le u_0$ by Lemma~\ref{lem:10-1-slack}. Thus Lemma~\ref{lem:73-short-chain} gives
+\[
+ M\Le256\gamma^{-2}\log(2Y^{12})< M,
+\]
+a contradiction. Restriction amounts to reducing the sets of candidates and tests.
+\end{proof}
+\fi
+
+\section{Normal subgroups of the quotient}\label{sec:pp-11-3}
+\ifoutline\else
+We work in an admissible quotient. The quotient $Q$ in \eqref{eq:residual-quotient} has no nontrivial normal subgroup contained in the ball of original radius $P^{30}$. For normal subgroups in $\mathcal C$ we shall only have to bound the lengths of their generators.
+
+% PP Pseudo-Proofs/11_residuals/3_normal.md#11_residuals/3_normal::lem::radical_bound
+\begin{lemma}\label{lem:11-3-radical-bound}
+For $J\Le Q$ write $F=J/\operatorname{Rad}J$. Suppose either that $J\in\mathcal C$ has generators of original length at most $P^{50}$, or that every element of $J$ has original length at most $P^{50}$. In both cases $J\in\mathcal C$ and
+\[
+ h(F)\Le h(\operatorname{Aut}F)\ll W^2\log(2W).
+\]
+\end{lemma}
+\begin{proof}
+Let $E=\operatorname{Soc} F$. In the first case Lemma~\ref{lem:11-1-generation} applies with trivial residual, by Lemmas~\ref{lem:11-1-functoriality} and~\ref{lem:10-1-slack}. Hence all elements of $E$ have lifts of original length at most $P^{50}Y^{O(1)}\Le P^{51}$. In the second case take lifts directly in $J$. Use the full inverse image of $E$ in $J$ and a symmetric collection of these lifts containing $1$. Its restricted kernel is soluble, being contained in $\operatorname{Rad}J$.
+
+Take $s=P^{51}$ and local parameter $Z=P^3$ in \eqref{eq:local-parameters} and \eqref{eq:local-volume}, using original length in $Q$. The total log order is at most $X\Le Z$. The restricted kernel has derived length at most $3W+9$ by Lemma~\ref{lem:41-derived-words}, which is less than $\lceil4\log_2 Z\rceil$. The model in Corollary~\ref{cor:11-2-amplification} covers $sZ^{300}\Le u_0$, with error at most $Z^{-1000}$, dimension $d'\Le Y^{C_d}\Le Z^3$, operator separation and a fixed trace gap.
+
+Thus Lemma~\ref{lem:7-2-visible-size} with the trace gap, for the $l$ factors of $E$, gives
+\[
+ h(E)+\log(l!)\ll
+      \log^2(2d')\log(2+\log(2d'))\ll W^2\log(2W).
+\]
+Apply Lemma~\ref{lem:11-1-automorphisms}. The upper bound is $o(W^{5/2})$, so $F$ and hence also $J$ belong to $\mathcal C$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/3_normal.md#11_residuals/3_normal::lem::moving_points
+\begin{lemma}\label{lem:11-3-moving-points}
+For fixed $c\Ge1$ and $\alpha>0$ there is a fixed $C$ with the following property. Suppose $L\Le\operatorname{Sym}(d')$, $1\Le d'\Le Y^c$, is given with a generating set. If every nonidentity element of word length at most $Y^C$ moves at least $\alpha d'$ points, then $L\in\mathcal C$.
+\end{lemma}
+\begin{proof}
+Set $\widehat X=\lceil Y^{2c+3}\rceil$. We have $h(L)\Le d'\log(2d')\Le\widehat X$. Put $F=L/\operatorname{Rad}L$, $E=\operatorname{Soc}F$. Lemma~\ref{lem:63-base} gives generators for $E$ with lifts of length $\widehat X^{O(1)}$.
+
+Every simple factor $T$ of $E$ is a quotient of a subgroup of $L$. By Lemma~\ref{lem:46-permutation-quotient} it acts nontrivially and hence faithfully on at most $d'$ points. For $T\simeq A_n$, comparison of orders gives $n\Le d'$, and Proposition~\ref{prop:alternating} bounds its diameter polynomially in $d'$. For the other factors use Lemmas~\ref{lem:13-degree} and~\ref{lem:6-1-power} to obtain
+\[
+ h(T)\ll\log^2(2d'),\qquad
+ \log\Delta(T)\ll\log^{.70}(2d').
+\]
+By Lemma~\ref{lem:5-1-product}, every element of $E$ therefore has a lift of length at most $\hat s=\widehat X^{C_1}$ for an absolute $C_1$ sufficiently large, also when $E=1$. This estimate uses only the permutation degree and holds before imposing the hypothesis on moved points.
+
+Take $C$ so large that $Y^C\Ge\hat s\widehat X^{200}$. The permutation matrices of $L$ give an exact representation with operator separation at least one by testing a moved basis vector, and trace gap at least $\alpha$ on that ball. The total order bound gives the local volume condition at $\widehat X$ and also the derived length condition for the soluble kernel of the chosen lifts by Lemma~\ref{lem:41-derived-words}. Thus Lemmas~\ref{lem:7-2-visible-size} and~\ref{lem:11-1-automorphisms} yield $h(F)\ll_{c,\alpha}W^2\log(2W)$. This places $F$ and $L$ in $\mathcal C$.
+\end{proof}
+
+An abelian normal subgroup determines a decomposition into spectral blocks. Short conjugators permute these blocks. We apply the preceding estimate to this action.
+
+% PP Pseudo-Proofs/11_residuals/3_normal.md#11_residuals/3_normal::lem::abelian
+\begin{lemma}\label{lem:11-3-abelian}
+If $J\triangleleft\overline D$ is abelian and generated by elements of original length at most $P^{45}$, then $J=1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:11-1-centralizers} we have $C_Q(\overline D)=1$. By Lemma~\ref{lem:11-1-functoriality}, $\mathcal P(\overline D)=\overline D$. Take a symmetric generating set $B$ of $\overline D$ containing $1$ of original length at most $P^7$ from Lemma~\ref{lem:11-1-generation}, applied to $U$.
+
+In $\overline D$ use original length, $s=P^{45}$, local parameter $Z=P^3$ and the model of Corollary~\ref{cor:11-2-amplification} of dimension $d'$. The local matrix hypotheses at \eqref{eq:local-parameters} hold since $sZ^{300}\Le u_0$, $d'\Le Z^3$ and $P^{-10000}\Le Z^{-1000}$.
+
+Apply Lemma~\ref{lem:42-block-action} to the normal subgroup $J$ of $\overline D$ with center $J$ itself. Replace each block by as many points as its dimension. A permutation of the blocks takes the $i$-th point in each to the $i$-th point of its image block. Denote these local permutations by $\sigma(y)$ and put $L=\langle \sigma(B)\rangle\Le\operatorname{Sym}(d')$.
+
+Fix the exponent $C$ from Lemma~\ref{lem:11-3-moving-points} for $c=C_d$ and $\alpha=1/8$. Every word in these permutations of length at most $Y^C$ is $\sigma(y)$ for the corresponding word $y$ in $B$. Indeed every prefix has original length at most $Y^C P^7\Le sZ^{90}$ by Lemma~\ref{lem:10-1-slack}, and the permutations multiply exactly on this domain. For $\sigma(y)\ne1$, the block lemma gives a nonidentity $[y,a]$ of original length at most $sZ^{120}$ such that the amplified model $\pi$ satisfies
+\[
+ d'\Le\norm{\pi([y,a])-I}_2^2\Le 4m(\sigma(y))+o(1).
+\]
+The first bound uses the trace gap $1/2$. Here $m$ counts moved points in this expanded permutation representation. Thus $L\in\mathcal C$.
+
+Form the group of pairs
+\[
+ J_0=\langle (b,\sigma(b)):b\in B\rangle
+             \Le\overline D\times L.
+\]
+Both projections are onto. Its residual projects onto $\overline D$ in the first coordinate and onto $1$ in the second by Lemma~\ref{lem:11-1-functoriality}. We have
+\[
+ h(J_0)\Le X+d'\log(2d')\Le Y^{2C_d+3}.
+\]
+Thus Lemma~\ref{lem:11-1-generation} supplies generators for this residual of length $Y^{O(1)}$ in the pairs. These words also lie within the domain of exact local multiplication at every prefix. Thus their first coordinates generate $\overline D$ and fix all blocks.
+
+Their original lengths are at most $P^7Y^{O(1)}\Le sZ^{80}$. The generators of $J$ also have length at most $sZ^{80}$. The last assertion of Lemma~\ref{lem:42-phase-rules} shows that the two sets of generators commute. Consequently $J\Le Z(\overline D)=1$.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/3_normal.md#11_residuals/3_normal::thm::exclusion
+\begin{proposition}\label{prop:11-3-exclusion}
+Let $J\triangleleft Q$. Either of the following conditions implies $J=1$.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item $J\in\mathcal C$ and it has generators of original length at most $P^{30}$.
+\item All elements of $J$ have original length at most $P^{30}$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+We first work in $\overline D$. This group and $Q$ have generators of original length at most $P^7$, by Lemma~\ref{lem:11-1-generation} applied to $U$, and $H=UN$. All their subgroups have log order at most $X$ by Lemma~\ref{lem:10-1-slack}.
+
+A nontrivial soluble normal subgroup of $\overline D$ generated in length $P^{40}$ would have a nontrivial last derived term. This term is abelian and normal in $\overline D$. The derived length is at most $3W+9$ by Lemma~\ref{lem:41-derived-words}. By the same lemma its last term has generators of original length at most $P^{40}Y^{O(1)}\Le P^{45}$. This contradicts Lemma~\ref{lem:11-3-abelian}.
+
+Suppose next that $J_0\triangleleft\overline D$ belongs to $\mathcal C$ and is generated in length $P^{35}$. By Lemma~\ref{lem:11-3-radical-bound} the automorphism group of $J_0/\operatorname{Rad}J_0$ has log order below the cutoff in \eqref{eq:class-cutoff} and hence belongs to $\mathcal C$. The conjugation action of $\overline D$ on that quotient is trivial since $\mathcal P(\overline D)=\overline D$ by Lemma~\ref{lem:11-1-functoriality}.
+
+Thus $[\overline D,J_0]\Le\operatorname{Rad}J_0$. Pairwise commutators of the two generating sets normally generate this subgroup in $\overline D$ by the argument of Lemma~\ref{lem:5-2-combine}. By Lemma~\ref{lem:11-normal-generation}, we may therefore generate it with words of original length at most
+\[
+ 2(P^7+P^{35})+2\lceil2X\rceil P^7<P^{40}.
+\]
+The soluble case gives $[\overline D,J_0]=1$, whence $J_0=1$ by Lemma~\ref{lem:11-1-centralizers}.
+
+Finally, for either hypothesis of the proposition we have $J\in\mathcal C$, using Lemma~\ref{lem:11-3-radical-bound} in the second case. The commutator $[\overline D,J]$ is normal in $Q$, is contained in $\overline D\cap J$, and therefore belongs to $\mathcal C$. Taking the normal closure in $Q$ as above, with $P^{30}$ in place of $P^{35}$, gives generators in length $P^{35}$. The preceding paragraph makes this subgroup trivial. Now $J\Le C_Q(\overline D)=1$.
+\end{proof}
+\fi
+
+\section{Short tests for normal closures}\label{sec:pp-11-4}
+\ifoutline\else
+Write $x^B=\{bxb^{-1}:b\in B\}$. We work in an admissible quotient with original length. Fewer than $M$ conjugates suffice to test commutation with an orbit, even when its representative lies outside the subgroup generated by the conjugators.
+
+% PP Pseudo-Proofs/11_residuals/4_tests.md#11_residuals/4_tests::lem::orbit
+\begin{lemma}\label{lem:11-4-orbit}
+Let $A=A^{-1}\ni1$, $v\in Q$ and $E\subseteq Q$, with every element of $A\cup\{v\}\cup E$ of original length at most $P^{60}$. There exists $F\subseteq A^M$ of size less than $M$ such that for $y\in E$,
+\[
+ [y,v^F]=1\quad\Longleftrightarrow\quad
+          [y,v^{\langle A\rangle}]=1.
+\]
+Here and below commutation with a set means commutation with every member. The assertion allows $v$ outside $\langle A\rangle$.
+\end{lemma}
+\begin{proof}
+Take candidates $C=E^{A^Y}$ in Lemma~\ref{lem:7-3-orbit-tests}, with seed $\{v\}$, letters $A$, test limit $M$ and propagation length $Y$. The candidates and the tests all have original length at most $(1+2Y+2M)P^{60}<P^{100}$ by Lemma~\ref{lem:10-1-slack}. Thus Lemma~\ref{lem:11-2-chains} supplies the required strict-drop bound. We have $h(Q)<Y\log2$, and the propagated orbit of each $y\in E$ lies in $C$ by construction. This proves the assertion upon retaining one conjugator for each selected test.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/4_tests.md#11_residuals/4_tests::def::radii
+\begin{definition}\label{def:11-4-radii}
+Put $a_0=\lceil W^3\rceil$, $b_0=\lceil W^5\rceil$. These are lengths in a specified alphabet. We apply the following tests to generating alphabets of $Q$.
+\end{definition}
+
+% PP Pseudo-Proofs/11_residuals/4_tests.md#11_residuals/4_tests::lem::radical
+\begin{lemma}\label{lem:11-4-radical}
+Let $A=A^{-1}\ni1$ generate $Q$ and have original lengths at most $P^{10}$. Suppose $w\in\operatorname{Rad}J$ for a subgroup $J\Le Q$, $|w|\Le P^{15}$ and $w^{A^{2a_0}}\subseteq J$. Then $w=1$.
+\end{lemma}
+\begin{proof}
+For each $1\ne x\in Q$ of length at most $P^{20}$ there is $g\in A^M$ with $[x,x^g]\ne1$. Otherwise Lemma~\ref{lem:11-4-orbit} would give $[x,x^Q]=1$. All conjugates of $x$ would then commute pairwise. The normal closure of $x$ is therefore abelian. Since $h(Q)<Y\log2$, part~2 of Lemma~\ref{lem:1-1-short-closure} shows that $x^{A^Y}$ generates this closure. These generators have length at most $P^{20}+2YP^{10}<P^{30}$, contrary to Proposition~\ref{prop:11-3-exclusion}.
+
+Let $V=\langle w^{A^{a_0}}\rangle$. For each $g\in A^{a_0}$ we have $V\Le J^g$, since $g^{-1}A^{a_0}\subseteq A^{2a_0}$. Thus $V\cap(\operatorname{Rad}J)^g$ is a soluble normal subgroup of $V$ containing $w^g$. The product of these normal subgroups is all of $V$, which is therefore soluble. By Lemma~\ref{lem:41-derived-words}, its derived length is at most $d_0=3W+9$.
+
+If $w\ne1$, start with $w_0=w$ and choose
+\[
+ w_{i+1}=[w_i,w_i^{g_i}]\ne1,\qquad g_i\in A^M
+              \quad(0\Le i<d_0).
+\]
+This is possible by the first paragraph. Indeed original lengths obey the recurrence $t\mapsto4t+4MP^{10}$, so remain at most $P^{15}Y^{O(1)}<P^{20}$. Expanding $w_{d_0}$ as a balanced commutator of depth $d_0$, each leaf is a conjugate by a product of at most $d_0$ of the $g_i$, of $A$-length at most $d_0M<a_0$. Thus $w_{d_0}\in V^{(d_0)}=1$, a contradiction.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/4_tests.md#11_residuals/4_tests::prop::sparse
+\begin{proposition}\label{prop:11-4-sparse}
+Let $A=A^{-1}\ni1$ generate $Q$ and let $1\ne z\in Q$. Suppose $A\cup\{z\}$ has original lengths at most $P^{10}$. There exists a set $F$ of conjugators with
+\[
+ F\subseteq A^{O(W^4)},\qquad |F|\ll W^4\log(2W),\qquad
+                    \langle z^F\rangle\notin\mathcal C.
+\]
+In particular $\langle z^{A^{b_0}}\rangle\notin\mathcal C$.
+\end{proposition}
+\begin{proof}
+Write $J_t=\langle z^{A^t}\rangle$. We will enlarge a subgroup generated by selected conjugates, and at each enlargement strictly increase the order of its quotient by the soluble radical.
+
+\noindent\emph{An initial list.} If every inclusion from $J_0$ through $J_{a_0}$ is strict, at each step choose a conjugate outside the preceding group. If equality occurs, $J_{a_0}$ is the normal closure of $z$ since equality makes the subgroup invariant under all letters. This group is outside $\mathcal C$ by Proposition~\ref{prop:11-3-exclusion}, as its displayed generators have length at most $(1+2a_0)P^{10}<P^{30}$. In this case choose conjugates from $z^{A^{a_0}}$ successively outside the group so far generated, stopping when that group leaves $\mathcal C$ or the list reaches length $a_0$, whichever occurs first. If no further choice is possible, the selected conjugates already generate the normal closure.
+
+Unless already done, we have $a_0$ conjugates whose ordered products with independent exponents zero or one are distinct. Indeed in any equality cancel after the last different choice, as in Lemma~\ref{lem:1-1-short-closure}. Keep this collection of $2^{a_0}$ products fixed. Start with the group $B$ generated by the chosen conjugates.
+
+\noindent\emph{Enlargement.} Suppose $B$ still belongs to $\mathcal C$. Its generators below will all have original lengths at most $P^{11}$. By Lemma~\ref{lem:11-3-radical-bound},
+\[
+ h(B/\operatorname{Rad}B)\ll W^2\log(2W)<a_0\log 2.
+\]
+Choose two distinct initial products in the same radical coset. Their left difference $w_0$ belongs to $\operatorname{Rad}B\cap J_{a_0}$ and is nonidentity. Take $d_0=3W+9$ and $t_i=a_0+2a_0 i$.
+
+Given $1\ne w_i\in J_{t_i}$ for $i<d_0$, we have $w_i^{A^{2a_0}}\subseteq J_{t_{i+1}}$. Therefore $w_i\notin\operatorname{Rad}J_{t_{i+1}}$ by Lemma~\ref{lem:11-4-radical}. Its conjugates in $J_{t_{i+1}}$ cannot all commute. By conjugating a noncommuting pair back we obtain a conjugate not commuting with $w_i$.
+
+Apply Lemma~\ref{lem:11-4-orbit} to the symmetric alphabet formed by $z^{A^{t_{i+1}}}$ with inverses and identity, using $w_i$ as both seed and candidate. This gives a word $g_i$ of at most $M$ letters in that alphabet with
+\[
+ 1\ne w_{i+1}=[w_i,w_i^{g_i}]\in J_{t_{i+1}}.
+\]
+All conjugating words for the letters have $A$-length at most $t_{d_0}=O(W^4)$, giving original lengths at most $P^{11}$ for the letters. We have $|w_0|\Le2a_0P^{11}$ and $|w_{i+1}|\Le4|w_i|+4MP^{11}$. Thus $|w_i|\Le P^{11}Y^{O(1)}<P^{15}$ throughout by Lemma~\ref{lem:10-1-slack}, as required in the two tests.
+
+Adjoin to $B$ the conjugates used as letters in the $g_i$, obtaining $B'$. If $w_0\in\operatorname{Rad}B'$, then $w_i\in(\operatorname{Rad}B')^{(i)}$ by induction and normality. This contradicts $w_{d_0}\ne1$ by Lemma~\ref{lem:41-derived-words}. Hence $B\cap\operatorname{Rad}B'$ is a proper subgroup of $\operatorname{Rad}B$, since the intersection is soluble and normal in $B$. Consequently
+\[
+ |B'/\operatorname{Rad}B'|\Ge |B/(B\cap\operatorname{Rad}B')|
+                             \Ge 2|B/\operatorname{Rad}B|.
+\]
+\noindent\emph{Counting the letters.} Each enlargement adds at most $d_0 M=O(W^2)$ conjugates. As long as the group stays in $\mathcal C$, the radical quotient has log order $O(W^2\log(2W))$. Thus after at most $O(W^2\log(2W))$ enlargements we must leave the class.
+
+Each round starts with two of the original products, so the bound $O(W^4)$ on the lengths of the conjugators is unchanged. Taking their union gives $F$ of the stated size. The final assertion follows by subgroup closure in Lemma~\ref{lem:11-1-functoriality}, since $O(W^4)<b_0$ eventually.
+\end{proof}
+
+% PP Pseudo-Proofs/11_residuals/4_tests.md#11_residuals/4_tests::cor::kernel_test
+\begin{corollary}\label{cor:11-4-kernel-test}
+Suppose the symmetric alphabet $A\ni1$ generates $Q$ with lengths at most $P^{10}$. Let $B\triangleleft L\Le Q$ with $B\in\mathcal C$. If $w\in B$ has length at most $P^{10}$ and $w^{A^{2b_0}}\subseteq L$, then $w=1$.
+\end{corollary}
+\begin{proof}
+The group $V=\langle w^{A^{b_0}}\rangle$ is contained in each $L^g$ with $g\in A^{b_0}$. Every generator $w^g$ belongs to $V\cap B^g$, normal in $V$ and in the class by Lemma~\ref{lem:11-1-functoriality}. The product of these normal subgroups is in the class by quotient and extension closure, and is all of $V$. Apply Proposition~\ref{prop:11-4-sparse}.
+\end{proof}
+\fi

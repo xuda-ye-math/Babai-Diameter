@@ -11,7 +11,7 @@ The linked versions specify the inputs used in the proof. The alternating group 
 
 <a id="references::ref::Wilson"></a>`ref::Wilson`
 
-R. A. Wilson, [*The Finite Simple Groups*](https://doi.org/10.1007/978-1-84800-988-2), Graduate Texts in Mathematics 251, Springer, 2009. We use the classification statement and the descriptions of the classical families in Chapters 1 and 3, including the natural modules, Witt decompositions and the isomorphism between odd-dimensional orthogonal and symplectic groups in even characteristic.
+R. A. Wilson, [*The Finite Simple Groups*](https://doi.org/10.1007/978-1-84800-988-2), Graduate Texts in Mathematics 251, Springer, 2009. We use the classification and the standard descriptions and orders of the simple groups of Lie type. See also the author’s [classification statement](https://webspace.maths.qmul.ac.uk/r.a.wilson/FSG/lect1.pdf#page=1) and [notes on the classical groups](https://webspace.maths.qmul.ac.uk/r.a.wilson/FSG/notes3.pdf#page=7), especially §§3.1–3.5 for forms and scalar quotients and [§3.5](https://webspace.maths.qmul.ac.uk/r.a.wilson/FSG/notes3.pdf#page=15) for odd orthogonal dimension in even characteristic.
 
 ---
 
@@ -23,7 +23,7 @@ N. Nikolov and D. Segal, [*Generators and commutators in finite groups. Abstract
 
 <a id="references::ref::Kohl"></a>`ref::Kohl`
 
-S. Kohl, [*A bound on the order of the outer automorphism group of a finite simple group of given order*](https://stefan-kohl.github.io/preprints/outbound.pdf#page=1), Thm. 1. In particular $|\operatorname{Out}(T)|\ll\log |T|$ for nonabelian finite simple $T$.
+S. Kohl, [*A bound on the order of the outer automorphism group of a finite simple group of given order*](https://stefan-kohl.github.io/preprints/outbound.pdf#page=1), Thm. 1. For nonabelian finite simple $T$, we use the consequence $|\operatorname{Out}(T)|<2\log_2|T|<|T|$.
 
 ---
 
@@ -47,13 +47,13 @@ L. Pyber and E. Szabó, [*Growth in finite simple groups of Lie type of bounded 
 
 <a id="references::ref::EMST"></a>`ref::EMST`
 
-S. Eberhard, E. Maini, L. Sabatini and G. Tracey, [*Diameter bounds for arbitrary finite groups and applications*](https://arxiv.org/pdf/2604.15303v3), version 3. The rank and the parameter $\theta_1$ are specified on pp. 2–3. The proof of Thm. 1.2 on p. 9 quotes Glasby's bound on soluble derived length. We use [Thm. 5.5, p. 18](https://arxiv.org/pdf/2604.15303v3#page=18) on direct products and [the last paragraph of its proof, p. 19](https://arxiv.org/pdf/2604.15303v3#page=19) for Dona's bound on a nontrivial conjugacy class as a generating set. For a transitive group $G$ of degree $n$, [Cor. 1.5, p. 4](https://arxiv.org/pdf/2604.15303v3#page=4) gives $\Delta(G)\ll n^{32+7\theta_1(G)}$ uniformly. See also [Lem. 7.2 and the proof of Cor. 1.5, p. 22](https://arxiv.org/pdf/2604.15303v3#page=22) for the minimum permutation degrees of composition factors.
+S. Eberhard, E. Maini, L. Sabatini and G. Tracey, [*Diameter bounds for arbitrary finite groups and applications*](https://arxiv.org/pdf/2604.15303v3), version 3. The rank and the parameter $\theta_1$ are specified on pp. 2–3. The proof of Thm. 1.2 on p. 9 quotes Glasby's bound on soluble derived length. We use [Thm. 5.5, p. 18](https://arxiv.org/pdf/2604.15303v3#page=18) on direct products. For a transitive group $G$ of degree $n$, [Cor. 1.5, p. 4](https://arxiv.org/pdf/2604.15303v3#page=4) gives $\Delta(G)\ll n^{32+7\theta_1(G)}$ uniformly. See also [Lem. 7.2 and the proof of Cor. 1.5, p. 22](https://arxiv.org/pdf/2604.15303v3#page=22) for the minimum permutation degrees of composition factors.
 
 ---
 
 <a id="references::ref::ThomasEberhard"></a>`ref::ThomasEberhard`
 
-A. Thomas and S. Eberhard, polynomial diameter for alternating groups. See Eberhard's [account of the argument](https://seaneberhard.com/2026/12/24/new-growth-and-diameter-bounds/) and the [fixed public certificate at revision cbf53a6](https://github.com/seaneberhard/alternating-diameter-lean/blob/cbf53a612b7e1b69a4e7524b0772108b6903a3a3/diameter/Improved/Main.lean#L101-L106). The exponent 18 at this revision is more than sufficient. We use the formalized statement for undirected words.
+A. Thomas and S. Eberhard, polynomial diameter for alternating groups. See Eberhard's [account of the argument](https://seaneberhard.com/2026/12/24/new-growth-and-diameter-bounds/) and the [fixed public certificate at revision cbf53a6](https://github.com/seaneberhard/alternating-diameter-lean/blob/cbf53a612b7e1b69a4e7524b0772108b6903a3a3/diameter/Improved/Main.lean#L101-L106). The theorem `Diameter250.alternating_diameter_sharp` at this revision gives exponent 18 for undirected words.
 
 ---
 
@@ -65,16 +65,10 @@ T. C. Burness, [*Simple groups, fixed point ratios and applications*](https://se
 
 <a id="references::ref::Eberhard"></a>`ref::Eberhard`
 
-S. Eberhard, repository for [*Growth from short rotations and spectral restrictions*](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/paper/growth-gap.tex), revision 859b0cb. See [the local approximation](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/paper/growth-gap.tex#L405-L443) and the [source credits](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/README.md) for the short-series method of Eberhard and Manners. For simple groups we use [the absolute diameter theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/powergap/PowerGap/Main.lean#L18-L34) with [the fixed exponent and coefficient](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/powergap/PowerGap/ExactPacking.lean#L39-L89).
+S. Eberhard, repository for [*Growth from short rotations and spectral restrictions*](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/paper/growth-gap.tex), revision 859b0cb. See [the local approximation](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/paper/growth-gap.tex#L375-L404) and the [source credits](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/README.md) for the short-series method of Eberhard and Manners. For simple groups we use [the absolute diameter theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/powergap/PowerGap/Main.lean#L18-L34) `BGT.Gap.Power.endpoint_diameter` with [the fixed exponent and coefficient](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/powergap/PowerGap/ExactPacking.lean#L39-L89).
 
 ---
 
 <a id="references::ref::Gupta"></a>`ref::Gupta`
 
 A. Gupta, [*Log-squared and stretched-exponential one-radius growth gaps for finitely generated groups*](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap), revision 2e68fde. Background on growth gaps and local actions.
-
----
-
-<a id="references::ref::Luebeck"></a>`ref::Luebeck`
-
-F. Lübeck, [*Small degree representations of finite Chevalley groups in defining characteristic*](https://www.math.rwth-aachen.de/~Frank.Luebeck/preprints/smdegdefchar_v2.pdf), LMS J. Comput. Math. **4** (2001), 135–169, revised preprint of 21 January 2016. See §1 for projective representations, Thms. 2.2 and 2.3 for the tensor product and restriction theorems, §3 for the integral Weyl module and its simple quotient, and Thm. 5.1 with Table 2 for the list of small restricted modules in rank greater than eleven. Use the numbering of the fundamental weights in §6.1.

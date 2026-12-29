@@ -38,6 +38,7 @@ out/
 *.pdf
 !/Paper/main.pdf
 !/Paper/archive/148-pages/Paper/main.pdf
+!/Paper/archive/313-pages/Paper/main.pdf
 !/Paper/archive/446-pages/Paper/main.pdf
 
 # Python, editors and local environment

@@ -1,0 +1,716 @@
+\chapter{Conjugation along a path}\label{ch:conjugates}
+\ifoutline\else
+Suppose that no segment separates. For each segment there is a short nonidentity element acting almost as a scalar on its projection. We will construct one element acting almost as the identity on every projection and use its conjugates to start an induction along the path. The induction either gives a subgroup certificate or supplies a large set of elements moving the last center by at most $R^{1/3-m}$. In the latter case their images generate the new quotient. The quotient used during the induction stays fixed.
+
+The analytic step uses two consecutive segments. The derivative of the first segment controls the variation of the conjugates up to an inverse action on a fixed vector. An estimate for products of independent elements controls this last variation after applying the derivative of the second segment.
+\fi
+
+\section{Choosing a law on a finite set}\label{sec:pp-20-1}
+\ifoutline\else
+We first choose a law under which several centered random vectors satisfy \eqref{eq:proxy}. The bound on its density relative to the uniform law will let us convert a probability estimate into a lower bound for the size of a set. All vector spaces in this section are finite-dimensional and real.
+
+% PP Pseudo-Proofs/20_conjugates/1_tilt.md#20_conjugates/1_tilt::lem::tilt
+\begin{lemma}\label{lem:20-1-tilt}
+Let $\nu$ be the uniform law on a finite nonempty set $\Omega$. Let $a_j:\Omega\to E_j$ be a finite family of vector-valued functions satisfying $\sum_j\norm{a_j(y)}^2\Le K$ for every $y\in\Omega$. For every $\tau>0$ there is a probability law $\mu$ on $\Omega$ such that
+\begin{equation}\label{eq:tilted-size}
+ 0<\frac{\mu(y)}{\nu(y)}\Le e^{K/\tau},\qquad
+ \mu(S)\Ge\tfrac12\ \Longrightarrow\
+     h(S)\Ge h(\Omega)-K/\tau-\log 2.
+\end{equation}
+Under $\mu$, each $d_j=a_j-\mathbb E_\mu a_j$ has subgaussian variance proxy $\tau/2$. In particular, for every $j$ and every fixed linear map $T:E_j\to V$ to a Euclidean space,
+\begin{equation}\label{eq:tilted-moment}
+ \mathbb E_\mu d_jd_j^*\preceq(\tau/2)I,\qquad
+ \mathbb E_\mu\norm{Td_j}^2\Le(\tau/2)\norm{T}_2^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a=(a_j)_j$ in the orthogonal direct sum of the spaces $E_j$. Choose $m$ maximizing
+\[
+ \Phi(m)=\mathbb E_\nu \exp(-\norm{a-m}^2/\tau).
+\]
+This continuous function tends to zero as $\norm{m}\to\infty$ and satisfies $\Phi(0)\Ge e^{-K/\tau}>0$, so it attains its maximum. Set
+\[
+ \mu(y)=\frac{\nu(y)}{\Phi(m)}\exp(-\norm{a(y)-m}^2/\tau).
+\]
+The density bound follows from $\Phi(m)\Ge\Phi(0)$. Summing over $S$ gives $\mu(S)\Le e^{K/\tau}|S|/|\Omega|$, which implies the asserted size bound.
+
+The gradient at $m$ is $2\Phi(m)\mathbb E_\mu(a-m)/\tau$, so $m=\mathbb E_\mu a$. For every vector $v$ in the direct sum, expansion of the square gives
+\[
+ 1\Ge\frac{\Phi(m+\tau v/2)}{\Phi(m)}
+   =e^{-\tau\norm{v}^2/4}\mathbb E_\mu e^{\langle v,a-m\rangle}.
+\]
+Taking $v$ supported in the $j$-th summand proves the asserted proxy. The first estimate in \eqref{eq:posterior-mean} gives the covariance bound. Taking the trace of $T(\mathbb E_\mu d_jd_j^*)T^*$ gives the last inequality.
+\end{proof}
+
+% PP Pseudo-Proofs/20_conjugates/1_tilt.md#20_conjugates/1_tilt::lem::column
+\begin{lemma}\label{lem:20-1-column}
+Let $U$ be an orthogonal representation of a finite group $Q$ on $E$, let $C:E\to V$ be linear with $\norm{C}\Le1$, and let $w\in E$ satisfy $\norm{w}\Le1$. Suppose $\varnothing\ne B\subseteq Q$ and
+\[
+ \norm{C(U_y-I)}_2\Le\varepsilon\qquad(y\in B).
+\]
+Given $\tau>0$ and an integer $N\Ge1$, put
+\begin{equation}\label{eq:column-parameter}
+ B^N=\{y_1\cdots y_N:y_1,\ldots,y_N\in B\},\qquad
+ d_0=N\varepsilon\sqrt\tau+\sqrt{\frac{\tau h(B^N)}{N}}.
+\end{equation}
+For every nonempty $\Omega\subseteq B$ there is a nonempty $\Omega'\subseteq\Omega$ such that
+\begin{equation}\label{eq:column-count}
+ h(\Omega')\Ge h(\Omega)-1/\tau-\log 2,\qquad
+ \norm{C(U_y-U_z)w}\Le 4\sqrt{d_0}\qquad(y,z\in\Omega').
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{An index with little information.} Apply Lemma~\ref{lem:20-1-tilt} on $\Omega$ with the single vector $a(y)=CU_yw$, using $K=1$. Put $d(y)=a(y)-\mathbb E_\mu a$. Let $Y_1,\ldots,Y_N$ be independent with law $\mu$, and set $Z_0=1$ and $Z_i=Y_1\cdots Y_i$. With entropy and mutual information as in Definition~\ref{def:20-1-information},
+\[
+ \mathsf I(Y_i;Z_i)
+   =\mathsf H(Z_i)-\mathsf H(Z_i\mid Y_i)
+   =\mathsf H(Z_i)-\mathsf H(Z_{i-1}).
+\]
+Indeed, conditional on $Y_i=y$, the law of $Z_i$ is the law of $Z_{i-1}$ translated on the right by $y$. As $Z_0$ is constant, summing over $i$ gives
+\[
+ \sum_{i=1}^N\mathsf I(Y_i;Z_i)
+     =\mathsf H(Z_N)\Le h(B^N).
+\]
+The last bound holds since $Z_N\in B^N$ and the entropy of a law $(p_z)$ is at most $\log\sum_{p_z>0}p_z(1/p_z)$ by concavity of $\log$. Choose $i$ with $\mathsf I(Y_i;Z_i)\Le h(B^N)/N$. The proxy $\tau/2$ and \eqref{eq:posterior-mean} give
+\[
+ \mathbb E\norm{\mathbb E(d(Y_i)\mid Z_i)}^2
+       \Le\tau\mathsf I(Y_i;Z_i)\Le \frac{\tau h(B^N)}{N}.
+\]
+\noindent\textup{(2)}\enspace \emph{Inserting the prefix.} Write $D=d(Y_i)$ and $T=C(U_{Z_{i-1}}-I)$. Since $\mathbb E D=0$ and $U_{Z_i}=U_{Z_{i-1}}U_{Y_i}$,
+\[
+ \begin{aligned}
+  \mathbb E\norm{D}^2
+     &=\mathbb E\langle CU_{Y_i}w,D\rangle\\
+     &=\mathbb E\langle CU_{Z_i}w,\mathbb E(D\mid Z_i)\rangle
+        -\mathbb E\langle U_{Y_i}w,T^*D\rangle\\
+     &\Le \sqrt{\tau h(B^N)/N}
+           +\bigl(\mathbb E\norm{T^*D}^2\bigr)^{1/2}.
+ \end{aligned}
+\]
+The inequality uses Cauchy--Schwarz and the norm bounds on $C,w$. For every realization of the prefix,
+\[
+ T=\sum_{k=1}^{i-1} C(U_{Y_k}-I)U_{Y_{k+1}\cdots Y_{i-1}},
+ \qquad \norm{T}_2\Le (i-1)\varepsilon,
+\]
+by telescoping from the left and invariance under right multiplication by an orthogonal matrix. An empty product acts as the identity and the empty sum is zero. Conditional on $Z_{i-1}$ the map $T^*$ is fixed and $Y_i$ still has law $\mu$. The second moment bound \eqref{eq:tilted-moment} now yields
+\[
+ \mathbb E(\norm{T^*D}^2\mid Z_{i-1})
+    \Le(\tau/2)\norm{T^*}_2^2\Le(\tau/2)N^2\varepsilon^2.
+\]
+Consequently $\mathbb E_\mu\norm{d}^2\Le d_0$.
+
+\noindent\textup{(3)}\enspace \emph{Selecting the subset.} Take $\Omega'$ to consist of the $y\in\Omega$ with $\norm{d(y)}\Le 2\sqrt{d_0}$. If $d_0>0$, Markov's inequality gives $\mu(\Omega')\Ge3/4$. For $d_0=0$ this mass is one. The size bound follows from \eqref{eq:tilted-size} with $K=1$, and the triangle inequality applied to $d(y)-d(z)$ gives the diameter bound.
+\end{proof}
+\fi
+
+\section{Contraction over two segments}\label{sec:pp-20-2}
+\ifoutline\else
+Assume the increment bounds of Proposition~\ref{prop:19-3-paths} and fix a path. Given $x$ and a set of labels $y$, we seek a large subset on which the conjugates $y^{-1}xy$ have nearly the same effect at the end of a pair of segments. The precision is relative to the initial displacement scale, which can be arbitrarily small.
+
+% PP Pseudo-Proofs/20_conjugates/2_pairs.md#20_conjugates/2_pairs::lem::expansion
+\begin{lemma}\label{lem:20-2-expansion}
+For a segment $b$ let $w=w_{b-1}$, $w'=w_b$ and $C=C_b$. Let $\Omega$ and $\mathcal F$ be finite nonempty sets, $k=|\mathcal F|$, and $g_u:\Omega\to Q$ functions with
+\[
+ \ell_w(g_u(y))\Le s\quad(u\in\mathcal F,\ y\in\Omega),
+ \qquad 0<s\Le R^{.4}.
+\]
+Put $\tau=R^4/f$. There is a probability law $\mu$ on $\Omega$ such that every $S\subseteq\Omega$ of $\mu$-mass at least $1/2$ satisfies $h(S)\Ge h(\Omega)-k/\tau-\log2$. Under this law put
+\[
+ v_u(y)=s^{-1}L_{g_u(y)}w,\qquad d_u=v_u-\mathbb E_\mu v_u.
+\]
+For each $u$ there is a fixed vector $A_u$ and an error $e_u(y)$ such that
+\begin{equation}\label{eq:label-expansion}
+ \begin{aligned}
+    L_{g_u(y)}w'&=A_u+sCd_u(y)+e_u(y),\\
+    \norm{A_u}&\Le R^{.001}s,\qquad
+    \norm{e_u}_{L^2(\mu)}\Le sR^{-95},\\
+    \mathbb E_\mu\norm{T d_u}^2&\Le(\tau/2)\norm{T}_2^2
+                    \qquad\text{for every fixed linear map }T:E\to E.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The vectors $v_u$ have norms at most one. Apply Lemma~\ref{lem:20-1-tilt} to them together with $K=k$. This supplies the asserted mass and second moment bounds. Write $\bar v_u=\mathbb E_\mu v_u$. We have $\norm{\bar v_u}\Le1$, $\norm{d_u}\Le2$, and $d_u$ is centered with subgaussian proxy $\tau/2\Le R^5/f$.
+
+By part~1 of Proposition~\ref{prop:19-3-paths}, $F_b$ is equivariant and $R^{.001}$-Lipschitz. Thus
+\[
+ L_{g_u(y)}w'=F_b(w+s\bar v_u+s d_u(y))-F_b(w),\qquad
+ \norm{F_b(w+s\bar v_u)-F_b(w)}\Le R^{.001}s.
+\]
+Set $A_u=F_b(w+s\bar v_u)-F_b(w)$. Apply \eqref{eq:random-direction} at the deterministic input $w+s\bar v_u$ with direction $d_u$ and scale $s$. The linear term uses the derivative $C$ at $w$. The resulting error has the stated root mean square bound.
+\end{proof}
+
+% PP Pseudo-Proofs/20_conjugates/2_pairs.md#20_conjugates/2_pairs::prop::contract
+\begin{proposition}\label{prop:20-2-contract}
+Fix an integer $0\Le i<m$, a scale $0<s\Le R^{.335}$ and a set $\mathcal F\subseteq Q$ with $1\Le|\mathcal F|\Le R^{.002}$. Let $x\in Q$ and $\varnothing\ne Y_0\subseteq Q$. Assume that for every $u\in\mathcal F$ and $y\in Y_0$ both $x^u$ and $y^u$ are admissible at scale $s$ for the pair of segments $2i+1,2i+2$. Write
+\[
+ q_y=y^{-1}xy,\qquad N=\lceil R^{30}\rceil.
+\]
+When $f>R^4$, assume also $h(Y_0^N)\Le1.001 f$, with $Y_0^N$ the set of products of exactly $N$ elements of $Y_0$. Then for sufficiently large $R$ there is a nonempty $Y_1\subseteq Y_0$ with
+\begin{equation}\label{eq:pair-contraction}
+ h(Y_1)\Ge h(Y_0)-f/R^2,\qquad
+ \ell_{z_{i+1}}\bigl((q_{y'}^{-1}q_y)^u\bigr)\Le sR^{-3}
+      \quad(u\in\mathcal F,\ y,y'\in Y_1).
+\end{equation}
+If $f\Le R^4$ one can take $Y_1=Y_0$. The subset may depend on the entire given $\mathcal F$.
+\end{proposition}
+\begin{proof}
+\textup{(1)}\enspace \emph{The two derivatives.} Write $z=z_i$, $z'=z'_i$, $z''=z_{i+1}$ and use
+\[
+ F_-=F_{2i+1},\qquad F_+=F_{2i+2},\qquad
+ C_-=DF_-(z),\qquad C_+=DF_+(z'),\qquad \alpha=R^{.001}.
+\]
+By part~1 of Proposition~\ref{prop:19-3-paths}, the two maps are equivariant and $\alpha$-Lipschitz. Thus $\norm{C_\pm}\Le\alpha$, and
+\[
+ \ell_{z'}(g)\Le\alpha\ell_z(g),\qquad
+ \ell_{z''}(g)\Le\alpha\ell_{z'}(g)\qquad(g\in Q),
+\]
+by comparing each input to its translate. Since $z$ is at or before both segment starts, \eqref{eq:admissible-pair} and \eqref{eq:path-kernel} give, for $g=x^u$ or $g=y^u$,
+\begin{equation}\label{eq:two-derivatives}
+ \norm{L_g C_\pm}_2+\norm{C_\pm L_g}_2\Le R^{-80}\sqrt f.
+\end{equation}
+\noindent\textup{(2)}\enspace \emph{Direct comparison when $f\Le R^4$.} Fix $u,y$ and set $a=x^u$ and $c=y^u$, so $q_y^u=c^{-1}ac$. Since $(ca)^{-1}ac=a^{-1}q_y^u$, orthogonality and equivariance give
+\[
+ \ell_{z'}(a^{-1}q_y^u)
+  =\norm{U_{ac}z'-U_{ca}z'}
+  =\norm{F_-(U_{ac}z)-F_-(U_{ca}z)}.
+\]
+Both inputs are within $2s$ of $z$ by subadditivity. In their Taylor expansions at $z$, the difference of the linear terms satisfies
+\[
+ \begin{aligned}
+   \norm{C_-(U_{ac}-U_{ca})z}
+     &=\norm{C_-(L_aL_c-L_cL_a)z}\\
+     &\Le \norm{C_-L_a}_2\norm{L_cz}+\norm{C_-L_c}_2\norm{L_az}\\
+     &\Le 2sR^{-80}\sqrt f.
+ \end{aligned}
+\]
+By part~1 of Proposition~\ref{prop:19-4-linearization}, the two remainders together cost $O(s^2R^{-1148}\sqrt J)$. Here $J\Le .001f$ by the hypothesis on \eqref{eq:increment}. Since $\sqrt f\Le R^2$ and $s\Le R^{.335}$,
+\[
+ \ell_{z'}(a^{-1}q_y^u)\Le 3sR^{-78},\qquad
+ \ell_{z''}(a^{-1}q_y^u)\Le 3\alpha sR^{-78}.
+\]
+For $y,y'\in Y_0$ the element $(a^{-1}q_{y'}^u)^{-1}(a^{-1}q_y^u)$ is $(q_{y'}^{-1}q_y)^u$. Its displacement at $z''$ is at most $6\alpha sR^{-78}\Le sR^{-3}$ by inversion invariance and subadditivity. This proves the assertion with all of $Y_0$ in this range.
+
+\noindent\textup{(3)}\enspace \emph{The first segment when $f>R^4$.} Henceforth let $f>R^4$, $\tau=R^4/f$ and $k=|\mathcal F|$. Apply Lemma~\ref{lem:20-2-expansion} to $F_-$ with $\Omega=Y_0$ and $g_u(y)=y^u$, using admissibility at scale $s$. We obtain a common law $\mu$ and
+\[
+ L_{y^u}z'=A_u+sC_-d_u(y)+e_u(y),\qquad
+ \norm{A_u}\Le \alpha s,\qquad \norm{e_u}_{L^2(\mu)}\Le sR^{-95}.
+\]
+For each $u$ and $a=x^u$, the second moment bound in \eqref{eq:label-expansion} and \eqref{eq:two-derivatives} give
+\[
+ \norm{L_a C_- d_u}_{L^2(\mu)}
+   \Le \sqrt{\tau/2}\norm{L_a C_-}_2
+   \Le \sqrt\tau R^{-80}\sqrt f=R^{-78}.
+\]
+Put $c_u=L_a z'+L_a A_u$. Then $\norm{c_u}\Le3\alpha s$ because $\ell_{z'}(a)\Le\alpha s$ and $\norm{L_a}\Le2$. Using $q_y^u=(y^u)^{-1}a y^u$ yields
+\[
+ \begin{aligned}
+  L_{q_y^u}z'
+     &=U_{y^u}^*\bigl(L_a z'+L_a L_{y^u}z'\bigr)
+       =U_{y^u}^* c_u+\xi_u(y),\\
+  \xi_u(y)&=U_{y^u}^*\bigl(s L_a C_-d_u(y)+ L_a e_u(y)\bigr),\\
+  \norm{\xi_u}_{L^2(\mu)}
+     &\Le sR^{-78}+2sR^{-95}\Le 2sR^{-78}.
+ \end{aligned}
+\]
+Let $\Omega_0$ consist of the labels $y$ with $\norm{\xi_u(y)}\Le sR^{-60}$ for every $u\in\mathcal F$. Applying Markov's inequality to squared norms and summing over the list gives
+\[
+ 1-\mu(\Omega_0)\Le 4kR^{-36}<\tfrac12,\qquad
+ h(\Omega_0)\Ge h(Y_0)-k/\tau-\log2,
+\]
+where the size estimate is from Lemma~\ref{lem:20-2-expansion}.
+
+\noindent\textup{(4)}\enspace \emph{The inverse action on each fixed vector.} Starting with $\Omega_0$, restrict the current nonempty subset of labels once for each $u\in\mathcal F$. For this $u$ transport the labels by the injection $y\mapsto(y^u)^{-1}$. Use Lemma~\ref{lem:20-1-column} on the transported subset with
+\[
+ B=\{(y^u)^{-1}:y\in Y_0\},\quad
+ C=C_+/\alpha,\quad w=c_u/(3\alpha s),\quad
+ \varepsilon=R^{-80}\sqrt f,
+\]
+and the same $\tau,N$. Both $\norm{C}$ and $\norm{w}$ are at most one. Since $L_{g^{-1}}=-L_g U_g^*$, step~1 gives $\norm{C L_b}_2\Le\varepsilon$ for every $b\in B$. Also $B^N=\{(g^u)^{-1}:g\in Y_0^N\}$ by reversing the order of the factors. Hence $h(B^N)\Le1.001 f$ and the parameter in \eqref{eq:column-parameter} satisfies
+\[
+ d_0\Le N R^{-78}+\sqrt{1.001 R^4/N}
+   \Le 2R^{-48}+\sqrt{1.001}\,R^{-13}
+   \Le 3R^{-13}.
+\]
+Transport the selected subset back to the original labels. Its logarithmic size has decreased by at most $1/\tau+\log2$. For every pair $y,y'$ in it \eqref{eq:column-count} gives
+\[
+ \norm{C_+(U_{y^u}^*-U_{(y')^u}^*)c_u}
+      \Le 12\alpha^2 s\sqrt{d_0}.
+\]
+The bounds for $\xi_u$ on $\Omega_0$ then imply
+\begin{equation}\label{eq:column-variation}
+ \norm{C_+ L_{q_y^u}z'-C_+ L_{q_{y'}^u}z'}
+    \Le 12\alpha^2 s\sqrt{3R^{-13}}+2\alpha sR^{-60}
+    \Le sR^{-5}.
+\end{equation}
+This diameter bound persists under every further restriction. Thus the final nonempty subset $\Omega_*$ satisfies it for all $u\in\mathcal F$, and $h(\Omega_*)\Ge h(\Omega_0)-k(1/\tau+\log2)$.
+
+\noindent\textup{(5)}\enspace \emph{The second segment.} For all $u,y$ in the remaining sets, subadditivity gives
+\[
+ \ell_{z'}(q_y^u)\Le\ell_{z'}(x^u)+2\ell_{z'}(y^u)
+             \Le3\alpha s.
+\]
+Use Lemma~\ref{lem:20-2-expansion} afresh on $\Omega_*$ for $F_+$, with $g_u(y)=q_y^u$ and scale $s'=4\alpha s$. This is allowed because $0<s'\Le 4R^{.336}<R^{.34}$. With the new law $\mu'$,
+\[
+ L_{q_y^u}z''=A'_u+s'C_+d'_u(y)+e'_u(y),\qquad
+ \norm{e'_u}_{L^2(\mu')}\Le s'R^{-95}.
+\]
+The centered linear term is small pointwise. Indeed, for each $y\in\Omega_*$,
+\[
+ s'C_+d'_u(y)
+     =\sum_{t\in\Omega_*}\mu'(t)
+        \bigl(C_+L_{q_y^u}z'-C_+L_{q_t^u}z'\bigr),
+ \qquad \norm{s'C_+d'_u(y)}\Le sR^{-5},
+\]
+by \eqref{eq:column-variation}. Let $Y_1$ consist of those $y\in\Omega_*$ with $\norm{e'_u(y)}\Le sR^{-5}$ for every $u$. The total exceptional mass is at most $k(s'R^{-95}/(sR^{-5}))^2=16k\alpha^2R^{-180}<1/2$. Thus $Y_1$ is nonempty and $h(Y_1)\Ge h(\Omega_*)-k/\tau-\log2$.
+
+For $y,y'\in Y_1$ the two vectors $L_{q_y^u}z''$ and $L_{q_{y'}^u}z''$ are each within $2sR^{-5}$ of $A'_u$. Applying the orthogonal map $U_{q_{y'}^u}^*$ to their difference gives
+\[
+ \ell_{z''}\bigl((q_{y'}^{-1}q_y)^u\bigr)
+  =\norm{L_{q_y^u}z''-L_{q_{y'}^u}z''}
+  \Le4sR^{-5}\Le sR^{-3}.
+\]
+Summing the losses from the two applications of Lemma~\ref{lem:20-2-expansion} and the $k$ applications of Lemma~\ref{lem:20-1-column}, and using $k\Ge1$ and $f/R^4>1$, gives
+\[
+ \begin{aligned}
+ h(Y_0)-h(Y_1)
+    &\Le 2(k/\tau+\log2)+k(1/\tau+\log2)\\
+    &\Le 3k(f/R^4+\log2)\Le 6R^{.002} f/R^4\Le f/R^2.
+ \end{aligned}
+\]
+All estimates used only the given list $\mathcal F$ and hold uniformly for arbitrarily small $s$. In particular, let $r_i=R^{1/3-i}$ and $s=(1+2b_0)r_i$ for a nonnegative $b_0$ with $1+2b_0\Le R^{.335-1/3}$. Then $s\Le R^{.335}$ at every level, and both cases give
+\[
+ sR^{-3}=(1+2b_0)R^{-2}r_{i+1}\Le r_{i+1}.\qedhere
+\]
+\end{proof}
+\fi
+
+\section{Lists of conjugators}\label{sec:pp-20-3}
+\ifoutline\else
+For the rest of this chapter take the state and path at the end of Section~\ref{sec:pp-19-5}. In particular \eqref{eq:query} and \eqref{eq:large-balls} hold with $b=f\Ge b_*$ and $A_0=D_1$, and no pair disjoint in $Q$ has $x\in D_{R^{1200}}$ and $|y|\Le P^6$. We impose displacement constraints on several conjugates of each element. Those that persist along the path use lists of words in $A_0$. We will also use a list chosen just for one pair of segments. Recall $b_0=\lceil W^5\rceil$ and $M$ from \eqref{eq:chain-length}.
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::def::lists
+\begin{definition}\label{def:20-3-lists}
+For integers $0\Le i\Le m$ set
+\begin{equation}\label{eq:pair-scales}
+ z_i=w_{2i},\qquad r_i=R^{1/3-i},\qquad
+ \alpha_i=10^i R^{-87}\sqrt f,\qquad
+ e_i(y)=\max_{2i<b\Le 2m}\norm{L_y\Pi_b}_2.
+\end{equation}
+The empty maximum is zero. In particular $z_0=v$ and $e_m$ vanishes identically. The $r_i$ are measured in units of the state's radius $r$. For each set $1\in F\subseteq Q$ put
+\begin{equation}\label{eq:pair-sets}
+ \begin{aligned}
+ B_i(F)&=\{y\in Q:e_i(y)\Le\alpha_i,\quad
+                      \ell_{z_i}(y^s)\Le r_i\text{ for every }s\in F\},\\
+ E_i(F)&=\{y\in B_i(F):e_i(y)\Le .8\alpha_i\}.
+ \end{aligned}
+\end{equation}
+The convention $y^s=s y s^{-1}$ gives $(y^g)^s=y^{sg}$. For integers $d\Ge0$ write
+\[
+ \mathcal L_d=\{F: 1\in F\subseteq A_0^d,\ |F|\Le2^d\}.
+\]
+Use the following two assertions at level $i$.
+\begin{equation}\label{eq:list-conditions}
+ \begin{array}{lll}
+ \mathsf T_i & C_Q(\mathcal P(\langle E_i(F)\rangle))\cap q(\Omega_{P^6})=\{1\}
+             &\text{for every }F\in\mathcal L_{m-i+1},\\
+ \mathsf S_i & h(B_i(F))\Ge f/(2M)
+             &\text{for every }F\in\mathcal L_{m-i}.
+ \end{array}
+\end{equation}
+Thus $\mathsf T_i$ tests all elements of original length at most $P^6$ in $Q$, including those outside the subgroup generated by $E_i(F)$.
+\end{definition}
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::def::passages
+\begin{definition}\label{def:20-3-passages}
+Write $\mathsf D$ for the existence of one or two successive full inverse images starting from $H$, each using a subgroup generated by elements of original length at most $2P^5$ in the preceding quotient, with the following properties.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item At the layer immediately preceding the final group $H'$ there is a subgroup certificate for $H'$.
+\item The final quotient has a generating table $A'=(A')^{-1}\ni1$ with $h(A')\Ge f/(4M^3)$. Each member of $A'$ has a representative $a\in H'$ of original length at most $2P^5$ with $q(a)\in D_{R^{1201}}$ in the initial quotient.
+\end{itemize}
+\end{definition}
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::lem::bounds
+\begin{lemma}\label{lem:20-3-bounds}
+Each $e_i$ is invariant under inversion and subadditive on products. Put $\epsilon_0=R^{-250}\sqrt f$. For $g,y\in Q$ with $\ell_{z_i}(g)\Le R$ we have
+\begin{equation}\label{eq:projection-conjugate}
+ \begin{aligned}
+  \norm{L_{y^g}\Pi_b}_2&\Le\norm{L_y\Pi_b}_2+2\epsilon_0
+                         &&(2i<b\Le2m),\\
+  e_i(y^g)&\Le e_i(y)+2\epsilon_0.
+ \end{aligned}
+\end{equation}
+Both tables in Definition~\ref{def:20-3-lists} are symmetric and contain $1$. For $1\in F\subseteq Q$ and every integer $t\Ge1$,
+\[
+ B_i(F)^t\subseteq D_{2R^{1153}+tr_i}.
+\]
+For $t\Le\lceil R^{30}\rceil$ the right side is contained in $D_{R^{1200}}$ and all its elements have original length at most $2P^5$.
+\end{lemma}
+\begin{proof}
+We have $L_{y^{-1}}=-U_y^*L_y$ and $L_{xy}=U_x L_y+L_x$. Multiplying on the right by each projection proves the first claims by unitary invariance and the triangle inequality. If $\ell_{z_i}(g)\Le R$, part~3 of Proposition~\ref{prop:19-3-paths} gives
+\[
+ \norm{U_g^*\Pi_b-\Pi_b U_g^*}_2\Le R^{-250}\sqrt J\Le\epsilon_0
+                       \qquad(2i<b\Le2m).
+\]
+Indeed $z_i$ is at or before the start of every such segment, and $J\Le .001 f$ by the hypothesis on \eqref{eq:increment}. Since $\norm{L_y}\Le2$,
+\[
+ \norm{L_{y^g}\Pi_b}_2
+   =\norm{U_gL_yU_g^*\Pi_b}_2
+   \Le\norm{U_gL_y\Pi_b U_g^*}_2+2\epsilon_0
+   =\norm{L_y\Pi_b}_2+2\epsilon_0.
+\]
+Taking the maximum gives the estimate for $e_i$, also valid for $i=m$ by the empty maximum convention.
+
+The symmetry and identity assertions now follow from the displacement properties of \eqref{eq:path-balls}. Since $1\in F$, a product $u$ of $t$ members of $B_i(F)$ has $\ell_{z_i}(u)\Le tr_i$. By part~1 of Proposition~\ref{prop:19-3-paths},
+\[
+ \ell_v(u)\Le 2\norm{z_i-v}+tr_i\Le 2R^{1153}+tr_i.
+\]
+Here $r_i\Le R^{1/3}$. Lemma~\ref{lem:10-1-slack} gives $R^{1200}<U_*$, so Lemma~\ref{lem:12-1-representatives} gives the length bound.
+\end{proof}
+
+If separation fails, the label acting nearly as a scalar may vary with the segment. We first remove the phase by taking a commutator. We then combine the resulting labels in a binary tree, conjugating one child at each node to keep the value nontrivial.
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::lem::common
+\begin{lemma}\label{lem:20-3-common}
+If the path does not separate, there is an element
+\begin{equation}\label{eq:one-element}
+ 1\ne x_*\in D_{R^{1/7}},\qquad
+ e_0(x_*)\Le R^{-89}\sqrt f.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Removing a phase.} Fix a projection $\Pi_b$ and write it as $\Pi$. For $a,c\in Q$ put $X_1=U_a$, $X_2=U_c$. For a unit complex number $\zeta$,
+\[
+ \begin{aligned}
+   L_{a^{-1}c^{-1}ac}\Pi
+     &=X_1^*X_2^*(X_1X_2-X_2X_1)\Pi,\\
+   (X_1X_2-X_2X_1)\Pi
+     &=(X_1-\zeta I)\Pi X_2-X_2(X_1-\zeta I)\Pi\\
+     &\quad +(X_1-\zeta I)(X_2\Pi-\Pi X_2).
+ \end{aligned}
+\]
+Consequently for $c\in D_R$, by part~3 of Proposition~\ref{prop:19-3-paths} at $v$,
+\[
+ \norm{L_{a^{-1}c^{-1}ac}\Pi}_2
+ \Le 2\norm{(U_a-\zeta I)\Pi}_2+2\epsilon_0,\qquad
+ \epsilon_0=R^{-250}\sqrt f.
+\]
+The same estimate with the roles interchanged holds for $a\in D_R$, since interchanging them negates the additive commutator.
+
+By failure of \eqref{eq:separates} take $1\ne a\in D_{R^{1/8}}$ and $\zeta$ giving $\norm{(U_a-\zeta I)\Pi}_2\Le R^{-90}\sqrt f$. The center of $Q$ is trivial by Lemma~\ref{lem:11-1-centralizers}, since central elements commute with $q(D)$. As $A_0$ generates $Q$, take $c\in A_0$ not commuting with $a$. This gives a nonidentity element $a^{-1}c^{-1}ac$ with displacement at $v$ at most $2R^{1/8}+2$ and error on $\Pi$ at most $2R^{-90}\sqrt f+2\epsilon_0$.
+
+\noindent\textup{(2)}\enspace \emph{Combining the elements.} Make such a choice for each of the $2m$ projections. Put these elements at the leaves of a complete binary tree of height $d=\lceil\log_2(2m)\rceil$, repeating choices to fill the leaves. Associate to each node all the projections represented below it. Use the following bounds for displacement and for error on each associated projection at height $k$ above the leaves.
+\[
+ \begin{aligned}
+    t_0&=2R^{1/8}+2,& t_{k+1}&=4t_k+4M,\\
+    \beta_0&=2R^{-90}\sqrt f+2\epsilon_0,&
+    \beta_{k+1}&=2\beta_k+6\epsilon_0.
+ \end{aligned}
+\]
+Since $4^d\Le16m^2$ and $M=O(W)$ by Definition~\ref{def:11-2-limit}, Lemma~\ref{lem:10-1-slack} gives, for $0\Le k\Le d$,
+\[
+ t_k\Le 4^d(t_0+2M)\Le R^{1/7},\qquad
+ \beta_k\Le 2^d(\beta_0+6\epsilon_0)\Le R^{-89}\sqrt f.
+\]
+Suppose two children have nonidentity labels $a,c$ satisfying the bounds at height $k$. They have original lengths at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By the hypothesis on disjoint pairs, $a$ and $c$ are not disjoint in $Q$, so some conjugate of $a$ fails to commute with $c$. Apply Lemma~\ref{lem:11-4-orbit} with letters $A_0$, seed $a$ and candidate $c$. This gives $u\in A_0^M$ with $[a^u,c]\ne1$.
+
+Write $a'=a^u$. The parent label $(a')^{-1}c^{-1}a'c$ is nonidentity. Since $\ell_v(a')\Le t_k+2M<R$, the parent has displacement at most $4t_k+4M$. On each projection from the left child, moving $U_u^*$ past that projection as in Lemma~\ref{lem:20-3-bounds} increases the error by at most $2\epsilon_0$, since $\ell_v(u)\Le M$. Using step~1 with phase $1$ gives parent error at most $2(\beta_k+2\epsilon_0)+2\epsilon_0$. On projections from the right child the interchanged estimate gives at most $2\beta_k+2\epsilon_0$. This proves the induction and the root has the required properties.
+\end{proof}
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::lem::start
+\begin{lemma}\label{lem:20-3-start}
+If the path does not separate and $\mathsf T_0$ fails, then $\mathsf D$ holds with one passage and $h(A')\Ge f/M$.
+\end{lemma}
+\begin{proof}
+\emph{An intersection carrying a certificate.} Take $F\in\mathcal L_{m+1}$ and a nonidentity $z$ of original length at most $P^6$ centralizing $\mathcal P(\langle E_0(F)\rangle)$. Apply Proposition~\ref{prop:11-4-sparse} to $z$ with generators $A_0$ of lengths at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. Include $1$ among the conjugators. By subgroup closure in Lemma~\ref{lem:11-1-functoriality} we have, for some absolute integer $C_0$,
+\[
+ 1\in F_z\subseteq A_0^{C_0 W^4},\qquad
+ K=\langle z^{F_z}\rangle\notin\mathcal C.
+\]
+Put
+\[
+ T=\bigcap_{a\in F_z}E_0(F)^a,\qquad L=\langle T\rangle.
+\]
+For each $a\in F_z$, Lemma~\ref{lem:11-1-functoriality} gives
+$\mathcal P(L)\Le\mathcal P(\langle E_0(F)\rangle)^a$. Thus $K$ centralizes $\mathcal P(L)=q(D_L)$ by Lemma~\ref{lem:12-1-projection}. The generators of $K$ have original lengths at most $P^6+O(W^4)P^5\Le P^9$, giving a subgroup certificate at $H$ for $H_L$.
+
+\noindent\emph{A large table in the intersection.} Take $x_*$ from \eqref{eq:one-element} and $b_0=\lceil W^5\rceil$ from Definition~\ref{def:11-4-radii}. To see that $x_*^{A_0^{2b_0+M+1}}\subseteq T$, let $u\in A_0^{2b_0+M+1}$, $a\in F_z$ and $s\in F$. The words $a^{-1}u$ and $sa^{-1}u$ have $A_0$-length at most
+\[
+ t=2b_0+M+1+C_0W^4+m+1=R^{o(1)},
+\]
+by Lemma~\ref{lem:10-1-slack}. Using $z_0=v$ and Lemma~\ref{lem:20-3-bounds} gives
+\[
+ \begin{aligned}
+   \ell_v(x_*^{sa^{-1}u})&\Le R^{1/7}+2t\Le r_0,\\
+   e_0(x_*^{a^{-1}u})&\Le R^{-89}\sqrt f+2R^{-250}\sqrt f\Le .8\alpha_0.
+ \end{aligned}
+\]
+This proves $x_*^{a^{-1}u}\in E_0(F)$, hence the inclusion.
+
+Apply Lemma~\ref{lem:11-4-orbit} to $x_*$ on the candidates $A_0^2$ with letters $A_0$. All have lengths at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By the hypothesis on disjoint pairs no nonidentity candidate centralizes $x_*^Q$. Hence there are fewer than $M$ elements $u_\nu\in x_*^{A_0^M}$ whose common centralizer on $A_0^2$ is $\{1\}$.
+
+The record $(u_\nu^a)_\nu$ determines $a\in A_0$ because equality with the record for $a'$ makes $(a')^{-1}a$ centralize all the $u_\nu$. Thus $\sum_\nu h(u_\nu^{A_0})\Ge f>0$. Choose one value set $B=u_\nu^{A_0}$ with $h(B)\Ge f/M$. By the inclusion just proved,
+\[
+ B^{A_0^{2b_0}}\subseteq T.
+\]
+\noindent\emph{Passing to the quotient.} The table $T$ is symmetric, contains $1$ and lies in $E_0(F)$ since $1\in F_z$. By Lemma~\ref{lem:20-3-bounds} it lies in $D_{R^{1200}}$ and has original lengths at most $2P^5$. If $u\in B^{-1}B\cap\ker\rho_L$, then $|u|\Le4P^5$ and $u^{A_0^{2b_0}}\subseteq L$. By Lemma~\ref{lem:12-1-projection} the kernel is a normal subgroup of $L$ in $\mathcal C$. Apply Corollary~\ref{cor:11-4-kernel-test} to get $u=1$.
+
+Therefore $\rho_L$ is injective on $B\subseteq T$, and $A'=\rho_L(T)$ generates $Q_L$ with $h(A')\Ge f/M$. Every original representative of a member of $T$ lies in $H_L$ by Definition~\ref{def:12-1-passage}. Taking shortest ones verifies Definition~\ref{def:20-3-passages}.
+\end{proof}
+
+For a list $F$ and a generator $t$, we apply the centralizer test with the larger list $F\cup Ft$. The tests will depend on $t$, so we record both the tests and their conjugates.
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::lem::recover
+\begin{lemma}\label{lem:20-3-recover}
+At every level $0\Le i\Le m$, $\mathsf T_i$ implies $\mathsf S_i$.
+\end{lemma}
+\begin{proof}
+Fix $F\in\mathcal L_{m-i}$. For each $t\in A_0$ the set $F'=F\cup Ft$ contains $1$, has at most $2^{m-i+1}$ members and lies in $A_0^{m-i+1}$. Put $E'=E_i(F')$. Every element centralizing $E'$ centralizes $\mathcal P(\langle E'\rangle)$. All members of $A_0^2$ have original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}, so $\mathsf T_i$ yields
+\[
+ C_Q(E')\cap A_0^2=\{1\}.
+\]
+Choose elements of $E'$ successively to shrink the common centralizer on $A_0^2$ until only $1$ remains. Each time a nonidentity candidate remains, some member of $E'$ eliminates it. By Lemma~\ref{lem:20-3-bounds} the tests have original lengths at most $2P^5$, so Lemma~\ref{lem:11-2-chains} gives fewer than $M$ choices. Pad with identities to obtain $u_1,\ldots,u_M$.
+
+Both $u_\nu$ and $u_\nu^t$ belong to $B_i(F)$. Indeed $(u_\nu^t)^s=u_\nu^{st}$ with $st\in F'$ for $s\in F$. Moreover $\ell_{z_i}(t)\Le R^{.001}$ by part~1 of Proposition~\ref{prop:19-3-paths} from $v$ to $z_i$, so Lemma~\ref{lem:20-3-bounds} gives
+\[
+ e_i(u_\nu^t)\Le .8\alpha_i+2R^{-250}\sqrt f\Le\alpha_i.
+\]
+Record the $M$ ordered pairs $(u_\nu,u_\nu^t)$ for each $t$. Although the choices depend on $t$, equal records for $t,t'$ give the very same tests $u_\nu$ and force $(t')^{-1}t\in A_0^2$ to commute with each. Hence $t=t'$. Counting records gives $f\Le 2M h(B_i(F))$, proving $\mathsf S_i$.
+\end{proof}
+
+Fix the list of constraints for the next level. We can impose an additional short list in the current pair of segments at the cost of choosing a new subset for each such list. The table containing the resulting conjugates will be the same for all of them.
+
+% PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::lem::temporary
+\begin{lemma}\label{lem:20-3-temporary}
+Let $0\Le i<m$ and suppose $\mathsf T_i$ and $\mathsf S_i$ hold. For $F\in\mathcal L_{m-i}$ put
+\[
+ A=B_i(F),\qquad f_A=h(A),\qquad L=\langle A\rangle,\qquad
+ T^+=E_{i+1}(F)\cap A^{2b_0+6}.
+\]
+Then
+\[
+ f_A\Ge f/(2M),\qquad C_Q(\mathcal P(L))\cap q(\Omega_{P^6})=\{1\}.
+\]
+For \emph{each} $G_*\subseteq A^{b_0}$ with $|G_*|\Le W^{11}$ there is a subset $V\subseteq A^6$ satisfying
+\begin{equation}\label{eq:temporary-list}
+ h(V)\Ge f_A/(2M),\qquad
+ V^g\subseteq T^+\quad(g\in G_*\cup\{1\}).
+\end{equation}
+The choice of $V$ may depend on $G_*$. We do not require $V$ to be symmetric.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Many distinct conjugates.} The size bound is $\mathsf S_i$. We have $F\in\mathcal L_{m-i+1}$ and $E_i(F)\subseteq A$, so the centralizer bound follows from $\mathsf T_i$ by Lemma~\ref{lem:11-1-functoriality}. All elements of $A^2$ have original length at most $2P^5$ by Lemma~\ref{lem:20-3-bounds}. Hence $C_Q(A)\cap A^2=\{1\}$, since centralizing $A$ implies centralizing $\mathcal P(L)$.
+
+By Lemma~\ref{lem:11-2-chains} we can choose fewer than $M$ elements $x_\nu\in A$ with the same common centralizer on $A^2$, each choice removing at least one remaining nonidentity candidate. The records $(y^{-1}x_\nu y)_\nu$ for $y\in A$ are distinct. Equality for $y,y'$ would imply that $y'y^{-1}\in A^2$ commutes with each $x_\nu$. Thus one $x=x_\nu$ has at least $\exp(f_A/M)$ distinct values $q_y=y^{-1}xy$.
+
+Choose $Y_0\subseteq A$ with one representative per value. Put $n_*=\lceil R^{30}\rceil$ and let $Y_0^{n_*}$ consist of products of exactly $n_*$ members of $Y_0$. By Lemma~\ref{lem:20-3-bounds} and the large table hypotheses at \eqref{eq:large-balls},
+\[
+ h(Y_0)\Ge f_A/M,\qquad
+ h(Y_0^{n_*})\Le h(D_{R^{1200}})\Le1.001 f.
+\]
+\noindent\textup{(2)}\enspace \emph{Admissible inputs.} Given $G_*$ as in the statement, take
+\[
+ \mathcal F=F(G_*\cup\{1\}),\qquad
+ s=(1+2b_0)r_i.
+\]
+Since $m=\lceil\ell\sqrt j\rceil$ and $\log R\sim j\ell$ by Lemma~\ref{lem:10-1-slack}, we have
+\[
+ \log\bigl(2^m(W^{11}+1)\bigr)\Le m\log2+11\ell+\log2=o(\log R).
+\]
+In particular $1\Le|\mathcal F|\Le R^{.002}$. Also $b_0=R^{o(1)}$, so $0<s\Le R^{.335}$.
+
+Write $u=ag$ with $a\in F$, $g\in G_*\cup\{1\}$. Each letter in an expression of $g$ in $A$ has displacement at most $r_i$ at $z_i$ both before and after conjugation by $a$, since $1,a\in F$. Thus $\ell_{z_i}(g),\ell_{z_i}(g^a)\Le b_0r_i$. Also $\ell_{z_i}(a)\Le mR^{.001}$ by part~1 of Proposition~\ref{prop:19-3-paths}, since $a\in A_0^{m-i}$. For every $y\in A$ we obtain
+\[
+ \begin{aligned}
+     \ell_{z_i}(u)&\Le mR^{.001}+b_0r_i\Le R^{.4},\\
+     \ell_{z_i}(y^u)&=\ell_{z_i}\bigl((y^a)^{g^a}\bigr)
+                      \Le r_i+2b_0r_i=s,\\
+     e_i(y^u)&\Le\alpha_i+2R^{-250}\sqrt f\Le R^{-85}\sqrt f.
+ \end{aligned}
+\]
+The last line uses Lemma~\ref{lem:20-3-bounds} and $10^m=R^{o(1)}$. Thus $x^u$ and all $y^u$ with $y\in Y_0$ are admissible for the pair at this scale.
+
+\noindent\textup{(3)}\enspace \emph{Left differences.} Apply \eqref{eq:pair-contraction} with this single list $\mathcal F$. We get $Y_1\subseteq Y_0$ with
+\[
+ \begin{aligned}
+  h(Y_1)&\Ge f_A/M-f/R^2\Ge f_A/(2M),\\
+  \ell_{z_{i+1}}\bigl((q_{y'}^{-1}q_y)^u\bigr)
+    &\Le sR^{-3}\Le r_{i+1}
+                \qquad(y,y'\in Y_1,\ u\in\mathcal F).
+ \end{aligned}
+\]
+Indeed $4M^2\Le R^2$ and $f_A\Ge f/(2M)$, while $1+2b_0\Le R^2$ and $r_{i+1}=r_i/R$. Fix $y'\in Y_1$ and put $V=\{q_{y'}^{-1}q_y:y\in Y_1\}$. The values are distinct, so $h(V)=h(Y_1)$. Each $w\in V$ lies in $A^6$ by symmetry of $A$.
+
+For $g\in G_*\cup\{1\}$ we have $w^g\in A^{2b_0+6}$. Since $\ell_{z_i}(g)\Le b_0r_i\Le R$ and the projections defining $e_{i+1}$ form a subset of those for $e_i$, \eqref{eq:projection-conjugate} gives
+\[
+ e_{i+1}(w^g)\Le e_i(w^g)\Le 6\alpha_i+2R^{-250}\sqrt f\Le .8\alpha_{i+1}.
+\]
+For every $a\in F$, $(w^g)^a=w^{ag}$ has displacement at most $r_{i+1}$ at $z_{i+1}$ because $ag\in\mathcal F$. Thus $w^g\in T^+$. Only $F$ enters the definition of $T^+$, so this argument applies afresh for each choice of $G_*$.
+\end{proof}
+\fi
+
+\section{Testing inside a subgroup}\label{sec:pp-20-4}
+\ifoutline\else
+We use $A$ for an auxiliary table generating a subgroup $L$ of the current quotient $Q$. The centralizer tests in $L$ will select a list of conjugators after the intersection to be projected has been fixed.
+
+% PP Pseudo-Proofs/20_conjugates/4_internal.md#20_conjugates/4_internal::lem::records
+\begin{lemma}\label{lem:20-4-records}
+Let $A=A^{-1}\ni1$ have original lengths at most $2P^5$ and $f_A=h(A)\Ge f/(2M)$. Let $L=\langle A\rangle$. Suppose there is no pair $x,y$ disjoint in $L$ with $x\in A^{4M+12}$ and $|y|\Le P^6$.
+
+Fix a symmetric table $1\in T_1\subseteq A^{2M+6}$ and set $J_1=\langle T_1\rangle$. Suppose that for every $G_0\subseteq A^M$ with $|G_0|\Le M$ there exists $V\subseteq A^6$ such that
+\[
+ h(V)\Ge f_A/(2M),\qquad V^g\subseteq T_1\quad(g\in G_0).
+\]
+Then
+\[
+ h(\rho_{J_1}(T_1))\Ge f_A/(2M^2)\Ge f/(4M^3).
+\]
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Choosing a list for a given element.} For any $1\ne z\in L$ of original length at most $P^6$, apply Lemma~\ref{lem:11-4-orbit} with letters $A$, seed $z$ and candidates $A^{4M+12}$. The candidates have original lengths at most $(4M+12)2P^5<P^6$ by Definition~\ref{def:11-2-limit} and Lemma~\ref{lem:10-1-slack}. Take the inverses of the fewer than $M$ supplied conjugators and adjoin $1$ to obtain $G_0\subseteq A^M$ with $|G_0|\Le M$.
+
+For $x\in A^{4M+12}$, the conditions $[x^g,z]=1$ for $g\in G_0$ say that $x$ commutes with the selected $z^{g^{-1}}$, hence with all of $z^L$. This implies $[x^L,z]=1$ by conjugating the relations back. Were $x\ne1$, we would have a disjoint pair in $L$ as in Definition~\ref{def:12-3-disjoint}, contrary to the hypothesis. Thus for every $x\in A^{4M+12}$,
+
+% PP Pseudo-Proofs/20_conjugates/4_internal.md#20_conjugates/4_internal::eq::detection
+\begin{equation}\label{eq:detection}
+ [x^g,z]=1\ \text{for every }g\in G_0
+               \quad\Longrightarrow\quad x=1.
+\end{equation}
+This choice of $G_0$ uses only the original length bound on $z$, with no requirement on its word length in $A$.
+
+\noindent\textup{(2)}\enspace \emph{Excluding a subgroup in the small factor class.} Put $\sigma=f_A/(2M)$. Since $f\Ge b_*$ by the large table hypotheses at \eqref{eq:large-balls} and $M=O(W)$, Lemma~\ref{lem:10-1-slack} gives
+\[
+ \frac{\sigma}{W^5}\Ge\frac{f}{4M^2 W^5}\longrightarrow\infty.
+\]
+Suppose $J_1\in\mathcal C$. Put $J_{\mathrm{rad}}=\operatorname{Rad}J_1$, its soluble radical. Every member of $T_1$ has original length at most $(2M+6)2P^5<P^6$. Thus Lemma~\ref{lem:11-3-radical-bound} gives $h(J_1/J_{\mathrm{rad}})\ll W^2\log(2W)$. Taking $G_0=\{1\}$ in the hypothesis gives $h(T_1)\Ge\sigma$. Two distinct members of $T_1$ therefore belong to one coset of $J_{\mathrm{rad}}$, so
+\[
+ S_1=J_{\mathrm{rad}}\cap T_1^{-1}T_1\ne\{1\}.
+\]
+Apply Lemma~\ref{lem:18-4-freezing} with this $A$ and $T_1$. It gives one $1\ne z\in L$ with $|z|\Le P^6$ and $h(z^{S_1})\ll W^3$. The estimate holds on the entire $S_1$. Choose $G_0$ for this $z$ by step~1 and then choose the corresponding $V$ in the hypothesis.
+
+For $u\in V$ first record all cosets $u^gJ_{\mathrm{rad}}$ for $g\in G_0$. Fix one representative $u_*$ of each record class in $V$. Within each class also record $z^{s_g(u)}$ for all $g\in G_0$, where
+\[
+ s_g(u)=(u_*^g)^{-1}u^g=(u_*^{-1}u)^g\in S_1.
+\]
+Membership follows from equality of the cosets and from $u_*^g,u^g\in T_1$. If $u,u'$ have both records equal, then $s_g(u)^{-1}s_g(u')=(u^{-1}u')^g$ centralizes $z$ for every $g$. Since $u^{-1}u'\in A^{12}$, \eqref{eq:detection} gives $u=u'$.
+
+Counting the first records and the possible second records within each class now gives
+\[
+ \sigma\Le h(V)\Le |G_0|\bigl(h(J_1/J_{\mathrm{rad}})+h(z^{S_1})\bigr)
+                   \ll M\bigl(W^2\log(2W)+W^3\bigr)\ll W^4.
+\]
+This contradicts the lower bound on $\sigma/W^5$.
+
+\noindent\textup{(3)}\enspace \emph{Recording the projection.} Thus $J_1\notin\mathcal C$ and $\mathcal P(J_1)\ne1$ by Lemma~\ref{lem:11-1-functoriality}. We have $h(J_1)<Y$ by Lemma~\ref{lem:10-1-slack}. Apply Lemma~\ref{lem:11-1-generation} directly to $J_1$ with alphabet $T_1$. We may choose $1\ne z_1\in\mathcal P(J_1)$ with
+\[
+ |z_1|\Le (2M+6)2P^5Y^{O(1)}\Le P^6.
+\]
+Use step~1 for $z_1$ and take a new $V$ for the resulting $G_0$. This time record just the values $\rho_{J_1}(u^g)$ for $g\in G_0$. These are defined because $u^g\in T_1$. For two elements with equal records,
+\[
+ (u^{-1}u')^g\in\ker\rho_{J_1}
+                  = C_{J_1}(\mathcal P(J_1))
+               \qquad(g\in G_0),
+\]
+by Lemma~\ref{lem:12-1-projection}. Hence these conjugates commute with $z_1$ and \eqref{eq:detection} again gives $u=u'$. Consequently $\sigma\Le h(V)\Le M h(\rho_{J_1}(T_1))$, which proves the claimed bounds.
+\end{proof}
+
+We apply this counting argument to an intersection of conjugates. We fix the intersection before selecting the conjugators, so $V$ in \eqref{eq:temporary-list} may depend on the additional list.
+
+% PP Pseudo-Proofs/20_conjugates/4_internal.md#20_conjugates/4_internal::lem::advance
+\begin{lemma}\label{lem:20-4-advance}
+Suppose $0\Le i<m$ and both $\mathsf T_i$ and $\mathsf S_i$ hold. Then either $\mathsf D$ holds or $\mathsf T_{i+1}$ holds.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Testing for a disjoint pair in a subgroup.} Fix $F\in\mathcal L_{m-i}$ and put
+\[
+ A=B_i(F),\qquad f_A=h(A),\qquad L=\langle A\rangle,\qquad
+ T^+=E_{i+1}(F)\cap A^{2b_0+6},
+\]
+with $b_0$ as in Definition~\ref{def:11-4-radii}. By Lemma~\ref{lem:20-3-temporary},
+\[
+ f_A\Ge f/(2M),\qquad C_Q(\mathcal P(L))\cap q(\Omega_{P^6})=\{1\}.
+\]
+The tables $A,T^+$ are symmetric and contain $1$ by Lemma~\ref{lem:20-3-bounds}. The same lemma and $8b_0\Le\lceil R^{30}\rceil$ give $A^{8b_0}\subseteq D_{R^{1200}}$ with original lengths at most $2P^5$.
+
+If there is a pair $x,y$ disjoint in $L$ with $x\in A^{4M+12}$ and $|y|\Le P^6$, apply Proposition~\ref{prop:12-3-internal}. First take $H_L=q^{-1}(L)$. If $T'$ is the intermediate table in $Q_L$, take $H'=q_L^{-1}(\langle T'\rangle)$. Both passages use generators with representatives of length at most $2P^5$.
+
+The final table has logarithmic size at least $f_A/(2M)\Ge f/(4M^2)$. Every member lifts in $H'$ at length at most $2P^5$ with image under $q$ in $A^{8b_0}$. The subgroup certificate for $H'$ is at $H_L$. These are all the requirements of Definition~\ref{def:20-3-passages}, giving $\mathsf D$.
+
+\noindent\textup{(2)}\enspace \emph{Fixing the intersection.} Assume from now on that there is no such pair. If $C_Q(\mathcal P(\langle T^+\rangle))$ contains no nonidentity element of original length at most $P^6$, then the same holds for $C_Q(\mathcal P(\langle E_{i+1}(F)\rangle))$ by inclusion and Lemma~\ref{lem:11-1-functoriality}. This proves the test for $F$ at level $i+1$.
+
+Otherwise choose a nonidentity $z\in C_Q(\mathcal P(\langle T^+\rangle))$ of original length at most $P^6$. Step~1 gives $[z,\mathcal P(L)]\ne1$. Apply Lemma~\ref{lem:12-4-external} with the alphabet $A$, allowing $z$ outside $L$. We obtain
+\[
+ 1\in D_z\subseteq A^{O(W^4)},\qquad
+ |D_z|\ll W^8\log(2W),\qquad K_z=\langle z^{D_z}\rangle\notin\mathcal C,
+\]
+with the displayed generators of $K_z$ of original lengths at most $P^9$. Form the symmetric table containing $1$ given by
+\[
+ T_1=A^{2M+6}\cap\bigcap_{a\in D_z}(T^+)^a,\qquad J_1=\langle T_1\rangle.
+\]
+By Lemma~\ref{lem:11-1-functoriality}, for each $a\in D_z$ we have
+\[
+ \mathcal P(J_1)\Le \mathcal P(\langle T^+\rangle)^a.
+\]
+Thus $z^a$ centralizes $\mathcal P(J_1)$, and $K_z$ is a subgroup certificate at $H$ for $H_{J_1}$ since $q(D_{J_1})=\mathcal P(J_1)$ by Lemma~\ref{lem:12-1-projection}.
+
+\noindent\textup{(3)}\enspace \emph{Choosing the shifted tables.} With $T_1$ now fixed, take any $G_0\subseteq A^M$ with $|G_0|\Le M$. Use
+\[
+ G_*=D_z^{-1}(G_0\cup\{1\}).
+\]
+Each member has $A$-length at most $O(W^4)+M\Le b_0$ by Definition~\ref{def:11-2-limit}, and
+\[
+ |G_*|\Le|D_z|(M+1)\ll W^9\log(2W)=o(W^{11}).
+\]
+Apply \eqref{eq:temporary-list} for this $G_*$. It gives $V\subseteq A^6$ with $h(V)\Ge f_A/(2M)$ such that, for $u\in V$, $g\in G_0$ and $a\in D_z$,
+\[
+ (u^g)^{a^{-1}}=u^{a^{-1}g}\in T^+.
+\]
+Since also $u^g\in A^{2M+6}$, we have $V^g\subseteq T_1$ for all $g\in G_0$. This verifies the hypothesis of Lemma~\ref{lem:20-4-records} for every $G_0$ and gives $h(\rho_{J_1}(T_1))\Ge f/(4M^3)$.
+
+We have $2M+6\Le8b_0$, so $T_1$ lies in the ball of step~1 and has representatives of length at most $2P^5$. They belong to the full inverse image $H_{J_1}$ by Definition~\ref{def:12-1-passage}. The table $\rho_{J_1}(T_1)$ generates $Q_{J_1}$, and the certificate from step~2 now gives $\mathsf D$ with one passage.
+
+We have therefore proved that unless $\mathsf D$ holds, the test at level $i+1$ holds for every $F\in\mathcal L_{m-i}$. This is exactly $\mathsf T_{i+1}$ in \eqref{eq:list-conditions}.
+\end{proof}
+\fi
+
+\section{Passage at the last center}\label{sec:pp-20-5}
+\ifoutline\else
+The two assertions on lists allow us to follow the path without changing the quotient at each pair of segments. We pass to a new state once, using either a subgroup certificate or the final path center.
+
+% PP Pseudo-Proofs/20_conjugates/5_contraction.md#20_conjugates/5_contraction::prop::contraction
+\begin{proposition}\label{prop:20-5-contraction}
+Under the large table hypotheses with no disjoint pair at the end of Section~\ref{sec:pp-19-5}, suppose the fixed path does not separate. There is a state obtained by one or two successive full inverse images, with $H'\Le H$, $D'\Le D$ and $N\Le N'$, satisfying one of the following alternatives.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item There is a subgroup certificate for $H'$ at the layer immediately preceding it, and
+\[
+ b'\Ge f/(4M^3),\qquad r'=rR^{1201},\qquad \delta'\Le\delta.
+\]
+\item There is just one passage and
+\[
+ b'\Ge f/(2M),\qquad r'=rR^{1/3-m},\qquad
+ \delta'\Le\delta+rR^{1155}.
+\]
+\end{itemize}
+In either case every passage uses generators of original length at most $2P^5$ in the preceding quotient. Each member of the final table has a lift in $H'$ of length at most $2P^5$ whose image in $Q$ belongs to $D_{R^{1201}}$.
+\end{proposition}
+\begin{proof}
+\textup{(1)}\enspace \emph{Using a certificate.} If $\mathsf D$ of Definition~\ref{def:20-3-passages} holds, take the full inverse images and the final table $A'$ given there. Its positive logarithmic size ensures the final quotient is nontrivial. Every specified lift $a\in H'$ satisfies $\ell_v(q(a))\Le R^{1201}$. Apply Lemma~\ref{lem:12-1-transfer} with $w=v=p/r$ and $t=R^{1201}$. This yields the first alternative with $p'=\mathcal R_{N,N'}p$. Even with two passages the displacement is measured at the initial center, so the same multiplier suffices.
+
+\noindent\textup{(2)}\enspace \emph{The final table.} Assume $\mathsf D$ fails. By Lemma~\ref{lem:20-3-start}, $\mathsf T_0$ holds. Given $\mathsf T_i$, Lemma~\ref{lem:20-3-recover} gives $\mathsf S_i$. When $i<m$, Lemma~\ref{lem:20-4-advance} then gives $\mathsf T_{i+1}$. This finite induction yields both assertions at $i=m$.
+
+Take $F=\{1\}$, belonging to both $\mathcal L_0$ and $\mathcal L_1$. The future projections form the empty set, so by \eqref{eq:pair-scales} and \eqref{eq:pair-sets},
+\[
+ T=E_m(F)=B_m(F)=\{x\in Q:\ell_{z_m}(x)\Le R^{1/3-m}\}.
+\]
+Put $L=\langle T\rangle$. We have $h(T)\Ge f/(2M)$ and
+$C_Q(\mathcal P(L))\cap q(\Omega_{P^6})=\{1\}$. By Lemma~\ref{lem:20-3-bounds}, $T$ is symmetric and contains $1$, and $T^{-1}T=T^2$ lies in $D_{R^{1200}}$ with original lengths at most $2P^5$. Since $\ker\rho_L=C_L(\mathcal P(L))$ by Lemma~\ref{lem:12-1-projection}, this kernel meets $T^{-1}T$ only in $1$. Thus $\rho_L$ is injective on $T$.
+
+\noindent\textup{(3)}\enspace \emph{Changing the center.} Take $H'=H_L$ and $A'=\rho_L(T)$. This table generates $Q_L$ and $h(A')=h(T)>0$. For every $x\in T$ a shortest lift in $H$ belongs to $H'$ by Definition~\ref{def:12-1-passage} and has length at most $2P^5$. By part~1 of Proposition~\ref{prop:19-3-paths}, $\norm{z_m-v}\Le R^{1153}$. Applying Lemma~\ref{lem:12-1-transfer} with $w=z_m$ and $t=R^{1/3-m}$ gives
+\[
+ p'=\mathcal R_{N,N'}(rz_m),\qquad
+ r'=rR^{1/3-m},\qquad
+ \delta'\Le\delta+r\norm{z_m-v}\Le\delta+rR^{1153}.
+\]
+This implies the second alternative. The subgroup and kernel inclusions in both cases follow from the same transfer lemma.
+\end{proof}
+\fi

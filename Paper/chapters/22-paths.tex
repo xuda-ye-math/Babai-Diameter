@@ -1,0 +1,1162 @@
+\chapter{Equivariant paths and projections}\label{ch:paths}
+\ifoutline\else
+Consider a finite group acting orthogonally on a Euclidean space. At a point $v$ we compare two balls defined by the displacement of $v$. Suppose that the larger ball has at most $e^J$ times as many elements as the smaller one, with a ratio of radii that is a fixed power of $R$. We construct equivariant maps that move $v$ by a controlled amount. For each segment of their composition the derivative has only $O(J/\log R)$ singular values at least $R^{-200}$. The estimates are independent of the dimension of the original space.
+
+The factor $\log R$ comes from varying the scale of a Gaussian over a logarithmic interval. An entropy estimate gives a bound on the trace of a smoothed projection at a suitable scale. We regularize the projection to keep the Lipschitz constant close to one. We also estimate the error of linearization in random directions because the ordinary second derivative bound alone grows with $J$.
+\fi
+
+\section{The Gaussian measure of a comparison region}\label{sec:pp-19-1}
+\ifoutline\else
+The group acts by exact orthogonal transformations. We average a small orbit neighborhood before comparing Gaussian densities. Counting the entire translated neighborhood in that comparison will give an estimate in terms of the logarithm of a ratio of two ball sizes.
+
+% PP Pseudo-Proofs/19_paths/1_increments.md#19_paths/1_increments::as::increment
+\leavevmode\phantomsection\label{hyp:19-1-increment}%
+Let $R\to\infty$ and let $1\Le m\Le R^{.001}$ be an integer. Let $Q$ be a finite group acting orthogonally by $g\mapsto U_g$ on a finite-dimensional real Euclidean space $E$. Use the same matrices on its complexification for spectral estimates, with the unnormalized Hilbert--Schmidt norm. For $v\in E$ set
+\begin{equation}\label{eq:path-balls}
+ L_g=U_g-I,\qquad \ell_w(g)=\norm{L_gw},\qquad
+ D_t=\{g\in Q:\ell_v(g)\Le t\},\qquad f=h(D_1).
+\end{equation}
+Thus for a center $p$ and a physical radius $r>0$ we can take $v=p/r$, in which case $D_t$ is defined by $\ell_p(g)\Le rt$. Write
+\begin{equation}\label{eq:increment}
+ S_0=D_{R^{1134}},\quad n_0=|S_0|,\quad D_+=D_{R^{1154}},\qquad
+ J=h(D_+)-h(S_0).
+\end{equation}
+In the first four sections we assume $\log 2\Le J\Le .001f$. Throughout, all bounds hold for sufficiently large $R$ uniformly in these data, including the dimension of $E$ and the size of $v$. By the displacement identities, $\ell_w$ is subadditive and invariant under inversion. We also have $|\ell_w(g)-\ell_v(g)|\Le 2\norm{w-v}$ since $\norm{L_g}\Le 2$.
+
+% PP Pseudo-Proofs/19_paths/1_increments.md#19_paths/1_increments::def::comparison
+\begin{definition}\label{def:19-1-comparison}
+Use the following parameters throughout the construction.
+\[
+ \rho=R^{1135},\qquad T=R^{1153},\qquad L=R^{1153.5},\qquad
+ \Lambda=R^{2289},\qquad \xi=10^{-5}/m,\qquad c=1+\xi.
+\]
+A center $w\in E$ is eligible if
+\begin{equation}\label{eq:eligible}
+ \norm{w-v}\Le T,\qquad \max_{h\in S_0}\ell_w(h)\Le\rho.
+\end{equation}
+At such a center form the orbit average and the polytope
+\begin{equation}\label{eq:orbit-average}
+ \begin{aligned}
+ w^\circ &=n_0^{-1}\sum_{h\in S_0}U_hw,\qquad
+ b_g=U_gw^\circ-w^\circ,\qquad A_u=\{g:\norm{b_g}\Le u\},\\
+ \mathcal K&=\operatorname{conv}\{U_g w^\circ:g\in A_L\}.
+ \end{aligned}
+\end{equation}
+We have $\norm{w^\circ-w}\Le\rho$ by averaging, and $\norm{b_h}\Le 3\rho$ for $h\in S_0$ by $\norm{L_h}\Le2$ and \eqref{eq:eligible}. In particular $w^\circ\in\mathcal K$.
+
+For $\tau\in\mathbb R$ define the closed convex region
+\begin{equation}\label{eq:comparison-region}
+ \mathcal D_\tau=\{z\in E:\langle z,b_g\rangle
+       \Le e^\tau(\norm{b_g}^2+\Lambda)\text{ for all }g\in A_L\}.
+\end{equation}
+It has $0$ in its interior since the constraints are finite and strict there. These regions increase with $\tau$ and satisfy $\mathcal D_\tau=e^\tau\mathcal D_0$. We use the interval of $\tau$ given by
+\begin{equation}\label{eq:noise-scales}
+ a=e^\tau=\frac{\xi}{4c\sigma},\qquad
+                 R^{1150}\Le\sigma\sqrt J\Le R^{1151}.
+\end{equation}
+Its length is $\log R$.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/1_increments.md#19_paths/1_increments::lem::gaussian
+\begin{lemma}\label{lem:19-1-gaussian}
+At an eligible center $w$, for a standard real Gaussian $Z$ in $E$, set
+\begin{equation}\label{eq:noise-maximum}
+ \theta_{g,h}=\frac{\langle Z,U_gw-U_hw\rangle}{\norm{U_gw-U_hw}},\qquad
+ \mathcal W=\log\Bigl(n_0^{-2}\sum_{g,h\in D_+} e^{\theta_{g,h}^2/4}\Bigr),
+\end{equation}
+with zero ratio for coincident points. Then $\mathcal W\Ge0$, $\mathbb E\mathcal W\ll J$, and $\Pr(\mathcal W>JR)\Le e^{-JR/2}$. For every realization,
+\begin{equation}\label{eq:translated-noise}
+ \begin{aligned}
+ |\langle Z,b_g\rangle|
+   &\Le2\sqrt{\mathcal W}(\norm{b_g}+4\rho) &&(g\in A_{L+3T}),\\
+ |\langle Z,U_g b_h\rangle|
+   &\Le6\rho\sqrt{\mathcal W} &&(g\in A_T,\ h\in S_0).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each nonzero direction gives a standard one-dimensional Gaussian, so $\mathbb E \exp(\theta_{g,h}^2/4)=\sqrt2$ in that case by the Gaussian integral. Thus
+\[
+ \mathcal W\Ge2J,\qquad
+ \mathbb E e^{\mathcal W}\Le \sqrt2 e^{2J}.
+\]
+Jensen's and Markov's inequalities give the claimed bounds since $J\Ge\log 2$. If $B,C\subseteq D_+$ each have $n_0$ elements, Jensen's inequality on $B\times C$ gives
+\[
+ \frac1{n_0^2}\sum_{g\in B,\ h\in C}\theta_{g,h}^2\Le4\mathcal W.
+\]
+By Cauchy--Schwarz the absolute inner product of $Z$ with the difference of the two orbit averages of $w$ is at most $2\sqrt{\mathcal W}$ times the maximum distance between points from the two sets. This is a pointwise estimate for all pairs of sets, allowing overlap and repeated orbit points with different labels.
+
+For $g\in A_{L+3T}$ we have $\ell_v(g)\Le \norm{b_g}+2(T+\rho)$ by \eqref{eq:path-balls}, \eqref{eq:eligible} and \eqref{eq:orbit-average}. Hence $gS_0^2\subseteq D_+$ since $L+10T<R^{1154}$. Take $B=gS_0$, $C=S_0$. The difference of averages is $b_g$, and every point in either set is within $2\rho$ of its respective average. This proves the first estimate.
+
+For $g\in A_T$ and $h\in S_0$ take $B=ghS_0$, $C=gS_0$. The difference of averages is $U_g b_h$. Canceling $U_g$, the distances are bounded by $\ell_w(h)+\ell_w(k)+\ell_w(l)\Le3\rho$ for $k,l\in S_0$. This proves the second estimate.
+\end{proof}
+
+Consider Gaussians whose centers are the points of a rescaled orbit. If the density at the identity label is maximal at an observation, then its noise satisfies the comparison inequalities without the tolerance $\Lambda$. The tolerance lets us count an entire translate of $S_0$ around a maximizing label.
+
+% PP Pseudo-Proofs/19_paths/1_increments.md#19_paths/1_increments::lem::likelihood
+\begin{lemma}\label{lem:19-1-likelihood}
+Let $Z$ be a standard Gaussian in $E$. At every eligible center and for every $\tau$ in the indicated interval,
+\begin{equation}\label{eq:region-mass}
+ \Pr(Z\in\mathcal D_\tau)\Ge e^{-2J}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{The maximizing label.} Write $\varphi_g$ for the Gaussian density with mean $2aU_gw^\circ$ and covariance $I$, where $a=e^\tau$. For $Y=2aw^\circ+Z$ choose a maximizing label $q$ for $\varphi_q(Y)$ over $A_{3T}$, breaking ties by a fixed order. The equality of the lengths of the orbit points yields
+\[
+ \log\frac{\varphi_g(Y)}{\varphi_1(Y)}
+    =2a\langle Y,b_g\rangle
+    =2a\bigl(\langle Z,b_g\rangle-a\norm{b_g}^2\bigr).
+\]
+The range of $\sigma$ in \eqref{eq:noise-scales} and $m\Le R^{.001}$ give
+\[
+ aT\Ge \frac{10^{-5}}{4c}R^{1.999}\sqrt J
+     \Ge R^{1.99}\sqrt J,\qquad
+ a^2\Lambda\Le JR^{-11}.
+\]
+Call the observation good if $\mathcal W\Le JR$ for the noise $Z=Y-2aw^\circ$. On this event, by Lemma~\ref{lem:19-1-gaussian}, every $g\in A_L$ with $\norm{b_g}>T$ satisfies
+\[
+ \langle Z,b_g\rangle\Le 2\sqrt{JR}(\norm{b_g}+4\rho)<a\norm{b_g}^2.
+\]
+Consequently $q\in A_T$, since $3T\Le L$ and the identity is a candidate. All constraints from $A_L\setminus A_T$ in Definition~\ref{def:19-1-comparison} hold on this event.
+
+\noindent\textup{(2)}\enspace \emph{Neighbors of the maximizer.} For $h\in S_0$ put $k=qh$. We have $k\in A_{2T}$ since $\norm{b_h}\Le3\rho$. Also
+\[
+ |\langle w^\circ,U_q b_h\rangle|
+ \Le \norm{U_q^*w^\circ-w^\circ}\norm{b_h}+|\langle w^\circ,b_h\rangle|
+ \Le 3T\rho+9\rho^2/2.
+\]
+Here $2\langle w^\circ,b_h\rangle=-\norm{b_h}^2$. On the same event the second bound in \eqref{eq:translated-noise} gives
+\[
+ \begin{aligned}
+ 0\Le\log\frac{\varphi_q(Y)}{\varphi_k(Y)}
+  &=-2a\langle Y,U_q b_h\rangle\\
+  &\Le4a^2(3T\rho+9\rho^2/2)+12a\rho\sqrt{JR}
+   \Le 2a^2\Lambda.
+ \end{aligned}
+\]
+For the last inequality divide by $a^2$ and use $T\rho=R^{2288}$ and $\rho\sqrt{JR}/a\Le R^{2286.51}$. For every $g\in A_T$ we have $kg\in A_{3T}$ by subadditivity at $w^\circ$. Thus $\varphi_{kg}(Y)\Le\varphi_q(Y)$, and
+\[
+ 2a\bigl(\langle U_k^*Y-2aw^\circ,b_g\rangle-a\norm{b_g}^2\bigr)
+   =\log\frac{\varphi_{kg}(Y)}{\varphi_k(Y)}\Le2a^2\Lambda.
+\]
+This is the reason for the additive tolerance $\Lambda$ in the constraints.
+
+\noindent\textup{(3)}\enspace \emph{Integration over the rotated observations.} Let $p_T$ be the probability that standard noise satisfies all the constraints from $A_T$. Write $E_k$ for the set of observations $y$ for which $U_k^*y-2aw^\circ$ satisfies them. By orthogonal invariance $\int_{E_k}\varphi_k(y)\,\D y=p_T$. At every good observation the $n_0$ distinct labels $k\in qS_0$ found above all contribute to
+\[
+ \sum_{k\in A_{2T}}\mathbf1_{E_k}(Y)\varphi_k(Y)
+   \Ge n_0 e^{-2JR^{-11}}\varphi_1(Y),
+\]
+since $\varphi_q(Y)\Ge\varphi_1(Y)$. Integration over the good set and the tail estimate of Lemma~\ref{lem:19-1-gaussian} give
+\[
+ |A_{2T}|p_T\Ge n_0 e^{-2JR^{-11}}(1-e^{-JR/2}).
+\]
+Now $A_{2T}\subseteq D_+$ by $\ell_v(g)\Le\norm{b_g}+2(T+\rho)$. Hence $|A_{2T}|\Le n_0e^J$. The constraints from $A_L\setminus A_T$ fail with probability at most $e^{-JR/2}$ by step~1. We obtain
+\[
+ \begin{aligned}
+ \Pr(Z\in\mathcal D_\tau)
+   &\Ge e^{-J(1+2R^{-11})}(1-e^{-JR/2})-e^{-JR/2}\\
+   &\Ge e^{-5J/4}(1-e^{-6J}-e^{-19J/4})\Ge e^{-2J}.
+ \end{aligned}
+\]
+The final bound uses $J\Ge\log 2$, so the parenthesis is at least $1-2^{-6}-2^{-19/4}>2^{-3/4}$.
+\end{proof}
+\fi
+
+\section{A regularized projection onto a convex hull}\label{sec:pp-19-2}
+\ifoutline\else
+We use a coupling of a conditioned Gaussian walk with a free Gaussian to control the mean squared distance to a convex set. We then choose a translation, a smoothing variance and a regularization parameter at each eligible center. All derivatives here are real derivatives.
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::truncation
+\begin{lemma}\label{lem:19-2-truncation}
+Let $B\subseteq\mathbb R^d$ be closed and convex with nonempty interior and let $Z$ be standard Gaussian. Let $\mu,V$ denote the mean and covariance of $Z$ conditioned on $Z\in B$. Then
+\begin{equation}\label{eq:conditioned-distance}
+ 0\preceq V\preceq I,\qquad
+ \mathbb E\operatorname{dist}(Z,B)^2\Le d-\operatorname{tr}V+\norm{\mu}^2.
+\end{equation}
+Here the distance expectation uses the unconditioned Gaussian. For every $t>0$ the function $x\mapsto\Pr(x+\sqrt t Z\in B)$ is log-concave.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Conditional means.} Write $p_t(x)=\Pr(x+\sqrt t Z\in B)$. To prove log concavity, replace the indicator of $B$ by $\exp(-b\operatorname{dist}(z,B)^2)$ for $b>0$ and multiply by the density of $\mathcal N(x,tI)$ at $z$. The product is jointly log-concave in $x,z$. Indeed the distance to $B$ is convex by taking convex combinations of approximating nearest points, and its square is convex because distance is nonnegative.
+
+Integrate out one coordinate of $z$ at a time. To justify each integration, let $f_0,f_1$ be the positive continuous slices in that coordinate at two values of all remaining variables, and $f_\alpha$ the slice at their convex combination with weights $1-\alpha,\alpha$. Put $I_j=\int_\mathbb R f_j$ for $j=0,1$. The normalized cumulative distribution functions are strictly increasing with positive derivatives. Equating them gives a differentiable increasing bijection $T_0$ of the line with
+\[
+ T_0'(s)=\frac{f_0(s)I_1}{f_1(T_0(s))I_0}.
+\]
+Changing variables by $s\mapsto (1-\alpha)s+\alpha T_0(s)$, another increasing bijection, gives for $0<\alpha<1$
+\[
+ \begin{aligned}
+ \int f_\alpha
+  &\Ge\int f_0(s)^{1-\alpha}f_1(T_0(s))^\alpha
+                       (1-\alpha+\alpha T_0'(s))\,\D s\\
+  &\Ge\int f_0(s)^{1-\alpha}f_1(T_0(s))^\alpha T_0'(s)^\alpha\,\D s
+    =I_0^{1-\alpha}I_1^\alpha.
+ \end{aligned}
+\]
+The Gaussian upper bound gives integrable slices and preserves continuity by local dominated convergence after each integration. Thus integration in all the $z$ coordinates preserves log concavity. Letting $b\to\infty$ by dominated convergence yields the assertion for $p_t$.
+
+Denote the mean and covariance of $\mathcal N(x,tI)$ conditioned on $B$ by $m_t(x),V_t(x)$. The denominator $p_t(x)$ is positive. Gaussian differentiation gives
+\[
+ \nabla\log p_t(x)=\frac{m_t(x)-x}{t},\qquad
+ Dm_t(x)=\frac{V_t(x)}t=I+t\nabla^2\log p_t(x).
+\]
+In fact, the density derivative in coordinate $j$ multiplies it by $(z_j-x_j)/t$ and differentiating a conditional expectation subtracts the mean of this multiplier. All integrals with these polynomial factors converge locally uniformly. Thus $0\preceq Dm_t\preceq I$ by log concavity, proving the covariance bound at $t=1$, $x=0$. For any $x,y$ we obtain
+\begin{equation}\label{eq:mean-contraction}
+ \norm{m_t(x)-m_t(y)}^2\Le\langle m_t(x)-m_t(y),x-y\rangle.
+\end{equation}
+Indeed, integrate $Dm_t$ on the segment, apply Jensen to the squared norm and use $(Dm_t)^2\preceq Dm_t$ pointwise. This also gives the Lipschitz bound one, and both inequalities persist for the convention $m_0(x)=x$.
+
+\noindent\textup{(2)}\enspace \emph{A coupling of walks.} Consider $n$ independent steps of law $\mathcal N(0,I/n)$ starting at zero, conditioned on having endpoint in $B$. We realize their partial sums $P_i$ as follows. Put $P_0=0$. Given all draws up to step $i-1$, put $k=n-i+1$ and draw $X_i$ from $\mathcal N(P_{i-1},(k/n)I)$ conditioned on $B$. Independently draw a fresh standard Gaussian $Z_i$. Set
+\[
+ \kappa_i=\sqrt{1-1/k},\qquad
+ P_i=P_{i-1}+(X_i-P_{i-1})/k+\kappa_i Z_i/\sqrt n.
+\]
+Given the sum of $k$ free Gaussian increments, the first increment has mean that sum divided by $k$ and covariance $(1-1/k)I/n$. Indeed, subtracting the average from the first increment gives a centered Gaussian uncorrelated with the sum, hence independent of it. Conditioning the endpoint to lie in $B$ and then integrating over its possible values gives exactly the displayed transition. Future draws use the past only through $P_i$. Let $\mathcal H_i$ be the history of all draws through step $i$. Then
+\[
+ M_i=m_{1-i/n}(P_i)=\mathbb E(P_n\mid\mathcal H_i).
+\]
+In particular $(M_i)$ is a martingale. Here the conditional endpoint law for $i<n$ is obtained by starting the same conditioned transition rule from $P_i$ with $n-i$ increments left. We have $M_0=\mu$ and $M_n=P_n$ of covariance $V$.
+
+\noindent\textup{(3)}\enspace \emph{The distance estimate.} Condition on $\mathcal H_{i-1}$ and $X_i$, and write $\mathbb E_*$ for this conditional expectation. Use a second independent $Z_i'$ to define $M_i'$ with the same conditional law. The inequality \eqref{eq:mean-contraction} at the two inputs yields
+\[
+ \begin{aligned}
+ \mathbb E_*\norm{M_i-\mathbb E_*M_i}^2
+  &=\tfrac12\mathbb E_*\norm{M_i-M_i'}^2\\
+  &\Le\frac{\kappa_i}{2\sqrt n}
+                \mathbb E_*\langle M_i-M_i',Z_i-Z_i'\rangle
+    =\frac{\kappa_i}{\sqrt n}\mathbb E_*\langle M_i,Z_i\rangle.
+ \end{aligned}
+\]
+This last inner product has nonnegative conditional mean, also when $k=1$, in which case the mean is zero by independence. With only the past fixed, $\mathbb E_*M_i$ depends on $X_i$ with Lipschitz constant at most $1/k$ by step~1. Its conditional variance in squared norm is at most $1/k^2$ times that of $X_i$, by the same independent-copy identity. The latter variance is at most $dk/n$ by the covariance bound of step~1 at $t=k/n$.
+
+Conditional variance decomposition, obtained by adding and subtracting $\mathbb E_* M_i$ and averaging the zero cross term, now yields
+\[
+ \mathbb E\norm{M_i-M_{i-1}}^2
+   \Le n^{-1/2}\mathbb E\langle M_i,Z_i\rangle+d/(nk),
+\]
+using $\kappa_i\Le1$. The martingale differences are orthogonal because each has conditional mean zero given all earlier draws. Since $Z_i$ is $\mathcal H_i$-measurable, $\mathbb E\langle M_i,Z_i\rangle=\mathbb E\langle P_n,Z_i\rangle$. For the standard Gaussian $Z'=n^{-1/2}\sum_i Z_i$ this gives
+\[
+ \operatorname{tr}V=\sum_i\mathbb E\norm{M_i-M_{i-1}}^2
+   \Le\mathbb E\langle P_n,Z'\rangle+\frac{d(1+\log n)}n.
+\]
+As $P_n\in B$, we have
+\[
+ \begin{aligned}
+ \mathbb E\operatorname{dist}(Z',B)^2
+ &\Le\mathbb E\norm{Z'-P_n}^2\\
+ &=d+\operatorname{tr}V+\norm{\mu}^2-2\mathbb E\langle P_n,Z'\rangle\\
+ &\Le d-\operatorname{tr}V+\norm{\mu}^2+2d(1+\log n)/n.
+ \end{aligned}
+\]
+Let $n\to\infty$ at each fixed $d$ to obtain the bound.
+\end{proof}
+
+We apply \eqref{eq:conditioned-distance} to a translate of the region \eqref{eq:comparison-region}. A quadratic penalty controls the translation. Differentiation in the dilation and penalty parameters recovers the trace and mean terms in the distance bound.
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::parameters
+\begin{lemma}\label{lem:19-2-parameters}
+Let $Z$ be a standard Gaussian in $E$. At every eligible $w$ we can choose $\tau$ in the indicated interval, $R^{-.01}\Le\epsilon\Le1$ and $u\in E$ such that
+\begin{equation}\label{eq:mean-distance}
+ \mathbb E\operatorname{dist}(Z+u,\mathcal D_\tau)^2
+               +\epsilon\norm{u}^2\Le 2000J/\log R.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\eta=\log\epsilon$. For fixed $\tau,\eta$ put
+\[
+ \Phi(\tau,\eta)=\min_{u\in E}
+     \bigl\{-\log\Pr(Z+u\in\mathcal D_\tau)+\epsilon\norm{u}^2/2\bigr\}.
+\]
+By Lemma~\ref{lem:19-2-truncation} the first term is convex. The objective is coercive with Hessian at least $\epsilon I$, so the minimum exists and is unique. The integral defining the probability in dimension $d$ is
+\[
+ (2\pi)^{-d/2}\int_{\mathcal D_0}
+       \exp\bigl(d\tau-\norm{e^\tau z-u}^2/2\bigr)\,\D z,
+\]
+by Definition~\ref{def:19-1-comparison}. On compact parameter sets all derivatives are dominated by integrable Gaussian bounds times polynomials. The minimum depends smoothly on the parameters by the implicit function theorem for the first-order condition. In differentiating the minimum value, the derivative through the minimizing point vanishes by stationarity.
+
+Let $\mu,V$ be the mean and covariance of $Z$ conditioned on $Z+u\in\mathcal D_\tau$ at that point. The logarithmic integrand derivatives with respect to $u$ and $\tau$ are $e^\tau z-u$ and $d-\langle e^\tau z-u,e^\tau z\rangle$. Stationarity and differentiation therefore give
+\[
+ \mu=\epsilon u,\qquad
+ -\partial_\tau\Phi=d-\operatorname{tr}V-\norm{\mu}^2-\langle\mu,u\rangle,
+ \qquad \partial_\eta\Phi=\epsilon\norm{u}^2/2.
+\]
+Both displayed partial derivatives with their indicated signs are nonnegative by nesting of the regions and monotonicity of the penalty. Taking $u=0$ as a trial point and using \eqref{eq:region-mass} yields $0\Le\Phi\Le 2J$ on the rectangle with side lengths $\log R$ and $.01\log R$. Integrating first in each derivative's own variable shows that the average of $-\partial_\tau\Phi+\partial_\eta\Phi$ is at most $202J/\log R$. Choose parameters where the sum is at most this average.
+
+Apply \eqref{eq:conditioned-distance} to $B=\mathcal D_\tau-u$. The resulting estimate is
+\[
+ \begin{aligned}
+ \mathbb E\operatorname{dist}(Z+u,\mathcal D_\tau)^2+\epsilon\norm{u}^2
+   &\Le -\partial_\tau\Phi+(2\epsilon^2+2\epsilon)\norm{u}^2\\
+   &\Le -\partial_\tau\Phi+8\partial_\eta\Phi\Le 2000J/\log R,
+ \end{aligned}
+\]
+using $\epsilon\Le1$.
+\end{proof}
+
+We now pass from the Gaussian region to the convex hull of orbit points. We first give the formulas for an arbitrary polytope.
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::def::heat
+\begin{definition}\label{def:19-2-heat}
+Let $K$ be a nonempty compact convex polytope in a real Euclidean space. Write $\Pi_K$ for nearest-point projection, which exists by compactness and is unique by strict convexity of squared distance. For $c>0$, $t>0$ and standard Gaussian $Z$ define
+\begin{equation}\label{eq:gaussian-average}
+ \begin{aligned}
+ V_0(z)&=\Pi_K(cz),&
+ \phi(z)&=\max_{q\in K}\bigl\{\langle z,q\rangle-\norm{q}^2/(2c)\bigr\},\\
+ G_t(z)&=\mathbb E V_0(z+\sqrt t Z),&
+ \phi_t(z)&=\mathbb E\phi(z+\sqrt t Z).
+ \end{aligned}
+\end{equation}
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::calculus
+\begin{lemma}\label{lem:19-2-calculus}
+With the preceding notation the following hold.
+\begin{enumerate}
+\item Projection is nonexpansive, and $p=\Pi_K(z)$ is characterized by $p\in K$ and $\langle z-p,q-p\rangle\Le0$ for all $q\in K$. The derivative $DV_0$ is $c$ times an orthogonal projection almost everywhere and $\nabla\phi=V_0$.
+\item The functions $\phi_t,G_t$ are smooth in $z,t$ for $t>0$, and
+\begin{equation}\label{eq:heat-derivative}
+ \begin{aligned}
+ \nabla\phi_t&=G_t,\qquad 2\partial_t\phi_t=\operatorname{tr}DG_t,\\
+ DG_t(z)&=\mathbb E DV_0(z+\sqrt t Z)
+     =t^{-1/2}\mathbb E V_0(z+\sqrt t Z) Z^*,\qquad
+      0\preceq DG_t(z)\preceq cI,\\
+ \norm{DG_t(z)-DG_t(z')}_2&\Le c\norm{z-z'}/\sqrt t.
+ \end{aligned}
+\end{equation}
+\item For $\epsilon>0$ consider the equation in $y(x)$ given by
+\begin{equation}\label{eq:inverse-map}
+ G_t(y(x))+\epsilon y(x)=(1+\epsilon)x.
+\end{equation}
+It has a unique solution on the whole space, smooth in $x,t$. Put $B(x)=G_t(y(x))$ and $T_x=DG_t(y(x))$. Then
+\begin{equation}\label{eq:derivative-inverse}
+ Dy(x)=(1+\epsilon)(T_x+\epsilon I)^{-1},\qquad
+ DB(x)=(1+\epsilon)T_x(T_x+\epsilon I)^{-1}.
+\end{equation}
+If $c=1+\xi$, $\xi\Ge0$ and $0<\epsilon\Le1$, then
+\[
+ \norm{Dy(x)}\Le 2/\epsilon,\qquad
+ 0\preceq DB(x)\preceq (1+\epsilon\xi)I,\qquad
+ \norm{DB(x)-DB(x')}_2\Le\frac{4c}{\epsilon^2\sqrt t}\norm{x-x'}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Projection.} Differentiating squared distance from $z$ along the segment from $p$ to $q$ gives the variational inequality. Conversely the inequality implies minimality by expanding $\norm{z-q}^2$. For $p=\Pi_K(z)$ and $p'=\Pi_K(z')$ use each projection point as the other's competitor. Adding yields $\norm{p-p'}^2\Le\langle z-z',p-p'\rangle$, proving nonexpansiveness.
+
+Write $K$ as the convex hull of a finite set and express $p$ using positive weights on a subset. The variational inequalities for this subset have weighted sum zero, so all are equalities. Hence $p$ is the orthogonal projection of $z$ onto the affine span of the subset. Only finitely many affine projection formulas occur. The coincidence set of two distinct formulas is empty or a proper affine subspace. Off their finite union continuity selects one formula on a neighborhood. Its linear part is the orthogonal projection onto the direction space of the affine span. Applying this to $cz$ gives the assertion on $DV_0$.
+
+Completing the square identifies $V_0(z)$ as the unique maximizer defining $\phi(z)$ in \eqref{eq:gaussian-average}. Using the two maximizers at $z,z+h$ gives
+\[
+ \langle h,V_0(z)\rangle
+   \Le\phi(z+h)-\phi(z)\Le\langle h,V_0(z+h)\rangle.
+\]
+Since $V_0$ is $c$-Lipschitz, the outer terms differ by at most $c\norm{h}^2$. This proves the gradient formula.
+
+\noindent\textup{(2)}\enspace \emph{Gaussian differentiation.} The function $\phi$ has at most linear growth and $V_0$ is bounded. Differentiating the Gaussian density in the convolution formulas is justified to every order by local Gaussian domination for $t>0$. In dimension $d$ the kernel $p_t(z)=(2\pi t)^{-d/2}\exp(-\norm{z}^2/(2t))$ satisfies
+\[
+ 2\partial_t p_t(z)=(\norm{z}^2/t^2-d/t)p_t(z)=\Delta p_t(z).
+\]
+The formula for $\nabla\phi_t$ follows by differentiating under the expectation using the bounded gradient of $\phi$. This proves $2\partial_t\phi_t=\Delta\phi_t=\operatorname{tr}DG_t$. Dominated convergence on difference quotients of the Lipschitz $V_0$ gives the first representation of $DG_t$ and its operator bounds. Differentiating the translated Gaussian density gives the second representation.
+
+For a square-integrable vector $H(Z)$ we have
+\[
+ \norm{\mathbb E H(Z)Z^*}_2^2
+   =\sum_{i,j}|\mathbb E H_i(Z)Z_j|^2
+   \Le\sum_i\mathbb E |H_i(Z)|^2=\mathbb E\norm{H(Z)}^2,
+\]
+by Bessel's inequality for the orthonormal coordinates $Z_j$ in scalar $L^2$. Use $H(Z)=V_0(z+\sqrt t Z)-V_0(z'+\sqrt t Z)$ to get the Hilbert--Schmidt bound.
+
+\noindent\textup{(3)}\enspace \emph{Inverse equation.} Minimize $\phi_t(y)+\epsilon\norm{y}^2/2-(1+\epsilon)\langle x,y\rangle$. This is coercive and has Hessian $DG_t(y)+\epsilon I\succeq\epsilon I$. Its unique minimum solves \eqref{eq:inverse-map}, and the implicit function theorem gives smoothness and the two derivative formulas. Put
+\[
+ a_\epsilon(\lambda)=\frac{(1+\epsilon)\lambda}{\lambda+\epsilon}.
+\]
+This function increases on $[0,\infty)$. Thus $DB(x)=a_\epsilon(T_x)$ is positive semidefinite and has norm at most $a_\epsilon(c)=1+\epsilon\xi/(c+\epsilon)\Le1+\epsilon\xi$. Also $\norm{Dy}\Le(1+\epsilon)/\epsilon\Le2/\epsilon$.
+
+For any positive semidefinite $T_1,T_2$, the inverse difference identity gives
+\[
+ a_\epsilon(T_1)-a_\epsilon(T_2)
+ =(1+\epsilon)\epsilon(T_1+\epsilon I)^{-1}
+         (T_1-T_2)(T_2+\epsilon I)^{-1}.
+\]
+Apply this with $T_x,T_{x'}$. The outer factors contribute at most $2/\epsilon$ in product with the scalar multiplier. Now use part~2 and $\norm{y(x)-y(x')}\Le 2\norm{x-x'}/\epsilon$ to prove the last bound.
+\end{proof}
+
+We choose the parameters so that the trace of $DG_t$ at the inverse point and the displacement of that point are both small.
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::def::local
+\begin{definition}\label{def:19-2-local}
+At an eligible center $w$ use $K=\mathcal K$ and $c=1+\xi$ from Definition~\ref{def:19-1-comparison} in Definition~\ref{def:19-2-heat}. Use the solution $y(x)$, map $B(x)$ and operators $T_x$ of Lemma~\ref{lem:19-2-calculus}. A choice of parameters $\sigma,\epsilon,t$ is admissible at $w$ when
+\begin{equation}\label{eq:trace-budget}
+ \begin{gathered}
+ R^{1150}\Le\sigma\sqrt J\Le R^{1151},\qquad
+ R^{-.01}\Le\epsilon\Le1,\qquad \sigma^2/2\Le t\Le\sigma^2,\\
+ \operatorname{tr}T_w+\frac{\epsilon}{\sigma^2}\norm{y(w)-w}^2
+                              \Le 50000 J/\log R.
+ \end{gathered}
+\end{equation}
+For such a choice call $B$ the local map. It is defined on all of $E$, and takes values in $\mathcal K$ since an expectation of points of a compact convex set lies in that set. Write $B_g(x)=U_g B(U_g^*x)$ for its rotations.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::selection
+\begin{lemma}\label{lem:19-2-selection}
+Every eligible center admits a choice of parameters as in Definition~\ref{def:19-2-local}. For every such choice,
+\begin{equation}\label{eq:centre-motion}
+ \norm{y(w)-w^\circ}\Le R^{1152},\qquad
+ \norm{B(w)-w}=\epsilon\norm{y(w)-w}\Le R^{1152}/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $\tau,\epsilon,u$ by Lemma~\ref{lem:19-2-parameters} and set $\sigma$ by $a=e^\tau=\xi/(4c\sigma)$. For a target $b\in E$ put
+\[
+ P_t^b(z)=\phi_t(z)-\langle z,b\rangle+\norm{b}^2/(2c),\qquad
+ A(t)=\min_z\{P_t^w(z)+\epsilon\norm{z-w}^2/2\}.
+\]
+By Lemma~\ref{lem:19-2-calculus} the minimizer $y_t$ is $y(w)$ for the given $t$, and
+\[
+ G_t(y_t)+\epsilon y_t=(1+\epsilon)w,\qquad
+ 2A'(t)=\operatorname{tr}DG_t(y_t)\Ge0.
+\]
+Indeed differentiating the minimum incurs zero derivative through the minimizing point. To bound $A$ we account for the difference between the target $w$ and the point $w^\circ$ in $\mathcal K$.
+
+\noindent\textup{(1)}\enspace \emph{Lower bound.} Testing the maximum defining $\phi$ with $w^\circ$ and averaging gives $P_t^{w^\circ}\Ge0$. Write
+\[
+ d_0=w^\circ-w,\qquad q_0=n_0^{-1}\sum_{h\in S_0}\ell_w(h)^2
+                                  =-2\langle w,d_0\rangle.
+\]
+The equality follows from orthogonality, and $q_0\Le\rho^2$. Expanding the two target terms gives
+\[
+ P_t^w(z)-P_t^{w^\circ}(z)
+ =\langle z-w,d_0\rangle-\frac{\xi q_0+\norm{d_0}^2}{2c}.
+\]
+Use $\norm{d_0}\Le\rho$ and $|\langle z-w,d_0\rangle|\Le\epsilon\norm{z-w}^2/4+\rho^2/\epsilon$. Thus
+\[
+ P_t^w(z)+\epsilon\norm{z-w}^2/2
+                    \Ge\epsilon\norm{z-w}^2/4-2\rho^2/\epsilon.
+\]
+\noindent\textup{(2)}\enspace \emph{Trial point.} Take $t=\sigma^2$ and $z=w^\circ+\sigma u$. Write a competitor in $\mathcal K$ as $w^\circ+h$, where for a probability vector $(p_g)_{g\in A_L}$,
+\[
+ h=\sum_g p_g b_g,\qquad q=\sum_g p_g\norm{b_g}^2
+                                  =-2\langle w^\circ,h\rangle.
+\]
+The difference between the payoffs of $w^\circ+h$ and $w^\circ$ in $\phi(z+\sigma Z)$ is
+\[
+ \sigma\langle Z+u,h\rangle-\frac{\xi q}{2c}-\frac{\norm{h}^2}{2c}.
+\]
+If $z_0$ is nearest to $Z+u$ in $\mathcal D_\tau$, then $\langle z_0,h\rangle\Le a(q+\Lambda)$ by \eqref{eq:comparison-region}. Existence follows by restricting the minimization to a closed ball about $Z+u$ containing $0$. Since $\sigma a=\xi/(4c)$, the payoff difference is at most
+\[
+ \begin{aligned}
+   &\sigma\operatorname{dist}(Z+u,\mathcal D_\tau)\norm{h}
+        -\frac{\norm{h}^2}{2c}-\frac{\xi q}{4c}+\sigma a\Lambda\\
+   &\hspace{1cm}\Le \frac c2\sigma^2\operatorname{dist}(Z+u,\mathcal D_\tau)^2
+                    +\sigma a\Lambda.
+ \end{aligned}
+\]
+Take the maximum and the expectation. The expected payoff at $w^\circ$ cancels the target terms in $P_{\sigma^2}^{w^\circ}(z)$. For the change of target in step~1 use $\langle z-w,d_0\rangle\Le\epsilon\norm{z-w}^2/2+\rho^2/(2\epsilon)$. Including the penalty, the cost is at most
+\[
+ \epsilon\norm{z-w}^2+\frac{\rho^2}{2\epsilon}
+ \Le 2\epsilon\sigma^2\norm{u}^2+\frac{3\rho^2}{\epsilon}.
+\]
+As $c<2$, \eqref{eq:mean-distance} gives
+\[
+ A(\sigma^2)\Le 4000\sigma^2 J/\log R+\sigma a\Lambda+3\rho^2/\epsilon
+           \Le 5000\sigma^2 J/\log R.
+\]
+Indeed $\sigma^2J\Ge R^{2300}$, $\sigma a\Lambda\Le R^{2289}$ and $\rho^2/\epsilon\Le R^{2270.01}$.
+
+\noindent\textup{(3)}\enspace \emph{Choice of variance.} By the derivative of $A$ and the two bounds, the average of $\operatorname{tr}DG_t(y_t)$ on $[\sigma^2/2,\sigma^2]$ is
+\[
+ \frac4{\sigma^2}\bigl(A(\sigma^2)-A(\sigma^2/2)\bigr)
+    \Le 21000 J/\log R.
+\]
+At every point in this interval monotonicity and step~1 give $\epsilon\norm{y_t-w}^2/\sigma^2\Le 21000J/\log R$ as well. Choose $t$ with trace at most the average. This proves \eqref{eq:trace-budget}.
+
+For any admissible choice we have
+\[
+ \norm{y(w)-w}\Le \sigma\sqrt{50000J/(\epsilon\log R)}
+            \Le R^{1152}/2.
+\]
+Now $\norm{w-w^\circ}\Le\rho$ and $B(w)-w=\epsilon(w-y(w))$ prove both conclusions.
+\end{proof}
+
+The preceding bound on the trace holds at one point. To control nearby derivatives we estimate the second moment of the lengths of the orbit differences in a convex representation of the projected point.
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::spread
+\begin{lemma}\label{lem:19-2-spread}
+At an eligible center $w$, let $Z$ be a standard Gaussian in $E$ and $1\in A\subseteq A_{L+3T}$ and $K_A=\operatorname{conv}\{U_gw^\circ:g\in A\}$. For $y\in E$ and $t>0$ write
+\[
+ \Pi_{K_A}\bigl(c(y+\sqrt t Z)\bigr)=w^\circ+h,\qquad
+ h=\sum_{g\in A} p_g b_g,\qquad q=\sum_{g\in A} p_g\norm{b_g}^2,
+\]
+with convex weights $p_g$. Then $q=-2\langle w^\circ,h\rangle$, $\norm{h}\Le\sqrt q$, and, with $\mathcal W$ as in \eqref{eq:noise-maximum},
+\begin{equation}\label{eq:payoff}
+ |\langle Z,h\rangle|\Le2\sqrt{\mathcal W}(\sqrt q+4\rho),\qquad
+ \sqrt q\Le\rho+\frac{2c}{\xi}
+         \Bigl(\norm{y-w^\circ}+10\sqrt{t\mathcal W}\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The formula for $q$ follows from $\norm{U_gw^\circ}=\norm{w^\circ}$, so $q$ is independent of the choice of weights. Jensen's inequality gives $\norm{h}\Le\sqrt q$ and $\sum p_g\norm{b_g}\Le\sqrt q$. The first assertion on the noise now follows by averaging Lemma~\ref{lem:19-1-gaussian}. The comparison point $w^\circ\in K_A$ in the projection inequality of Lemma~\ref{lem:19-2-calculus} gives
+\[
+ \begin{aligned}
+   0&\Le\langle c(y+\sqrt t Z)-w^\circ-h,h\rangle,\\
+   \norm{h}^2+\xi q/2
+      &\Le c\norm{y-w^\circ}\sqrt q+
+                       2c\sqrt{t\mathcal W}(\sqrt q+4\rho).
+ \end{aligned}
+\]
+When $\sqrt q\Ge\rho$ divide by $\sqrt q$ and use $\sqrt q+4\rho\Le5\sqrt q$. Otherwise the term $\rho$ suffices.
+\end{proof}
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::nearby
+\begin{lemma}\label{lem:19-2-nearby}
+For a local map and $\norm{x-w}\Le R^4$ we have $\operatorname{tr}T_x\Le JR^{.03}$.
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def:19-2-local} and Lemma~\ref{lem:19-2-calculus},
+\[
+ \frac{\norm{y(x)-w^\circ}}{\sqrt t}
+  \Le \frac{2R^4/\epsilon+\sigma\sqrt{50000J/(\epsilon\log R)}+\rho}{\sqrt t}
+  \ll\sqrt{J/\epsilon},\qquad
+ \frac{\rho}{\sqrt t}\Le\sqrt{2J}R^{-15}.
+\]
+Use Lemma~\ref{lem:19-2-spread} with $A=A_L$ at $y=y(x)$. In the second formula for $DG_t$ in \eqref{eq:heat-derivative} subtract the constant $w^\circ$ from $V_0$ inside the expectation. This yields
+\[
+ \begin{aligned}
+   \operatorname{tr}T_x
+     &=t^{-1/2}\mathbb E\langle Z,h\rangle\\
+     &\Le 2t^{-1/2}\mathbb E\Bigl[\sqrt{\mathcal W}(\sqrt q+4\rho)\Bigr]\\
+     &\ll \frac{\rho}{\sqrt t}\sqrt J+
+          \frac1{\xi}\biggl(\frac{\norm{y(x)-w^\circ}}{\sqrt t}\sqrt J+J\biggr)
+       \ll \frac{J}{\xi\sqrt\epsilon}.
+ \end{aligned}
+\]
+Here $\mathbb E\mathcal W\ll J$ by Lemma~\ref{lem:19-1-gaussian} and $\mathbb E\sqrt{\mathcal W}\Le\sqrt{\mathbb E\mathcal W}$. Finally $\xi^{-1}\Le 10^5 R^{.001}$ and $\epsilon^{-1/2}\Le R^{.005}$ prove the numerical bound.
+\end{proof}
+
+When two translated neighborhoods overlap, the corresponding projections agree on the good Gaussian event. Both polytope projections then lie in the same smaller convex hull. This gives control of the derivatives as well as the function values.
+
+% PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::rotation
+\begin{lemma}\label{lem:19-2-rotation}
+For a local map and labels $g,h\in Q$, suppose $\norm{x-U_gw},\norm{x-U_hw}\Le T$. Then
+\begin{equation}\label{eq:map-overlap}
+ \norm{B_g(x)-B_h(x)}+\norm{DB_g(x)-DB_h(x)}_2\Le e^{-JR/8}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Two polytopes in common coordinates.} Rotate by $U_g^*$ and relabel the second index by $l=g^{-1}h$, so the first center is $w$ and $\ell_w(l)\Le2T$. We keep the letter $x$ for the rotated input. The two polytopes are $\mathcal K$ and $U_l\mathcal K$, indexed by $A_L$ and $lA_L$ respectively. By Definition~\ref{def:19-1-comparison},
+\[
+ \ell_{w^\circ}(l)\Le2T+2\rho\Le3T.
+\]
+Subadditivity at $w^\circ$ gives $A_{L/2}\subseteq lA_L\subseteq A_{L+3T}$ since $L/2+3T\Le L$. In particular both polytopes contain $w^\circ$. Orthogonal invariance of the Gaussian and uniqueness of projection identify the smoothed map for the second polytope as $G'_t(z)=U_lG_t(U_l^*z)$. The inverse equation \eqref{eq:inverse-map} then gives $y'(x)=U_l y(U_l^*x)$ and $G'_t(y'(x))=B_l(x)$.
+
+\noindent\emph{A common sample point for the projections.} Fix $y=y(x)$ from the first inverse equation. By Lemmas~\ref{lem:19-2-selection} and~\ref{lem:19-2-calculus},
+\[
+ \norm{y-w^\circ}\Le R^{1152}+2T/\epsilon\Le R^{1153.02}.
+\]
+Use the same point $c(y+\sqrt t Z)$ for projection onto both polytopes. When $\mathcal W\Le JR$, we have $\sqrt{t\mathcal W}\Le R^{1151.5}$. By \eqref{eq:payoff} each projection $w^\circ+h_0$ has $\norm{h_0}\Le\sqrt q\Le R^{1153.1}$, since $\xi^{-1}\Le 10^5 R^{.001}$. Write $e=c(y+\sqrt t Z)-w^\circ-h_0$ for its residual. For a generating point with $\norm{b_k}>L/2$, Lemma~\ref{lem:19-1-gaussian} yields
+\[
+ \begin{aligned}
+  \langle e,b_k\rangle
+   &= -\xi\norm{b_k}^2/2+
+       \langle c(y-w^\circ)+c\sqrt t Z-h_0,b_k\rangle\\
+   &\Le -\xi\norm{b_k}^2/2+
+        \Bigl(c\norm{y-w^\circ}+10c\sqrt{t\mathcal W}+\sqrt q\Bigr)\norm{b_k}<0.
+ \end{aligned}
+\]
+The last inequality uses $\xi L\Ge R^{1153.498}$. By the projection inequality in Lemma~\ref{lem:19-2-calculus}, the functional $\langle e,\cdot\rangle$ takes its maximum on the polytope at the projection. Every generating point with positive weight in a convex representation must attain the same maximum. The strict inequality puts the indicated points below $w^\circ$, so the projection belongs to the convex hull indexed by $A_{L/2}$. Both projections therefore minimize distance to the common smaller hull and are equal.
+
+\noindent\emph{Heat averages and inverse points.} The two projections are always within $4L$ of each other since their generating points lie within $L+3T$ of $w^\circ$. The exceptional probability from Lemma~\ref{lem:19-1-gaussian} is at most $e^{-JR/2}$. Using the derivative formula and the Bessel estimate in Lemma~\ref{lem:19-2-calculus} on their difference gives
+\[
+ \norm{G_t(y)-G'_t(y)}+\norm{DG_t(y)-DG'_t(y)}_2
+    \Le 4L(1+t^{-1/2})e^{-JR/4}=:\beta.
+\]
+Both inverse equations have right-hand side $(1+\epsilon)x$. Write $y'=y'(x)$. As $DG'_t\succeq0$, integration on the line from $y'$ to $y$ gives $\langle G'_t(y)-G'_t(y'),y-y'\rangle\Ge0$. Subtract the two inverse equations to obtain
+\[
+ \epsilon\norm{y-y'}^2
+   \Le\langle G'_t(y)-G_t(y),y-y'\rangle
+   \Le\beta\norm{y-y'}.
+\]
+Hence $\epsilon\norm{y-y'}\Le\beta$. The difference of map values is $\epsilon\norm{y-y'(x)}$ by those same equations. For the derivatives use the inverse difference formula of Lemma~\ref{lem:19-2-calculus} and the Lipschitz estimate there for $DG'_t$ to get
+\[
+ \norm{DB(x)-DB_l(x)}_2\Le \frac{2}{\epsilon}
+                       \biggl(\beta+\frac{c\beta}{\epsilon\sqrt t}\biggr).
+\]
+Since $t^{-1/2}\Le\sqrt{2J}R^{-1150}$, all factors outside $e^{-JR/4}$ are bounded by fixed powers of $R$ and $1+J$ times absolute constants. Their logarithms are $o(JR)$ uniformly for $J\Ge\log2$. The stated sum is at most $e^{-JR/8}$, and rotating back preserves both norms.
+\end{proof}
+\fi
+
+\section{Equivariant maps and the rank of a segment}\label{sec:pp-19-3}
+\ifoutline\else
+At each eligible center we combine the rotations of a local map and extend the result equivariantly. We choose a projection for each segment using its actual derivative. We estimate singular values by comparison with a product of positive semidefinite factors evaluated at the same centers. Write $[A,B]_{\mathrm{add}}=AB-BA$ for the additive commutator of two operators.
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::def::step
+\begin{definition}\label{def:19-3-step}
+A step at an eligible $w$ consists of an admissible choice and local map $B$ from Definition~\ref{def:19-2-local} and a map $\widehat B:E\to\operatorname{conv}\{U_g w:g\in Q\}$ with the following properties.
+\begin{enumerate}
+\item It is equivariant under $Q$ and globally Lipschitz with constant at most $1+\epsilon\xi+R^{-.9}$.
+\item It is smooth where $\min_{g\in Q}\norm{x-U_g w}<R^{1152}$. Whenever $\norm{x-U_gw}<R^{1152}$, it satisfies
+\begin{equation}\label{eq:step-approximation}
+ \begin{aligned}
+  \norm{\widehat B(x)-B_g(x)}+
+      \norm{D\widehat B(x)-DB_g(x)}_2 &\Le e^{-JR/100},\\
+  \sup_{\norm{a}\Le1}\norm{D^2\widehat B(x)[a,\cdot]}_2
+                                   &\Le R^{-1149}\sqrt J.
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+The second Hilbert--Schmidt norm is that of the linear map in the remaining argument once the first vector is fixed.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::lem::extension
+\begin{lemma}\label{lem:19-3-extension}
+At every eligible center a step exists. Every step has $\norm{\widehat B(w)-w}\Le R^{1152}$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{A smooth average on a neighborhood of the orbit.} Choose a local map by Lemma~\ref{lem:19-2-selection}. Write $\widetilde w_g=U_gw$. Fix a smooth function $\psi:[0,\infty)\to[0,1]$ which is one on $[0,1/4]$ and zero on $[1,\infty)$. For instance use $\psi(t)=\vartheta(1-t)/(\vartheta(1-t)+\vartheta(t-1/4))$ with $\vartheta(s)=e^{-1/s}$ for $s>0$ and zero otherwise. On the open set where the denominator $\Xi$ below is positive, put
+\[
+ \chi_g(x)=\psi(\norm{x-\widetilde w_g}^2/T^2),\quad
+ \Xi=\sum_g\chi_g,\quad \lambda_g=\chi_g/\Xi,\quad
+ B^\#(x)=\sum_g\lambda_g(x) B_g(x).
+\]
+The group permutes the weights by $\lambda_{hg}(U_hx)=\lambda_g(x)$ and $B_{hg}(U_hx)=U_h B_g(x)$, so $B^\#$ is equivariant. Its values belong to the convex hull of the orbit of $w$ because each point of $\mathcal K$ is a convex combination of translates of $w^\circ$, itself an average of translates of $w$.
+
+Suppose $\norm{x-\widetilde w_j}\Le T/3$. The labels $g\in jS_0$ all have $\chi_g=1$ since their centers are within $\rho$ of $\widetilde w_j$. Thus $\Xi\Ge n_0$. Every label with $\norm{x-\widetilde w_g}\Le T$ satisfies $\ell_w(j^{-1}g)\Le 2T$ and hence $\ell_v(j^{-1}g)\Le4T$ by \eqref{eq:eligible} and $\norm{L_g}\Le2$ for every label $g$. All such labels lie in $jD_+$, of size $n_0 e^J$. This bound includes all labels that can contribute a derivative of a weight.
+
+By the chain rule $\norm{D\chi_g}\ll 1/T$ and $\norm{D^2\chi_g}\ll1/T^2$, with the bilinear operator norm for scalar Hessians. Differentiating $\chi_g=\Xi\lambda_g$ and using $\sum_g\lambda_g=1$ gives
+\[
+ \begin{aligned}
+ \sum_g\norm{D\lambda_g}
+    &\Le\Xi^{-1}\Bigl(\sum_g\norm{D\chi_g}+\norm{D\Xi}\Bigr)\ll e^J/T,\\
+ \sum_g\norm{D^2\lambda_g}
+    &\Le\Xi^{-1}\Bigl(\sum_g\norm{D^2\chi_g}+\norm{D^2\Xi}
+                      +2\norm{D\Xi}\sum_g\norm{D\lambda_g}\Bigr)
+      \ll e^{2J}/T^2.
+ \end{aligned}
+\]
+\noindent\textup{(2)}\enspace \emph{Matrix estimates on the neighborhood.} Keep $\norm{x-\widetilde w_j}\Le T/3$, write $\Delta_g=B_g-B_j$, and use $u\otimes l$ for the map $b\mapsto l(b)u$ with $l$ a linear functional. Its Hilbert--Schmidt norm equals $\norm{u}\norm{l}$. By \eqref{eq:map-overlap}, on all relevant labels $\norm{\Delta_g(x)}+\norm{D\Delta_g(x)}_2\Le e^{-JR/8}$. Thus
+\[
+ DB^\#-DB_j=\sum_g\bigl(\lambda_g D\Delta_g+\Delta_g\otimes D\lambda_g\bigr),
+ \qquad
+ \norm{B^\#-B_j}+\norm{DB^\#-DB_j}_2\Le e^{-JR/100},
+\]
+by step~1, absorbing the factor $1+O(e^J/T)$ for large $R$. For a unit vector $a$ the derivative in direction $a$ of $DB^\#$ is
+\[
+ D^2B^\#[a,\cdot]
+    =\sum_g\bigl(
+      \lambda_g D^2B_g[a,\cdot]
+      +(D\lambda_g\,a)D\Delta_g
+      +(D\Delta_g\,a)\otimes D\lambda_g
+      +\Delta_g\otimes D^2\lambda_g[a,\cdot]
+     \bigr).
+\]
+We subtracted the terms involving $B_j,DB_j$ using $\sum_g D\lambda_g=\sum_g D^2\lambda_g=0$. By taking directional difference quotients in the Hilbert--Schmidt estimate of Lemma~\ref{lem:19-2-calculus} and rotating, we get
+\[
+ \norm{D^2B_g[a,\cdot]}_2\Le 4c/(\epsilon^2\sqrt t)
+           \ll R^{-1150+.02}\sqrt J,
+\]
+by Definition~\ref{def:19-2-local}. This controls the convex average of the first terms. The second terms use $\norm{D\Delta_g}_2$, and the last two use the rank-one norm formula. Their combined cost is $O(e^{-JR/8}(e^J/T+e^{2J}/T^2))$ by step~1. This proves the second derivative bound of Definition~\ref{def:19-3-step} for $B^\#$ on the whole neighborhood.
+
+\noindent\textup{(3)}\enspace \emph{Lipschitz extension.} Restrict $B^\#$ to the closed set $\min_g\norm{x-\widetilde w_g}\Le R^{1152}$. For two points of this set at distance at most $T/5$, the whole segment lies within $R^{1152}+T/5\Le T/3$ of a single center. The first derivative bound of step~2 and Lemma~\ref{lem:19-2-calculus} give a Lipschitz factor at most $b=1+\epsilon\xi+R^{-.9}$. At each point of the closed set, using a nearest center $\widetilde w_j$, we have
+\[
+ \norm{B^\#(x)-x}
+   \Le e^{-JR/100}+(2+\epsilon\xi)\norm{x-\widetilde w_j}+\norm{B(w)-w}
+   \ll R^{1152},
+\]
+by \eqref{eq:centre-motion}. For two points at greater distance the triangle inequality gives factor $1+O(R^{1152}/T)\Le b$.
+
+We give the extension argument for this same constant. Translate a new input to zero. Given values $y_i$ at finitely many points $x_i$, minimize
+\[
+ \max_i\bigl(\norm{y-y_i}^2-b^2\norm{x_i}^2\bigr),
+\]
+in $y$. The maximum is continuous and coercive for a nonempty list. At a minimizer $y$, the convex hull of the $y_i$ attaining the maximum contains $y$. Otherwise let $p$ be the nearest point in that hull. By the projection inequality of Lemma~\ref{lem:19-2-calculus}, each active squared distance has derivative $2\langle y-y_i,p-y\rangle\Le-2\norm{p-y}^2<0$ toward $p$. For sufficiently small motion the inactive values stay strictly below the old maximum, a contradiction.
+
+Write $y=\sum_i\alpha_i y_i$ with convex weights supported on active indices. The minimum equals the weighted average of those active values and hence is
+\[
+ \begin{aligned}
+  \tfrac12\sum_{i,k}\alpha_i\alpha_k\norm{y_i-y_k}^2
+                -b^2\sum_i\alpha_i\norm{x_i}^2
+  &\Le \tfrac{b^2}2\sum_{i,k}\alpha_i\alpha_k\norm{x_i-x_k}^2
+                -b^2\sum_i\alpha_i\norm{x_i}^2\\
+  &=-b^2\Bigl\lVert \sum_i\alpha_i x_i\Bigr\rVert ^2\Le0.
+ \end{aligned}
+\]
+Thus the closed balls of admissible values, one per old input, have the finite intersection property. Intersecting with one such compact ball shows they have a common point. Extend one point at a time to include a countable dense set, then extend by continuity to a map $B_0$ on $E$ with Lipschitz constant at most $b$.
+
+\noindent\textup{(4)}\enspace \emph{Preserving the smooth portion.} Put $K_0=\operatorname{conv}\{U_gw:g\in Q\}$ and define
+\[
+ \widehat B(x)=\Pi_{K_0}
+   \biggl(\frac1{|Q|}\sum_{g\in Q}U_g^* B_0(U_g x)\biggr).
+\]
+The average is equivariant by reindexing, and projection commutes with $Q$ by uniqueness and invariance of $K_0$. Both operations preserve the Lipschitz upper bound by orthogonality and Lemma~\ref{lem:19-2-calculus}. The closed set of step~3 is invariant. There $B_0=B^\#$, which is equivariant and already valued in $K_0$, so $\widehat B=B^\#$ on that set. In its stated open neighborhood in Definition~\ref{def:19-3-step}, all the smoothness and derivative bounds follow. Finally Lemma~\ref{lem:19-2-selection} and the value estimate in Definition~\ref{def:19-3-step} give the motion bound for every step.
+\end{proof}
+
+We group the steps into segments according to the sum of the regularization parameters. The number of steps may vary from one segment to the next.
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::def::path
+\begin{definition}\label{def:19-3-path}
+Start with $u_0=v$. At the beginning of step $k\Ge1$, take $w=u_{k-1}$, required to be eligible, choose a step there and put
+\[
+ u_k=\widehat B_k(u_{k-1}),\qquad
+ \mathcal A_k=D\widehat B_k(u_{k-1}),\qquad \mathcal A_k^0=DB^{(k)}(u_{k-1}).
+\]
+Here $B^{(k)}$ denotes the local map before combining rotations, and $\epsilon_k$ is its regularization parameter. A path consists of $2m$ consecutive segments of these steps. Put $k_0=0$ and end segment $b$ at the first $k_b>k_{b-1}$ for which
+\begin{equation}\label{eq:segment-end}
+ \sum_{k=k_{b-1}+1}^{k_b}\epsilon_k\Ge\log R.
+\end{equation}
+All choices of maps, base points and segment boundaries remain fixed when evaluating compositions at other inputs. For $0\Le l\Le n\Le k_{2m}$ write
+\[
+ F_{l,n}=\widehat B_n\circ\cdots\circ \widehat B_{l+1},\qquad
+ F_b=F_{k_{b-1},k_b},\qquad w_b=u_{k_b},\qquad w_0=v.
+\]
+An empty composition or product is the identity. The first step acts first, so in an operator product its factor is rightmost. In particular $w_b=F_b(w_{b-1})$. Each step is smooth in a neighborhood of its actual input. By continuity and the chain rule,
+\begin{equation}\label{eq:segment-derivative}
+ C_b=DF_b(w_{b-1})=\mathcal A_{k_b}\cdots \mathcal A_{k_{b-1}+1},\qquad
+ C_b^0=\mathcal A_{k_b}^0\cdots \mathcal A_{k_{b-1}+1}^0.
+\end{equation}
+The comparison product $C_b^0$ uses the very same points $u_{k-1}$.
+
+For each $b$, choose $\theta_b\in[R^{-350},2R^{-350}]$ minimizing the number of eigenvalues of $C_b C_b^*$ at distance at most $R^{-870}$ from $\theta_b$, with multiplicity. The count takes finitely many integer values. Let $\Pi_b$ project orthogonally onto the sum of the eigenspaces of $C_b C_b^*$ with eigenvalues greater than $\theta_b$. Include these choices in the path data.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::lem::intervals
+\begin{lemma}\label{lem:19-3-intervals}
+Paths exist. For every path,
+\[
+ k_{2m}\Le R^{.02},\qquad
+ \sum_{k=1}^{k_{2m}}\norm{u_k-u_{k-1}}\Le R^{1153}.
+\]
+On every interval of steps $l+1,\ldots,n$, the product of the Lipschitz bounds $1+\epsilon_k\xi+R^{-.9}$ is at most $R^{.001}$. In particular, $F_{l,n}$ is equivariant and globally $R^{.001}$-Lipschitz, and $\ell_{u_n}(g)\Le R^{.001}\ell_{u_l}(g)$ for all $g\in Q$. The comparison factors $\mathcal A_k^0$ satisfy the same product bound in operator norm.
+
+Every $F_{l,n}$ is smooth on an open neighborhood of the closed ball $\norm{x-u_l}\Le R^4$. On that ball,
+\begin{equation}\label{eq:interval-derivative}
+ \norm{DF_{l,n}(x)}\Le R^{.001},\qquad
+ \sup_{\norm{a}\Le1}\norm{D^2F_{l,n}(x)[a,\cdot]}_2\Le R^{-1148}\sqrt J.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any prefix already constructed, a completed segment has sum of $\epsilon_k$ between $\log R$ and $\log R+1$ by \eqref{eq:segment-end}. An unfinished segment has sum less than $\log R$. Each $\epsilon_k\Ge R^{-.01}$ by Definition~\ref{def:19-2-local}, so the total number of steps so far is at most
+\[
+ 2m(R^{.01}\log R+1)\Le R^{.02}.
+\]
+Every factor in the Lipschitz upper bound is at least one. Thus on every subinterval of this prefix the product is bounded by
+\[
+ \exp\bigl(2m\xi(\log R+1)+R^{.02-.9}\bigr)\Le R^{.001},
+\]
+since $m\xi=10^{-5}$. This also bounds products of comparison factors by Lemma~\ref{lem:19-2-calculus}. Equivariance of every step gives $U_g u_n=F_{l,n}(U_g u_l)$, proving the displacement estimate. Each step moves its actual input by at most $R^{1152}$ by Lemma~\ref{lem:19-3-extension}, giving total motion at most $R^{1152.02}\Le T$.
+
+The initial center $v$ is eligible. The prefix estimates give $\norm{u_n-v}\Le T$ and, for $h\in S_0$,
+\[
+ \ell_{u_n}(h)\Le R^{.001}\ell_v(h)
+              \Le R^{1134.001}\Le\rho.
+\]
+Thus the next center satisfies Definition~\ref{def:19-1-comparison}, and Lemma~\ref{lem:19-3-extension} supplies another step whenever needed. Each segment must end by the lower bound on $\epsilon_k$. This proves existence up to all $2m$ segments and the uniform estimates.
+
+If $\norm{x-u_l}<2R^4$, set $x_j=F_{l,j}(x)$ for $l\Le j\Le n$. Each $x_j$ is within $2R^{4.001}<R^{1152}$ of $u_j$. Hence every derivative used in the chain rule is on the smooth part of Definition~\ref{def:19-3-step}. The first derivative bound follows from the Lipschitz bound.
+
+For a fixed unit vector $a$, the second derivative in the remaining variable is the sum over $l<k\Le n$ of the operators
+\[
+ DF_{k,n}(x_k)\,
+  D^2\widehat B_k(x_{k-1})
+    [DF_{l,k-1}(x)a,\cdot]\, DF_{l,k-1}(x).
+\]
+Indeed the product rule differentiates one factor at a time, and the derivative of its input in direction $a$ is $DF_{l,k-1}(x)a$. Each summand has Hilbert--Schmidt norm at most $R^{.003}R^{-1149}\sqrt J$ by Definition~\ref{def:19-3-step} and the global Lipschitz bounds for the prefix and suffix, both differentiable at the points used here. With at most $R^{.02}$ terms this gives the assertion, also valid for the empty sum.
+\end{proof}
+
+Each comparison factor is positive semidefinite. The factors need not commute. Exterior powers allow us to use the trace bound \eqref{eq:trace-budget} at every step of the segment.
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::lem::singular
+\begin{lemma}\label{lem:19-3-singular}
+For each segment of any path,
+\begin{equation}\label{eq:singular}
+ \norm{C_b-C_b^0}_2\Le e^{-JR/200},\qquad
+ \norm{C_b^0}_1\Le JR^{.03},
+\end{equation}
+where $\norm{\cdot}_1$ is the trace norm. The number of singular values of $C_b$ at least $R^{-200}$ is $O(J/\log R)$.
+\end{lemma}
+\begin{proof}
+Write $l=k_{b-1}$, $n=k_b$. Replace the factors in \eqref{eq:segment-derivative} one by one in the order of the steps to get
+\[
+ C_b-C_b^0
+   =\sum_{k=l+1}^{n}
+      \mathcal A_n\cdots\mathcal A_{k+1}
+      (\mathcal A_k-\mathcal A_k^0)
+      \mathcal A_{k-1}^0\cdots\mathcal A_{l+1}^0.
+\]
+Each difference in parentheses has Hilbert--Schmidt norm at most $e^{-JR/100}$ by \eqref{eq:step-approximation} at the actual input, using the identity label. The prefix and suffix products each have operator norm at most $R^{.001}$ by Lemma~\ref{lem:19-3-intervals}. Thus the error is at most $R^{.022}e^{-JR/100}\Le e^{-JR/200}$.
+
+For step $k$, let $T^{(k)}$ denote the positive semidefinite $T_{u_{k-1}}$ from its local map. By \eqref{eq:derivative-inverse} and \eqref{eq:trace-budget},
+\[
+ \mathcal A_k^0=a_{\epsilon_k}(T^{(k)}),\qquad
+ a_\epsilon(\lambda)=\frac{(1+\epsilon)\lambda}{\lambda+\epsilon},
+ \qquad \operatorname{tr} T^{(k)}\Le 50000J/\log R.
+\]
+At the first index $k=k_{b-1}+1$, $\norm{\mathcal A_k^0}_1=\operatorname{tr} \mathcal A_k^0\Le 2R^{.01}\operatorname{tr} T^{(k)}$. Multiplying by the remaining product of norm at most $R^{.001}$ gives $\norm{C_b^0}_1\Le JR^{.03}$. Here $\norm{AB}_1\Le\norm{A}\norm{B}_1$ follows by writing $B$ as a sum of rank-one terms in a singular value decomposition.
+
+Let $p$ be the number of singular values of $C_b^0$ at least $R^{-201}$. Suppose $p>0$. For any operator, the norm of its $p$th exterior power is the product of its $p$ largest singular values. Indeed, in the orthonormal exterior bases from a singular value decomposition, its matrix is diagonal with products indexed by $p$-element subsets. The function $a_\epsilon$ is increasing and concave on $[0,\infty)$, since its derivative is $(1+\epsilon)\epsilon/(\lambda+\epsilon)^2$. With $\lambda_1\Ge\cdots\Ge\lambda_p$ the largest eigenvalues of $T^{(k)}$, the arithmetic-geometric mean inequality and Jensen give
+\[
+ \begin{aligned}
+  \norm{\textstyle\bigwedge^p \mathcal A_k^0}^{1/p}
+    &=\Bigl(\prod_{i=1}^p a_{\epsilon_k}(\lambda_i)\Bigr)^{1/p}\\
+    &\Le a_{\epsilon_k}\biggl(\frac1p\sum_{i=1}^p\lambda_i\biggr)
+       \Le a_{\epsilon_k}\biggl(\frac{50000J}{p\log R}\biggr).
+ \end{aligned}
+\]
+If $50000J/(p\log R)\Le e^{-500}$, the last bound is at most $\exp(-499\epsilon_k)$, since
+\[
+ \log a_\epsilon(e^{-500})=\log(1+\epsilon)-\log(1+e^{500}\epsilon)
+                          \Le\epsilon-500\epsilon.
+\]
+Indeed $\log(1+\epsilon)\Le\epsilon$, and the second logarithm is concave on $[0,1]$ with endpoint values $0$ and $\log(1+e^{500})>500$, so it is at least $500\epsilon$. Exterior powers preserve products, so multiplying through the segment gives
+\[
+ R^{-201}\Le\norm{\textstyle\bigwedge^p C_b^0}^{1/p}
+     \Le\exp\Bigl(-499\sum_{k=k_{b-1}+1}^{k_b}\epsilon_k\Bigr)
+     \Le R^{-499},
+\]
+a contradiction. Thus $p\ll J/\log R$, including $p=0$.
+
+On the orthogonal complement of the leading $p$ right singular vectors of $C_b^0$, the norm of $C_b$ is at most $R^{-201}+e^{-JR/200}<R^{-200}$. If the right singular vectors of $C_b$ with singular values at least $R^{-200}$ spanned a space of dimension greater than $p$, that space would intersect this complement nontrivially. This proves the count for the actual derivative.
+\end{proof}
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::prop::paths
+\begin{proposition}\label{prop:19-3-paths}
+For the balls in \eqref{eq:path-balls} assume $\log 2\Le J\Le .001f$ and $1\Le m\Le R^{.001}$. Then the following hold.
+\begin{enumerate}
+\item There is a path with $2m$ segments. Every path has $w_0=v$, total motion at most $R^{1153}$ and exactly equivariant compositions with Lipschitz constant at most $R^{.001}$ on all consecutive intervals.
+\item For every path, its segment projections satisfy
+\begin{equation}\label{eq:path-rank}
+ \operatorname{rank}\Pi_b\ll J/\log R,\qquad
+ \norm{(I-\Pi_b)C_b}_2\Le R^{-87}\sqrt J.
+\end{equation}
+For $R,m$ chosen as in \eqref{eq:radii}, the numerical condition $1\Le m\Le R^{.001}$ holds eventually and the rank bound is $O(f/(j\ell))$.
+\item Suppose $g\in Q$ has displacement at most $R$ at the start of segment $b$ or at any earlier step center, including $v$. Then
+\begin{equation}\label{eq:path-commutators}
+ \norm{[C_b,U_g]_{\mathrm{add}}}_2\Le R^{-1140}\sqrt J,\qquad
+ \norm{[\Pi_b,U_g]_{\mathrm{add}}}_2\Le R^{-250}\sqrt J.
+\end{equation}
+For every such $g$,
+\begin{equation}\label{eq:path-kernel}
+ \norm{L_g\Pi_b}_2\Le R^{-85}\sqrt f
+    \quad\Longrightarrow\quad
+ \norm{L_g C_b}_2+\norm{C_b L_g}_2\Le R^{-80}\sqrt f.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textup{(1)}\enspace \emph{Path bounds.} These follow from Lemma~\ref{lem:19-3-intervals}, with $w_0=v$ by Definition~\ref{def:19-3-path}. The total movement of the segment endpoints is bounded by the sum of the individual step lengths.
+
+\noindent\textup{(2)}\enspace \emph{Selecting the spectral threshold.} Write $C=C_b$, $C^0=C_b^0$, $D=CC^*$, and let $p$ count the singular values of $C$ at least $R^{-200}$. By Lemma~\ref{lem:19-3-singular}, $p\ll J/\log R$. An eigenvalue of $D$ within $R^{-870}$ of any candidate threshold of Definition~\ref{def:19-3-path} is at least $R^{-350}-R^{-870}>R^{-400}$. Hence at most $p$ eigenvalues can occur. Each contributes to the count for a set of thresholds of length at most $2R^{-870}$. Averaging over length $R^{-350}$ shows that the minimizing threshold has at most $2pR^{-520}$ eigenvalues in its closed strip.
+
+For $\Pi=\Pi_b$ this gives $\operatorname{rank}\Pi\Le p$ by the location of the threshold. Also $\norm{(I-\Pi)C}\Le\sqrt2 R^{-175}$ by the spectrum of $(I-\Pi)D(I-\Pi)$. Write $\beta=e^{-JR/200}$, so $\norm{C-C^0}_2\Le\beta$ by \eqref{eq:singular}. Since $\norm{H}_2^2\Le\norm{H}\norm{H}_1$ by the singular values, we obtain
+\[
+ \begin{aligned}
+  \norm{(I-\Pi)C}_2^2
+   &\Le 2\beta^2+2\norm{(I-\Pi)C^0}_2^2\\
+   &\Le 2\beta^2+2(\sqrt2 R^{-175}+\beta)\norm{C^0}_1\\
+   &\Le 2\beta^2+2(\sqrt2 R^{-175}+\beta)JR^{.03}\Le JR^{-174}.
+ \end{aligned}
+\]
+This uses the trace norm only for the comparison product. For the specified global scales, Lemma~\ref{lem:10-1-slack} gives $\log R\sim j\ell$ and $m=o(\log R)$, so $m\Le R^{.001}$ eventually. Now $J\Le .001 f$ gives the asserted rank estimate in those parameters.
+
+\noindent\textup{(3)}\enspace \emph{Commutators and the derivative bound.} By Lemma~\ref{lem:19-3-intervals}, $\ell_{w_{b-1}}(g)\Le R^{1.001}$, so the whole segment of the line from $w_{b-1}$ to $U_g w_{b-1}$ lies in the smooth ball there. Differentiate the exact equivariance identity for $F_b$ at $w_{b-1}$. With $C,\Pi,D$ as in step~2, integrate the second derivative bound from Lemma~\ref{lem:19-3-intervals} along that line to obtain
+\[
+ \begin{aligned}
+  \norm{[C,U_g]_{\mathrm{add}}}_2
+   &=\norm{DF_b(U_g w_{b-1})-DF_b(w_{b-1})}_2\\
+   &\Le R^{1.001} R^{-1148}\sqrt J\Le R^{-1140}\sqrt J.
+ \end{aligned}
+\]
+The commutator of $C^*$ has the same norm because the difference $C^*-U_g C^* U_g^*$ is the adjoint of $C-U_g C U_g^*$. Thus
+\[
+ \norm{[D,U_g]_{\mathrm{add}}}_2
+     \Le 2\norm{C}\norm{[C,U_g]_{\mathrm{add}}}_2
+     \Le 2R^{.001-1140}\sqrt J.
+\]
+In an orthonormal eigenbasis of $D$, write $\lambda_i$ for the eigenvalues and $q_i=\mathbf1_{\{\lambda_i>\theta_b\}}$ for the diagonal entries of $\Pi$. The squared commutator norm for $\Pi$ sums $|q_i-q_j|^2|(U_g)_{ij}|^2$ over all $i,j$. Rows or columns indexed in the strip cost at most $4pR^{-520}$ in total by unitarity and step~2. Outside them, a nonzero summand requires $|\lambda_i-\lambda_j|\Ge R^{-870}$. Consequently
+\[
+ \norm{[\Pi,U_g]_{\mathrm{add}}}_2^2
+  \Le 4pR^{-520}+R^{1740}\norm{[D,U_g]_{\mathrm{add}}}_2^2
+  \Le 4pR^{-520}+4R^{1740+.002-2280}J
+  \Le JR^{-500}.
+\]
+The same threshold works for all the indicated labels because we chose it using only the spectrum of $C_b C_b^*$. The estimates also hold for $p=0$.
+
+If $\norm{L_g\Pi}_2\Le R^{-85}\sqrt f$, split the output of $C$ using $\Pi$ and $I-\Pi$. Since $\norm{L_g}\Le2$, we get
+\[
+ \begin{aligned}
+  \norm{L_g C}_2
+   &\Le\norm{L_g\Pi}_2\norm{C}+2\norm{(I-\Pi)C}_2
+       \Le R^{.001-85}\sqrt f+2R^{-87}\sqrt J,\\
+  \norm{C L_g}_2
+   &\Le\norm{L_g C}_2+\norm{[C,U_g]_{\mathrm{add}}}_2
+       \Le\norm{L_g C}_2+R^{-1140}\sqrt J.
+ \end{aligned}
+\]
+Their sum is at most $R^{-80}\sqrt f$ by $J\Le .001 f$.
+\end{proof}
+
+The projection in \eqref{eq:path-rank} acts on the output space of the segment. We ask whether any short nonidentity element acts nearly as a scalar on its range.
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::def::separation
+\begin{definition}\label{def:19-3-separation}
+A segment $b$ separates if, on the complexification, for every $1\ne g\in D_{R^{1/8}}$ and every $\zeta\in\mathbb C$ with $|\zeta|=1$,
+\begin{equation}\label{eq:separates}
+ \norm{(U_g-\zeta I)\Pi_b}_2>R^{-90}\sqrt f.
+\end{equation}
+A path separates if it has a separating segment. Thus failure of separation gives, for each segment separately, a nonidentity label and a unit phase for which the norm is at most $R^{-90}\sqrt f$.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::def::pair
+\begin{definition}\label{def:19-3-pair}
+For $0\Le i<m$ write the three consecutive centers of the pair of segments $2i+1,2i+2$ as
+\[
+ z_i=w_{2i},\qquad z'_i=w_{2i+1},\qquad z_{i+1}=w_{2i+2}.
+\]
+For $0<s\Le R^{.335}$ a label $g$ is admissible for this pair at scale $s$ if
+\begin{equation}\label{eq:admissible-pair}
+ \ell_{z_i}(g)\Le s,\qquad
+ \max_{b\in\{2i+1,2i+2\}}\norm{L_g\Pi_b}_2\Le R^{-85}\sqrt f.
+\end{equation}
+Then \eqref{eq:path-commutators} and \eqref{eq:path-kernel} apply to $g$ in both segments, since $z_i$ is at or before each start.
+\end{definition}
+\fi
+
+\section{Linearization in random directions}\label{sec:pp-19-4}
+\ifoutline\else
+The true second derivative controls bounded deterministic perturbations. For random directions, a sharper estimate uses the trace of a local Gaussian derivative on a neighborhood. We compare an empirical average of derivatives with the true derivative by conditioning on the observations.
+
+% PP Pseudo-Proofs/19_paths/4_linearization.md#19_paths/4_linearization::def::subgaussian
+\begin{definition}\label{def:19-4-subgaussian}
+A centered real random vector $d$ has subgaussian variance proxy $q>0$ if
+\begin{equation}\label{eq:proxy}
+ \mathbb E\exp\langle h,d\rangle\Le\exp(q\norm{h}^2/2)
+                 \qquad\text{for every real vector }h.
+\end{equation}
+If $A$ is a fixed linear map and $\norm{A}\Le b$ for some $b>0$, then $Ad$ has proxy $b^2 q$ by testing against $A^*h$.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/4_linearization.md#19_paths/4_linearization::def::observation
+\begin{definition}\label{def:19-4-observation}
+For finite laws $\mu,\nu$ with $\mu$ supported on the support of $\nu$, use
+\[
+ D(\mu\Vert\nu)=\sum_{\mu_i>0}\mu_i\log(\mu_i/\nu_i).
+\]
+For positive densities $p,r$ use $D(p\Vert r)=\int p(y)\log(p(y)/r(y))\,\D y$. Let $X$ be a finite random variable with probabilities $p_x>0$ on its support. An observation $Y$ is either finite or, given $X=x$, has a nonsingular Gaussian law on a common real Euclidean space. Write $p(y\mid x)$ for its conditional mass or density, $p(y)=\sum_x p_x p(y\mid x)$, and $p(x\mid y)=p_xp(y\mid x)/p(y)$ for $p(y)>0$. Put
+\[
+ \mathsf I(X;Y)=\mathbb E_Y D\bigl(p(\cdot\mid Y)\Vert(p_x)_x\bigr),
+\]
+where the first law in $D$ is the conditional law of $X$. For finite $Y$ this is the mutual information of Definition~\ref{def:20-1-information}, as expanding the logarithm of $p(y\mid x)/p(y)$ gives $\mathsf H(Y)-\mathsf H(Y\mid X)$.
+\end{definition}
+
+% PP Pseudo-Proofs/19_paths/4_linearization.md#19_paths/4_linearization::lem::entropy
+\begin{lemma}\label{lem:19-4-entropy}
+Use a finite input $X$ and an observation $Y$ as in Definition~\ref{def:19-4-observation}.
+\begin{enumerate}
+\item For finite laws $\mu,\nu$ as in Definition~\ref{def:19-4-observation} and any real function $g$ on their finite space,
+\begin{equation}\label{eq:change-law}
+ \mathbb E_\mu g\Le D(\mu\Vert\nu)+\log\mathbb E_\nu e^g.
+\end{equation}
+Equality holds exactly when $\mu$ has density $e^g/\mathbb E_\nu e^g$ relative to $\nu$.
+\item Let $r$ be any positive reference law on the finite output set or any nonsingular Gaussian reference law in the continuous case. Then
+\begin{equation}\label{eq:reference-law}
+ \mathsf I(X;Y)
+     = \mathbb E_X D(p(\cdot\mid X)\Vert r)-D(p(\cdot)\Vert r)
+     \Le \mathbb E_X D(p(\cdot\mid X)\Vert r),
+\end{equation}
+where both divergences on the right concern laws of $Y$.
+\item If $d=d(X)$ is centered with proxy $q$, then
+\begin{equation}\label{eq:posterior-mean}
+ \mathbb E dd^*\preceq qI,\qquad
+ \mathbb E\norm{\mathbb E(d\mid Y)}^2\Le 2q\mathsf I(X;Y).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Changing measure.} Relative entropy is nonnegative, since the expectation of $u\log u$ for the likelihood ratio $u$ under the second law is at least $(\mathbb E u)\log(\mathbb E u)=0$ by convexity. Equality requires $u=1$ almost surely by strict convexity. Apply this to $\mu$ and the law with density $e^g/\mathbb E_\nu e^g$ relative to $\nu$ and expand.
+
+\noindent\textup{(2)}\enspace \emph{Reference law.} Under the joint law,
+\[
+ \log\frac{p(Y\mid X)}{r(Y)}
+ =\log\frac{p(X\mid Y)}{p_X}+\log\frac{p(Y)}{r(Y)},
+\]
+with $p_X$ denoting $p_x$ evaluated at $X=x$. Take expectations and use Definition~\ref{def:19-4-observation} and nonnegativity of the last expected logarithm from the same convexity argument. The integrals exist in the Gaussian case since the logarithms of the densities and of their finite mixture grow at most quadratically, using any one positive-weight component for a lower bound on the mixture.
+
+\noindent\textup{(3)}\enspace \emph{Covariance and posterior mean.} For any fixed $h$ compare second derivatives at zero of $\mathbb E e^{t\langle h,d\rangle}$ and $e^{q t^2\norm{h}^2/2}$. The functions agree at zero and the second majorizes the first by \eqref{eq:proxy}, so $\mathbb E\langle h,d\rangle^2\Le q\norm{h}^2$. For fixed $y$ let $m_y=\mathbb E(d\mid Y=y)$. Apply part~1 to the conditional law of $X$ relative to its marginal with $g(x)=\langle h,d(x)\rangle$. Then
+\[
+ \langle h,m_y\rangle\Le D\bigl(p(\cdot\mid y)\Vert(p_x)_x\bigr)
+                        +q\norm{h}^2/2.
+\]
+Take $h=m_y/q$ and average over $Y$ to obtain the second bound.
+\end{proof}
+
+% PP Pseudo-Proofs/19_paths/4_linearization.md#19_paths/4_linearization::lem::matrix
+\begin{lemma}\label{lem:19-4-matrix}
+Let $d=d(X)$ have subgaussian proxy $1/N$ with $N>0$ for a finite input $X$. Let $H=H(Y)$ be a measurable real matrix depending only on an observation $Y$, with $\norm{H}\Le4$. Then
+\begin{equation}\label{eq:observed-matrix}
+ \mathbb E\norm{Hd}^2\Le\frac{64}{N}
+           \bigl(\mathsf I(X;Y)+\mathbb E\norm{H}_2^2/32\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed matrix $A$ with $\norm{A}\Le4$ let $s_\nu$ be its singular values and introduce an independent standard Gaussian $Z$ in its output space. The Gaussian moment formula, Definition~\ref{def:19-4-subgaussian} and orthogonal diagonalization give
+\[
+ \begin{aligned}
+  \mathbb E_X e^{N\norm{Ad}^2/64}
+    &=\mathbb E_{X,Z}\exp\bigl(\sqrt{N/32}\langle A^*Z,d\rangle\bigr)\\
+    &\Le\mathbb E_Z e^{\norm{A^*Z}^2/64}
+      =\prod_\nu(1-s_\nu^2/32)^{-1/2}
+      \Le e^{\norm{A}_2^2/32}.
+ \end{aligned}
+\]
+Indeed each factor comes from the one-dimensional Gaussian integral, and $-\log(1-t)\Le 2t$ for $0\Le t\Le1/2$, including $t=s_\nu^2/32$. For fixed $y$ use $A=H(y)$ and apply \eqref{eq:change-law} to the conditional law of $X$ given $y$ relative to its marginal, with $g(x)=N\norm{A d(x)}^2/64$. The preceding estimate bounds the logarithmic moment under the marginal. Integrating over $y$ gives the claim by Definition~\ref{def:19-4-observation}.
+\end{proof}
+
+For a random direction the inverse point $y(x)$ and the direction are dependent. We estimate the change of derivative using samples near the inverse point. We bound the effect of this dependence by the mutual information in \eqref{eq:observed-matrix}.
+
+% PP Pseudo-Proofs/19_paths/4_linearization.md#19_paths/4_linearization::lem::direction
+\begin{lemma}\label{lem:19-4-direction}
+Let $\widehat B$ be a step at $w$. Suppose $0<s\Le R^{.4}$, $a\in E$ is fixed with $\norm{a-w}\Le 100R^{.001}s$, and $A$ is a deterministic linear map of norm at most $R^{.001}$. Let $d$ be a centered finitely supported random vector in $E$ with $\norm{d}\Le100$ and subgaussian proxy $R^{45}/J$. Put $d'=Ad$. Then
+\begin{equation}\label{eq:one-direction}
+ \norm{\widehat B(a+s d')-\widehat B(a)-sD\widehat B(w)d'}_{L^2}
+                                                  \Le s R^{-200},
+\end{equation}
+where the $L^2$ norm is the square root of the expectation of the squared Euclidean norm.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Reduction to the derivative of the Gaussian average.} Fix $0\Le u\Le1$ and put $x=a+us d'$. Every such point satisfies $\norm{x-w}\Le 200R^{.001}s<R$. For the local map $B$ the inverse difference formula of Lemma~\ref{lem:19-2-calculus} gives
+\[
+ \begin{aligned}
+ (DB(x)-DB(w))d'
+    &=(1+\epsilon)\epsilon(T_x+\epsilon I)^{-1}(T_x-T_w)b,\\
+ b&=(T_w+\epsilon I)^{-1}d'.
+ \end{aligned}
+\]
+The outer matrix $(1+\epsilon)\epsilon(T_x+\epsilon I)^{-1}$ has norm at most two. The vector $b$ is a deterministic linear image of $d$ by a matrix of norm at most $\epsilon^{-1}R^{.001}$. By Definitions~\ref{def:19-4-subgaussian} and~\ref{def:19-2-local} its proxy can be taken as
+\[
+ N^{-1}=R^{46}/J
+ \qquad\text{since}\qquad
+ R^{45+.002}\epsilon^{-2}\Le R^{45+.002+.02}\Le R^{46}.
+\]
+\noindent\textup{(2)}\enspace \emph{Observation of the inverse point.} Let the finite input be $d$ itself. Conditionally on $d$ draw $n_s=\lceil R^{500}\rceil$ independent vectors $Y_l$ of law $\mathcal N(y(x),tI)$, and let $Y$ denote their tuple. Use as reference the product Gaussian with the same covariances and mean $y(a)$ in each coordinate. For two Gaussian laws of covariance $tI$ with means $v_1,v_2$, the log density ratio at a sample $y$ is $(\norm{y-v_2}^2-\norm{y-v_1}^2)/(2t)$. Its expectation under the first law is $\norm{v_1-v_2}^2/(2t)$.
+
+The logarithms add for products. Thus \eqref{eq:reference-law} gives
+\[
+ \begin{aligned}
+   \mathsf I(d;Y)
+       &\Le\frac{n_s}{2t}\mathbb E\norm{y(x)-y(a)}^2\\
+       &\Le\frac{2n_s}{t\epsilon^2}s^2\mathbb E\norm{d'}^2\\
+       &\ll J R^{500+.8+.002+.02-2300}\Le JR^{-1790}.
+ \end{aligned}
+\]
+Here we used the bound on $Dy$ from Lemma~\ref{lem:19-2-calculus} and $t^{-1}\Le2JR^{-2300}$ from Definition~\ref{def:19-2-local}.
+
+\noindent\textup{(3)}\enspace \emph{Second moment of an empirical derivative.} With $V_0$ the unsmoothed map of Definition~\ref{def:19-2-heat} for this local map, put
+\[
+ H(Y)=\frac1{n_s}\sum_{l=1}^{n_s} DV_0(Y_l)-T_w.
+\]
+Set the derivative equal to zero on its exceptional null set, which is harmless under every conditional Gaussian by Lemma~\ref{lem:19-2-calculus}. The matrix $H$ depends only on $Y$ and $\norm{H}\Le2c\Le4$. Moreover,
+\[
+ \mathbb E(H\mid d)=T_x-T_w,\qquad
+ \mathbb E\bigl(\norm{DV_0(Y_l)}_2^2\mid d\bigr)
+     \Le c\operatorname{tr}T_x,
+\]
+by the expectation formula for $DG_t$ in Lemma~\ref{lem:19-2-calculus} and $0\preceq DV_0\preceq cI$. Conditional independence makes the centered cross terms in the squared Hilbert--Schmidt norm vanish. The result is
+\[
+ \begin{aligned}
+   \mathbb E\norm{H}_2^2
+     &\Le\mathbb E\norm{T_x-T_w}_2^2+\frac{c}{n_s}\mathbb E\operatorname{tr}T_x\\
+     &\Le\frac{4c^2}{\epsilon^2t}\mathbb E\norm{x-w}^2+\frac{cJR^{.03}}{n_s}\\
+     &\ll J\bigl(R^{.02-2300+.8+.002}+R^{.03-500}\bigr)\ll JR^{-499}.
+ \end{aligned}
+\]
+The second line uses both the derivative continuity and inverse bounds of Lemma~\ref{lem:19-2-calculus}. The trace term uses Lemma~\ref{lem:19-2-nearby} at the varying point $x$, which lies within $R^4$ of $w$.
+
+\noindent\textup{(4)}\enspace \emph{Returning to the actual derivative.} Apply \eqref{eq:observed-matrix} to $b=b(d)$ and the observation $Y$. Since $b$ is fixed when conditioning on $d$, Jensen's inequality gives
+\[
+ \begin{aligned}
+   \mathbb E\norm{(T_x-T_w)b}^2
+     &\Le\mathbb E\norm{H b}^2\\
+     &\Le\frac{64}{N}\bigl(\mathsf I(d;Y)+\mathbb E\norm{H}_2^2/32\bigr)
+     \ll R^{-453}.
+ \end{aligned}
+\]
+Thus $\norm{(DB(x)-DB(w))d'}_{L^2}\ll R^{-453/2}$ by step~1. Use Definition~\ref{def:19-3-step} with the identity label at both $x$ and $w$ to replace these derivatives by $D\widehat B$. The additional $L^2$ error is at most $200R^{.001}e^{-JR/100}$. All estimates are uniform in $u$. The segment of inputs lies in the smooth neighborhood of the actual map. Hence
+\[
+ \widehat B(a+s d')-\widehat B(a)-sD\widehat B(w)d'
+    =s\int_0^1\bigl(D\widehat B(a+us d')-D\widehat B(w)\bigr)d'\,\D u.
+\]
+The $L^2$ triangle inequality for the integral gives the claimed bound for large $R$.
+\end{proof}
+
+% PP Pseudo-Proofs/19_paths/4_linearization.md#19_paths/4_linearization::prop::linearization
+\begin{proposition}\label{prop:19-4-linearization}
+Take any consecutive interval of a path, with initial center $w=u_l$, map $F=F_{l,n}$, and $C=DF(w)$. In particular for segment $b$ these are $w_{b-1},F_b,C_b$. Let $0<s\Le R^{.4}$.
+\begin{enumerate}
+\item For $\norm{h}\Le100s$,
+\[
+ \norm{F(w+h)-F(w)-Ch}\ll s^2 R^{-1148}\sqrt J.
+\]
+\item Suppose $a$ is deterministic with $\norm{a-w}\Le100s$. Let $d$ be centered and finitely supported with $\norm{d}\Le100$ and subgaussian proxy $R^{45}/J$. Then
+\begin{equation}\label{eq:random-direction}
+ \norm{F(a+s d)-F(a)-sCd}_{L^2}\Le s R^{-95}.
+\end{equation}
+In particular the bound applies with proxy $R^5/f$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Ordinary Taylor bound.} The segment from $w$ to $w+h$ lies in the smooth ball of Lemma~\ref{lem:19-3-intervals} as $100s<R^4$. The error equals
+\[
+ \int_0^1(1-u)D^2 F(w+uh)[h,h]\,\D u.
+\]
+The Hilbert--Schmidt bound in \eqref{eq:interval-derivative} with one argument fixed dominates the operator norm in the other, giving at most $\norm{h}^2 R^{-1148}\sqrt J/2$.
+
+\noindent\emph{Propagation of random errors.} Use the deterministic iterates $a_k=F_{l,k}(a)$ and random vectors $d_k=DF_{l,k}(w)d$ for $l\Le k\Le n$. At step $k>l$, Lemma~\ref{lem:19-3-intervals} gives
+\[
+ \norm{a_{k-1}-u_{k-1}}\Le100R^{.001}s,\qquad
+ \norm{DF_{l,k-1}(w)}\Le R^{.001}.
+\]
+By the chain rule $d_k=D\widehat B_k(u_{k-1})d_{k-1}$. Put $q_k=a_k+s d_k$. Apply \eqref{eq:one-direction} with $A=DF_{l,k-1}(w)$ to obtain
+\[
+ \norm{\widehat B_k(q_{k-1})-q_k}_{L^2}\Le s R^{-200}.
+\]
+For each $k$ the suffix $F_{k,n}$ is globally $R^{.001}$-Lipschitz by Lemma~\ref{lem:19-3-intervals}. Telescoping gives
+\[
+ F(a+sd)-F(a)-sCd
+    =\sum_{k=l+1}^n
+        \bigl(F_{k,n}(\widehat B_k(q_{k-1}))-F_{k,n}(q_k)\bigr).
+\]
+This bounds the $L^2$ norm by $R^{.02+.001}s R^{-200}\Le sR^{-95}$ since there are at most $R^{.02}$ steps. This includes the empty interval. The smaller proxy $R^5/f$ suffices by $J\Le .001 f$ for the increment in \eqref{eq:increment}. Every one-step error was estimated after integrating the derivative difference with a factor $s$, so the argument is uniform down to arbitrarily small positive $s$.
+\end{proof}
+\fi
+
+\section{The path for a large generating set}\label{sec:pp-19-5}
+\ifoutline\else
+We return to the scales \eqref{eq:radii}. A small logarithmic increment over the range from $1$ to $R^{1200}$ gives the upper bound on $J$. To get the lower bound we use the restriction on normal subgroups of the current quotient.
+
+% PP Pseudo-Proofs/19_paths/5_setting.md#19_paths/5_setting::as::large
+\leavevmode\phantomsection\label{hyp:19-5-large}%
+Take a state as in Definition~\ref{def:12-1-state} satisfying \eqref{eq:query}, with $A=D_1$, $b=f\Ge b_*$ and
+\begin{equation}\label{eq:large-balls}
+ h(D_{R^{1200}})\Le1.001f,\qquad
+ h(D_s)\Le f s^{1/\ell}\quad(R^{1200}\Le s\Le U_*).
+\end{equation}
+Use $v=p/r$ for the vector in the action.
+
+% PP Pseudo-Proofs/19_paths/5_setting.md#19_paths/5_setting::lem::unsaturated
+\begin{lemma}\label{lem:19-5-unsaturated}
+Under the large table assumptions the increment hypotheses hold for the action of the state, with
+\[
+ J=h(D_{R^{1154}})-h(D_{R^{1134}}).
+\]
+Consequently there is a path as in Proposition~\ref{prop:19-3-paths}.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:10-1-slack}, $1\Le m\Le R^{.001}$ and $R^{1200}<U_*$. The upper bound $J\Le.001 f$ follows from \eqref{eq:large-balls} and monotonicity.
+
+If $J<\log 2$, put $B=D_{R^{1134}}$. For $y\in B^3\setminus B^2$ the sets $B$ and $yB$ are disjoint and lie in $D_{R^{1154}}$, contradicting $J<\log 2$. Thus $B^3=B^2$ and $B^2=\langle B\rangle=Q$ because $A\subseteq B$.
+
+But $B^2\subseteq D_{U_*}$ consists of elements of original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. Applied to $Q$ itself, Proposition~\ref{prop:11-3-exclusion} would give $Q=1$, impossible for a state. This proves the lower bound. Apply Proposition~\ref{prop:19-3-paths} to the orthogonal action of Definition~\ref{def:12-1-state}.
+\end{proof}
+
+% PP Pseudo-Proofs/19_paths/5_setting.md#19_paths/5_setting::as::active
+\leavevmode\phantomsection\label{hyp:19-5-active}%
+In this setting, including \eqref{eq:large-balls}, assume there are no elements $x,y$ disjoint in $Q$ with $x\in D_{R^{1200}}$ and $|y|\Le P^6$. We call these the large table hypotheses with no disjoint pair. Fix a path satisfying the estimates of Proposition~\ref{prop:19-3-paths} for the action of the state. The increment assumptions are valid by Lemma~\ref{lem:19-5-unsaturated}. Use $A_0=D_1$ for the generating table when other alphabets occur.
+\fi

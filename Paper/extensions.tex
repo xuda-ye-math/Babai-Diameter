@@ -4,59 +4,26 @@
 \else
   \addtocontents{toc}{\protect\NextContentsPage}
 \fi
-\part{Commuting samples and measurements}\label{part:phases}
-\input{chapters/17-extraction}
-\input{chapters/18-scales}
-\input{chapters/19-sampling}
+\part{Entropy and centralizers}\label{part:entropy}
+\input{chapters/14-entropy}
+\input{chapters/15-decreases}
+\input{chapters/16-orders}
+\input{chapters/17-windows}
+
+\ifnum\StopAfterPart>5
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Derived length and conjugation}\label{part:actions}
+\input{chapters/18-depth}
+\input{chapters/19-clusters}
+\input{chapters/20-packing}
+\input{chapters/21-common-orbit}
+\fi
 
 \ifnum\StopAfterPart>6
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Phases and centralizers}\label{part:return}
-\input{chapters/20-phase-recovery}
-\input{chapters/21-centralizers}
-\input{chapters/22-exclusion}
-\fi
-
-\ifnum\StopAfterPart>7
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Invariant flags}\label{part:flags}
-\input{chapters/23-flags}
-\input{chapters/24-lifting}
-\fi
-
-\ifnum\StopAfterPart>8
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{The extremal group}\label{part:comparison}
-\input{chapters/25-comparison}
-\input{chapters/26-volume}
-\fi
-
-\ifnum\StopAfterPart>9
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Ranks under restriction}\label{part:descent}
-\input{chapters/27-rank-levels}
-\input{chapters/28-compression}
-\fi
-
-\ifnum\StopAfterPart>10
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Growth at a polynomial radius}\label{part:growth}
-\input{chapters/29-orbit}
-\input{chapters/30-growth}
-\fi
-
-\ifnum\StopAfterPart>11
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{Models on one orbit}\label{part:coordinate}
-\input{chapters/31-selection}
-\input{chapters/32-reduced-models}
-\input{chapters/33-matching}
-\fi
-
-\ifnum\StopAfterPart>12
-\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
-\part{The return to the original group}\label{part:iteration}
-\input{chapters/34-transfer}
-\input{chapters/35-coordinate}
-\input{chapters/36-diameter}
+\part{Paths and the diameter bound}\label{part:iteration}
+\input{chapters/22-paths}
+\input{chapters/23-conjugates}
+\input{chapters/24-separation}
+\input{chapters/25-bound}
 \fi

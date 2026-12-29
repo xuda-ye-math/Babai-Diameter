@@ -1,0 +1,425 @@
+\chapter{Matrix coefficients and small centralizers}\label{sec:tests}
+\ifoutline\else
+Suppose that the logarithm of the volume of a ball increases by a small proportion when we enlarge the radius. We consider a map from the larger ball into the unitary group whose multiplication error is small on vectors of bounded density. Suppose a state of density at most one has coefficients bounded away from one in modulus on certain differences. If the corresponding centralizers are small, we can change the state to make these coefficients exponentially small. Comparing two moments of independent translates then gives a lower bound on the dimension.
+\fi
+
+\section{Moments of translates}\label{sec:131}
+\ifoutline\else
+We allow an error of multiplication that is small when applied to vectors of bounded density. The normalization of density may depend on the map. In particular the estimates apply to errors measured in normalized Hilbert--Schmidt norm.
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::def::density
+\begin{definition}\label{def:8-1-density}
+Let $\Omega$ be a symmetric subset of a finite group $G$ containing $1$. Let $\pi:\Omega\to\mathrm U(d)$ preserve the identity and inversion, and let $a_0>0$. We call any complex matrix $v$ with $d$ rows, finitely many columns and $\norm{v}_2=1$ a unit matrix vector. Its state, coefficient and density are
+\begin{equation}\label{eq:density}
+ \rho=vv^*,\qquad F_v(x)=\langle v,\pi(x)v\rangle
+       =\operatorname{tr}(\rho\pi(x)),\qquad
+ \beta(v)=a_0\norm{\rho}=a_0\norm{v}^2.
+\end{equation}
+Every state occurs by taking $v=\sqrt\rho$. For $x,y,xy\in\Omega$ write $\mathcal L(x,y)=\pi(x)\pi(y)-\pi(xy)$. For every contraction $T$ on $\mathbb C^d$,
+\[
+ \norm{\mathcal L(x,y)Tv}_2
+   \Le\min\biggl\{\norm{\mathcal L(x,y)},\frac{\norm{\mathcal L(x,y)}_2}{\sqrt{a_0}}\sqrt{\beta(v)}\biggr\}.
+\]
+Indeed $\norm{Tv}_2\Le1$ and $\norm{Tv}\Le\norm{v}$, so the two bounds follow by using the operator norm on the first and on the second factor, respectively.
+\end{definition}
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::as::screen
+\leavevmode\phantomsection\label{hyp:131-screen}%
+Consider a sequence of increasing balls $(V_s)_{s>0}$ in finite groups $G$ with $w\to\infty$. Let $n\Ge\lceil w^2\rceil$ be an integer and $L\Ge20n^2$ a real radius. Require
+\begin{equation}\label{eq:slow-volume}
+ H=\log |V_1|,\qquad w^2=o(H),\qquad \log|V_L|=H+o(H).
+\end{equation}
+The default choices are $n=\lceil w^2\rceil$ and $L=w^6$, which satisfy the radius condition eventually. Use $\pi,\Omega,d,a_0$ as in Definition~\ref{def:8-1-density}, with $\Omega\supseteq V_L$. For every fixed $B_0\Ge1$ assume that eventually
+\begin{equation}\label{eq:vector-error}
+ \norm{\mathcal L(x,y)Tv}_2\Le\sqrt{B_0}\,\epsilon,\qquad \epsilon=e^{-100w},
+\end{equation}
+whenever $x,y,xy\in\Omega$, $\beta(v)\Le B_0$ and $T$ is a contraction. The bound holds, for example, under an operator norm error $\epsilon$ or a Hilbert--Schmidt error $\sqrt{a_0}\epsilon$. When $a_0=d$, the latter is an error $\epsilon$ in normalized Hilbert--Schmidt norm. All estimates below hold for sufficiently large indices. For vectors of bounded density they are uniform for each fixed density bound, even if the number of columns varies.
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::def::retained
+\leavevmode\phantomsection\label{def:131-retained}%
+Use integer indices $0\Le i<n$ in both minimizations. Minimize $\log(|V_{b+2}|/|V_b|)$ over $b=1+2i$. With this $b$ minimize $\log(|V_{r+b}|/|V_r|)$ over $r=(1+i)b$. Ties may be resolved arbitrarily. Put
+\begin{equation}\label{eq:test-sets}
+ A=V_1,\qquad B=V_b,\qquad D=V_r,\qquad C_s=V_{sr}.
+\end{equation}
+Form the kernel $N$ and the set $\mathcal X$ of retained differences by \eqref{eq:difference-kernel} and \eqref{eq:retained-differences} with these $A,B,D$. Keep the corresponding ratios $M_1,M_2$. For unit matrix vectors put
+\begin{equation}\label{eq:test-maximum}
+ t(v)=\max_{x\in\mathcal X}|F_v(x)|,\qquad
+ p=2\biggl\lfloor\frac{H}{2000w}\biggr\rfloor.
+\end{equation}
+We take empty maxima of nonnegative quantities to be zero. The order $p$ is even and $p\sim H/(1000w)$, so $w=o(p)$ and $p=o(H)$. Since $1\Le b\Le r\Le n(2n-1)$, the ball $C_6$ is contained in $V_L$.
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::lem::kernel_bounds
+\begin{lemma}\label{lem:8-1-kernel-bounds}
+The choices of radii give $\log(M_1 M_2)=o(H/n)$ and
+\[
+ N\succeq\mathbf1\mathbf1^\top,\qquad N(a,a)=e^{o(H)}.
+\]
+\end{lemma}
+\begin{proof}
+For each of the two radii defining $B,D$ in \eqref{eq:test-sets}, the logarithmic increments telescope. Their last endpoints are $2n+1$ and $(n+1)b$, both at most $L$. Each sum is at most $\log |V_L|-H=o(H)$, so each minimum is $o(H/n)$. The inclusions $AB^{-1}A^{-1}\subseteq V_{b+2}$ and $B^{-1}D\subseteq V_{r+b}$ thus give the bound on $M_1 M_2$, since each ratio is at least one. Part~1 of Lemma~\ref{lem:52-three-sets} gives positivity after subtraction of the constant matrix, and the diagonal lies between $1$ and $|V_L|/|A|$.
+\end{proof}
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::as::fibers
+\leavevmode\phantomsection\label{hyp:8-1-fibers}%
+Throughout the rest of this chapter we assume, in addition to \eqref{eq:slow-volume} and \eqref{eq:vector-error}, that
+\begin{equation}\label{eq:test-fibres}
+ \max_{x\in\mathcal X}\log c_B(x)
+      =\max_{x\in\mathcal X}\log|C_G(x)\cap BB^{-1}|=o(H/w).
+\end{equation}
+A sufficient condition is $\max_{1\ne x\in V_L}\log |C_G(x)\cap V_L|=o(H/w)$, since $\mathcal X\subseteq V_2$ and $BB^{-1}\subseteq V_{2b}\subseteq V_L$.
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::lem::test_probabilities
+\begin{lemma}\label{lem:131-test-probabilities}
+The off-diagonal entries of $N$ lie in $[0,e^{o(p)}]$. For each $x\in\mathcal X$ and each $E\subseteq D$ with $|E|\Ge e^{-4w}|D|$, some right translate $Ak\subseteq C_3$ has the following property. Independent uniform $Y,Y'$ on it satisfy
+\[
+ \Pr\bigl\{Y^{-1}Y'\in\{g^{-1}xg:g\in E\}\bigr\}\Ge e^{-o(p)}.
+\]
+\end{lemma}
+\begin{proof}
+All entries are nonnegative by part~1 of Lemma~\ref{lem:52-three-sets}. For any off-diagonal entry at least $1/2$, its difference $x$ belongs to $\mathcal X$. By Lemma~\ref{lem:8-1-kernel-bounds} and \eqref{eq:test-fibres}, $\log M_1=o(H/n)=o(p)$ and $\log c_B(x)=o(p)$. Taking $T=G$ in part~2 of Lemma~\ref{lem:52-three-sets} bounds $N_x$ by $M_1 c_B(x)\Le e^{o(p)}$.
+
+For every such difference, part~3 of Lemma~\ref{lem:52-three-sets} gives a translate in $AB^{-1}D\subseteq C_3$ and probability at least
+\[
+ \frac{e^{-4w}}{2M_1 M_2 c_B(x)}=e^{-o(p)},
+\]
+since $w=o(p)$. This estimate allows all the conjugate values in the event, irrespective of their own kernel entries.
+\end{proof}
+
+The estimate for a random difference is useful even if the two samples are independent only after conditioning. The diagonal contribution in the kernel calculation is determined by the mean conditional collision probability.
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::lem::posterior
+\begin{lemma}\label{lem:131-posterior}
+Let $v$ be a unit matrix vector of bounded density and $\max(t(v),e^{-3w})\Le u\Le1$. Let $q$ be a random probability distribution on $A$. Given $q$, sample $U,U'$ independently with law $q$. If
+\[
+ \Pr(U=U')=\mathbb E\sum_{a\in A}q(a)^2\Le e^{-3H/4},
+\]
+then
+\[
+ \bigl\lVert \langle\pi(U)v,\pi(U')v\rangle\bigr\rVert _{L^p}\Le (1+o(1))u.
+\]
+\end{lemma}
+\begin{proof}
+Write $\Phi(z)=z^{\otimes p/2}\otimes\bar z^{\otimes p/2}$ in the tensor product of the matrix Hilbert space and its conjugate, with $p/2$ copies of each. Put
+\[
+ R(a,a')=|\langle\pi(a)v,\pi(a')v\rangle|^p
+        =\langle\Phi(\pi(a)v),\Phi(\pi(a')v)\rangle.
+\]
+Then $R$ is a Gram matrix. By Lemma~\ref{lem:8-1-kernel-bounds}, $N-\mathbf1\mathbf1^\top$ is also a Gram matrix. Their entrywise product is positive semidefinite by tensoring the two families of vectors. Test this product against $q$ and average to get
+\[
+ \mathbb E R(U,U')\Le\mathbb E\bigl[N(U,U')R(U,U')\bigr].
+\]
+On the right the diagonal contributes at most $e^{-3H/4+o(H)}$. Off-diagonal entries with $N<1/2$ contribute at most $\frac12\mathbb E R(U,U')$. For the other pairs $a^{-1}a'\in\mathcal X$. The bound \eqref{eq:vector-error} on $v$ and exact inversion give
+\[
+ \big|\langle\pi(a)v,\pi(a')v\rangle-F_v(a^{-1}a')\big|
+ \Le\norm{\mathcal L(a^{-1},a')v}_2=O(\epsilon).
+\]
+Taking the power after this comparison and using the off-diagonal bound in Lemma~\ref{lem:131-test-probabilities} gives
+\[
+ \tfrac12\mathbb E R(U,U')\Le
+       e^{o(p)}(u+O(\epsilon))^p+e^{-3H/4+o(H)}.
+\]
+On taking $p$-th roots, the diagonal term contributes at most $e^{-(750+o(1))w}=o(e^{-3w})$. The other term contributes $(1+o(1))u$ because $2^{1/p}=1+o(1)$ and $\epsilon=o(u)$. This argument is uniform in $q$ and imposes no upper bound on $p\epsilon$.
+\end{proof}
+
+We transfer the estimate from $A$ to another distribution. Multiplying a sample by the inverse of a uniform element of $A$ gives an observation from which we can bound the conditional collision probability by counting.
+
+% PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::lem::translated
+\begin{lemma}\label{lem:131-translated}
+Let $v$ be a unit matrix vector of bounded density with $\max(t(v),e^{-3w})\Le u\Le1$. Let $Y,Y'$ be independent with the same law supported on $S\subseteq\Omega$. Fix $k\in\Omega$ such that $SkA^{-1}\subseteq\Omega$. Suppose
+\[
+ |SkA^{-1}|\max_y\Pr(Y=y)\Le e^{H/4}.
+\]
+Then
+\[
+ \bigl\lVert \mathbb E\pi(Y)\pi(k)v\bigr\rVert _2^2
+ \Le\bigl\lVert \langle \pi(Y)\pi(k)v,\pi(Y')\pi(k)v\rangle\bigr\rVert _{L^p}
+ \Le(1+o(1))u.
+\]
+In particular the hypotheses on $Y,k$ hold if $S\subseteq C_3$, $\max_y\Pr(Y=y)\Le e^{-7H/8}$ and $k\in V_2$.
+\end{lemma}
+\begin{proof}
+Take $U$ uniform on $A$ independently of $Y$ and observe $Z=YkU^{-1}$. The conditional law $q_Z$ of $U$ given $Z$ satisfies
+\[
+ \begin{aligned}
+ \mathbb E\sum_a q_Z(a)^2
+ &\Le\mathbb E\max_a q_Z(a)
+    =\sum_z\max_a\Pr(U=a,Z=z) \\
+ &\Le |SkA^{-1}|\, e^{-H}\max_y\Pr(Y=y)\Le e^{-3H/4},
+ \end{aligned}
+\]
+since fixing $U,Z$ determines $Y$. Only values of $Z$ of positive probability matter.
+
+Write $z_Y=\pi(Y)\pi(k)v$. Given $Z$, take two independent samples $(Y_1,U_1),(Y_2,U_2)$ from the conditional law of $(Y,U)$. With the tensor map $\Phi$ in Lemma~\ref{lem:131-posterior}, conditional Jensen gives
+\[
+ \begin{aligned}
+ \mathbb E|\langle z_Y,z_{Y'}\rangle|^p
+  &=\norm{\mathbb E\Phi(z_Y)}^2
+    \Le \mathbb E\norm{\mathbb E(\Phi(z_Y)\mid Z)}^2\\
+  &=\mathbb E|\langle z_{Y_1},z_{Y_2}\rangle|^p.
+ \end{aligned}
+\]
+For each sample $Y_i k=ZU_i$ lies in $SkA^{-1}$ since $1\in A$. Comparing the two matrix products to $\pi(Y_i k)v$ costs $O(\epsilon)$ in Hilbert--Schmidt norm by \eqref{eq:vector-error}. All vectors have norm one. Thus the inner product on the right changes by $O(\epsilon)$ on replacing the two vectors by $\pi(Z)\pi(U_i)v$. Their common left factor cancels.
+
+Conditional on $Z$, the pair $(U_1,U_2)$ has law $q_Z\otimes q_Z$. This remains its conditional law given just $q_Z$, by conditioning again. Take the $L^p$ norm, use the triangle inequality and apply Lemma~\ref{lem:131-posterior} to $U_1,U_2$. This gives the upper estimate since $\epsilon=o(u)$. The lower estimate follows by averaging the independent inner product and bounding the absolute expectation by the $L^p$ norm.
+
+Finally, in the indicated special case $SkA^{-1}\subseteq C_6$, whose size is at most $e^{H+o(H)}$. The product of the size and maximum atom is then at most $e^{H/8+o(H)}\Le e^{H/4}$.
+\end{proof}
+\fi
+
+\section{Averages of conjugates and mixtures of states}\label{sec:132}
+\ifoutline\else
+Conjugate averaging cannot increase the density. It may fail to decrease the largest coefficient on $\mathcal X$. In that case we find a set of translates whose average has large norm, and use the corresponding positive contraction to change the state before averaging again. The relative increase in density will be bounded by a constant times the current maximum coefficient.
+
+% PP Pseudo-Proofs/8_moments/2_mixture.md#8_moments/2_mixture::def::averages
+\leavevmode\phantomsection\label{def:132-averages}%
+Keep the sets in \eqref{eq:test-sets} and the moment order in \eqref{eq:test-maximum}. A subset $E\subseteq C_3$ is admissible if $|E|\Ge e^{H-p}/2$. Put
+\[
+ M_E=|E|^{-1}\sum_{y\in E}\pi(y),\qquad B_E=M_E^*M_E.
+\]
+Each $M_E$ is a contraction and each $B_E$ a positive semidefinite contraction. For a unit matrix vector $v$ let $\mathsf T(v)$ be the horizontal concatenation of $\pi(g)v/\sqrt{|D|}$ over $g\in D$. It is a unit matrix vector with
+\begin{equation}\label{eq:averaged-state}
+ \mathsf T(v)\mathsf T(v)^*=\mathbb E_{g\in D}\pi(g)vv^*\pi(g)^*,
+ \qquad \beta(\mathsf T(v))\Le\beta(v).
+\end{equation}
+The expectation is uniform. The density estimate follows from convexity and unitary invariance of the operator norm.
+
+For a fixed $0<c<1$ put $\delta=c^2/10^8$ and $\theta=\delta/100$. Fix $0<\zeta<\theta$ with $3\zeta<c_\theta$ from Lemma~\ref{lem:51-two-moments}, and put $\eta=\zeta/4$.
+
+% PP Pseudo-Proofs/8_moments/2_mixture.md#8_moments/2_mixture::lem::cap
+\begin{lemma}\label{lem:132-cap}
+Suppose $e^{-2w}\Le t\Le1$ and $v$ is a unit matrix vector of bounded density. If $t(v)\Le 10t/c$ and $t(\mathsf T(v))\Ge(1-\eta)t$, some admissible $E$ satisfies
+\[
+ \norm{M_E v}_2^2\Ge(1-2\theta)t.
+\]
+\end{lemma}
+\begin{proof}
+\emph{From conjugates to pairs.} Choose $x\in\mathcal X$ realizing $t(\mathsf T(v))$, which is positive. Expanding \eqref{eq:averaged-state} gives
+\[
+ \begin{aligned}
+  (1-\eta)t
+   &\Le\bigl|\mathbb E_{g\in D}\langle v,\pi(g)^*\pi(x)\pi(g)v\rangle\bigr|\\
+   &\Le \bigl|\mathbb E_{g\in D} F_v(g^{-1}xg)\bigr|+O(\epsilon).
+ \end{aligned}
+\]
+Indeed $x\in V_2$ and $g\in C_1$, so $xg$ and $g^{-1}xg$ lie in $C_4$. Apply \eqref{eq:vector-error} first to $x,g$ and then to $g^{-1},xg$, each time on $v$. Since $\epsilon=o(t)$, the mean modulus of the coefficients is at least $(1-\zeta/3)t$. Each modulus is at most one. Hence a fraction at least $\zeta t/6\Ge e^{-4w}$ of the $g$ have modulus at least $(1-\zeta/2)t$.
+
+Apply Lemma~\ref{lem:131-test-probabilities} to this subset. There is a translate $Ak\subseteq C_3$ on which independent uniform samples $Y,Y'$ give
+\[
+ Z=|\langle\pi(Y)v,\pi(Y')v\rangle|,\qquad
+               \Pr\{Z\Ge (1-2\zeta/3)t\}\Ge e^{-o(p)}.
+\]
+Here $Y^{-1}Y'\in C_6$ and one multiplication on $v$ bounds the difference between $Z$ and $|F_v(Y^{-1}Y')|$ by $O(\epsilon)=o(t)$.
+
+\noindent\emph{Comparing two even moments.} Choose a fixed integer $J$ with $(1-\zeta)^{-J}>100/c$. Put $m_0=2\lfloor p/2^{J+1}\rfloor$, so $m_0\asymp p$ and $2^J m_0\Le p$. The probability bound gives $\norm{Z}_{L^{m_0}}\Ge(1-2\zeta/3)t e^{-o(p)/m_0}\Ge(1-\zeta)t$. Apply Lemma~\ref{lem:131-translated} with identity translation and $u=\max\{t(v),e^{-3w}\}$. The maximum point mass is $e^{-H}$. We obtain
+\[
+ (1-\zeta)t\Le\norm{Z}_{L^{m_0}}\Le\norm{Z}_{L^{2^Jm_0}}
+    \Le\norm{Z}_{L^p}\Le (1+o(1))10t/c.
+\]
+At some $m=2^i m_0$, $0\Le i<J$, we must have $\norm{Z}_{L^m}\Ge(1-\zeta)s$ with $s=\norm{Z}_{L^{2m}}$. Otherwise the ratio of the last to the first norm in the doubling sequence would exceed $100/c$, although it is at most $(1+o(1))10/(c(1-\zeta))$.
+
+\noindent\emph{A cap and an average.} Multiply each sampled vector by an independent uniform complex phase and take the underlying real vectors, with the real part of the Hilbert--Schmidt inner product. Call their inner product $Z_0$. Its $2m$-norm is at most $s$. Integrating the cosine over the phase difference gives
+\[
+ \mathbb E|Z_0|^m
+    =\mathbb E Z^m\int_0^{2\pi}\biggl(\frac{e^{i\varphi}+e^{-i\varphi}}{2}\biggr)^m
+                            \frac{\D\varphi}{2\pi}
+    =2^{-m}\binom{m}{m/2}\mathbb E Z^m\Ge\frac{\mathbb E Z^m}{m+1}.
+\]
+Only the constant term survives, and the middle binomial coefficient is the largest. Since $m\to\infty$, the $m$-norm is at least $(1-2\zeta)s$. Now $0<s\Le1$ and $2\zeta<c_\theta$. By Lemma~\ref{lem:51-two-moments} some real unit direction has squared projection greater than $(1-\theta)s$ with probability greater than $e^{-m}$ for a single phased sample.
+
+Fix a phase for which this probability over $Y$ alone exceeds $e^{-m}$. Keep the more frequent sign of the projection among the successful samples. This gives $E\subseteq Ak$ with $|E|\Ge e^{H-m}/2\Ge e^{H-p}/2$. The component of the phased average in that direction has modulus at least $\sqrt{(1-\theta)s}$. Removing the common phase preserves the norm, giving $\norm{M_Ev}_2^2\Ge (1-\theta)s\Ge(1-2\theta)t$.
+\end{proof}
+
+We compare two translated averages with the same conditional expectation. This bounds the distance between $B_E\gamma$ and $B_F\gamma$ when $M_E\gamma$ and $M_F\gamma$ have squared norms close to $t(\gamma)$.
+
+% PP Pseudo-Proofs/8_moments/2_mixture.md#8_moments/2_mixture::lem::agreement
+\begin{lemma}\label{lem:132-agreement}
+Let $\gamma$ be a unit matrix vector of bounded density and $t=t(\gamma)\Ge e^{-2w}$. For admissible $E,F$ put $q_E=\norm{M_E\gamma}_2^2$ and similarly for $F$. Uniformly for $k\in V_2$,
+\[
+ \norm{M_E\pi(k)\gamma}_2^2\Le (1+o(1))t.
+\]
+If $2\theta\Le\lambda<1$ and $q_E,q_F\Ge (1-\lambda)t$, then
+\begin{equation}\label{eq:agreement}
+ \norm{(B_E-B_F)\gamma}_2^2+
+   (q_E-\norm{B_E\gamma}_2^2)+(q_F-\norm{B_F\gamma}_2^2)
+       \Le14\lambda t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first estimate is Lemma~\ref{lem:131-translated} for the uniform law on $E$ with $u=t$, since $2e^{-H+p}\Le e^{-7H/8}$. For the second put $E_1=E$, $E_2=F$. Let $U,Y_1,Y_2$ be independent uniform samples on $A,E_1,E_2$ respectively. Observe $L_i=Y_i U^{-1}\in C_4$ for $i=1,2$. Fixing $U$ and both observations determines the $Y_i$, so
+\[
+ \begin{aligned}
+ \mathbb E\max_a\Pr(U=a\mid L_1,L_2)
+ &=\sum_{l_1,l_2}\max_a\Pr(U=a,L_1=l_1,L_2=l_2)\\
+ &\Le\frac{|C_4|^2}{|A||E||F|}
+ \Le 4e^{-H+2p+o(H)}\Le e^{-3H/4}.
+ \end{aligned}
+\]
+This bounds the mean conditional collision probability as well. Put $\xi_0=\mathbb E(\pi(U)\gamma\mid L_1,L_2)$. Its squared norm is the conditional expectation of the inner product for two independent draws from the conditional law. Averaging and using the $L^p$ bound of Lemma~\ref{lem:131-posterior} gives $\mathbb E\norm{\xi_0}_2^2\Le(1+o(1))t$.
+
+Set $W_i=\pi(L_i)^*M_{E_i}\gamma$. These vectors are functions of the observations and are independent given $U$. Since $L_i^{-1}=UY_i^{-1}$, \eqref{eq:vector-error} with contraction $M_{E_i}$ gives
+\[
+ \norm{W_i-\pi(U)\pi(Y_i)^*M_{E_i}\gamma}_2=O(\epsilon).
+\]
+Taking conditional expectations over $Y_i$ gives the second identity below. The third follows by first conditioning on both observations and then conditioning on $U$.
+\[
+ \begin{aligned}
+   \mathbb E\norm{W_i}_2^2&=q_{E_i},\\
+   \mathbb E(W_i\mid U)&=\pi(U)B_{E_i}\gamma+O(\epsilon),\\
+   \mathbb E\langle\xi_0,W_i\rangle
+       &=\mathbb E\langle\pi(U)\gamma,W_i\rangle
+         =\langle\gamma,B_{E_i}\gamma\rangle+O(\epsilon)
+         =q_{E_i}+O(\epsilon).
+ \end{aligned}
+\]
+The vector error is in Hilbert--Schmidt norm. Since $\lambda\Ge2\theta$ and $\epsilon=o(t)$,
+\[
+ \mathbb E\norm{W_i-\xi_0}_2^2\Le(1+o(1))t-q_{E_i}+O(\epsilon)
+     \Le3\lambda t.
+\]
+Consequently $\mathbb E\norm{W_1-W_2}_2^2\Le12\lambda t$ by the squared triangle inequality. Conditional independence given $U$ expresses the mean cross term as the mean inner product of the two conditional means. These have norms at most one. Hence
+\[
+ \begin{aligned}
+ q_E+q_F-2\operatorname{Re}\langle B_E\gamma,B_F\gamma\rangle
+   &=\mathbb E\norm{W_1-W_2}_2^2+O(\epsilon)\\
+   &\Le14\lambda t.
+ \end{aligned}
+\]
+Completing the square gives the claimed sum. Its three terms are nonnegative since $B_E^2\preceq B_E$ and $B_F^2\preceq B_F$.
+\end{proof}
+
+We use this agreement to choose one vector which has small average over every set where the original vector has nearly maximal average. We mix their states with a fixed weight.
+
+% PP Pseudo-Proofs/8_moments/2_mixture.md#8_moments/2_mixture::lem::mixture
+\begin{lemma}\label{lem:132-mixture}
+Fix $0<\alpha<1$. Suppose some unit matrix vector $\gamma_0$ satisfies $\beta(\gamma_0)\Le1$ and $t(\gamma_0)\Le1-\alpha$. For sufficiently large parameters there is a unit matrix vector $\gamma_*$ with
+\[
+ t(\gamma_*)<e^{-2w},\qquad \beta(\gamma_*)=O_\alpha(1).
+\]
+\end{lemma}
+\begin{proof}
+\emph{A residual vector.} Take $c=\alpha^2/4$. Choose $\delta,\theta,\zeta,\eta$ as above, depending only on $c$, and set $B_*=\exp(3\delta/(c\eta))$. Take the estimates in Lemmas~\ref{lem:132-cap} and~\ref{lem:132-agreement} uniformly up to density $B_*/c$, which is fixed. Consider a current vector $\gamma$ with $\beta(\gamma)\Le B_*$ and $e^{-2w}\Le t=t(\gamma)\Le1-\alpha$.
+
+If $t(\mathsf T(\gamma))<(1-\eta)t$, take $\gamma'=\mathsf T(\gamma)$. Otherwise Lemma~\ref{lem:132-cap} gives an admissible $E$ with $q_E=\norm{M_E\gamma}_2^2\Ge(1-2\theta)t$. By Lemma~\ref{lem:132-agreement} at $k=1$ we have $q_E\Le(1+o(1))t\Le1-\alpha/2$. Hence by Cauchy--Schwarz,
+\[
+ b_0=\norm{(I-B_E)\gamma}_2^2
+       \Ge (1-q_E)^2\Ge c,\qquad
+              \xi=(I-B_E)\gamma/\sqrt{b_0}.
+\]
+Since $0\preceq B_E\preceq I$, we have $b_0\Le1$ and $\beta(\xi)\Le\beta(\gamma)/b_0$.
+
+\noindent\emph{Two bounds for the residual.} For every admissible $F$ write $q_F=\norm{M_F\gamma}_2^2$. By contractivity and $\norm{B_E\gamma}_2^2\Le q_E$,
+\[
+ \norm{M_F\xi}_2^2\Le \frac{2}{b_0}(q_F+\norm{B_E\gamma}_2^2)
+    \Le10t/c,
+\]
+using $q_F\Le(1+o(1))t$ from Lemma~\ref{lem:132-agreement}. If $q_F\Ge(1-\lambda)t$ for $2\theta\Le\lambda<1$, write $I-B_E=(I-B_F)+(B_F-B_E)$. On the spectrum $0\Le s\Le1$ of $B_F$, the inequality $s(1-s)^2\Le s-s^2$ holds. Since $q_E\Ge(1-\lambda)t$ also, \eqref{eq:agreement} gives
+\[
+ \begin{aligned}
+  b_0\norm{M_F\xi}_2^2
+     &\Le 2\langle\gamma,B_F(I-B_F)^2\gamma\rangle
+                 +2\norm{(B_F-B_E)\gamma}_2^2\\
+     &\Le 2\bigl(q_F-\norm{B_F\gamma}_2^2+\norm{(B_F-B_E)\gamma}_2^2\bigr)
+                 \Le28\lambda t.
+ \end{aligned}
+\]
+We also need $t(\xi)\Le10t/c$. For $x\in\mathcal X$ the first estimate in Lemma~\ref{lem:132-agreement} gives
+\[
+ |\langle B_E\gamma,\pi(x)\gamma\rangle|
+   \Le\sqrt{q_E}\norm{M_E\pi(x)\gamma}_2\Le (1+o(1))t.
+\]
+For the other cross term, take the conjugate and use the same estimate at $x^{-1}\in V_2$. The term with $B_E\gamma$ on both sides has modulus at most $q_E$. Expanding $b_0 F_\xi(x)$ thus gives modulus at most $t+(3+o(1))t$, proving the bound.
+
+\noindent\emph{Strict decrease after mixing.} Concatenate $\sqrt{1-\delta}\,\gamma$ and $\sqrt\delta\,\xi$ horizontally to form $y$. Its state is $(1-\delta)\gamma\gamma^*+\delta\xi\xi^*$, so it is a unit matrix vector with
+\[
+ t(y)\Le10t/c,\qquad
+ \beta(y)\Le(1-\delta+\delta/b_0)\beta(\gamma)\Le B_*/c.
+\]
+If $t(\mathsf T(y))\Ge(1-\eta)t$, by Lemma~\ref{lem:132-cap} some admissible $F$ satisfies
+\[
+ (1-\delta)q_F+\delta\norm{M_F\xi}_2^2\Ge(1-2\theta)t.
+\]
+The first residual bound gives $q_F\Ge(1-2\theta-10\delta/c)t\Ge(1-\lambda)t$ with $\lambda=20\delta/c$. Since $2\theta\Le\lambda<1$, the second bound yields
+\[
+ \norm{M_F\xi}_2^2\Le28\lambda t/c=560t/10^8<t/10.
+\]
+Together with $q_F\Le(1+o(1))t$ this makes the weighted sum at most $(1-9\delta/10+o(1))t$, a contradiction since $2\theta=\delta/50$. Thus in this case we can take $\gamma'=\mathsf T(y)$.
+
+\noindent\emph{A uniform bound through the iteration.} In the mixed case $1-b_0=2q_E-\norm{B_E\gamma}_2^2\Le3t$, so $\delta(1/b_0-1)\Le 3\delta t/c$. By \eqref{eq:averaged-state}, averaging the conjugates does not increase density. Both choices of $\gamma'$ therefore give
+\[
+ t(\gamma')<(1-\eta)t,\qquad
+ \beta(\gamma')\Le(1+3\delta t/c)\beta(\gamma).
+\]
+Starting with $\gamma_0$, stop as soon as $t<e^{-2w}$. For every finite prefix of steps the sum of the starting values of $t$ is at most $\sum_{i\Ge0}(1-\eta)^i=1/\eta$. The product of these density factors is at most $\exp(3\delta/(c\eta))=B_*$, since $1+s\Le e^s$. Thus the density hypothesis for the next step holds inductively. Within $O_\alpha(w)$ steps the geometric decrease forces termination. The domain and the retained differences stay fixed throughout.
+\end{proof}
+\fi
+
+\section{Small coefficients and the dimension}\label{sec:133}
+\ifoutline\else
+A coefficient gap on the retained differences has two consequences. To obtain a single state with small coefficients throughout a ball, we control the sizes of conjugacy fibres on that ball. The dimension obstruction uses only the original retained differences.
+
+% PP Pseudo-Proofs/8_moments/3_detection.md#8_moments/3_detection::thm::detection
+\begin{proposition}\label{prop:133-detection}
+Use the balls and map of Section~\ref{sec:131} satisfying \eqref{eq:slow-volume}, \eqref{eq:vector-error} and \eqref{eq:test-fibres}. For a fixed $0<\alpha<1$ suppose there is a state $\rho_0$ with
+\[
+ a_0\norm{\rho_0}\Le1,\qquad
+ |\operatorname{tr}(\rho_0\pi(x))|\Le1-\alpha\quad(x\in\mathcal X).
+\]
+In particular, if $a_0=d$ and $d^{-1}|\operatorname{tr}\pi(x)|\Le1-\alpha$ for $1\ne x\in V_2$, one can take $\rho_0=I/d$.
+\begin{enumerate}
+\item If $\max_{1\ne x\in V_L}\log|C_G(x)\cap V_L|=o(H/w)$, then for all sufficiently large parameters there is a state $\rho$ with
+\[
+ a_0\norm{\rho}=O_\alpha(1),\qquad
+ |\operatorname{tr}(\rho\pi(z))|\Le 2e^{-w}
+               \quad(1\ne z\in V_2).
+\]
+More generally, the same conclusion on $V_a\setminus\{1\}$ holds under the initial hypotheses and the following additional conditions for some $s\Ge1$ and $a>0$, both allowed to vary.
+\[
+ V_{2s+a+1}\subseteq\Omega,\qquad
+ \log\frac{|V_{2s+a+1}|}{|V_s|}
+      +\max_{1\ne z\in V_a}\log|C_G(z)\cap V_{2s}|\Le H/4.
+\]
+\item The initial hypotheses alone are impossible when $w=\log(2d)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{A common state.} The vector $\sqrt{\rho_0}$ has density at most one and $t(\sqrt{\rho_0})\Le1-\alpha$ by \eqref{eq:density} and \eqref{eq:test-maximum}. Choose a unit matrix vector $\gamma$ by Lemma~\ref{lem:132-mixture}, giving $\beta(\gamma)=O_\alpha(1)$ and $t(\gamma)<e^{-2w}$.
+
+Use the more general hypotheses and take $g$ uniform on $V_s$. For fixed $1\ne z\in V_a$ put $Y=g^{-1}zg$. This lies in $S=V_{2s+a}$. If $g,g'$ give the same value of $Y$, then $gg'^{-1}\in C_G(z)\cap V_{2s}$. Fixing one of them bounds the size of that fibre by the size of this intersection. Thus
+\[
+ |SA^{-1}|\max_y\Pr(Y=y)
+   \Le\frac{|V_{2s+a+1}|}{|V_s|}\,|C_G(z)\cap V_{2s}|
+   \Le e^{H/4}.
+\]
+By Lemma~\ref{lem:131-translated} with $k=1$ and $u=e^{-2w}$,
+\[
+ \norm{(\mathbb E\pi(Y))\gamma}_2^2\Le(1+o(1))e^{-2w}.
+\]
+The distribution of $g$ is independent of the choice of $z$. Use the same state
+\[
+ \rho=\mathbb E_{g\in V_s}\pi(g)\gamma\gamma^*\pi(g)^*,
+\]
+for all $z$. By convexity $a_0\norm{\rho}\Le\beta(\gamma)$. Since $g,z,zg,g^{-1}zg$ all lie in $\Omega$, applying \eqref{eq:vector-error} on $\gamma$ first for $z,g$ and then for $g^{-1},zg$ gives
+\[
+ \begin{aligned}
+   |\operatorname{tr}(\rho\pi(z))|
+   &=\bigl|\mathbb E_g\langle\gamma,\pi(g)^*\pi(z)\pi(g)\gamma\rangle\bigr|\\
+   &\Le|\langle\gamma,(\mathbb E\pi(Y))\gamma\rangle|+O_\alpha(\epsilon)\\
+   &\Le (1+o(1))e^{-w}+O_\alpha(\epsilon)\Le 2e^{-w}.
+ \end{aligned}
+\]
+In the first formulation take $s=1$ and $a=2$. Then $2s+a+1=5\Le L$ and both terms in the required logarithmic bound are $o(H)$.
+
+\noindent\emph{The dimension obstruction.} The choice of $\gamma$ at the start of the proof uses only the initial hypotheses. For independent uniform $U,U'$ on $A$ the collision probability is $e^{-H}$. With no observation and $u=e^{-2w}$, Lemma~\ref{lem:131-posterior} gives
+\[
+ \norm{\langle\pi(U)\gamma,\pi(U')\gamma\rangle}_{L^2}
+ \Le\norm{\langle\pi(U)\gamma,\pi(U')\gamma\rangle}_{L^p}
+ \Le(1+o(1))e^{-2w}.
+\]
+The vectors $v_U=\pi(U)\gamma$ lie in the image of the linear map $M\mapsto M\gamma$ on complex $d\times d$ matrices, of dimension at most $d^2$ regardless of the number of columns of $\gamma$. Let $T$ be the average of the rank-one orthogonal projections onto $\mathbb C v_U$ in the matrix Hilbert space. It has trace one. Cauchy--Schwarz on its eigenvalues and independence give
+\[
+ d^{-2}\Le\operatorname{tr}(T^2)
+    =\mathbb E|\langle v_U,v_{U'}\rangle|^2.
+\]
+Thus $d^{-1}\Le(1+o(1))e^{-2w}$, impossible for $e^w=2d$.
+\end{proof}
+\fi

@@ -1,0 +1,215 @@
+\chapter{Moments and conjugates of a difference}\label{sec:moments}
+\ifoutline\else
+For a unitary representation $U$ and a unit vector $v$ we have $\langle U_av,U_{a'}v\rangle=\langle v,U_{a^{-1}a'}v\rangle$. We study the two sides of this identity separately. For vectors, a comparison of two moments gives a direction with many large projections. For group elements, we count how often a random difference belongs to a prescribed set of conjugates.
+\fi
+
+\section{Two even moments of an inner product}\label{sec:51}
+\ifoutline\else
+We work in finite-dimensional Hilbert spaces. The estimates are uniform in the dimension. For a scalar random variable $Z$ write $\norm{Z}_{L^p}=(\mathbb E|Z|^p)^{1/p}$. To compare the $m$th and $2m$th moments of a real inner product, we shall use two copies of a symmetric tensor of order $m$.
+
+% PP Pseudo-Proofs/4_caps/1_moments.md#4_caps/1_moments::def::slot_projection
+\leavevmode\phantomsection\label{def:51-slot-projection}%
+Let $E$ be a complex Hilbert space with inner product linear in the second argument and $m\Ge 1$ an integer. A symmetric tensor in $E^{\otimes m}$ is one fixed by all permutations of its slots. For a unit vector $w$, put $P_w=ww^*$. For $0<\delta<1$, let $\Pi_w$ be the projection in $E^{\otimes m}$ obtained by summing the tensor products of $m$ factors, each $P_w$ or $I-P_w$, in which at most $\delta m$ factors are $I-P_w$. The summands are mutually orthogonal.
+
+On two copies of $E^{\otimes m}$ let $S_i$ exchange their $i$th slots. Put
+\begin{equation}\label{eq:swap-projection}
+ \mathcal S=\prod_{i=1}^m \frac{I+S_i}{2}.
+\end{equation}
+This is an orthogonal projection because the factors are commuting orthogonal projections.
+
+The range of $\Pi_w$ consists of tensors with all but a small fraction of their slots in one direction, allowing a sum over the exceptional positions. If $\mathcal S$ preserves enough of the squared norm of $\psi\otimes\psi$, some such projection of $\psi$ must have appreciable mass. To find the direction we contract a small number of slots with Gaussian vectors.
+
+% PP Pseudo-Proofs/4_caps/1_moments.md#4_caps/1_moments::lem::symmetric_tensor
+\begin{lemma}\label{lem:51-symmetric-tensor}
+For fixed $0<\delta<1$ and $b>0$, there is no sequence of symmetric unit tensors $\psi\in E^{\otimes m}$, with $m\to\infty$ and possibly varying $E$, satisfying both
+\[
+ \norm{\mathcal S(\psi\otimes\psi)}^2\Ge e^{-o(m)},
+ \qquad
+ \sup_{\norm{w}=1}\norm{\Pi_w\psi}^2\Le e^{-bm}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{A random contraction.} Let $g_1,\ldots,g_m$ be independent standard complex Gaussian vectors, each with law $\nu$. In an orthonormal basis the entries are independent with density $\pi^{-1}e^{-|z|^2}$ on $\mathbb C$. The law is invariant under unitary changes of basis since the joint density depends only on the norm. In polar coordinates the squared modulus of each entry is exponential of mean one.
+
+Contract the first $i$ slots of $\psi$ by $g_1^*\otimes\cdots\otimes g_i^*$. Write the resulting tensor as $\sqrt{Q_i}\,\psi_i$ with $\psi_i$ of norm one, so $Q_0=1$ and $Q_m=|\langle g_1\otimes\cdots\otimes g_m,\psi\rangle|^2$. At $Q_i=0$ use any fixed unit tensor, since all further contractions then vanish.
+
+For $0\Le i<m$ write $\psi_i=\sum_k u_k\otimes e_k$ with $(e_k)$ an orthonormal basis of the last $m-i-1$ slots. Then $D_i=\sum_k u_k u_k^*$ is positive semidefinite of trace one. It satisfies $\langle\psi_i,(A\otimes I)\psi_i\rangle=\operatorname{tr}(D_i A)$ for every matrix $A$ on the next slot. With $\mathcal F_i$ the information in the first $i$ samples we have
+\[
+ Q_{i+1}=Q_i g_{i+1}^*D_i g_{i+1}.
+\]
+Conditionally on $\mathcal F_i$, the last factor is a convex combination of independent mean-one exponentials with weights the eigenvalues of $D_i$. Its variance is $\operatorname{tr}D_i^2$ since each exponential has variance one. Thus $Q_i$ is a nonnegative martingale and
+\begin{equation}\label{eq:contraction-moments}
+ \mathbb E(Q_{i+1}^2\mid\mathcal F_i)=Q_i^2(1+\operatorname{tr}D_i^2),
+ \qquad \mathbb E Q_i^3\Le 6^i.
+\end{equation}
+The cubic bound follows by conditioning and convexity, since the third moment of an exponential of mean one is six. Set $a_i=2^{-i}\mathbb E Q_i^2$. These numbers decrease weakly from one because $\operatorname{tr}D_i^2\Le1$. This estimate holds for any unit tensor.
+
+For a single Gaussian vector $g$, the matrix $\mathbb E(gg^*)^{\otimes 2}$ equals $I+S$ with $S$ the swap. Indeed its entry at row $(p,q)$ and column $(s,t)$ is $\delta_{ps}\delta_{qt}+\delta_{pt}\delta_{qs}$ by independence, circular symmetry and the fourth absolute moment two. Applying this identity in every slot gives
+\[
+ a_m=\langle\psi\otimes\psi,\mathcal S(\psi\otimes\psi)\rangle
+     =\norm{\mathcal S(\psi\otimes\psi)}^2.
+\]
+\noindent\emph{A nearly pure marginal.} Suppose both estimates of the lemma hold. Put $j=\lceil\sqrt{m(1-\log a_m)}\rceil$. Then $j=o(m)$ and $-\log a_m=o(j)$. Since $\sum_{i<j}\log(a_i/a_{i+1})\Le-\log a_m$, there is an $r<j$ for which $a_{r+1}/a_r=1-o(1)$. Under the probability law with density $Q_r^2/\mathbb E Q_r^2$ relative to $\nu^{\otimes r}$, the expectation of $1-\operatorname{tr}D_r^2$ is $2(1-a_{r+1}/a_r)$. Consider the event
+\[
+ E_r=\{\operatorname{tr}D_r^2\Ge1-\delta/8\}.
+\]
+It therefore has probability $1-o(1)$ under that law.
+
+Now use the probability law $\mathbb P$ of density $Q_m$ relative to $\nu^{\otimes m}$. Its first $r$ coordinates have density $Q_r$. By Cauchy--Schwarz,
+\[
+ \mathbb P(E_r)=\mathbb E Q_r\mathbf1_{E_r}
+ \ \Ge\ \frac{(\mathbb E Q_r^2\mathbf1_{E_r})^2}{\mathbb E Q_r^3}
+ \ \Ge\ (1-o(1))(2/3)^r a_r^2\ \Ge\ e^{-o(m)}.
+\]
+\noindent\emph{A test chosen using the first slots.} Put $n=m-r$ and, for any unit $w$, let
+\[
+ T_w=\frac{1}{n}\sum_{i=r+1}^m \mathbf1_{\{|\langle w,g_i\rangle|^2\Ge1\}},
+ \qquad b_0=(2-\delta/4)/e.
+\]
+On $E_r$ choose $w$ on the top eigenline of $D_r$. Its eigenvalue is at least $\operatorname{tr}D_r^2\Ge1-\delta/8$, so this line is unique. The tests depend only on its projection, a measurable function of $D_r$. Off $E_r$ use any fixed direction. The single-slot integral for passing the test is
+\[
+ \mathbb E\,gg^*\mathbf1_{\{|\langle w,g\rangle|^2\Ge1\}}=(I+P_w)/e.
+\]
+Indeed the diagonal entry on $w$ is $\int_1^\infty x e^{-x}\,\D x=2/e$, the other diagonal entries are $1/e$, and the off-diagonal entries vanish. Conditional on the first $r$ samples under $\mathbb P$, the last $n$ have density $Q_m/Q_r$ relative to $\nu^{\otimes n}$. This is the squared absolute contraction of $\psi_r$ against those samples. The tensor $\psi_r$ is symmetric in its remaining slots almost surely. Integrating the other slots gives $I$ in each of them. Thus on $E_r$
+\[
+ \mathbb E_{\mathbb P}(T_w\mid\mathcal F_r)
+    =\operatorname{tr}\bigl(D_r(I+P_w)\bigr)/e
+    \Ge (2-\delta/8)/e.
+\]
+Since $T_w\Le b_0+\mathbf1_{\{T_w\Ge b_0\}}$, this implies
+
+% PP Pseudo-Proofs/4_caps/1_moments.md#4_caps/1_moments::ineq::adaptive_test
+\begin{equation}\label{eq:adaptive-test}
+ \mathbb P\{T_{w(g_1,\ldots,g_r)}\Ge b_0\}
+     \Ge \frac{\delta}{8e}\mathbb P(E_r)\Ge e^{-o(m)}.
+\end{equation}
+\noindent\emph{A test fixed independently.} Let $\mathbb P_{\mathrm{tail}}$ denote the law of the last $n$ coordinates under $\mathbb P$. For fixed $w$, the passing and failing integral matrices are $(I+P_w)/e$ and $I-(I+P_w)/e$. Both are diagonal with respect to $\mathbb Cw\oplus w^\perp$.
+
+Thus the joint test outcomes can be sampled by first choosing a pattern of the two orthogonal subspaces in all $m$ slots, with probability the squared norm of the corresponding projection of $\psi$. Given the pattern, use independent Bernoulli probabilities $2/e$ on $\mathbb Cw$ and $1/e$ on $w^\perp$ in the last $n$ slots. This follows by expanding the tensor product of the integral matrices for every specified sequence of outcomes, with $I$ on the first $r$ slots.
+
+Patterns with fewer than $\delta n/2$ slots in $w^\perp$ in the last $n$ have at most $\delta m$ such slots in total for large $m$. Their combined probability is bounded by $\norm{\Pi_w\psi}^2$. For all remaining patterns the conditional mean of $T_w$ is at most $(2-\delta/2)/e$. The probability that $T_w$ exceeds this mean by at least $\delta/(4e)$ is at most $\exp(-2n(\delta/(4e))^2)$.
+
+To verify the deviation estimate, observe that for any Bernoulli variable the logarithm of the moment generating function after centering has value and derivative zero at zero, and second derivative at most $1/4$ since it is a Bernoulli variance under exponential weighting. Multiplying the resulting bounds $e^{s^2/8}$ and using the exponential Markov inequality at $s=\delta/e$ gives this estimate. For some $b_1>0$ depending only on $b,\delta$, we have
+\begin{equation}\label{eq:fixed-test}
+ \sup_w\mathbb P_{\mathrm{tail}}\{T_w\Ge b_0\}\Le e^{-bm}+\exp(-2n(\delta/(4e))^2)
+     \Le e^{-b_1m}.
+\end{equation}
+\noindent\emph{The cost of dependence.} Contract $\psi$ against the last $n$ samples to get $u$ in the first $r$ slots. Integrating $Q_m$ over the first $r$ Gaussians gives $\norm{u}^2$ since $\mathbb E gg^*=I$. This is the density of $\mathbb P_{\mathrm{tail}}$ relative to $\nu^{\otimes n}$. In particular $u\ne0$ almost surely under $\mathbb P_{\mathrm{tail}}$. Given such a tail the conditional law of the first $r$ Gaussians has density
+\[
+ Q_m/\norm{u}^2=|\langle g_1\otimes\cdots\otimes g_r,u/\norm{u}\rangle|^2,
+\]
+relative to $\nu^{\otimes r}$. The second moment recursion in \eqref{eq:contraction-moments} bounds the integral of the square of this density by $2^r$, including the case of the empty prefix $r=0$.
+
+Hence the full density of $\mathbb P$ relative to $\nu^{\otimes r}\otimes\mathbb P_{\mathrm{tail}}$ has $L^2$ norm at most $2^{r/2}$. Under this product law the chosen direction is independent of the tail. Applying Cauchy--Schwarz and \eqref{eq:fixed-test} bounds the probability in \eqref{eq:adaptive-test} by $2^{r/2}e^{-b_1m/2}$. Since $r=o(m)$ this is a contradiction.
+\end{proof}
+
+Apply the preceding argument to the normalized moment tensor of a probability measure on the real unit sphere. The projection onto a single line in the original space then gives two opposite spherical caps.
+
+% PP Pseudo-Proofs/4_caps/1_moments.md#4_caps/1_moments::lem::two_moments
+\begin{lemma}\label{lem:51-two-moments}
+For every $0<\eta<1/10$ there are constants $c_\eta>0$ and $m_\eta$ with the following property. Let $v,v'$ be independent samples from the same distribution on a real unit sphere, let $Z=\langle v,v'\rangle$, and let $m\Ge m_\eta$ be even. If $0<t\Le1$ and
+\[
+ \norm{Z}_{L^{2m}}\Le t,\qquad \norm{Z}_{L^m}\Ge(1-c_\eta)t,
+\]
+there is a real unit vector $w$ such that
+\[
+ \Pr\{|\langle w,v\rangle|^2>(1-\eta)t\}>e^{-m}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose the assertion fails for some fixed $\eta$. For every integer $k\Ge2$ choose a counterexample with $c_\eta=1/k$ and $m_\eta=2k$. Then $\norm{Z}_{L^m}\Ge (1-o(1))t$, and the probability in the conclusion is at most $e^{-m}$ for every real unit vector $w$. In the complexification of the real space put
+\[
+ p=\mathbb E Z^m=\norm{\mathbb E v^{\otimes m}}^2\Ge t^m e^{-o(m)},\qquad
+ \psi=p^{-1/2}\mathbb E v^{\otimes m},\qquad \Psi=\mathbb E v^{\otimes 2m}.
+\]
+The formula for $p$ follows from independence, evenness of $m$ and $(1-1/k)^m=e^{-o(m)}$. The symmetric tensor $\Psi$ is fixed by the projection $\mathcal S$ in \eqref{eq:swap-projection}. Since $\psi$ has real coordinates,
+\[
+ \langle\psi\otimes\psi,\Psi\rangle
+   =\mathbb E\langle\psi,v^{\otimes m}\rangle^2
+   \Ge \bigl(\mathbb E\langle\psi,v^{\otimes m}\rangle\bigr)^2=p.
+\]
+By Cauchy--Schwarz, $\norm{\mathcal S(\psi\otimes\psi)}^2\Ge p^2/\norm{\Psi}^2\Ge e^{-o(m)}$, using $\norm{\Psi}^2=\mathbb E Z^{2m}\Le t^{2m}$.
+
+Put $\delta=\eta/10$. For any complex unit $w$, write $B=(I+P_w)/2$ and $F=\{|\langle w,v\rangle|^2>(1-\eta)t\}$. If $F$ holds, the real threshold is exceeded for at least one normalized nonzero real or imaginary part of $w$, since the squared modulus is the weighted mean of those real squares. Thus $\Pr(F)\Le2e^{-m}$. The eigenvalues of $B$ are one on $w$ and $1/2$ on $w^\perp$, so $\Pi_w\preceq 2^{\delta m}B^{\otimes m}$. For $F'$ the corresponding event for $v'$, we get
+\[
+ \begin{aligned}
+ \norm{\Pi_w\mathbb E\mathbf1_{F^c}v^{\otimes m}}^2
+  &\Le 2^{\delta m}\mathbb E\mathbf1_{F^c}\mathbf1_{(F')^c}|\langle v,Bv'\rangle|^m\\
+  &\Le 2^{\delta m}\bigl\lVert (|Z|+(1-\eta)t)/2\bigr\rVert _{L^m}^m\\
+  &\Le 2^{\delta m}(1-\eta/2)^m t^m
+   \Le e^{-2\eta m/5}t^m.
+ \end{aligned}
+\]
+Here we used $|\langle v,P_wv'\rangle|\Le(1-\eta)t$ on $F^c\cap(F')^c$, Minkowski's inequality with $\norm{Z}_{L^m}\Le t$ and $\delta\log 2-\eta/2\Le-2\eta/5$. Before projection the other piece satisfies, by Cauchy--Schwarz,
+\[
+ \norm{\mathbb E\mathbf1_F v^{\otimes m}}^2
+ \Le \bigl(\Pr(F)\Pr(F')\bigr)^{1/2}\norm{Z}_{L^{2m}}^m\Le 2e^{-m}t^m.
+\]
+Adding the norms and dividing by $\sqrt p$ gives $\sup_w\norm{\Pi_w\psi}^2\Le e^{-\eta m/4}$ for large $m$, contradicting Lemma~\ref{lem:51-symmetric-tensor}.
+\end{proof}
+\fi
+
+\section{The distribution of conjugates}\label{sec:52}
+\ifoutline\else
+A positive semidefinite kernel selects differences before we choose a set of conjugating elements. Its positivity holds unconditionally. For each selected difference the counting estimates use only its own centralizer.
+
+% PP Pseudo-Proofs/4_caps/2_conjugacy.md#4_caps/2_conjugacy::def::kernel
+\leavevmode\phantomsection\label{def:52-kernel}%
+For nonempty finite subsets $A,B,D$ of a group $G$ write
+\[
+ \mathcal F=A B^{-1} A^{-1},\qquad J=B^{-1}D,\qquad
+ M_1=\frac{|\mathcal F|}{|B|},\qquad M_2=\frac{|J|}{|D|}.
+\]
+For independent uniform samples $U,U'$ on $A$, let $\nu$ be the law of $U^{-1}U'$. Set
+\begin{equation}\label{eq:difference-kernel}
+ \nu(y)=\frac{|A\cap Ay^{-1}|}{|A|^2},\qquad
+ N_x=M_1\sum_{g\in B}\nu(g^{-1}xg),\qquad
+ N(a,a')=N_{a^{-1}a'}\quad(a,a'\in A).
+\end{equation}
+The formula for $\nu$ counts solutions of $U'=Uy$. We call the members of
+\begin{equation}\label{eq:retained-differences}
+ \mathcal X=\{x\in A^{-1}A\setminus\{1\}:N_x\Ge1/2\},
+\end{equation}
+the retained differences. Put $c_B(x)=|C_G(x)\cap BB^{-1}|$, where $C_G(x)$ denotes the centralizer of $x$.
+
+% PP Pseudo-Proofs/4_caps/2_conjugacy.md#4_caps/2_conjugacy::lem::three_sets
+\begin{lemma}\label{lem:52-three-sets}
+For the kernel in \eqref{eq:difference-kernel} the following assertions hold.
+\begin{enumerate}
+\item The matrix $N$ is entrywise nonnegative and real symmetric. For the all-ones column $\mathbf 1$ indexed by $A$ we have
+\[
+ N-\mathbf1\mathbf1^\top\succeq 0,\qquad N(a,a)=\frac{|\mathcal F|}{|A|}.
+\]
+\item For every $x\in G$ and every subset $T\subseteq G$ containing the values $g^{-1}xg$ for $g\in B$,
+\[
+ N_x\Le M_1 c_B(x)\nu(T).
+\]
+\item For every $x\in\mathcal X$ and nonempty $E\subseteq D$, there is a $k\in J$ such that independent uniform $Y,Y'$ on $Ak$ satisfy
+\[
+ \Pr\bigl\{Y^{-1}Y'\in\{g^{-1}xg:g\in E\}\bigr\}
+    \Ge \frac{|E|}{2|D|M_1 M_2 c_B(x)}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{The constant component.} In real $\ell^2(G)$ let $v_s=|A|^{-1/2}\mathbf1_{As^{-1}}$. Multiplying an intersection on the right by $s$ gives
+\[
+ \langle v_s,v_t\rangle=\frac{|A\cap At^{-1}s|}{|A|}=|A|\nu(s^{-1}t).
+\]
+For fixed $g\in B$ all $v_{ag}$ with $a\in A$ are supported in $\mathcal F$. Their coefficients on $|\mathcal F|^{-1/2}\mathbf1_{\mathcal F}$ are all $\sqrt{|A|/|\mathcal F|}$. Subtracting the components along this vector gives a positive semidefinite Gram matrix with entries
+\[
+ |A|\nu(g^{-1}a^{-1}a'g)-|A|/|\mathcal F|.
+\]
+Sum over $g$ and multiply by $M_1/|A|$ to get $N-\mathbf1\mathbf1^\top$. The original Gram matrices are real symmetric with nonnegative entries and diagonal one. Their scaled sum $N$ has diagonal $M_1|B|/|A|$.
+
+\noindent\emph{Counting fibres.} If $g^{-1}xg=(g')^{-1}xg'$ for $g,g'\in B$, then $gg'^{-1}\in C_G(x)\cap BB^{-1}$. Fixing $g'$ in a fibre gives an injection of that fibre into this intersection. Group the sum defining $N_x$ by conjugate value. Each value lies in $T$ and is counted at most $c_B(x)$ times, proving the bound.
+
+\noindent\emph{Choosing the shift.} For $x\in\mathcal X$ group the pairs $(g,h)\in B\times E$ by $k=g^{-1}h$. Then
+\[
+ \sum_{k\in J}\sum_{\substack{g\in B\\gk\in E}}\nu(g^{-1}xg)
+ =|E|\sum_{g\in B}\nu(g^{-1}xg)
+ =\frac{|E|N_x}{M_1}\Ge\frac{|E|}{2M_1}.
+\]
+For some $k$ the inner sum is at least $|E|/(2M_1M_2|D|)$. Keeping one term for each distinct value $y=g^{-1}xg$ loses a factor at most $c_B(x)$ by the fibre count. All these values satisfy $k^{-1}yk=(gk)^{-1}x(gk)$ with $gk\in E$. Now take $Y=Uk,\ Y'=U'k$. Their difference has the law of $k^{-1}(U^{-1}U')k$, so the sum over distinct values gives the claimed probability bound.
+\end{proof}
+\fi

@@ -5,7 +5,7 @@ imports: []
 
 # Word metrics, scales and local unitary models
 
-All groups in the diameter argument are finite. Logarithms are natural unless a base is indicated. We write $N\triangleleft H$ for a normal subgroup, allowing $N=H$. Write $1$ for the group identity and $I$ for the identity operator. We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
+The groups whose orders or diameters we estimate are finite. Logarithms are natural unless a base is indicated. We write $N\triangleleft H$ for a normal subgroup, allowing $N=H$. Write $1$ for the group identity and $I$ for the identity operator. We use $x^g=gxg^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
 
 ---
 
@@ -20,14 +20,16 @@ $$
  \Delta(G)=\max_{\langle S\rangle=G}\Delta(G,S).
 $$
 
-Left translation identifies paths from $x$ to $y$ in the undirected Cayley graph with words for $x^{-1}y$. Thus $\Delta(G,S)$ is the graph diameter. We may replace $S$ by $\{1\}\cup S\cup S^{-1}$ without changing any ball. In a maximization involving the size of the generating set we always take symmetric sets containing $1$.
+Left translation identifies paths from $x$ to $y$ in the undirected Cayley graph with words for $x^{-1}y$. Thus $\Delta(G,S)$ is the graph diameter. We may replace $S$ by $\{1\}\cup S\cup S^{-1}$ without changing any ball. When $1\in S=S^{-1}$, write $S^t=S^{\lfloor t\rfloor}$ for real $t\ge0$, with $S^0=\{1\}$. Thus $B_t=S^t$.
 
 ---
 
 <a id="1_foundations/1_notation::def::scale"></a>`def::scale`
 
 **Definition (Ambient scale).**
-Unless a local volume bound is specified, $X$ is an integer with $X\ge\log |G|$. A subgroup, quotient or section inherits this order bound. When only the size of a specified ball is bounded, we say so explicitly. Write $h(A)=\log|A|$ for a nonempty finite set. All generating sets used as alphabets are symmetric and contain $1$. Asymptotic statements are along sequences with $X\to\infty$. The symbol $\ll$ denotes a bound up to a positive constant. Constants are absolute unless a dependence is specified. A uniform $o$ estimate over a family means that the supremum of the absolute error divided by the stated scale tends to zero.
+Unless a local volume bound is specified, $X$ is an integer with $X\ge\log |G|$. A subgroup, quotient or section inherits this order bound. When only the size of a specified ball is bounded, we say so explicitly. Write $h(A)=\log|A|$ for a nonempty finite set. All generating sets used as alphabets are symmetric and contain $1$.
+
+Asymptotic statements are along sequences with $X\to\infty$. The symbol $\ll$ denotes a bound up to a positive constant. Constants are absolute unless a dependence is specified. A local size parameter in a lemma is bound within that lemma. We specify its value at each application. A uniform $o$ estimate over a family means that the supremum of the absolute error divided by the stated scale tends to zero.
 
 ---
 
@@ -81,10 +83,24 @@ A state is a positive semidefinite matrix $\rho$ of trace one. On the domain of 
 $$
     f_\rho(x)=\operatorname{tr}(\rho\pi(x)),\qquad
     T(C)=\min_{\rho}\ \max_{x\in C\setminus\{1\}}|f_\rho(x)|
-                      \quad(C\subseteq\Omega),
+                      \quad(C\subseteq\Omega\text{ finite}),
 $$
 
 taking an empty maximum to be zero. The minimum exists by compactness. For any factorization $\rho=\gamma\gamma^*$, including rectangular $\gamma$, this coefficient equals $\langle\gamma,\pi(x)\gamma\rangle$ and $\|\gamma\|_2=1$.
+
+---
+
+<a id="1_foundations/1_notation::lem::matrix_packing"></a>`lem::matrix_packing` << [def::model](#1_foundations/1_notation::def::model), [def::scale](#1_foundations/1_notation::def::scale)
+
+**Lemma (Packing in operator norm).**
+Let $B$ be a nonempty finite set of group elements. Suppose the domain of a local model of dimension $d$ contains $B$ and $B^{-1}B$, its error is at most $\alpha/2$ and $\|\pi(z)-I\|\ge\alpha>0$ for $1\ne z\in B^{-1}B$. Then
+
+$$
+                       h(B)\le2d^2\log(1+4/\alpha).
+$$
+
+**Proof.**
+For distinct $x,y\in B$, the product estimate and inversion give $\|\pi(x)^*\pi(y)-I\|\ge\alpha/2$. The open operator norm balls of radius $\alpha/4$ about the images are disjoint and lie in the ball of radius $1+\alpha/4$ about zero. Compare Lebesgue volumes in real dimension $2d^2$. $\blacksquare$
 
 ---
 

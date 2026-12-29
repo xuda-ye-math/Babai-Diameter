@@ -1,78 +1,79 @@
-\chapter{The exponent and the length estimates}\label{app:exponent}
+\chapter{Scales in the iteration}\label{app:exponent}
 \ifoutline\else
-We collect the numerical comparisons behind Theorem~\ref{thm:uniform}. There are two separate iterations. The first finds many elements in a ball of polynomial radius. The second uses this initial volume to restrict the group and decrease a rank bound. Only the second iteration returns an element to the original group.
+We give the comparisons that allow the word metric on the original group to be used at every step of Chapter~\ref{ch:diameter}. The bound $2P^5$ on the original word length of representatives stays fixed. The displacement radius $r$ can change at each step.
 \fi
 
-\section{The group order and the scale of the models}\label{sec:two-scales}
+\section{The two length scales}\label{sec:two-scales}
 \ifoutline\else
-Write $Z$ for the log order bound and $X$ for the internal parameter in \eqref{eq:25-scale}. Then
+Take the sequence of classical groups and generating sets in Section~\ref{sec:pp-10-1}, with $\lambda\to\infty$ as in \eqref{eq:counterexample}. For $W,\ell,\lambda$ in \eqref{eq:sizes} and \eqref{eq:counterexample} we have
 \[
- B_0=\log Z,\qquad \ell=1+\log(1+B_0),\qquad
- B_0\ell\Le K=\log X\Le B_0\ell+\exp(-B_0\ell).
+ W\ell\sim\frac{\log X\log\log X}{\log 2},\qquad
+ \log\Delta(G,S)=\lambda W\ell.
 \]
-This choice allows a fixed power of $Z$ to enter a word length without affecting the estimates at scale $X$. In fact, for any fixed $c>0$,
-\[
- \frac{\log Z^c}{K/\sqrt\ell}\Le\frac c{\sqrt\ell}\longrightarrow0.
-\]
-In particular the multiplier $s_0$ in \eqref{eq:28-flat} adds only $o(K/\sqrt\ell)$ to the logarithm of the quotient radius, even with the factor $1000(J_*+1)$ in its exponent.
+In \eqref{eq:radii}, $j$ tends to infinity, $j^3/\lambda\Le\lambda^{-2/5}$ and $j\Le\sqrt{\log\ell}$. Thus $\log P\sim j^3W\ell$ is large enough to contain the costs of the iteration while every fixed power of $P$ is smaller than the diameter for sufficiently large indices.
 
-There are two terms in the logarithm of the weight in \eqref{eq:25-weight}. For $b=\log|T|\Le Z$ we have $1+\log(1+\log n_T)\Le\ell$ eventually and $1\Le s\Le b$, so $\log(b/s)\Le B_0\Le K$. The respective bounds, apart from absolute factors, are $Kv\ell$ and $K^2/L$. More explicitly,
-\[
- \frac{Kv\ell}{B_0^{3/2}}\ll
-   \frac{\ell^{2.4999}}{B_0^{.0001}},
- \qquad
- \frac{K^2/L}{B_0^{3/2}}\ll
-   \frac{\ell^{1.4996}}{B_0^{.0004}}.
-\]
-Both tend to zero. The constants defining the weight and the number of rank levels are fixed before $Z$ tends to infinity. For \eqref{eq:target} take $Z=\lceil\log |G|\rceil$, so that $B_0=\log Z$ is the logarithm in that bound. The term $\log(200X)$ contributed by \eqref{eq:diameter-comparison}, with $X$ still the internal parameter, is $O(K)=o(B_0^{3/2})$.
-
-The initial volume estimate in Chapter~\ref{ch:growth} uses the two tests \eqref{eq:29-tests}, with the parameters local to that chapter. Under \eqref{eq:29-failure} each transfer loses at most $3\log K$ in $\log f$, where $f=h(\alpha_H Y)$. There are $O(K^{.525})$ transfers, and each failure gains at least $\log2$ or $K^{.085}$. Before the first possible exit from the permitted radii, the contributions to the logarithm of the $S$-length bound on the current generators, including one more step, are bounded as follows.
 \begin{center}
-\begin{tabular}{@{}lccc@{}}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Operation} & \textbf{Count} & \textbf{Log multiplier} & \textbf{Total}\\
+\textbf{Quantity} & \textbf{Logarithm} & \textbf{Use}\\
 \midrule
-Transfer & $O(K^{.525})$ & $O(K^{.24})$ & $O(K^{.765})$\\
-Failure of test 1 & $O(K^{.525}\log K)$ & $O(K^{.474})$ & $O(K^{.999}\log K)$\\
-Failure of test 2 & $O(K^{.440}\log K)$ & $O(K^{.53})$ & $O(K^{.970}\log K)$\\
+$Y$ & $W\log 2$ & Order bound on a logarithmic scale\\
+$R$ & $j\ell+o(1)$ & Basic change of radius\\
+$U_*$ & $W\ell+o(1)$ & Range of a displacement test\\
+$P$ & $j^3W\ell+o(1)$ & Word length in the original group\\
 \bottomrule
 \end{tabular}
 \end{center}
-Their sum is $o(K)$. This is why the process in Proposition~\ref{prop:28-9-initial} cannot leave the range where the count of transfers applies. At the extremal pair the conclusion gives $K^{.525}\Le k+CL$ for a fixed $C$. As $.5004<.524<.525$, this yields \eqref{eq:30-start-volume}.
+
+A fixed power of $W$ is $R^{o(1)}$. This permits the rescaling of displacement balls in Chapter~\ref{ch:packing}. A fixed power of $Y$ is $P^{o(1)}$. In particular multiplying the length of a lift by $Y^{O(1)}$ in Lemma~\ref{lem:11-1-generation} costs less than a factor $P$.
+
+At an input satisfying \eqref{eq:query}, write $b=h(A)$. For $\log R\Le b<b_*$ we first test the word ball $A^R$. If \eqref{eq:small-ball} holds, take $L$ from \eqref{eq:wide-radius}. Lemma~\ref{lem:15-1-room} gives $R<L\Le U_*$ and
+\[
+ j\ell=o(\ell^2),\qquad
+ \ell^2\Le\log L\Le2 W^{.95}=o(W\ell).
+\]
+If \eqref{eq:wide-ball} also holds and $A^L$ contains no disjoint pair in $Q$, then \eqref{eq:two-dimensions} gives $d_R\ll b/(j\ell)$.
+
+For $b\Ge b_*$ we take $D_1$ as the generating table, with $f=h(D_1)\Ge b$. Under \eqref{eq:large-balls} the segment ranks in \eqref{eq:path-rank} are $O(f/(j\ell))$. With $\eta$ from \eqref{eq:gamma}, their ratios to $\eta f$ are $O(1/\sqrt j)$. In the absence of a disjoint pair as specified at the end of Section~\ref{sec:pp-19-5}, suppose the path separates. Under \eqref{eq:tiny-intersections} we use the common state in \eqref{eq:common-state} with $w=\ell j^{1/4}$. Then
+\[
+ w=o(\log R),\qquad w\eta=j^{-1/4},\qquad
+ e^{-w}=W^{-j^{1/4}}.
+\]
+The middle identity controls the centralizer term in the coefficient estimate. For every fixed $c>0$ the last identity gives $|\operatorname{tr}(\sigma U_x)|\Le3e^{-w}=o(W^{-c})$ uniformly for $1\ne x\in D_{R^{.01}}$.
+\par\Needspace{12\baselineskip}
 \fi
 
-\section{Forward lengths and the support contradiction}\label{sec:reverse-cost}
+\section{Total changes in radius and center}\label{sec:reverse-cost}
 \ifoutline\else
-We now use the parameters of the rank iteration. The number of charged restrictions at a level is bounded in \eqref{eq:27-charges} by a constant times $u/\sigma$. Since $\log n\Le B_0$, the dependence on the exponents is
-\[
- \frac{u}{\sigma}
-    =\bigl(K^{.20}+K^{-.4999}\log n\bigr)K^{.4t}
-    \ll K^{.5001004},\qquad t=10^{-6}.
-\]
-Multiplication by the fixed number $J_*=\lceil24/t\rceil$ of nonterminal levels and by the loss $20\log K$ per restriction still gives $o(L_-)$, since $.5001004<.50025$. The loss at the change of level is at most $\log(4\lambda^2)$, where $\lambda=\log K$. The upper bound on $\log f_{\mathrm{cur}}$ in \eqref{eq:36-log-volume} now allows at most $26L$ in total gains.
+Use the potential $\Psi$ and the saving $\Lambda$ in \eqref{eq:potential}. Here is the contribution of each type of step to the upper bound for the change in $\Psi$ over a prefix. The counts follow from Lemma~\ref{lem:22-2-counts} and Proposition~\ref{prop:22-2-totals}. We write $s$ for the number of contractions.
 
-The two failures in \eqref{eq:36-tests} have different costs. For the longer interval we use the larger increase of $\log f_{\mathrm{cur}}$. With the notation of \eqref{eq:iteration-scales} and Definition~\ref{def:34-1-tests} we obtain the following bounds, including one possible additional operation.
 \begin{center}
-\begin{tabular}{@{}lccc@{}}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Operation} & \textbf{Count} & \textbf{Radius factor} & \textbf{Total log cost}\\
+\textbf{Step} & \textbf{Number} & \textbf{Upper bound for total change}\\
 \midrule
-Restriction & $O_t(K^{.5001004})$ & $2U$ & $O_t(K^{.9901004})$\\
-Failure of test 1 & $O(K^{.5004})$ & $\Le3T$ & $O(K^{.9994})$\\
-Failure of test 2 & $O(K^{.5004-.108})$ & $\Le3R_+$ & $O(K^{.9124})$\\
-Sampling entry and exit & $O_t(1)$ & $20s_0$ & $O_t(\log Z)$\\
+Enlargement & $O(W)$ & $O(W\log R)$\\
+Growth & no count needed & $0$\\
+Width reduction & $O(\ell)$ & $O(\ell W^{.95}+j^{3/2}\ell^3)$\\
+Subgroup certificate & $O(W/\ell)$ & $O(jW\ell)$\\
+Centralizer & $O(W)$ & $O(jW\ell)$\\
+Contraction & $s$ & $-s\Lambda$\\
 \bottomrule
 \end{tabular}
 \end{center}
-For each fixed $d<1$ we have $K^d=o(K/\sqrt\ell)$. This gives \eqref{eq:36-radii} and in particular keeps the radii below $X^2$.
 
-In reverse order we apply \eqref{eq:28-transfer} exactly once per change of level. The charges within a level cost no extra factors in this return. Lemma~\ref{lem:34-3-last} starts with $1+\lambda_{\mathrm{ret}}\Le D_1X^{C_0+61}$. Each return costs a factor $X^{30000}$, and conversion to displacement costs $X^{F+C_0}$ by Definition~\ref{def:25-7-length}. By \eqref{eq:25-loss} and \eqref{eq:25-extremal} we have
+For the two strict types the contribution from changes in $b$ is at most
 \[
- F+2C_0+61+30000J_*<\mathscr R,\qquad D_1=DX^{-10\mathscr R}.
+ 10^8 j\ell\sum_{i\ \mathrm{strict}}\log^+(b_i/b_{i+1})=O(jW\ell),
 \]
-Consequently the displacement stays below $DX^{-9\mathscr R}$. The rank recurrence has an absolute multiplicative constant and an additive term $O(nK^{-10})$ at each change. Its initial value on the last level is at most
+by \eqref{eq:total-loss}. The certificate count \eqref{eq:cert-count} suffices for a loss of $O(\ell)$ at each such certificate. The centralizer estimate uses the sum of the parameters in \eqref{eq:loss-parameter}. Only the large parameters need the families of powers. Lemma~\ref{lem:22-2-uniform} selects these families simultaneously for the steps retained from a prefix.
+
+For a contraction, $m\sim\ell\sqrt j$ and $\log(2M)=O(\ell)$, so the saving $\Lambda$ has order $j^{3/2}\ell^2$. Before contraction $a+1$, \eqref{eq:balance} gives $r_i\Le\exp(C_1jW\ell-a\Lambda)$. Summing the possible increases of $\delta$ gives \eqref{eq:control} without any prior bound on $s$. Finally
 \[
- \rho_{J_*}=nK^{-.1tJ_*}\Le nK^{-2.4}.
+ \frac{jW\ell+\log U_*+1155\log R}{\log P}
+      =O(j^{-2})=o(1).
 \]
-After $J_*$ changes the bound is $O_t(nK^{-2.4})$, which is $o(nK^{-1.01})$ as required for the contradiction with \eqref{eq:25-support}.
+Thus the last state still allows all tests in \eqref{eq:query}. The lower bound for the radius in Lemma~\ref{lem:22-4-finite} is used only after this estimate.
 \fi

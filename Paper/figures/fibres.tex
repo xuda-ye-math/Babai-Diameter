@@ -1,0 +1,21 @@
+% The upper maps are inclusion and quotient.
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=Ink,
+  space/.style={align=center,minimum height=29pt,minimum width=95pt,
+    inner xsep=5pt,inner ysep=4pt,fill=Accent!6,draw=Accent!44,line width=.55pt},
+  map/.style={-{Stealth[length=5pt,width=5pt]},line width=.82pt,draw=Accent},
+  normmap/.style={map,draw=Copper},
+  lab/.style={fill=white,inner sep=2pt,font=\small}]
+  \node[space] (a) at (0,0) {$H/N$};
+  \node[space] (b) at (156,0) {$H'/N$};
+  \node[space] (c) at (312,0) {$H'/N'$};
+  \draw[map] (b) -- node[above=2pt] {inclusion} (a);
+  \draw[map] (b) -- node[above=2pt] {quotient} (c);
+  \node[space,draw=Copper!46,fill=Copper!5] (d) at (0,-83) {$\ell^2(N\backslash G)$};
+  \node[space,draw=Copper!46,fill=Copper!5] (e) at (156,-83) {$\ell^2(N\backslash G)$};
+  \node[space,draw=Copper!46,fill=Copper!5] (f) at (312,-83) {$\ell^2(N'\backslash G)$};
+  \draw[normmap] (d) -- node[below=2pt] {identity} (e);
+  \draw[normmap] (e) -- node[below=2pt] {fibre norms} (f);
+  \foreach \x/\y in {a/d,b/e,c/f}{
+    \draw[map,draw=Ink!68] (\x) -- node[lab]{acts on} (\y);
+  }
+\end{tikzpicture}

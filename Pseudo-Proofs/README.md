@@ -1,355 +1,535 @@
-# A quasipolynomial diameter bound for finite simple groups
+# A Quasipolynomial Diameter Bound for Finite Simple Groups
 
-Write $\Delta(G,S)$ for the diameter of the undirected Cayley graph with generators $S$, and $\Delta(G)$ for its maximum over generating sets. All logarithms are natural.
-
-**[Proposition 1](6_diameter/1_record.md#6_diameter/1_record::prop::alternating) (Thomas and Eberhard).** There is an absolute constant $c$ such that $\Delta(A_n)\le n^c$ for every $n\ge5$.
-
-**[Theorem 1](34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main).** Let $G$ be a nonabelian finite simple group and $S$ any generating set of $G$. Put $X=\lceil\log |G|\rceil$. Then
+Let $G$ be a nonabelian finite simple group, let $S$ be any generating set and put $X=\lceil\log |G|\rceil$. The proof gives an absolute constant $C$ such that the undirected Cayley diameter satisfies
 
 $$
-                \Delta(G,S)\le X^{O((\log X)^{1/2})}.
+\Delta(G,S)\le\Delta(G)\le X^{C\log\log X}.
 $$
 
-Equivalently, there is an absolute constant $C$ such that
+[252-page manuscript](../Paper/main.pdf) · [Main theorem](22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main) · [Offline reader](dependencies.html) · [Dependency graph](dependencies.html?graph=1) · [中文界面](dependencies.html?lang=zh) · [References](references.md)
 
-$$
-                \log\Delta(G,S)\le C(\log X)^{3/2}.
-$$
+Equivalently, $\log\Delta(G,S)\le C\log X\log\log X$. Replacing $\log\log X$ by $1$ would give Babai’s conjecture. The proof uses the classification of finite simple groups and the [polynomial bound for alternating groups](5_diameter/1_bounds.md#5_diameter/1_bounds::prop::alternating) of Thomas and Eberhard.
 
-Replacing the exponent $3/2$ in the second inequality by $1$ gives $\Delta(G,S)\le X^C$, the bound conjectured by Babai.
+## Reading order
 
-[Proof of Theorem 1](34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main) · [References](references.md) · [Offline reader](dependencies.html) · [Dependency graph](dependencies.html?graph=1) · [中文界面](dependencies.html?lang=zh)
+For the main argument, start with [the six possible steps](22_diameter/1_steps.md#22_diameter/1_steps::def::steps) and [the estimate for every finite prefix](22_diameter/3_prefix.md#22_diameter/3_prefix::lem::balance). A state keeps a generating table in a quotient, a center and a radius. Growth allows a larger radius. A change of quotient can shrink the table. Two counting arguments bound the total loss. Contractions lower the radius and control the cumulative movement of the center.
 
-Proposition 1 is a known result. The [formalized proof](https://github.com/seaneberhard/alternating-diameter-lean/blob/cbf53a612b7e1b69a4e7524b0772108b6903a3a3/diameter/Improved/Main.lean#L101-L106) gives the stronger explicit bound $C_0n^{18}$. We use Proposition 1 in the [polynomial bounds for sections and transitive actions](6_diameter/1_record.md#6_diameter/1_record::lem::small). Theorem 1 is stated unconditionally and uses the classification of finite simple groups.
+For a complete reading, follow the file tables in order. Each row links to its module and one principal statement. The reference list records the external inputs. The diagrams show the same order with arrows from prerequisites to results. An edge is omitted if a longer path already supplies that dependency. Repeated boxes connect the diagrams.
 
-## Which version to read
-
-These notes and the [313-page manuscript](../Paper/main.pdf) prove the same bound with the fixed exponent $3/2$. Read the [statement](../Paper/main.pdf#page=17) and the [proof in Section 36.4](../Paper/main.pdf#page=300). The [section map](../Paper/PROOF-MAP.md) matches the 143 numbered files to the manuscript. The [offline reader](dependencies.html) uses the [page map](../Paper/pages.json) to open the corresponding PDF pages. Keep `Paper/` and `Pseudo-Proofs/` side by side when reading locally.
-
-The earlier bound with exponent $3/2+\varepsilon$ for each fixed $\varepsilon>0$ appears in the [446-page manuscript](../Paper/archive/446-pages/Paper/main.pdf). Its [reader](../Paper/archive/446-pages/Pseudo-Proofs/dependencies.html) and [proof notes](https://github.com/xuda-ye-math/Babai-Diameter/tree/2da0f8bb68d7fd2f18e6f1eae083da06eb02daab/Pseudo-Proofs) retain the original numbering.
-
-The [Lean development](../Lean/BabaiDiameter/Main.lean) proves the preliminary bound $\log\Delta(G,S)=O((\log X)^2)$ with an explicit classification hypothesis. The proof of Theorem 1 here is a mathematical argument in Markdown. It has not been verified in Lean.
-
-## Where the exponent comes from
-
-1. **Compare generating sets.** Keep the original log-order bound $Z$ fixed. Inside the proof put $B_0=\log Z$, $\ell=1+\log(1+B_0)$ and $K=\log\lceil\exp(B_0\ell)\rceil$. The [comparison](25_comparison/1_weight.md#25_comparison/1_weight::lem::comparison) rewards a decrease of natural dimension and controls the loss in relative size of the generating set. With $v=K^{.4999}$ and $L=K^{.5004}$ the two terms of the [cost](25_comparison/1_weight.md#25_comparison/1_weight::def::weight) are bounded by
-   $$
-   O(Kv\ell+K^2/L)=O(K^{1.4999}\ell+K^{1.4996})=O(B_0^{3/2}).
-   $$
-2. **Limit the number of restrictions.** At a fixed level, a restriction either records a measurable loss of rank or allows a [change of level](27_compression/5_transfer.md#27_compression/5_transfer::thm::passage). The [sum of ranks](26_ranks/6_charge.md#26_ranks/6_charge::prop::sum) limits the first kind. Failures of the [two volume tests](34_diameter/1_passage.md#34_diameter/1_passage::def::tests) increase the number of available labels. The [prefix estimate](34_diameter/2_forward.md#34_diameter/2_forward::lem::prefix) bounds both the lost volume and the radius needed for the next step.
-3. **Return to the natural module.** The [forward iteration](34_diameter/2_forward.md#34_diameter/2_forward::prop::forward) ends at a level where all measured ranks are small. The [reverse iteration](34_diameter/3_reverse.md#34_diameter/3_reverse::prop::impossible) lifts a nonidentity element to the original group of natural dimension $n$. Its support is $O_t(nK^{-2.4})$, contradicting the [lower bound](25_comparison/2_windows.md#25_comparison/2_windows::lem::windows) at its displacement. Taking $Z=X$ in the final step gives Theorem 1.
-
-## File dependencies
-
-Each arrow points from a prerequisite to a module that uses it. The diagrams omit arrows already implied by a longer path. The [interactive graph](dependencies.html?graph=1) also shows direct dependencies between individual statements.
-
-### Word balls, simple sections and local models
-
-```mermaid
-flowchart BT
-    mR["R References"] --> m1x3["1·3 Classical groups"] --> m3x1["3·1 Short conjugation"] --> m3x2["3·2 Support count"]
-    mR --> m2x1["2·1 Short commutators"] --> m2x2["2·2 Selection"] --> m2x3["2·3 Random paths"] --> m2x4["2·4 Smoothing"] --> m2x5["2·5 Projection estimates"] --> m2x6["2·6 Radial bounds"] --> m2x7["2·7 Local model"] --> m7x4["7·4 Simple groups"]
-    mR --> m4x1["4·1 Sections"] --> m4x2["4·2 Spectral blocks"] --> m4x3["4·3 Phase columns"] --> m4x5["4·5 Lifting"] --> m4x6["4·6 Simple quotients"]
-    m1x1["1·1 Notation"] --> m1x2["1·2 Displacement"] --> m2x1
-    m1x1 --> m1x3 --> m4x6
-    m1x1 --> m1x4["1·4 Measurements"] --> m7x3["7·3 Centralizer chains"]
-    m1x1 --> m4x1 --> m7x3
-    m1x1 --> m7x1["7·1 Conjugate averages"] --> m7x2["7·2 Trace gap"] --> m7x3
-    m1x3 --> m6x1["6·1 Small factors"] --> m6x2["6·2 Socle"]
-    m1x3 --> m7x4
-    m7x2 --> m7x4
-    m4x4["4·4 Soluble actions"]
-    m5x1["5·1 Spherical caps"]
-    m5x2["5·2 Conjugate differences"]
-```
-
-### Soluble sets, rank, support and moments
-
-```mermaid
-flowchart BT
-    m1x1["1·1 Notation"] --> m13x1["13·1 Posterior moments"] --> m13x2["13·2 Mixtures"] --> m13x3["13·3 Detection"]
-    m1x3["1·3 Classical groups"] --> m8x4["8·4 Visible factors"]
-    m1x4["1·4 Measurements"] --> m9x2["9·2 Information"]
-    m3x1["3·1 Short conjugation"] --> m11x1["11·1 Separated count"] --> m11x2["11·2 Minimum support"]
-    m4x2["4·2 Spectral blocks"] --> m9x1["9·1 Commuting ranks"]
-    m4x3["4·3 Phase columns"] --> m8x1["8·1 Soluble samples"] --> m8x2["8·2 Short tests"] --> m8x3["8·3 Commuting words"]
-    m4x4["4·4 Soluble actions"] --> m8x1
-    m4x5["4·5 Lifting"] --> m8x4
-    m4x6["4·6 Simple quotients"] --> m12x1["12·1 Projective degrees"]
-    m5x1["5·1 Spherical caps"] --> m13x2
-    m5x2["5·2 Conjugate differences"] --> m13x1
-    m6x1["6·1 Small factors"] --> m12x1
-    m7x2["7·2 Trace gap"] --> m8x1
-    m7x2 --> m8x4
-    m7x3["7·3 Centralizer chains"] --> m8x2
-    m7x3 --> m11x2
-    m10x1["10·1 Slopes"] --> m10x2["10·2 Middle quotient"] --> m10x3["10·3 Sampling"] --> m10x4["10·4 Iteration"] --> m10x5["10·5 Rank compression"]
-    m10x1 --> m11x1 --> m11x3["11·3 Common flag"]
-```
-
-### Rational shifts, derived length and short actions
-
-```mermaid
-flowchart BT
-    m1x1["1·1 Notation"] --> m18x2["18·2 Spectral records"]
-    m4x4["4·4 Soluble actions"] --> m14x1["14·1 Linear groups"] --> m15x2["15·2 Derived quotients"] --> m15x3["15·3 Short representatives"] --> m15x5["15·5 Stabilizers"] --> m17x1["17·1 Commuting samples"]
-    m4x6["4·6 Simple quotients"] --> m16x2["16·2 Perfect subgroups"]
-    m6x2["6·2 Socle"] --> m16x2
-    m8x1["8·1 Soluble samples"] --> m16x1["16·1 Local actions"] --> m17x1
-    m8x3["8·3 Commuting words"] --> m17x1
-    m14x2["14·2 Rational shifts"] --> m15x1["15·1 One variable"] --> m15x2
-    m14x3["14·3 Frequencies"] --> m14x4["14·4 Integral projections"] --> m15x1
-    m15x4["15·4 Derived length"] --> m15x5
-    m18x1["18·1 Joint compression"] --> m18x2
-```
-
-### Measurements, return and exclusion of soluble sets
-
-```mermaid
-flowchart BT
-    m1x1["1·1 Notation"] --> m19x1["19·1 Commuting tests"] --> m20x1["20·1 Translates"] --> m20x2["20·2 Convex design"] --> m20x3["20·3 Trace derivatives"] --> m20x4["20·4 Spectral cuts"] --> m21x3["21·3 Decoding"] --> m21x6["21·6 Joint measurement"] --> m22x1["22·1 Tensor columns"] --> m22x2["22·2 Retained blocks"] --> m22x3["22·3 Separation"] --> m22x4["22·4 Displacement"] --> m22x5["22·5 Long model"] --> m22x6["22·6 Return"] --> m23x2["23·2 Return contradiction"] --> m23x3["23·3 Soluble exclusion"]
-    m1x4["1·4 Measurements"] --> m19x2["19·2 Stability"] --> m23x1["23·1 Centralizer activity"] --> m23x3
-    m4x6["4·6 Simple quotients"] --> m22x6
-    m6x1["6·1 Small factors"] --> m22x5
-    m6x2["6·2 Socle"] --> m22x6
-    m7x3["7·3 Centralizer chains"] --> m22x5
-    m8x1["8·1 Soluble samples"] --> m22x6
-    m8x4["8·4 Visible factors"] --> m22x6
-    m9x2["9·2 Information"] --> m19x3["19·3 Phase products"] --> m19x4["19·4 Phase ratios"] --> m20x5["20·5 Phase samples"] --> m21x1["21·1 Noise"] --> m21x2["21·2 Covariance"] --> m21x3
-    m9x2 --> m20x1
-    m17x1["17·1 Commuting samples"] --> m23x1
-    m18x2["18·2 Spectral records"] --> m23x1
-    m19x1 --> m23x1
-    m20x2 --> m21x4["21·4 Column nets"] --> m21x5["21·5 Truncation"] --> m21x6
-    m20x3 --> m20x5 --> m21x5
-```
-
-### Invariant flags, comparison and changes of level
-
-```mermaid
-flowchart BT
-    m1x3["1·3 Classical groups"] --> m24x1["24·1 Invariant flags"] --> m24x2["24·2 Classical factors"] --> m24x4["24·4 Soluble projections"] --> m24x5["24·5 Corrections"] --> m24x6["24·6 Short conjugates"] --> m24x7["24·7 Return through flags"] --> m25x7["25·7 Flag estimates"] --> m27x4["27·4 Layer choice"] --> m27x5["27·5 Change of level"]
-    m4x1["4·1 Sections"] --> m24x1 --> m24x3["24·3 Orbit words"] --> m24x4
-    m6x2["6·2 Socle"] --> m25x1["25·1 Potential"] --> m25x2["25·2 Parent action"] --> m25x3["25·3 Radical quotient"] --> m25x5["25·5 Perfect subgroups"] --> m25x6["25·6 Centralizer tests"] --> m27x4
-    m6x2 --> m25x4["25·4 Restrictions"] --> m25x5 --> m25x7
-    m7x2["7·2 Trace gap"] --> m24x1 --> m26x3["26·3 Layers"] --> m27x4
-    m7x3["7·3 Centralizer chains"] --> m24x6
-    m7x3 --> m25x9["25·9 Support classes"]
-    m7x4["7·4 Simple groups"] --> m25x1
-    m8x4["8·4 Visible factors"] --> m25x3 --> m25x8["25·8 Displacement"] --> m26x7["26·7 Trials"] --> m27x1["27·1 Low ranks"] --> m27x2["27·2 Sampling radius"] --> m27x5
-    m8x4 --> m25x9
-    m10x5["10·5 Rank compression"] --> m27x1 --> m27x3["27·3 Probes"] --> m27x4
-    m11x2["11·2 Minimum support"] --> m25x2
-    m11x3["11·3 Common flag"] --> m26x7
-    m12x1["12·1 Projective degrees"] --> m25x1
-    m12x1 --> m25x4 --> m25x9
-    m16x2["16·2 Perfect subgroups"] --> m25x5 --> m26x1["26·1 Module actions"] --> m26x2["26·2 Rank potential"] --> m26x3
-    m16x2 --> m25x9
-    m26x1 --> m26x4["26·4 Rank history"] --> m26x6["26·6 Sum of ranks"] --> m26x7
-    m26x2 --> m26x5["26·5 Test choice"] --> m26x6
-```
-
-### Initial growth and the action on an orbit
-
-```mermaid
-flowchart BT
-    m1x3["1·3 Classical groups"] --> m28x5["28·5 Common tests"] --> m28x6["28·6 Three models"] --> m28x8["28·8 Moment tests"] --> m28x9["28·9 Starting volume"]
-    m1x4["1·4 Measurements"] --> m30x4["30·4 Commuting families"] --> m30x5["30·5 Normal subgroups"] --> m30x6["30·6 Matching"] --> m30x7["30·7 Trace gap"] --> m30x8["30·8 Prefix records"] --> m30x9["30·9 Soluble cosets"]
-    m7x2["7·2 Trace gap"] --> m30x4
-    m7x4["7·4 Simple groups"] --> m28x1["28·1 Initial scale"] --> m28x2["28·2 Chains"] --> m28x4["28·4 Kernels"] --> m28x6
-    m8x1["8·1 Soluble samples"] --> m28x7["28·7 Small samples"] --> m28x8
-    m9x1["9·1 Commuting ranks"] --> m28x8
-    m9x1 --> m31x1["31·1 Orbit moments"]
-    m13x3["13·3 Detection"] --> m28x8
-    m13x3 --> m31x1
-    m17x1["17·1 Commuting samples"] --> m29x4["29·4 Central displacement"] --> m30x1["30·1 Smoothing"] --> m30x2["30·2 Conjugation"] --> m30x3["30·3 Adaptive choice"] --> m30x7
-    m17x1 --> m30x5
-    m18x1["18·1 Joint compression"] --> m31x1
-    m23x3["23·3 Soluble exclusion"] --> m28x8
-    m23x3 --> m30x9
-    m25x1["25·1 Potential"] --> m28x9
-    m25x4["25·4 Restrictions"] --> m28x1 --> m28x3["28·3 Slow orbit"] --> m28x4
-    m25x8["25·8 Displacement"] --> m29x1["29·1 Support classes"] --> m29x2["29·2 Orbit model"] --> m29x3["29·3 Support comparison"] --> m29x4
-    m25x9["25·9 Support classes"] --> m28x2
-    m25x9 --> m28x3
-    m25x9 --> m29x1
-    m28x1 --> m28x7
-    m28x5 --> m29x2 --> m30x5
-    m30x8 --> m31x1
-```
-
-### Restrictions and the two iterations
-
-```mermaid
-flowchart BT
-    m3x2["3·2 Support count"] --> m33x2["33·2 Small dimension"] --> m34x2["34·2 Forward iteration"] --> m34x3["34·3 Reverse iteration"] --> m34x4["34·4 Diameter bound"]
-    m25x6["25·6 Centralizer tests"] --> m32x1["32·1 Restrictions"] --> m32x2["32·2 High labels"] --> m32x3["32·3 Low labels"] --> m33x1["33·1 Single coordinate"] --> m34x1["34·1 Volume tests"] --> m34x2
-    m26x7["26·7 Trials"] --> m32x2
-    m27x1["27·1 Low ranks"] --> m32x3
-    m27x5["27·5 Change of level"] --> m34x1
-    m28x9["28·9 Starting volume"] --> m34x2
-    m30x9["30·9 Soluble cosets"] --> m32x1
-    m30x9 --> m33x2
-    m31x1["31·1 Orbit moments"] --> m33x1
-    m31x1 --> m33x2
-```
+To use the searchable reader offline, open `dependencies.html` locally. Its graph can display individual statements and the full set of direct citations. The language switch changes the navigation. The mathematical text is in English. For PDF links, keep `Paper/main.pdf` alongside the `Pseudo-Proofs/` directory in the repository layout. The reader links Theorem 1 to its [statement](../Paper/main.pdf#page=11) and [proof](../Paper/main.pdf#page=239).
 
 ## File Overview
 
-| ID | File | Role | Key tag |
-|---|---|---|---|
-| 1·1 | [Notation](1_foundations/1_notation.md) | Word metrics, scales and local unitary models | [`def::model`](1_foundations/1_notation.md#1_foundations/1_notation::def::model) |
-| 1·2 | [Displacement](1_foundations/2_displacement.md) | Displacement and diameter | [`lem::comparison`](1_foundations/2_displacement.md#1_foundations/2_displacement::lem::comparison) |
-| 1·3 | [Classical groups](1_foundations/3_classical.md) | Classical groups and representation degrees | [`lem::simultaneous`](1_foundations/3_classical.md#1_foundations/3_classical::lem::simultaneous) |
-| 1·4 | [Measurements](1_foundations/4_spectral.md) | Measurements and spectral truncation | [`lem::truncation`](1_foundations/4_spectral.md#1_foundations/4_spectral::lem::truncation) |
-| 2·1 | [Short commutators](2_models/1_window.md) | A word ball, an initial vector and short commutators | [`lem::witnesses`](2_models/1_window.md#2_models/1_window::lem::witnesses) |
-| 2·2 | [Selection](2_models/2_selection.md) | Choosing two adjacent commutators | [`lem::uniform_laws`](2_models/2_selection.md#2_models/2_selection::lem::uniform_laws) |
-| 2·3 | [Random paths](2_models/3_walk.md) | A symmetric walk with controlled drift and tails | [`lem::tails`](2_models/3_walk.md#2_models/3_walk::lem::tails) |
-| 2·4 | [Smoothing](2_models/4_smoothing.md) | Two averages of the second moment | [`lem::projection_bounds`](2_models/4_smoothing.md#2_models/4_smoothing::lem::projection_bounds) |
-| 2·5 | [Projection estimates](2_models/5_transfer.md) | Transferring projection estimates along random paths | [`lem::spectral_mass`](2_models/5_transfer.md#2_models/5_transfer::lem::spectral_mass) |
-| 2·6 | [Radial bounds](2_models/6_radial.md) | Radial concentration and separated displacements | [`lem::volume`](2_models/6_radial.md#2_models/6_radial::lem::volume) |
-| 2·7 | [Local model](2_models/7_compression.md) | Changing the alphabet and compressing the representation | [`thm::local_model`](2_models/7_compression.md#2_models/7_compression::thm::local_model) |
-| 3·1 | [Short conjugation](3_support/1_subspaces.md) | Intersections after a short conjugation | [`lem::amplify`](3_support/1_subspaces.md#3_support/1_subspaces::lem::amplify) |
-| 3·2 | [Support count](3_support/2_counting.md) | Counting elements of small support | [`thm::count`](3_support/2_counting.md#3_support/2_counting::thm::count) |
-| 4·1 | [Sections](4_sections/1_setup.md) | Local models and soluble kernels | [`lem::coordinate_kernels`](4_sections/1_setup.md#4_sections/1_setup::lem::coordinate_kernels) |
-| 4·2 | [Spectral blocks](4_sections/2_blocks.md) | Spectral blocks and commutator phases | [`lem::column_bound`](4_sections/2_blocks.md#4_sections/2_blocks::lem::column_bound) |
-| 4·3 | [Phase columns](4_sections/3_columns.md) | A finite action on phase columns | [`lem::phase_witness`](4_sections/3_columns.md#4_sections/3_columns::lem::phase_witness) |
-| 4·4 | [Soluble actions](4_sections/4_soluble.md) | Order of a soluble permutation group | [`lem::soluble_permutations`](4_sections/4_soluble.md#4_sections/4_soluble::lem::soluble_permutations) |
-| 4·5 | [Lifting](4_sections/5_lifting.md) | Lifting through two finite actions | [`lem::three_actions`](4_sections/5_lifting.md#4_sections/5_lifting::lem::three_actions) |
-| 4·6 | [Simple quotients](4_sections/6_simple.md) | A simple quotient with short lifts | [`thm::simple_section`](4_sections/6_simple.md#4_sections/6_simple::thm::simple_section) |
-| 5·1 | [Spherical caps](5_caps/1_moments.md) | Two even moments and a spherical cap | [`lem::two_moments`](5_caps/1_moments.md#5_caps/1_moments::lem::two_moments) |
-| 5·2 | [Conjugate differences](5_caps/2_conjugacy.md) | Three finite sets and conjugate differences | [`lem::three_sets`](5_caps/2_conjugacy.md#5_caps/2_conjugacy::lem::three_sets) |
-| 6·1 | [Small factors](6_diameter/1_record.md) | Proposition 1 and polynomial bounds for sections and actions | [`prop::alternating`](6_diameter/1_record.md#6_diameter/1_record::prop::alternating) |
-| 6·2 | [Socle](6_diameter/2_socle.md) | Short words in the socle | [`lem::isolate`](6_diameter/2_socle.md#6_diameter/2_socle::lem::isolate) |
-| 7·1 | [Conjugate averages](7_local/1_averages.md) | Averages of conjugates and a spectral projection | [`lem::spectral_block`](7_local/1_averages.md#7_local/1_averages::lem::spectral_block) |
-| 7·2 | [Trace gap](7_local/2_trace.md) | A uniform trace gap on a subspace | [`thm::trace_gap`](7_local/2_trace.md#7_local/2_trace::thm::trace_gap) |
-| 7·3 | [Centralizer chains](7_local/3_chains.md) | Short centralizer chains | [`lem::quotient_chain`](7_local/3_chains.md#7_local/3_chains::lem::quotient_chain) |
-| 7·4 | [Simple groups](7_local/4_balls.md) | Unitary models on balls of a simple group | [`lem::large_window`](7_local/4_balls.md#7_local/4_balls::lem::large_window) |
-| 8·1 | [Soluble samples](8_soluble/1_extraction.md) | Reducing the derived length of a soluble sample | [`lem::derived_sample`](8_soluble/1_extraction.md#8_soluble/1_extraction::lem::derived_sample) |
-| 8·2 | [Short tests](8_soluble/2_short.md) | Short tests for centralizing a subgroup of class at most two | [`lem::short_tests`](8_soluble/2_short.md#8_soluble/2_short::lem::short_tests) |
-| 8·3 | [Commuting words](8_soluble/3_commuting.md) | Extracting a large commuting set of short words | [`thm::commuting_sample`](8_soluble/3_commuting.md#8_soluble/3_commuting::thm::commuting_sample) |
-| 8·4 | [Visible factors](8_soluble/4_visible.md) | Total order of simple factors with short lifts | [`lem::visible_size`](8_soluble/4_visible.md#8_soluble/4_visible::lem::visible_size) |
-| 9·1 | [Commuting ranks](9_commuting/1_diagonal.md) | A rank bound for commuting elements | [`cor::gram`](9_commuting/1_diagonal.md#9_commuting/1_diagonal::cor::gram) |
-| 9·2 | [Information](9_commuting/2_information.md) | Information in noisy observations | [`lem::Gaussian`](9_commuting/2_information.md#9_commuting/2_information::lem::Gaussian) |
-| 10·1 | [Slopes](10_rank/1_slopes.md) | Slopes of random subspaces | [`lem::uniform_intersections`](10_rank/1_slopes.md#10_rank/1_slopes::lem::uniform_intersections) |
-| 10·2 | [Middle quotient](10_rank/2_middle.md) | Nearly invariant flags and the middle quotient | [`lem::middle_model`](10_rank/2_middle.md#10_rank/2_middle::lem::middle_model) |
-| 10·3 | [Sampling](10_rank/3_sampling.md) | Sampling products of conjugates | [`lem::sample_step`](10_rank/3_sampling.md#10_rank/3_sampling::lem::sample_step) |
-| 10·4 | [Iteration](10_rank/4_iteration.md) | Iterating on the original space | [`lem::terminal_flag`](10_rank/4_iteration.md#10_rank/4_iteration::lem::terminal_flag) |
-| 10·5 | [Rank compression](10_rank/5_compression.md) | Low rank for products of short conjugates | [`lem::rank_compression`](10_rank/5_compression.md#10_rank/5_compression::lem::rank_compression) |
-| 11·1 | [Separated count](11_support/1_counting.md) | Counting separated elements of small support | [`lem::separated_count`](11_support/1_counting.md#11_support/1_counting::lem::separated_count) |
-| 11·2 | [Minimum support](11_support/2_minimum.md) | Minimum support on two word scales | [`cor::long_support`](11_support/2_minimum.md#11_support/2_minimum::cor::long_support) |
-| 11·3 | [Common flag](11_support/3_probes.md) | Testing a common flag and adjusting its middle quotient | [`lem::repair`](11_support/3_probes.md#11_support/3_probes::lem::repair) |
-| 12·1 | [Projective degrees](12_coordinates/1_modules.md) | Small projective degrees and soluble kernels | [`lem::section`](12_coordinates/1_modules.md#12_coordinates/1_modules::lem::section) |
-| 13·1 | [Posterior moments](13_moments/1_tests.md) | Conditional moments with normalized Hilbert–Schmidt errors | [`lem::translated`](13_moments/1_tests.md#13_moments/1_tests::lem::translated) |
-| 13·2 | [Mixtures](13_moments/2_mixture.md) | Reducing the coefficients while keeping the state density bounded | [`lem::mixture`](13_moments/2_mixture.md#13_moments/2_mixture::lem::mixture) |
-| 13·3 | [Detection](13_moments/3_detection.md) | Detecting a centralizer in one coordinate | [`lem::projection`](13_moments/3_detection.md#13_moments/3_detection::lem::projection) |
-| 14·1 | [Linear groups](14_shifts/1_soluble.md) | Orders of soluble linear groups and exponents on orbits | [`lem::orbit_exponent`](14_shifts/1_soluble.md#14_shifts/1_soluble::lem::orbit_exponent) |
-| 14·2 | [Rational shifts](14_shifts/2_fourier.md) | Short sums and rational shifts | [`lem::shift_space`](14_shifts/2_fourier.md#14_shifts/2_fourier::lem::shift_space) |
-| 14·3 | [Frequencies](14_shifts/3_frequencies.md) | Frequencies of bounded rational shifts | [`lem::joint_witness`](14_shifts/3_frequencies.md#14_shifts/3_frequencies::lem::joint_witness) |
-| 14·4 | [Integral projections](14_shifts/4_cyclotomic.md) | Integral projections at roots of unity | [`lem::joint_projection`](14_shifts/4_cyclotomic.md#14_shifts/4_cyclotomic::lem::joint_projection) |
-| 15·1 | [One variable](15_depth/1_projection.md) | Invariance in one variable of a multilinear map | [`lem::one_variable`](15_depth/1_projection.md#15_depth/1_projection::lem::one_variable) |
-| 15·2 | [Derived quotients](15_depth/2_detection.md) | Detecting a derived quotient by multilinear maps | [`lem::detect_quotient`](15_depth/2_detection.md#15_depth/2_detection::lem::detect_quotient) |
-| 15·3 | [Short representatives](15_depth/3_tail.md) | Short representatives for a nilpotent derived subgroup | [`thm::short_tail`](15_depth/3_tail.md#15_depth/3_tail::thm::short_tail) |
-| 15·4 | [Derived length](15_depth/4_depth.md) | Derived length from point stabilizers | [`lem::inputs`](15_depth/4_depth.md#15_depth/4_depth::lem::inputs) |
-| 15·5 | [Stabilizers](15_depth/5_support.md) | Short permutations and derived length | [`prop::depth`](15_depth/5_support.md#15_depth/5_support::prop::depth) |
-| 16·1 | [Local actions](16_closures/1_graph.md) | Graphs of local actions and small orbits | [`lem::graph_image`](16_closures/1_graph.md#16_closures/1_graph::lem::graph_image) |
-| 16·2 | [Perfect subgroups](16_closures/2_perfect.md) | Perfect subgroups and short soluble elements | [`thm::centralize`](16_closures/2_perfect.md#16_closures/2_perfect::thm::centralize) |
-| 17·1 | [Commuting samples](17_extraction/1_commuting.md) | Extracting commuting words at two scales | [`lem::abelian`](17_extraction/1_commuting.md#17_extraction/1_commuting::lem::abelian) |
-| 18·1 | [Joint compression](18_compression/1_compression.md) | Simultaneous compression on a common subspace | [`lem::joint`](18_compression/1_compression.md#18_compression/1_compression::lem::joint) |
-| 18·2 | [Spectral records](18_compression/2_marks.md) | Recording conjugates from local spectral data | [`lem::freeze`](18_compression/2_marks.md#18_compression/2_marks::lem::freeze) |
-| 19·1 | [Commuting tests](19_caps/1_windows.md) | Short models and a commuting test set | [`lem::inherit`](19_caps/1_windows.md#19_caps/1_windows::lem::inherit) |
-| 19·2 | [Stability](19_caps/2_stability.md) | Stability of commutation on a large subset | [`lem::relative`](19_caps/2_stability.md#19_caps/2_stability::lem::relative) |
-| 19·3 | [Phase products](19_caps/3_subgaussian.md) | Concentration for products of phases | [`lem::phase_covariance`](19_caps/3_subgaussian.md#19_caps/3_subgaussian::lem::phase_covariance) |
-| 19·4 | [Phase ratios](19_caps/4_ratios.md) | Phase ratios after further restrictions | [`lem::dephase`](19_caps/4_ratios.md#19_caps/4_ratios::lem::dephase) |
-| 20·1 | [Translates](20_measurements/1_translates.md) | One sampling law for several unitary actions | [`lem::local_law`](20_measurements/1_translates.md#20_measurements/1_translates::lem::local_law) |
-| 20·2 | [Convex design](20_measurements/2_design.md) | A convex choice of the sampling matrices | [`lem::tail`](20_measurements/2_design.md#20_measurements/2_design::lem::tail) |
-| 20·3 | [Trace derivatives](20_measurements/3_derivative.md) | Derivatives of the trace powers | [`lem::midpoint`](20_measurements/3_derivative.md#20_measurements/3_derivative::lem::midpoint) |
-| 20·4 | [Spectral cuts](20_measurements/4_measurements.md) | Spectral projections for a shift of the final law | [`lem::shifts`](20_measurements/4_measurements.md#20_measurements/4_measurements::lem::shifts) |
-| 20·5 | [Phase samples](20_measurements/5_phase_samples.md) | Preparing the independent phase samples | [`lem::prepare`](20_measurements/5_phase_samples.md#20_measurements/5_phase_samples::lem::prepare) |
-| 21·1 | [Noise](21_decoding/1_noise.md) | One step of the matrix product | [`lem::propagation`](21_decoding/1_noise.md#21_decoding/1_noise::lem::propagation) |
-| 21·2 | [Covariance](21_decoding/2_covariance.md) | Conditional means of prefixes | [`lem::estimates`](21_decoding/2_covariance.md#21_decoding/2_covariance::lem::estimates) |
-| 21·3 | [Decoding](21_decoding/3_decoding.md) | Recovering a large set of labels from one product | [`prop::concentration`](21_decoding/3_decoding.md#21_decoding/3_decoding::prop::concentration) |
-| 21·4 | [Column nets](21_decoding/4_nets.md) | Nets for columns of operators on matrix space | [`cor::vectors`](21_decoding/4_nets.md#21_decoding/4_nets::cor::vectors) |
-| 21·5 | [Truncation](21_decoding/5_width.md) | Truncating the derivative and recording selected blocks | [`prop::width`](21_decoding/5_width.md#21_decoding/5_width::prop::width) |
-| 21·6 | [Joint measurement](21_decoding/6_phases.md) | The joint measurement on a single commuting set | [`prop::joint`](21_decoding/6_phases.md#21_decoding/6_phases::prop::joint) |
-| 22·1 | [Tensor columns](22_return/1_columns.md) | Partitioning the coordinates and marking tensor columns | [`lem::initial`](22_return/1_columns.md#22_return/1_columns::lem::initial) |
-| 22·2 | [Retained blocks](22_return/2_blocks.md) | A restriction on any union of retained blocks | [`lem::averaging`](22_return/2_blocks.md#22_return/2_blocks::lem::averaging) |
-| 22·3 | [Separation](22_return/3_energy.md) | Information from left multiplication | [`lem::separation`](22_return/3_energy.md#22_return/3_energy::lem::separation) |
-| 22·4 | [Displacement](22_return/4_return.md) | Returning at a fixed displacement | [`lem::delete`](22_return/4_return.md#22_return/4_return::lem::delete) |
-| 22·5 | [Long model](22_return/5_layers.md) | A common local model for the return argument | [`lem::truncate`](22_return/5_layers.md#22_return/5_layers::lem::truncate) |
-| 22·6 | [Return](22_return/6_reset.md) | Returning to a layer by commutators | [`lem::reset`](22_return/6_reset.md#22_return/6_reset::lem::reset) |
-| 23·1 | [Centralizer activity](23_soluble/1_activity.md) | Obtaining the active commuting set | [`prop::starter`](23_soluble/1_activity.md#23_soluble/1_activity::prop::starter) |
-| 23·2 | [Return contradiction](23_soluble/2_return.md) | Passing through all the retained blocks | [`thm::empty`](23_soluble/2_return.md#23_soluble/2_return::thm::empty) |
-| 23·3 | [Soluble exclusion](23_soluble/3_exclusion.md) | Excluding soluble samples at two scales | [`lem::ordinary`](23_soluble/3_exclusion.md#23_soluble/3_exclusion::lem::ordinary) |
-| 24·1 | [Invariant flags](24_flags/1_data.md) | Ranks on invariant flags and short words | [`lem::small_orders`](24_flags/1_data.md#24_flags/1_data::lem::small_orders) |
-| 24·2 | [Classical factors](24_flags/2_classical.md) | Obtaining rank bounds from one classical coordinate | [`lem::unipotent_words`](24_flags/2_classical.md#24_flags/2_classical::lem::unipotent_words) |
-| 24·3 | [Orbit words](24_flags/3_differences.md) | Repeated commutators on a nilpotent orbit | [`lem::prime_coordinates`](24_flags/3_differences.md#24_flags/3_differences::lem::prime_coordinates) |
-| 24·4 | [Soluble projections](24_flags/4_actions.md) | Actions arising from a soluble projection | [`lem::long_difference`](24_flags/4_actions.md#24_flags/4_actions::lem::long_difference) |
-| 24·5 | [Corrections](24_flags/5_corrections.md) | Simultaneous correction in the soluble case | [`prop::soluble`](24_flags/5_corrections.md#24_flags/5_corrections::prop::soluble) |
-| 24·6 | [Short conjugates](24_flags/6_short_conjugates.md) | Short conjugates in the nonsoluble case | [`prop::next_pair`](24_flags/6_short_conjugates.md#24_flags/6_short_conjugates::prop::next_pair) |
-| 24·7 | [Return through flags](24_flags/7_reversal.md) | Passing from the layers to the original representations | [`thm::whole_flag`](24_flags/7_reversal.md#24_flags/7_reversal::thm::whole_flag) |
-| 25·1 | [Potential](25_comparison/1_weight.md) | A potential for dimension and relative density | [`lem::comparison`](25_comparison/1_weight.md#25_comparison/1_weight::lem::comparison) |
-| 25·2 | [Parent action](25_comparison/2_windows.md) | Actions and models on the parent group | [`lem::windows`](25_comparison/2_windows.md#25_comparison/2_windows::lem::windows) |
-| 25·3 | [Radical quotient](25_comparison/3_records.md) | Counting short words modulo the radical | [`cor::fibers`](25_comparison/3_records.md#25_comparison/3_records::cor::fibers) |
-| 25·4 | [Restrictions](25_comparison/4_restriction.md) | Nested perfect preimages | [`lem::nesting`](25_comparison/4_restriction.md#25_comparison/4_restriction::lem::nesting) |
-| 25·5 | [Perfect subgroups](25_comparison/5_perfect.md) | A nested family of perfect subgroups | [`cor::commute`](25_comparison/5_perfect.md#25_comparison/5_perfect::cor::commute) |
-| 25·6 | [Centralizer tests](25_comparison/6_chains.md) | Passing short centralizer tests to subgroups | [`lem::radical`](25_comparison/6_chains.md#25_comparison/6_chains::lem::radical) |
-| 25·7 | [Flag estimates](25_comparison/7_flags.md) | Returning through the flags | [`lem::return`](25_comparison/7_flags.md#25_comparison/7_flags::lem::return) |
-| 25·8 | [Displacement](25_comparison/8_tower.md) | A displacement on successive quotients | [`lem::volume`](25_comparison/8_tower.md#25_comparison/8_tower::lem::volume) |
-| 25·9 | [Support classes](25_comparison/9_classes.md) | Short supports and centralizer chains | [`lem::quotient`](25_comparison/9_classes.md#25_comparison/9_classes::lem::quotient) |
-| 26·1 | [Module actions](26_ranks/1_actions.md) | Two commuting actions on each space | [`lem::equality`](26_ranks/1_actions.md#26_ranks/1_actions::lem::equality) |
-| 26·2 | [Rank potential](26_ranks/2_weights.md) | A potential on matrix algebras | [`lem::change`](26_ranks/2_weights.md#26_ranks/2_weights::lem::change) |
-| 26·3 | [Layers](26_ranks/3_layers.md) | From the matrix algebra to its module | [`lem::layers`](26_ranks/3_layers.md#26_ranks/3_layers::lem::layers) |
-| 26·4 | [Rank history](26_ranks/4_history.md) | Combining ranks over an ordered sequence | [`lem::total`](26_ranks/4_history.md#26_ranks/4_history::lem::total) |
-| 26·5 | [Test choice](26_ranks/5_covers.md) | Increasing row and column spaces | [`lem::deterministic`](26_ranks/5_covers.md#26_ranks/5_covers::lem::deterministic) |
-| 26·6 | [Sum of ranks](26_ranks/6_charge.md) | The sum of the measured ranks | [`prop::sum`](26_ranks/6_charge.md#26_ranks/6_charge::prop::sum) |
-| 26·7 | [Trials](26_ranks/7_trials.md) | Local alternatives at a fixed rank level | [`lem::reduce`](26_ranks/7_trials.md#26_ranks/7_trials::lem::reduce) |
-| 27·1 | [Low ranks](27_compression/1_low.md) | Low ranks on a set of labels | [`lem::low`](27_compression/1_low.md#27_compression/1_low::lem::low) |
-| 27·2 | [Sampling radius](27_compression/2_radius.md) | Fixed conjugators and a variable sample | [`lem::exact`](27_compression/2_radius.md#27_compression/2_radius::lem::exact) |
-| 27·3 | [Probes](27_compression/3_probes.md) | Testing the two ends with one list of words | [`lem::tested`](27_compression/3_probes.md#27_compression/3_probes::lem::tested) |
-| 27·4 | [Layer choice](27_compression/4_layers.md) | A fixed choice of layers for the last test | [`lem::lift`](27_compression/4_layers.md#27_compression/4_layers::lem::lift) |
-| 27·5 | [Change of level](27_compression/5_transfer.md) | Passage between consecutive rank levels | [`thm::passage`](27_compression/5_transfer.md#27_compression/5_transfer::thm::passage) |
-| 28·1 | [Initial scale](28_start/1_data.md) | Polynomial growth at the first scale | [`def::trial`](28_start/1_data.md#28_start/1_data::def::trial) |
-| 28·2 | [Chains](28_start/2_chains.md) | Two bounds on centralizer chains | [`lem::chains`](28_start/2_chains.md#28_start/2_chains::lem::chains) |
-| 28·3 | [Slow orbit](28_start/3_orbit.md) | A single orbit in a maximal class | [`lem::orbit`](28_start/3_orbit.md#28_start/3_orbit::lem::orbit) |
-| 28·4 | [Kernels](28_start/4_kernel.md) | Short kernels give transfers | [`lem::kernel`](28_start/4_kernel.md#28_start/4_kernel::lem::kernel) |
-| 28·5 | [Common tests](28_start/5_trace.md) | Simultaneous tests in an orbit of factors | [`lem::shorten`](28_start/5_trace.md#28_start/5_trace::lem::shorten) |
-| 28·6 | [Three models](28_start/6_models.md) | Three models for the same orbit | [`lem::volume`](28_start/6_models.md#28_start/6_models::lem::volume) |
-| 28·7 | [Small samples](28_start/7_soluble.md) | Soluble sets at a local volume scale | [`lem::tiny`](28_start/7_soluble.md#28_start/7_soluble::lem::tiny) |
-| 28·8 | [Moment tests](28_start/8_tests.md) | Centralizers and moment tests on the orbit | [`lem::transfer`](28_start/8_tests.md#28_start/8_tests::lem::transfer) |
-| 28·9 | [Starting volume](28_start/9_growth.md) | The starting volume | [`cor::volume`](28_start/9_growth.md#28_start/9_growth::cor::volume) |
-| 29·1 | [Support classes](29_support/1_classes.md) | Large support classes | [`lem::classes`](29_support/1_classes.md#29_support/1_classes::lem::classes) |
-| 29·2 | [Orbit model](29_support/2_models.md) | A model on one orbit | [`lem::tests`](29_support/2_models.md#29_support/2_models::lem::tests) |
-| 29·3 | [Support comparison](29_support/3_blocks.md) | A second comparison of supports | [`lem::injective`](29_support/3_blocks.md#29_support/3_blocks::lem::injective) |
-| 29·4 | [Central displacement](29_support/4_centers.md) | Displacement on a short quotient | [`prop::center`](29_support/4_centers.md#29_support/4_centers::prop::center) |
-| 30·1 | [Smoothing](30_models/1_smoothing.md) | Smoothing on the whole orbit | [`lem::linearization`](30_models/1_smoothing.md#30_models/1_smoothing::lem::linearization) |
-| 30·2 | [Conjugation](30_models/2_conjugates.md) | Conjugating a fixed element | [`lem::contract`](30_models/2_conjugates.md#30_models/2_conjugates::lem::contract) |
-| 30·3 | [Adaptive choice](30_models/3_adaptive.md) | Choosing the conjugators after the tests | [`prop::separation`](30_models/3_adaptive.md#30_models/3_adaptive::prop::separation) |
-| 30·4 | [Commuting families](30_models/4_parallel.md) | Commuting families with large simple images | [`prop::parallel`](30_models/4_parallel.md#30_models/4_parallel::prop::parallel) |
-| 30·5 | [Normal subgroups](30_models/5_normal.md) | Short elements of normal subgroups | [`lem::number`](30_models/5_normal.md#30_models/5_normal::lem::number) |
-| 30·6 | [Matching](30_models/6_matching.md) | Matching and a uniform conjugation estimate | [`prop::conjugation`](30_models/6_matching.md#30_models/6_matching::prop::conjugation) |
-| 30·7 | [Trace gap](30_models/7_density.md) | Obtaining a fixed trace gap | [`prop::gap`](30_models/7_density.md#30_models/7_density::prop::gap) |
-| 30·8 | [Prefix records](30_models/8_tables.md) | Models and prefix records for a passing table | [`prop::prefixes`](30_models/8_tables.md#30_models/8_tables::prop::prefixes) |
-| 30·9 | [Soluble cosets](30_models/9_cosets.md) | Soluble cosets in a passing table | [`thm::cosets`](30_models/9_cosets.md#30_models/9_cosets::thm::cosets) |
-| 31·1 | [Orbit moments](31_screen/1_obstruction.md) | Two moment estimates on a single orbit | [`lem::obstruction`](31_screen/1_obstruction.md#31_screen/1_obstruction::lem::obstruction) |
-| 32·1 | [Restrictions](32_progress/1_transfer.md) | Partitions and restrictions | [`lem::retention`](32_progress/1_transfer.md#32_progress/1_transfer::lem::retention) |
-| 32·2 | [High labels](32_progress/2_high.md) | High labels and centralizers | [`lem::high`](32_progress/2_high.md#32_progress/2_high::lem::high) |
-| 32·3 | [Low labels](32_progress/3_low.md) | Compressing and multiplying low labels | [`lem::low`](32_progress/3_low.md#32_progress/3_low::lem::low) |
-| 33·1 | [Single coordinate](33_coordinates/1_coordinate.md) | Detecting every short nonidentity coordinate | [`prop::progress`](33_coordinates/1_coordinate.md#33_coordinates/1_coordinate::prop::progress) |
-| 33·2 | [Small dimension](33_coordinates/2_small.md) | The case of small natural dimension | [`prop::small`](33_coordinates/2_small.md#33_coordinates/2_small::prop::small) |
-| 34·1 | [Volume tests](34_diameter/1_passage.md) | The two volume tests | [`prop::change`](34_diameter/1_passage.md#34_diameter/1_passage::prop::change) |
-| 34·2 | [Forward iteration](34_diameter/2_forward.md) | Reaching the final level | [`prop::forward`](34_diameter/2_forward.md#34_diameter/2_forward::prop::forward) |
-| 34·3 | [Reverse iteration](34_diameter/3_reverse.md) | Returning to the natural module | [`prop::impossible`](34_diameter/3_reverse.md#34_diameter/3_reverse::prop::impossible) |
-| 34·4 | [Diameter bound](34_diameter/4_diameter.md) | The two forms of Theorem 1 and the final calculation | [`thm::main`](34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main) |
-| R | [References](references.md) | Statements and versions of the external results | [`ref::ThomasEberhard`](references.md#references::ref::ThomasEberhard) |
+### Foundations and the construction of a local model
 
-## Reading Order
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| R | [References](references.md) | Identify the external statements and their versions | [Wilson](references.md#references::ref::Wilson) |
+| 1·1 | [Word metrics](1_foundations/1_notation.md) | Fix lengths, logarithmic size and the model convention | [diameter](1_foundations/1_notation.md#1_foundations/1_notation::def::diameter) |
+| 1·2 | [Displacement](1_foundations/2_displacement.md) | Construct a cutoff with controlled support and motion | [cutoff](1_foundations/2_displacement.md#1_foundations/2_displacement::lem::cutoff) |
+| 1·3 | [Classical groups](1_foundations/3_classical.md) | Relate order to degree and find simultaneous commutators | [simultaneous](1_foundations/3_classical.md#1_foundations/3_classical::lem::simultaneous) |
+| 1·4 | [Measurements](1_foundations/4_spectral.md) | Control information by entropy and compare spectral projections | [measurement](1_foundations/4_spectral.md#1_foundations/4_spectral::lem::measurement) |
+| 2·1 | [Witnesses](2_models/1_window.md) | Use escape and short commutators on one word ball | [witnesses](2_models/1_window.md#2_models/1_window::lem::witnesses) |
+| 2·2 | [Selection](2_models/2_selection.md) | Compare adjacent commutators with two common laws | [selection](2_models/2_selection.md#2_models/2_selection::lem::selection) |
+| 2·3 | [Walks](2_models/3_walk.md) | Control drift and tails of the symmetric walk | [tails](2_models/3_walk.md#2_models/3_walk::lem::tails) |
+| 2·4 | [Smoothing](2_models/4_smoothing.md) | Average the second moment and bound a spectral projection | [projection_bounds](2_models/4_smoothing.md#2_models/4_smoothing::lem::projection_bounds) |
+| 2·5 | [Transfer](2_models/5_transfer.md) | Carry projection estimates along the walk | [spectral_mass](2_models/5_transfer.md#2_models/5_transfer::lem::spectral_mass) |
+| 2·6 | [Volume](2_models/6_radial.md) | Count separated displacements by radial concentration | [volume](2_models/6_radial.md#2_models/6_radial::lem::volume) |
+| 2·7 | [Compression](2_models/7_compression.md) | Change generators and compress a true representation | [local_model](2_models/7_compression.md#2_models/7_compression::thm::local_model) |
 
-The numbered files give a topological order. Consult [R](references.md) for the external theorems used along the way.
+<details>
+<summary>Dependencies for foundations and the construction of a local model</summary>
 
-1. Read 1·1–7·4 for the word metric, local models and the reduction to large classical groups. Section 6·1 combines Proposition 1 with Eberhard’s general diameter bound.
-2. Read 8·1–13·3 for the estimates on soluble sets, ranks, support and moments. In 14·1–18·2 the argument bounds derived length and constructs short commuting sets.
-3. In 19·1–23·3 follow the measurement on a commuting set, then the return argument. Together they rule out large soluble samples at two different scales.
-4. Read 24·1–27·5 for the return through invariant flags, the extremal comparison, the sum of ranks and the change of level.
-5. Read 28·1–31·1 for initial growth and the models on the selected simple factors. Chapters 32 and 33 turn these estimates into restrictions in the original group.
-6. Follow 34·1–34·4 for the volume tests, both iterations and the deduction of Theorem 1.
+```mermaid
+flowchart BT
+    mR["R References"]
+    m1x1["1·1 Word metrics"]
+    m1x2["1·2 Displacement"]
+    m1x3["1·3 Classical groups"]
+    m1x4["1·4 Measurements"]
+    m2x1["2·1 Witnesses"]
+    m2x2["2·2 Selection"]
+    m2x3["2·3 Walks"]
+    m2x4["2·4 Smoothing"]
+    m2x5["2·5 Transfer"]
+    m2x6["2·6 Volume"]
+    m2x7["2·7 Compression"]
+    m1x1 --> m1x2
+    mR --> m1x3
+    m1x1 --> m1x3
+    m1x1 --> m1x4
+    mR --> m2x1
+    m1x2 --> m2x1
+    m2x1 --> m2x2
+    m2x2 --> m2x3
+    m2x3 --> m2x4
+    m2x4 --> m2x5
+    m2x5 --> m2x6
+    m2x6 --> m2x7
+```
+
+</details>
+
+### Group sections, moments and diameter estimates
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 3·1 | [Short lifts](3_sections/1_setup.md) | Reduce the soluble kernel on a full set of lifts | [central_layers](3_sections/1_setup.md#3_sections/1_setup::lem::central_layers) |
+| 3·2 | [Blocks](3_sections/2_blocks.md) | Approximate diagonal actions and record phases | [block_action](3_sections/2_blocks.md#3_sections/2_blocks::lem::block_action) |
+| 3·3 | [Columns](3_sections/3_columns.md) | Construct a finite action on the phase columns | [column_action](3_sections/3_columns.md#3_sections/3_columns::lem::column_action) |
+| 3·4 | [Permutations](3_sections/4_soluble.md) | Bound the order of a soluble permutation group | [soluble_permutations](3_sections/4_soluble.md#3_sections/4_soluble::lem::soluble_permutations) |
+| 3·5 | [Three actions](3_sections/5_lifting.md) | Lift through the two finite actions and a central cover | [three_actions](3_sections/5_lifting.md#3_sections/5_lifting::lem::three_actions) |
+| 3·6 | [Simple sections](3_sections/6_simple.md) | Detect a simple quotient in a representation of small degree | [simple_section](3_sections/6_simple.md#3_sections/6_simple::thm::simple_section) |
+| 4·1 | [Even moments](4_caps/1_moments.md) | Extract a spherical cap from a moment comparison | [two_moments](4_caps/1_moments.md#4_caps/1_moments::lem::two_moments) |
+| 4·2 | [Differences](4_caps/2_conjugacy.md) | Count conjugates of a random difference | [three_sets](4_caps/2_conjugacy.md#4_caps/2_conjugacy::lem::three_sets) |
+| 5·1 | [Diameter inputs](5_diameter/1_bounds.md) | Collect bounds for simple groups, products and transitive actions | [power](5_diameter/1_bounds.md#5_diameter/1_bounds::lem::power) |
+| 5·2 | [Socles](5_diameter/2_socle.md) | Obtain short generators over a semisimple socle | [base](5_diameter/2_socle.md#5_diameter/2_socle::lem::base) |
+
+<details>
+<summary>Dependencies for group sections, moments and diameter estimates</summary>
+
+```mermaid
+flowchart BT
+    mR["R References"]
+    m1x1["1·1 Word metrics"]
+    m1x3["1·3 Classical groups"]
+    m3x1["3·1 Short lifts"]
+    m3x2["3·2 Blocks"]
+    m3x3["3·3 Columns"]
+    m3x4["3·4 Permutations"]
+    m3x5["3·5 Three actions"]
+    m3x6["3·6 Simple sections"]
+    m4x1["4·1 Even moments"]
+    m4x2["4·2 Differences"]
+    m5x1["5·1 Diameter inputs"]
+    m5x2["5·2 Socles"]
+    mR --> m3x1
+    m1x1 --> m3x1
+    m3x1 --> m3x2
+    m3x2 --> m3x3
+    m3x3 --> m3x5
+    m1x3 --> m3x6
+    m3x5 --> m3x6
+    m1x3 --> m5x1
+    m3x1 --> m5x2
+    m5x1 --> m5x2
+```
+
+</details>
+
+### Trace gaps, visible factors and rational shifts
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 6·1 | [Averages](6_local/1_averages.md) | Choose a projection by averaging conjugates | [spectral_block](6_local/1_averages.md#6_local/1_averages::lem::spectral_block) |
+| 6·2 | [Trace gap](6_local/2_trace.md) | Compress again and retain a true representation for comparison | [trace_gap](6_local/2_trace.md#6_local/2_trace::thm::trace_gap) |
+| 6·3 | [Chains](6_local/3_chains.md) | Bound strict centralizer chains of short elements | [short_chain](6_local/3_chains.md#6_local/3_chains::lem::short_chain) |
+| 7·1 | [Soluble tables](7_soluble/1_tables.md) | Bound a generating table by the model dimension | [soluble_table](7_soluble/1_tables.md#7_soluble/1_tables::lem::soluble_table) |
+| 7·2 | [Visible factors](7_soluble/2_visible.md) | Count factors detected by the three actions | [visible_size](7_soluble/2_visible.md#7_soluble/2_visible::lem::visible_size) |
+| 8·1 | [Tests](8_moments/1_tests.md) | Estimate probabilities for retained differences | [test_probabilities](8_moments/1_tests.md#8_moments/1_tests::lem::test_probabilities) |
+| 8·2 | [Mixtures](8_moments/2_mixture.md) | Reduce coefficients with controlled density | [mixture](8_moments/2_mixture.md#8_moments/2_mixture::lem::mixture) |
+| 8·3 | [Detection](8_moments/3_detection.md) | Turn a coefficient gap into a dimension obstruction | [detection](8_moments/3_detection.md#8_moments/3_detection::thm::detection) |
+| 9·1 | [Linear groups](9_shifts/1_soluble.md) | Bound soluble derived length and exponents on orbits | [linear_depth](9_shifts/1_soluble.md#9_shifts/1_soluble::lem::linear_depth) |
+| 9·2 | [Shifts](9_shifts/2_fourier.md) | Construct a rational shift space from short sums | [shift_space](9_shifts/2_fourier.md#9_shifts/2_fourier::lem::shift_space) |
+| 9·3 | [Frequencies](9_shifts/3_frequencies.md) | Control the frequencies of rational shifts | [joint_witness](9_shifts/3_frequencies.md#9_shifts/3_frequencies::lem::joint_witness) |
+| 9·4 | [Projections](9_shifts/4_cyclotomic.md) | Isolate joint frequencies by integral projections | [joint_projection](9_shifts/4_cyclotomic.md#9_shifts/4_cyclotomic::lem::joint_projection) |
+
+<details>
+<summary>Dependencies for trace gaps, visible factors and rational shifts</summary>
+
+```mermaid
+flowchart BT
+    mR["R References"]
+    m1x1["1·1 Word metrics"]
+    m1x3["1·3 Classical groups"]
+    m3x3["3·3 Columns"]
+    m3x4["3·4 Permutations"]
+    m3x5["3·5 Three actions"]
+    m4x1["4·1 Even moments"]
+    m4x2["4·2 Differences"]
+    m6x1["6·1 Averages"]
+    m6x2["6·2 Trace gap"]
+    m6x3["6·3 Chains"]
+    m7x1["7·1 Soluble tables"]
+    m7x2["7·2 Visible factors"]
+    m8x1["8·1 Tests"]
+    m8x2["8·2 Mixtures"]
+    m8x3["8·3 Detection"]
+    m9x1["9·1 Linear groups"]
+    m9x2["9·2 Shifts"]
+    m9x3["9·3 Frequencies"]
+    m9x4["9·4 Projections"]
+    m1x1 --> m6x1
+    m6x1 --> m6x2
+    m6x2 --> m6x3
+    m3x3 --> m7x1
+    m3x4 --> m7x1
+    m1x3 --> m7x2
+    m3x5 --> m7x2
+    m6x2 --> m7x2
+    m1x1 --> m8x1
+    m4x2 --> m8x1
+    m4x1 --> m8x2
+    m8x1 --> m8x2
+    m8x2 --> m8x3
+    mR --> m9x1
+    m3x4 --> m9x1
+    m9x3 --> m9x4
+```
+
+</details>
+
+### The original group, centralizer quotients and states
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 10·1 | [Scales](10_scales/1_parameters.md) | Set the parameters on a sequence with large diameter | [scales](10_scales/1_parameters.md#10_scales/1_parameters::as::scales) |
+| 10·2 | [Original model](10_scales/2_mother.md) | Choose a common domain and error bound | [prepayment](10_scales/2_mother.md#10_scales/2_mother::prop::prepayment) |
+| 10·3 | [Local depth](10_scales/3_soluble_depth.md) | Control soluble sections using local volume and the natural action | [local_depth](10_scales/3_soluble_depth.md#10_scales/3_soluble_depth::lem::local_depth) |
+| 11·1 | [Residuals](11_residuals/1_generation.md) | Generate the residual of the small factor class | [generation](11_residuals/1_generation.md#11_residuals/1_generation::lem::generation) |
+| 11·2 | [Quotients](11_residuals/2_quotients.md) | Construct local models retaining the original spectral blocks | [quotient_model](11_residuals/2_quotients.md#11_residuals/2_quotients::prop::quotient_model) |
+| 11·3 | [Normal subgroups](11_residuals/3_normal.md) | Exclude short normal subgroups of the indicated kinds | [exclusion](11_residuals/3_normal.md#11_residuals/3_normal::thm::exclusion) |
+| 11·4 | [Orbit tests](11_residuals/4_tests.md) | Find a short list of conjugates generating outside the class | [sparse](11_residuals/4_tests.md#11_residuals/4_tests::prop::sparse) |
+| 12·1 | [States](12_states/1_state.md) | Transfer the center and recover short representatives | [transfer](12_states/1_state.md#12_states/1_state::lem::transfer) |
+| 12·2 | [Fibers](12_states/2_fibres.md) | Reduce projection loss to soluble differences and count witnesses | [strict](12_states/2_fibres.md#12_states/2_fibres::lem::strict) |
+| 12·3 | [Disjoint pairs](12_states/3_disjoint.md) | Use commuting normal closures to pass to a smaller group | [one_near](12_states/3_disjoint.md#12_states/3_disjoint::prop::one_near) |
+| 12·4 | [External tests](12_states/4_sparse.md) | Restrict conjugators to a prescribed alphabet | [external](12_states/4_sparse.md#12_states/4_sparse::lem::external) |
+
+<details>
+<summary>Dependencies for the original group, centralizer quotients and states</summary>
+
+```mermaid
+flowchart BT
+    m1x3["1·3 Classical groups"]
+    m1x4["1·4 Measurements"]
+    m2x7["2·7 Compression"]
+    m3x1["3·1 Short lifts"]
+    m3x6["3·6 Simple sections"]
+    m5x2["5·2 Socles"]
+    m6x2["6·2 Trace gap"]
+    m6x3["6·3 Chains"]
+    m7x2["7·2 Visible factors"]
+    m9x1["9·1 Linear groups"]
+    m10x1["10·1 Scales"]
+    m10x2["10·2 Original model"]
+    m10x3["10·3 Local depth"]
+    m11x1["11·1 Residuals"]
+    m11x2["11·2 Quotients"]
+    m11x3["11·3 Normal subgroups"]
+    m11x4["11·4 Orbit tests"]
+    m12x1["12·1 States"]
+    m12x2["12·2 Fibers"]
+    m12x3["12·3 Disjoint pairs"]
+    m12x4["12·4 External tests"]
+    m1x3 --> m10x1
+    m2x7 --> m10x2
+    m6x2 --> m10x2
+    m10x1 --> m10x2
+    m3x1 --> m10x3
+    m9x1 --> m10x3
+    m10x1 --> m10x3
+    m5x2 --> m11x1
+    m10x1 --> m11x1
+    m1x4 --> m11x2
+    m6x3 --> m11x2
+    m10x2 --> m11x2
+    m11x1 --> m11x2
+    m3x6 --> m11x3
+    m7x2 --> m11x3
+    m11x2 --> m11x3
+    m11x3 --> m11x4
+    m11x2 --> m12x1
+    m11x3 --> m12x2
+    m12x1 --> m12x2
+    m11x4 --> m12x3
+    m12x2 --> m12x3
+    m11x4 --> m12x4
+```
+
+</details>
+
+### Entropy and orders of group elements
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 13·1 | [Entropy](13_charges/1_channels.md) | Bound the information in two random products | [increments](13_charges/1_channels.md#13_charges/1_channels::lem::increments) |
+| 13·2 | [Labels](13_charges/2_labels.md) | Sum entropy gains for an ordered list of families | [labels](13_charges/2_labels.md#13_charges/2_labels::prop::labels) |
+| 13·3 | [Powers](13_charges/3_powers.md) | Control the total log size of centralizing families | [powers](13_charges/3_powers.md#13_charges/3_powers::prop::powers) |
+| 13·4 | [Test words](13_charges/4_test_words.md) | Find short words witnessing a large factor | [test_words](13_charges/4_test_words.md#13_charges/4_test_words::prop::test_words) |
+| 13·5 | [Commuting groups](13_charges/5_commuting.md) | Count transitions certified by commuting residuals | [commuting](13_charges/5_commuting.md#13_charges/5_commuting::prop::commuting) |
+| 13·6 | [Loss parameter](13_charges/6_decreases.md) | Specify how to use powers of a single element | [cost](13_charges/6_decreases.md#13_charges/6_decreases::def::cost) |
+| 14·1 | [Gaussian tests](14_orders/1_Gaussian.md) | Bound posterior overlap and choose an entropy plateau | [plateau](14_orders/1_Gaussian.md#14_orders/1_Gaussian::lem::plateau) |
+| 14·2 | [Random order](14_orders/2_pair.md) | Bound the probability of a prescribed order for a difference | [pair](14_orders/2_pair.md#14_orders/2_pair::prop::pair) |
+| 14·3 | [Fixed element](14_orders/3_single.md) | Exclude low order for one chosen element | [single](14_orders/3_single.md#14_orders/3_single::prop::single) |
+| 14·4 | [Retained labels](14_orders/4_retained.md) | Select a single difference for two estimates | [retained](14_orders/4_retained.md#14_orders/4_retained::prop::retained) |
+
+<details>
+<summary>Dependencies for entropy and orders of group elements</summary>
+
+```mermaid
+flowchart BT
+    m8x3["8·3 Detection"]
+    m11x2["11·2 Quotients"]
+    m12x2["12·2 Fibers"]
+    m13x1["13·1 Entropy"]
+    m13x2["13·2 Labels"]
+    m13x3["13·3 Powers"]
+    m13x4["13·4 Test words"]
+    m13x5["13·5 Commuting groups"]
+    m13x6["13·6 Loss parameter"]
+    m14x1["14·1 Gaussian tests"]
+    m14x2["14·2 Random order"]
+    m14x3["14·3 Fixed element"]
+    m14x4["14·4 Retained labels"]
+    m11x2 --> m13x1
+    m13x1 --> m13x2
+    m8x3 --> m13x3
+    m13x2 --> m13x3
+    m13x1 --> m13x4
+    m13x4 --> m13x5
+    m12x2 --> m13x6
+    m13x3 --> m13x6
+    m13x1 --> m14x1
+    m14x1 --> m14x2
+    m14x2 --> m14x3
+    m8x3 --> m14x4
+```
+
+</details>
+
+### Small tables, derived length and packing
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 15·1 | [Word balls](15_windows/1_scales.md) | Choose a wide radius before the table for projection | [models](15_windows/1_scales.md#15_windows/1_scales::lem::models) |
+| 15·2 | [Shorter lifts](15_windows/2_lifts.md) | Recompute the word length of socle lifts | [short_lifts](15_windows/2_lifts.md#15_windows/2_lifts::prop::short_lifts) |
+| 15·3 | [Narrow ball](15_windows/3_narrow.md) | Control a projection fiber with and without a trace gap | [trace_or_step](15_windows/3_narrow.md#15_windows/3_narrow::prop::trace_or_step) |
+| 15·4 | [Small tables](15_windows/4_step.md) | Keep one centralizer for both the transition and the order test | [low_step](15_windows/4_step.md#15_windows/4_step::prop::low_step) |
+| 16·1 | [Local actions](16_depth/1_images.md) | Compare derived lengths through a permutation action | [graph_image](16_depth/1_images.md#16_depth/1_images::lem::graph_image) |
+| 16·2 | [Witness trees](16_depth/2_trees.md) | Produce short witnesses in derived subgroups | [short_tree](16_depth/2_trees.md#16_depth/2_trees::lem::short_tree) |
+| 16·3 | [Trajectories](16_depth/3_records.md) | Record one trajectory at a time | [trajectory](16_depth/3_records.md#16_depth/3_records::lem::trajectory) |
+| 16·4 | [Codes](16_depth/4_codes.md) | Count root values using disjoint Hamming balls | [root_count](16_depth/4_codes.md#16_depth/4_codes::lem::root_count) |
+| 16·5 | [Derived length](16_depth/5_depth.md) | Pass to a large subtable of small derived length | [table_depth](16_depth/5_depth.md#16_depth/5_depth::prop::table_depth) |
+| 17·1 | [Clusters](17_packing/1_clusters.md) | Group weighted points and count permutations | [clusters](17_packing/1_clusters.md#17_packing/1_clusters::prop::clusters) |
+| 17·2 | [Phases](17_packing/2_phases.md) | Pack short tables using conjugation and central phases | [packing](17_packing/2_phases.md#17_packing/2_phases::prop::packing) |
+| 17·3 | [Separated tables](17_packing/3_bounds.md) | Give two loss bounds from displacement estimates | [separated_loss](17_packing/3_bounds.md#17_packing/3_bounds::prop::separated_loss) |
+| 17·4 | [Small coefficients](17_packing/4_small.md) | Improve the loss bound for the smallest intersections | [small_loss](17_packing/4_small.md#17_packing/4_small::prop::small_loss) |
+
+<details>
+<summary>Dependencies for small tables, derived length and packing</summary>
+
+```mermaid
+flowchart BT
+    m7x1["7·1 Soluble tables"]
+    m10x3["10·3 Local depth"]
+    m11x2["11·2 Quotients"]
+    m12x2["12·2 Fibers"]
+    m12x3["12·3 Disjoint pairs"]
+    m13x1["13·1 Entropy"]
+    m13x6["13·6 Loss parameter"]
+    m14x1["14·1 Gaussian tests"]
+    m14x2["14·2 Random order"]
+    m15x1["15·1 Word balls"]
+    m15x2["15·2 Shorter lifts"]
+    m15x3["15·3 Narrow ball"]
+    m15x4["15·4 Small tables"]
+    m16x1["16·1 Local actions"]
+    m16x2["16·2 Witness trees"]
+    m16x3["16·3 Trajectories"]
+    m16x4["16·4 Codes"]
+    m16x5["16·5 Derived length"]
+    m17x1["17·1 Clusters"]
+    m17x2["17·2 Phases"]
+    m17x3["17·3 Separated tables"]
+    m17x4["17·4 Small coefficients"]
+    m12x3 --> m15x1
+    m10x3 --> m15x2
+    m15x1 --> m15x2
+    m7x1 --> m15x3
+    m13x6 --> m15x3
+    m15x2 --> m15x3
+    m14x2 --> m15x4
+    m15x3 --> m15x4
+    m7x1 --> m16x1
+    m11x2 --> m16x1
+    m16x1 --> m16x2
+    m13x1 --> m16x3
+    m16x2 --> m16x3
+    m16x3 --> m16x4
+    m10x3 --> m16x5
+    m16x4 --> m16x5
+    m14x1 --> m17x1
+    m17x1 --> m17x2
+    m12x2 --> m17x3
+    m16x5 --> m17x3
+    m17x2 --> m17x3
+    m17x3 --> m17x4
+```
+
+</details>
+
+### Common conjugacy orbits and equivariant paths
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 18·1 | [Refinement](18_freezing/1_actions.md) | Refine one table using block permutations | [refine](18_freezing/1_actions.md#18_freezing/1_actions::lem::refine) |
+| 18·2 | [Translations](18_freezing/2_translations.md) | Model short elements by rational translations | [coordinates](18_freezing/2_translations.md#18_freezing/2_translations::lem::coordinates) |
+| 18·3 | [Fixed elements](18_freezing/3_frequencies.md) | Find a fixed element from the largest joint frequency | [fixed](18_freezing/3_frequencies.md#18_freezing/3_frequencies::lem::fixed) |
+| 18·4 | [Common orbit](18_freezing/4_records.md) | Control a single conjugacy orbit on a whole table | [freezing](18_freezing/4_records.md#18_freezing/4_records::lem::freezing) |
+| 19·1 | [Increments](19_paths/1_increments.md) | Set up a Gaussian comparison at a positive volume increment | [likelihood](19_paths/1_increments.md#19_paths/1_increments::lem::likelihood) |
+| 19·2 | [Local maps](19_paths/2_bridge.md) | Construct smooth maps by Gaussian conditioning | [rotation](19_paths/2_bridge.md#19_paths/2_bridge::lem::rotation) |
+| 19·3 | [Paths](19_paths/3_rank.md) | Build equivariant segments with projections of small rank | [paths](19_paths/3_rank.md#19_paths/3_rank::prop::paths) |
+| 19·4 | [Linearization](19_paths/4_linearization.md) | Bound deterministic and random errors even at tiny scales | [linearization](19_paths/4_linearization.md#19_paths/4_linearization::prop::linearization) |
+| 19·5 | [Large tables](19_paths/5_setting.md) | Check the path hypotheses at a state after growth tests | [unsaturated](19_paths/5_setting.md#19_paths/5_setting::lem::unsaturated) |
+
+<details>
+<summary>Dependencies for common conjugacy orbits and equivariant paths</summary>
+
+```mermaid
+flowchart BT
+    m1x2["1·2 Displacement"]
+    m1x4["1·4 Measurements"]
+    m3x2["3·2 Blocks"]
+    m5x2["5·2 Socles"]
+    m9x2["9·2 Shifts"]
+    m9x3["9·3 Frequencies"]
+    m9x4["9·4 Projections"]
+    m10x1["10·1 Scales"]
+    m11x2["11·2 Quotients"]
+    m12x3["12·3 Disjoint pairs"]
+    m18x1["18·1 Refinement"]
+    m18x2["18·2 Translations"]
+    m18x3["18·3 Fixed elements"]
+    m18x4["18·4 Common orbit"]
+    m19x1["19·1 Increments"]
+    m19x2["19·2 Local maps"]
+    m19x3["19·3 Paths"]
+    m19x4["19·4 Linearization"]
+    m19x5["19·5 Large tables"]
+    m3x2 --> m18x1
+    m5x2 --> m18x1
+    m9x2 --> m18x2
+    m9x3 --> m18x2
+    m18x1 --> m18x2
+    m9x4 --> m18x3
+    m18x2 --> m18x3
+    m11x2 --> m18x4
+    m18x3 --> m18x4
+    m1x2 --> m19x1
+    m19x1 --> m19x2
+    m1x4 --> m19x3
+    m10x1 --> m19x3
+    m19x2 --> m19x3
+    m19x3 --> m19x4
+    m12x3 --> m19x5
+    m19x3 --> m19x5
+```
+
+</details>
+
+### The two alternatives for a path
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 20·1 | [Tilting](20_conjugates/1_tilt.md) | Choose a law controlling a specified column | [column](20_conjugates/1_tilt.md#20_conjugates/1_tilt::lem::column) |
+| 20·2 | [Two segments](20_conjugates/2_pairs.md) | Control simultaneous displacements of conjugate differences | [contract](20_conjugates/2_pairs.md#20_conjugates/2_pairs::prop::contract) |
+| 20·3 | [Lists](20_conjugates/3_lists.md) | Propagate the common tests along the path | [temporary](20_conjugates/3_lists.md#20_conjugates/3_lists::lem::temporary) |
+| 20·4 | [Intersections](20_conjugates/4_internal.md) | Keep a large image or certify a strict step | [advance](20_conjugates/4_internal.md#20_conjugates/4_internal::lem::advance) |
+| 20·5 | [Contraction](20_conjugates/5_contraction.md) | Handle a path with no separating segment | [contraction](20_conjugates/5_contraction.md#20_conjugates/5_contraction::prop::contraction) |
+| 21·1 | [Matrix states](21_separation/1_states.md) | Construct the states on a separating projection | [coefficients](21_separation/1_states.md#21_separation/1_states::lem::coefficients) |
+| 21·2 | [Large intersections](21_separation/2_large.md) | Project a centralizer while keeping a fixed fraction | [large](21_separation/2_large.md#21_separation/2_large::prop::large) |
+| 21·3 | [Intermediate sizes](21_separation/3_plateau.md) | Control the order of an element attaining the maximum | [medium](21_separation/3_plateau.md#21_separation/3_plateau::prop::medium) |
+| 21·4 | [Common interval](21_separation/4_smoothing.md) | Choose one interval for the state and the order estimate | [common](21_separation/4_smoothing.md#21_separation/4_smoothing::lem::common) |
+| 21·5 | [Order and size](21_separation/5_order.md) | Select one label giving both a table and powers | [label](21_separation/5_order.md#21_separation/5_order::lem::label) |
+| 21·6 | [Small intersections](21_separation/6_small.md) | Bound the loss using the original state | [small_step](21_separation/6_small.md#21_separation/6_small::prop::small_step) |
+
+<details>
+<summary>Dependencies for the two alternatives for a path</summary>
+
+```mermaid
+flowchart BT
+    m8x3["8·3 Detection"]
+    m12x4["12·4 External tests"]
+    m13x6["13·6 Loss parameter"]
+    m14x2["14·2 Random order"]
+    m14x3["14·3 Fixed element"]
+    m14x4["14·4 Retained labels"]
+    m17x3["17·3 Separated tables"]
+    m17x4["17·4 Small coefficients"]
+    m18x4["18·4 Common orbit"]
+    m19x4["19·4 Linearization"]
+    m19x5["19·5 Large tables"]
+    m20x1["20·1 Tilting"]
+    m20x2["20·2 Two segments"]
+    m20x3["20·3 Lists"]
+    m20x4["20·4 Intersections"]
+    m20x5["20·5 Contraction"]
+    m21x1["21·1 Matrix states"]
+    m21x2["21·2 Large intersections"]
+    m21x3["21·3 Intermediate sizes"]
+    m21x4["21·4 Common interval"]
+    m21x5["21·5 Order and size"]
+    m21x6["21·6 Small intersections"]
+    m19x4 --> m20x1
+    m20x1 --> m20x2
+    m19x5 --> m20x3
+    m20x2 --> m20x3
+    m12x4 --> m20x4
+    m18x4 --> m20x4
+    m20x3 --> m20x4
+    m20x4 --> m20x5
+    m8x3 --> m21x1
+    m19x5 --> m21x1
+    m13x6 --> m21x2
+    m17x3 --> m21x2
+    m21x1 --> m21x2
+    m14x3 --> m21x3
+    m21x2 --> m21x3
+    m21x1 --> m21x4
+    m14x2 --> m21x5
+    m14x4 --> m21x5
+    m21x4 --> m21x5
+    m17x4 --> m21x6
+    m21x2 --> m21x6
+    m21x5 --> m21x6
+```
+
+</details>
+
+### Iteration and the uniform theorem
+
+| ID | Module | Role | Entry |
+| --- | --- | --- | --- |
+| 22·1 | [Steps](22_diameter/1_steps.md) | Construct a successor for every state within the query bound | [successor](22_diameter/1_steps.md#22_diameter/1_steps::prop::successor) |
+| 22·2 | [Total loss](22_diameter/2_totals.md) | Sum the losses of all strict steps in a finite prefix | [totals](22_diameter/2_totals.md#22_diameter/2_totals::prop::totals) |
+| 22·3 | [Potential](22_diameter/3_prefix.md) | Bound the radius and total movement of the center | [legal](22_diameter/3_prefix.md#22_diameter/3_prefix::prop::legal) |
+| 22·4 | [Termination](22_diameter/4_termination.md) | Obtain the uniform estimate in large natural dimensions | [classical](22_diameter/4_termination.md#22_diameter/4_termination::thm::classical) |
+| 22·5 | [Uniform bound](22_diameter/5_uniform.md) | Combine the families of finite simple groups | [main](22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main) |
+
+<details>
+<summary>Dependencies for iteration and the uniform theorem</summary>
+
+```mermaid
+flowchart BT
+    m13x5["13·5 Commuting groups"]
+    m15x4["15·4 Small tables"]
+    m20x5["20·5 Contraction"]
+    m21x3["21·3 Intermediate sizes"]
+    m21x6["21·6 Small intersections"]
+    m22x1["22·1 Steps"]
+    m22x2["22·2 Total loss"]
+    m22x3["22·3 Potential"]
+    m22x4["22·4 Termination"]
+    m22x5["22·5 Uniform bound"]
+    m15x4 --> m22x1
+    m20x5 --> m22x1
+    m21x3 --> m22x1
+    m21x6 --> m22x1
+    m13x5 --> m22x2
+    m22x1 --> m22x2
+    m22x2 --> m22x3
+    m22x3 --> m22x4
+    m22x4 --> m22x5
+```
+
+</details>

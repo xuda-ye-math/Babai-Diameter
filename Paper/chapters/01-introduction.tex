@@ -11,36 +11,36 @@ Let $S$ generate a finite group $G$. The undirected Cayley diameter $\Delta(G,S)
 
 All logarithms are natural unless a base is indicated. For the alternating groups we use the theorem of Thomas and Eberhard \citep{ThomasEberhard}.
 
-% PP Pseudo-Proofs/6_diameter/1_record.md#6_diameter/1_record::prop::alternating
+% PP Pseudo-Proofs/5_diameter/1_bounds.md#5_diameter/1_bounds::prop::alternating
 \begin{mainproposition}[Thomas and Eberhard]\label{prop:alternating}
 For some absolute constant $c$, $\Delta(A_n)\Le n^c$ for all $n\Ge5$.
 \end{mainproposition}
 
-% PP Pseudo-Proofs/34_diameter/4_diameter.md#34_diameter/4_diameter::thm::main
+% PP Pseudo-Proofs/22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main
 \begin{maintheorem}\label{thm:uniform}
 Let $G$ be a nonabelian finite simple group and $S$ any set generating $G$. For $X=\lceil\log |G|\rceil$,
 \[
-  \Delta(G,S)\Le X^{O((\log X)^{1/2})}.
+  \Delta(G,S)\Le\Delta(G)\Le X^{O(\log\log X)}.
 \]
 Equivalently, there is an absolute constant $C$ such that
 \begin{equation}\label{eq:target}
-  \log\Delta(G,S)\Le C(\log X)^{3/2}.
+  \log\Delta(G,S)\Le C\log X\log\log X.
 \end{equation}
 \end{maintheorem}
 
-Replacing the exponent $3/2$ in the second inequality by $1$ gives $\Delta(G,S)\Le X^C$, the bound conjectured by Babai. For example, for $\mathrm{PSL}_n(2)$ we have $\log X=2\log n+O(1)$. Theorem~\ref{thm:uniform} bounds the number of letters needed to express any matrix in any generators and their inverses by $n^{O(\sqrt{\log n})}$.
+Replacing the factor $\log\log X$ in the second bound by $1$ gives $\Delta(G,S)\Le X^C$, the bound conjectured by Babai. For example, for $\mathrm{PSL}_n(2)$ we have $\log X=2\log n+O(1)$. Theorem~\ref{thm:uniform} bounds the number of letters needed to express any matrix in any generators and their inverses by $n^{O(\log\log n)}$.
 
 We use the classification of finite simple groups \citep{Wilson}. Proposition~\ref{prop:alternating} enters both for $G$ itself and for alternating sections of subgroups. The proof of Theorem~\ref{thm:uniform} ends in
-\ifnum\StopAfterPart<13
-the final section of the chapter on the diameter bound in the full manuscript.
+\ifnum\StopAfterPart<7
+Section~25.5 of the complete paper.
 \else
-\hyperref[proof:uniform]{Section~\ref*{sec:pp-34-4}}.
+\hyperref[proof:uniform]{Section~\ref*{sec:pp-22-5}}.
 \fi
 
 \begin{table}[!htb]
   \centering
   \input{figures/comparison}
-  \caption{Bounds and conjecture for the undirected diameter over arbitrary generating sets. Here $X=\lceil\log|G|\rceil$. The constant in the first exponent may depend on the bound on the rank.}
+  \caption{Bounds and conjecture for the undirected diameter of nonabelian finite simple groups over arbitrary generating sets. Here $X=\lceil\log|G|\rceil$. The constant in the first exponent may depend on the bound on the rank.}
   \label{tab:comparison}
 \end{table}
 \fi
@@ -56,44 +56,42 @@ Write $B_r$ for the ball of radius $r$ about the identity in the word metric. Fo
  \log\frac{|B_R|}{|B_r|}\gg \bigl(\log(R/r)\bigr)^{7511/2511}
  \qquad (1\Le r,\ 2r<R\Le\Delta(G,S)).
 \]
-Take $r=1$ and $R=\Delta(G,S)>2$. Since $B_R=G$, this gives $\log\Delta(G,S)\ll X^{2511/7511}$. The case of diameter at most two is immediate. We use a weaker numerical version of the diameter estimate \citep{Eberhard} for small quotients. Our argument for Theorem~\ref{thm:uniform} concerns the diameter alone.
+Take $r=1$ and $R=\Delta(G,S)>2$. Since $B_R=G$, this gives $\log\Delta(G,S)\ll X^{2511/7511}$. The case of diameter at most two is immediate. In the proof we use a weaker exponent, $.35$, from \citep{Eberhard} for simple sections. Theorem~\ref{thm:uniform} concerns the diameter alone.
 \fi
 
-\section{Displacement and the choice of generators}\label{sec:strategy}
+\section{Short representatives in a quotient}\label{sec:strategy}
 \ifoutline\else
-Suppose that the diameter is large compared with $\log |G|$. Among unit vectors orthogonal to the constants in the regular representation, choose one minimizing the largest displacement by a generator. This displacement is at most $200X/\Delta(G,S)$. Rescale the vector so that the largest displacement by a generator is one. The displacement of any element is then at most its word length. A ball for displacement may contain elements whose word length we cannot control.
+The classification, Proposition~\ref{prop:alternating} and the bounded rank theorem leave the classical groups of large natural dimension. Suppose we have a sequence of such groups for which the ratio of $\log\Delta(G,S)$ to $\log X\log\log X$ tends to infinity. We keep the original word metric throughout, even when working in a quotient of a subgroup.
 
-Following Eberhard \citep{Eberhard}, we use a symmetric walk and a spectral projection to approximate multiplication on a ball by unitary matrices. The construction uses the short series of commutators of Eberhard and Manners and draws on Gupta's work on growth gaps \citep{Gupta}. The dimension of the model depends on the volume of a larger ball. We can limit this volume by choosing the group and its generators together.
+Choose a nonnegative function on $G$ of large Euclidean norm, supported on a word ball, which moves by at most one under translation by each generator. We obtain it by truncating and rescaling a function of the distance from the identity at a radius where the volume grows slowly. An element moving the function by less than its norm must translate its support to a set meeting the support. Its word length is therefore at most twice the radius of the supporting ball.
 
-To see the point of this choice, enlarge the generating set to a ball of radius $r\Ge1$ for the rescaled vector. The original unit vector still witnesses a small displacement, with a loss of at most a factor $r$. We maximize the inverse of the least possible generator displacement after dividing by a weight. The weight decreases as the generating set grows. Thus a large increase in volume would improve the maximum. A second term in the weight allows us to pass to simple sections of smaller natural dimension.
+Consider a subgroup $H$ and a normal subgroup $N$ of $H$. Replace the values of the function on each right coset $Ng$ by their Euclidean norm. The new function has the same norm, and the operation contracts distances by the reverse triangle inequality. The quotient $H/N$ acts by left translation on the cosets. If the new support meets its translate by $Nh$, we can find $a,b$ in the original support with $Nha=Nb$. Then $ba^{-1}\in Nh$ is a short representative. The argument works even when the elements of $N$ have no given length bound.
 
-The classification, Proposition~\ref{prop:alternating} and the bounded rank theorem leave a classical group. The projective support of an element is the least codimension of an eigenspace of a lift over the algebraic closure. A local model on a large ball separates nonidentity elements from scalars in normalized trace. We seek a nonidentity element in a smaller ball violating the resulting lower bound on support.
-\fi
-
-\section{Rank on a flag and rank on the whole space}\label{sec:proposed}
-\ifoutline\else
-On the sum of two copies of an $m$-dimensional space, consider the matrix
-\[
-  \begin{pmatrix} I & I \\ 0 & I \end{pmatrix}.
-\]
-It acts trivially on the first summand and the quotient by it. Its difference from the identity has rank $m$. Knowing all ranks on the layers of an invariant flag can still leave a large error on the whole space.
-
-We restrict to subgroups and pass to subquotients to reduce the ranks we have to consider. At a change of spaces we start the return with an element of a specified perfect subgroup. If its rank on the new spaces and its displacement are small, we can replace it by an element of small rank on the old spaces. The replacement preserves nontriviality modulo the soluble radical and increases the displacement by a controlled amount. Figure~\ref{fig:return} shows where we use these replacements.
+We repeatedly replace $H$ by a subgroup $H'$ containing $N$ and $N$ by a normal subgroup $N'$ of $H'$ containing $N$. The map taking fibre norms intertwines the actions in the middle and on the right of Figure~\ref{fig:fibres}. Successive maps compose, since the square of each new value is a sum of squares. We also allow small changes to the function. It suffices to keep their total effect small compared with its original norm.
 
 \begin{figure}[!htb]
   \centering
-  \input{figures/return}
-  \caption{The groups and representations in the descent. The lower arrows indicate the order of the changes of word on the return.}
-  \label{fig:return}
+  \input{figures/fibres}
+  \caption{The inclusion and quotient maps for $N\Le N'\Le H'\Le H$ and the corresponding spaces of functions on cosets.}
+  \label{fig:fibres}
 \end{figure}
 
-At a fixed level we measure the ranks of differences under conjugation on a family of spaces. The rank bound stays fixed while we restrict to subgroups. We form such a subgroup from short conjugates of differences of lifts and generators of the kernel. For certain restrictions we record the rank of an element centralizing the new perfect subgroup. A bound on the sum of these ranks limits how often they can exceed a fixed threshold.
-
-We test the volume at two radii. If either test fails, we enlarge the radius. If both pass, we seek a restriction or a reduction of the rank bound. When growth is slow, we select a simple factor and work on its orbit. A moment estimate in a unitary model forces a large intersection with a centralizer. If this intersection has a large soluble part, we extract commuting elements and test their products in a model on a smaller ball. The estimates on the two balls, together with a second estimate for matrix coefficients, rule out the centralizer bounds that would hold if no restriction or rank reduction were possible.
-
-At the last level we take a commutator. We can now retrace the changes of spaces and control the displacement throughout in the original representation. The resulting nonidentity element has support below the lower bound. It is essential here to bound the radii required by every initial segment of the construction, since each test is valid only up to a specified radius.
-
-\ifpartialcopy\else
-Chapters~\ref{ch:initial-orbit} and~\ref{ch:growth} obtain the initial volume at polynomial radius independently of the choice of extremal pair. Chapter~\ref{ch:diameter} combines this estimate with the rank bounds. The two terms in the logarithm of the weight, for dimension and relative size, are each $O((\log X)^{3/2})$ in the notation of Theorem~\ref{thm:uniform}. Appendix~\ref{app:exponent} gives the numerical estimates.
+The choice of $N$ depends on $H$. We take the least normal subgroup of $H$ for which the quotient has only small nonabelian composition factors, then take its centralizer in $H$ as $N$. This gives the required inclusions of kernels. We prove that in each quotient used in the argument some element has no short representative at the working scale. Thus we cannot move the function by arbitrarily little on an entire generating set.
 \fi
+
+\section{Growth, contraction and loss of generators}\label{sec:proposed}
+\ifoutline\else
+In the current quotient we have a generating set $A$ whose elements move our vector by at most $r$. Write $b=\log|A|$. If we can increase $b$ by a fixed factor at moderate cost in $r$, we enlarge the set. When growth is slow we may be able to change the vector and retain many generators of much smaller displacement. We call this a contraction. Both contractions and other steps can involve passing to a subgroup and forming a new quotient. We need to keep enough generators after this passage to limit the number of subsequent enlargements.
+
+For a small generating set $A$ we compare the volumes of two word balls in $A$. We rule out nontrivial normal subgroups contained in either ball and treat pairs with commuting normal closures separately. Each volume bound then gives a local unitary model on a smaller concentric ball. The first such model has small dimension. The second controls the lengths of lifts of certain simple sections. We use the argument of Eberhard \citep{Eberhard} with the short commutators of Eberhard and Manners. For related local actions in growth problems see Gupta \citep{Gupta}.
+
+For large sets we work in the space of functions on cosets. We first test whether two nonidentity elements in the prescribed ranges have commuting normal closures. Such a pair gives a subgroup step. Otherwise we move the vector along a path obtained by smoothing projections onto convex hulls of nearby orbit points. Slow growth bounds the ranks of the spectral projections associated with its segments.
+
+If one projection distinguishes every nonidentity element in a prescribed displacement ball from every unit scalar, we seek a large set in a centralizer. If none does, commutators give a single nonidentity element whose action differs little from the identity on all these projections in a scaled Hilbert--Schmidt norm. Its conjugates by short words belong to the first sets tested along the path. We then test sets of elements and their conjugates on successive pairs of segments until we obtain a subgroup step or a contraction.
+
+There are two ways to lose generators in a centralizer. The intersection with the ball may already be small, and part of what remains may disappear under the quotient map. To handle the second loss we extract a subset in a fibre whose differences generate a soluble group. We then count elements by their conjugation actions and the remaining central phases. To handle the first loss we use the order of the element defining the centralizer.
+
+We call centralizer steps and steps giving a subgroup certificate strict. We sum the decreases in $\log b$ at these steps, counting zero when $b$ increases. We estimate contractions and reductions in the maximum number of commuting perfect subgroups with short generators separately. Even $O(\log X)$ strict steps could cost $O(\log X\log\log X)$ in total if each divided $b$ by a fixed power of $\log X$. We bound the sum itself by $O(\log X)$. For example, a large decrease at a centralizer step comes with many distinct powers of one element, all centralizing the set actually used in the passage. We can test these powers at many steps in a single model of the original group. The sum of the logarithms of the numbers of powers is controlled by the entropy increments of two random products. The dimension of the model is polynomial in $X$, and each product contributes at most twice the logarithm of that dimension.
+
+To see where the factor $\log\log X$ enters, choose a parameter $j$ tending slowly to infinity. The basic radius multiplier has logarithm of order $j\log\log X$. We offset increases in $\log r$ by a multiple of $j\log\log X$ times the increase in $\log b$. The total decrease just estimated then costs $O(j\log X\log\log X)$ in $\log r$. A contraction gives a separate saving. The bounds hold for every initial segment, even one ending at the first possible failure of the length estimates. They imply those estimates at the endpoint, so we can always take another step. Yet for a fixed group the lower bound on the radius limits the number of contractions. This also bounds the total number of steps, giving the contradiction.
 \fi

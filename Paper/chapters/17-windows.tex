@@ -1,0 +1,378 @@
+\chapter{Two word balls for a small generating set}\label{ch:windows}
+\ifoutline\else
+Suppose that the logarithmic size of the generating set lies between $\log R$ and $b_*$ and that its powers grow slowly. The word ball of radius $R$ gives a model of small dimension. To use this dimension bound on the fibres of a quotient map, we need short lifts of certain simple sections. We construct a second model on a larger ball whose radius depends on the groups that can occur in these fibres.
+\fi
+
+\section{Radii and dimensions}\label{sec:pp-15-1}
+\ifoutline\else
+We choose both radii before selecting the centralizer to which we will pass. The larger radius must cover the cost of lifting even for the worst of the possible simple factors.
+
+% PP Pseudo-Proofs/15_windows/1_scales.md#15_windows/1_scales::as::low
+\leavevmode\phantomsection\label{hyp:15-1-low}%
+Throughout this chapter fix a state satisfying \eqref{eq:query}, with
+\begin{equation}\label{eq:small-ball}
+ \log R\Le b<b_*,\qquad h(A^R)\Le2b.
+\end{equation}
+For word balls in this chapter use $V_s=A^{\lfloor s\rfloor}$, with $A^0=\{1\}$. They are increasing balls since the sum of floors is at most the floor of the sum. The length in $A$ is distinct from original length in the state.
+
+% PP Pseudo-Proofs/15_windows/1_scales.md#15_windows/1_scales::def::candidates
+\begin{definition}\label{def:15-1-candidates}
+Consider all
+\[
+ C=C^{-1}\ni1,\qquad C\subseteq A^R,\qquad J=\langle C\rangle\in\mathcal C.
+\]
+For each put $F=J/\operatorname{Rad}J$ and $E=\operatorname{Soc}F$. Let $H_*$ be the maximum of $\log_2|T|$ over all nonabelian simple factors $T$ of these socles that are not isomorphic to any alternating group. Take $H_*=0$ for an empty list. Set
+\begin{equation}\label{eq:wide-radius}
+ t=\max\{\ell^2,H_*^{2/5}\},\qquad L=\lceil e^t\rceil.
+\end{equation}
+\end{definition}
+
+% PP Pseudo-Proofs/15_windows/1_scales.md#15_windows/1_scales::lem::room
+\begin{lemma}\label{lem:15-1-room}
+Uniformly over the candidates,
+\[
+ h(F)\ll W^2\log(2W),\qquad H_*\ll W^2\log(2W),
+ \qquad t\Le W^{.95},\qquad R<L<L+2b_0\Le U_*.
+\]
+\end{lemma}
+\begin{proof}
+Since $A^R\subseteq D_R$, Lemma~\ref{lem:12-1-representatives} gives representatives of original length at most $2P^5$ for all elements of $C$. Now Lemma~\ref{lem:11-3-radical-bound} gives the first bound and $T$ is a section of $F$, giving the second. Thus $t\ll\ell^2+W^{4/5}(\log(2W))^{2/5}\ll W^{.9}$. As $\log R\sim j\ell=o(\ell^2)$, $\log U_*\sim W\ell$ and $b_0=\lceil W^5\rceil$, the remaining inequalities follow.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/1_scales.md#15_windows/1_scales::as::windows
+\leavevmode\phantomsection\label{hyp:15-1-windows}%
+Assume in addition
+\begin{equation}\label{eq:wide-ball}
+ h(A^L)\Le b L^{1/\ell},
+\end{equation}
+and that no two elements of $A^L$ are disjoint in $Q$. We refer to these hypotheses, including \eqref{eq:query} and \eqref{eq:small-ball}, as the two word ball assumptions.
+
+% PP Pseudo-Proofs/15_windows/1_scales.md#15_windows/1_scales::lem::models
+\begin{lemma}\label{lem:15-1-models}
+For $N_0\in\{R,L\}$ put $h_{N_0}=h(A^{N_0})$ and
+\[
+ q_{N_0}=\bigl\lfloor N_0^{1/4000000}\bigr\rfloor^{1000}
+           \sim N_0^{1/4000}.
+\]
+On $A^{q_{N_0}}$ there is a local unitary model $\pi_{N_0}$ of dimension $d_{N_0}$ with error at most $q_{N_0}^{-9}$. The value at every nonidentity element has operator distance at least $5\cdot10^{-5}$ from every unit scalar. It is the polar compression of a true unitary representation to a projection whose commutators with the representation on this ball have operator norm at most $q_{N_0}^{-6}$. The distance from the compression before taking polar factors is at most $q_{N_0}^{-12}$. Moreover,
+\begin{equation}\label{eq:two-dimensions}
+ d_R\ll b/(j\ell),\qquad
+ \log(2d_L)\ll\sqrt j\,\ell+t/\ell.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:small-ball} and \eqref{eq:wide-ball},
+\[
+ \log(2h_R)\Le\sqrt j\,\ell+O(1)=o(\log R),\qquad
+ \log(2h_L)\Le\sqrt j\,\ell+t/\ell+O(1)=o(\log L).
+\]
+Here $\ell^2\Le t$ and $j\Le\sqrt{\log\ell}$. By Lemmas~\ref{lem:15-1-room} and~\ref{lem:12-1-representatives}, every member of $A^L$ has original length at most $2P^5$. Thus Proposition~\ref{prop:11-3-exclusion} prevents any nontrivial normal subgroup of $Q$ from lying in either ball. If $1\ne y\in A^{N_0}$ centralized the normal closure of $1\ne x\in A^{N_0}$, then $x,y$ would be disjoint in $Q$ by Definition~\ref{def:12-3-disjoint}. Part~2 of Proposition~\ref{prop:27-local-model} now gives the models with $d_{N_0}\ll1+h_{N_0}/\log N_0$. Substitution, using $b\Ge\log R\sim j\ell$, proves both dimension estimates.
+\end{proof}
+\fi
+
+\section{Short lifts of the socle}\label{sec:pp-15-2}
+\ifoutline\else
+We first use a diameter estimate for the factors in terms of $H_*$. A model on the wider ball bounds $H_*$ itself. We then apply the diameter estimate again to the original generators of the socle.
+
+% PP Pseudo-Proofs/15_windows/2_lifts.md#15_windows/2_lifts::lem::first_length
+\begin{lemma}\label{lem:15-2-first-length}
+Let $B\Ge0$ be any bound for $H_*$. For every candidate $C$, all elements of $E$ have lifts to $J$ of $C$-length at most
+\[
+ \exp(O(\ell+B^{.35})).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:15-1-room}, $h(F)\Le W^4$ eventually. Apply Lemma~\ref{lem:63-base} to the identity on $F$ with generating set the image of $C$ and parameter $\lceil W^4\rceil$. This generates $E$ by elements of $C$-length $W^{O(1)}$, choosing lifts of the words in $J$. We include inverses and $1$.
+
+In the nontrivial case the number of factors is at most $W^4$ and their ranks, including alternating degrees, are $O(W^4)$ by Lemma~\ref{lem:5-1-product}. For alternating factors Proposition~\ref{prop:alternating} gives diameter $W^{O(1)}$. For the others Lemma~\ref{lem:6-1-power} gives log diameter $O(B^{.35})$. Thus \eqref{eq:direct-diameter} gives the required bound in the chosen generating set, even after multiplying by the original $W^{O(1)}$ length. For $E=1$ take the empty word.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/2_lifts.md#15_windows/2_lifts::lem::local_parameters
+\begin{lemma}\label{lem:15-2-local-parameters}
+Use the models of Lemma~\ref{lem:15-1-models}, $N_0\in\{R,L\}$ and the balls $V_z=A^{\lfloor z\rfloor}$. Let $u\to\infty$ with $u\Le W$ and $Z_0=2^{\lceil u\rceil}$. Suppose
+\[
+ \log\log P+\log(2h_{N_0})=o(u),\qquad u=o(\log N_0).
+\]
+For any fixed $a\Ge1$ and $1\Le s\Le Z_0^a$, take $Z=Z_0^{300}$. Then the following hold.
+\begin{enumerate}
+\item The model $\pi_{N_0}$ on $V_{sZ^{300}}$ satisfies the local matrix hypotheses of \eqref{eq:local-parameters} with $\delta_0=10^{-5}$ and the volume bound \eqref{eq:local-volume}, with $Z$ in place of $X$. In fact $h(V_{Z_0^c})\Le Z_0$ and $Z_0^c<q_{N_0}$ for every fixed $c\Ge1$ eventually.
+\item Every soluble subgroup of $Q$ generated in $V_{3s}$ has derived length at most $\lceil4\log_2 Z\rceil$. In particular this applies to the kernel restricted to the group generated by a full set of lifts in $V_s$, provided the restricted kernel is soluble.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Matrix and volume bounds.} By Lemma~\ref{lem:15-1-models}, $\log q_{N_0}\sim(\log N_0)/4000$ and $d_{N_0}\ll1+h_{N_0}/\log N_0$. Thus $Z_0^c<q_{N_0}\Le N_0$ and $h_{N_0}\Le Z_0$ for each fixed $c$ eventually. In particular
+\[
+ d_{N_0}\Le Z^3,\qquad
+ s Z^{300}\Le q_{N_0},\qquad q_{N_0}^{-9}\Le Z^{-1000},\qquad
+ h(V_{s Z^{50}})\Le Z.
+\]
+The separation in Lemma~\ref{lem:15-1-models} implies the required separation from the identity.
+
+\noindent\textup{(2)}\enspace \emph{Derived length.} Use Lemma~\ref{lem:10-3-local-depth} with parameter $Z_0$, exponent $a+1$ and the identity on the soluble subgroup. We have $3s\Le Z_0^{a+1}$, $\lceil\log_2(2P)\rceil\Le Z_0$, and the requisite volume bound by part~1. The output $\lceil1000u\rceil$ is at most $\lceil4\log_2 Z\rceil$. For the last assertion use Lemma~\ref{lem:3-1-lift-kernel}, which gives generators in $V_{3s}$.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/2_lifts.md#15_windows/2_lifts::prop::short_lifts
+\begin{proposition}\label{prop:15-2-short-lifts}
+We have $H_*\ll j\ell^2$. For every candidate $C$ all elements of $E$ lift to $J$ with $C$-length $W^{O(1)}$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:15-2-first-length} with $B=H_*$. By \eqref{eq:wide-radius} and $C\subseteq A^R$, all the required lifts have a common upper bound $s$ on their $A$-lengths with
+\[
+ \log(2s)\ll j\ell+H_*^{.35}\Le j\ell+t^{7/8}.
+\]
+Use $N_0=L$ in Lemma~\ref{lem:15-2-local-parameters} and set $u=t/\ell^{1/8}$. By Lemma~\ref{lem:15-1-room} this tends to infinity, satisfies $u\Le W$ and is $o(\log L)$. Since $t\Ge\ell^2$,
+\[
+ \frac{t^{7/8}}u\Le\ell^{-1/8},\qquad
+ \frac{j\ell}u\Le j\ell^{-7/8}=o(1).
+\]
+Also $\log\log P\sim\ell$ by Lemma~\ref{lem:10-1-slack} and $\log(2h_L)\ll\sqrt j\,\ell+t/\ell$ by \eqref{eq:wide-ball}. Thus $s\Le Z_0$ and the hypotheses of Lemma~\ref{lem:15-2-local-parameters} hold.
+
+If $H_*>0$, choose a factor $T$ attaining it. Take the inverse image in $J$ of the copy of $T$ in $F$ with every other socle coordinate equal to $1$. On this subgroup the map to $T$ has kernel $\operatorname{Rad}J$. For every value in $T$ choose a lift of the indicated length. Include inverses and $1$ and let $S_0$ be this set. The kernel restricted to $\langle S_0\rangle$ is soluble. Thus Lemma~\ref{lem:15-2-local-parameters} bounds its derived length by $\lceil4\log_2 Z\rceil$, and supplies the local matrix and volume data for these lifts.
+
+Apply Proposition~\ref{prop:46-simple-section} to $\langle S_0\rangle\to T$. By \eqref{eq:two-dimensions},
+\[
+ \begin{aligned}
+  H_*&\ll\log^2(2d_L)\ll j\ell^2+t^2/\ell^2\\
+     &\ll j\ell^2+H_*^{4/5}/\ell^2.
+ \end{aligned}
+\]
+For $H_*\Ge1$ the coefficient of $H_*$ from the last term is $O(\ell^{-2})$, so it can be absorbed. The bound holds also for $H_*=0$.
+
+Return to Lemma~\ref{lem:15-2-first-length}, now using $B=O(j\ell^2)$ with the implied constant chosen to bound $H_*$. Since $j^{.35}\ell^{.70}=o(\ell)$, this gives $C$-length $\exp(O(\ell))=W^{O(1)}$. This application starts with the original generators of $F$ coming from $C$, so the length $s$ used to prove the factor bound creates no extra multiplier.
+\end{proof}
+\fi
+
+\section{Projection on the smaller ball}\label{sec:pp-15-3}
+\ifoutline\else
+We return to the model on the smaller ball. A loss of $o(b)$ in the logarithmic size is tolerable when the centralizer contains a fixed positive power of $|A|$ elements. For smaller intersections we need a loss of $o(b/w)$, where $w$ is of order $\log b$. The estimate \eqref{eq:visible-gap} under a trace gap supplies this improvement.
+
+% PP Pseudo-Proofs/15_windows/3_narrow.md#15_windows/3_narrow::def::narrow
+\begin{definition}\label{def:15-3-narrow}
+Use the model $\pi_R$ of Lemma~\ref{lem:15-1-models}. Set
+\[
+ d=d_R,\qquad w=\log(2b/\log 2),\qquad
+ u=j^{3/4}\ell,\qquad Z_0=2^{\lceil u\rceil},\qquad Z=Z_0^{300}.
+\]
+\end{definition}
+
+% PP Pseudo-Proofs/15_windows/3_narrow.md#15_windows/3_narrow::lem::narrow_bounds
+\begin{lemma}\label{lem:15-3-narrow-bounds}
+The assumptions on $u$ in Lemma~\ref{lem:15-2-local-parameters} hold with $N_0=R$. Moreover
+\[
+ w\longrightarrow\infty,\qquad
+ w=O(\sqrt j\,\ell)=o(\log Z_0),\qquad
+ d\ll b/(j\ell),\qquad d w=o(b).
+\]
+\end{lemma}
+\begin{proof}
+The first two assertions use $\log R\Le b<b_*$ and $j\to\infty$. Since $h_R\Le2b$, $\log(2h_R)=O(w)$. By Lemma~\ref{lem:10-1-slack}, $\log\log P\sim\ell=o(u)$ and $u=o(\log R)$, with $u\Le W$ eventually. By Lemma~\ref{lem:15-1-models} the dimension has the indicated bound, hence $dw/b=O(1/\sqrt j)$.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/3_narrow.md#15_windows/3_narrow::lem::loss
+\begin{lemma}\label{lem:15-3-loss}
+Let $c\Ge1$ be fixed and put $s=Z_0^{c+2}$. For any nonempty $T\subseteq V_{Z_0^c}$ and $L_T=\langle T\rangle$ we have
+\[
+ h(T)-h(\rho_{L_T}(T))\ll d\log(2d)=o(b).
+\]
+If a model of dimension at most $3d$ satisfies the local matrix data with parameter $Z$, separation $10^{-5}$ and a fixed trace gap $\gamma>0$ on $V_{s Z^{300}}$, then
+\[
+ h(T)-h(\rho_{L_T}(T))
+      \ll_\gamma d+w^2\log(2w)=o(b/w).
+\]
+\end{lemma}
+\begin{proof}
+Take a largest fibre $T_0\subseteq T$ under $\rho_{L_T}$ and put $C=T_0^{-1}T_0$. Thus $C\subseteq V_{2Z_0^c}\subseteq A^R$ by Lemmas~\ref{lem:15-3-narrow-bounds} and~\ref{lem:15-2-local-parameters}. Since $\langle C\rangle$ is a subgroup of the kernel, Lemmas~\ref{lem:12-1-projection} and~\ref{lem:11-1-functoriality} put it in $\mathcal C$. This is a candidate as in Definition~\ref{def:15-1-candidates}, so use its groups $J,F,E$.
+
+Fix $a\in T_0$. Split $a^{-1}T_0\subseteq C$ by the image in $F$, and let $T_1$ be a largest part. The set $B=T_1^{-1}T_1$ lies in $C\cap\operatorname{Rad}J$ and has at least $|T_1|$ elements. Thus
+\[
+ h(T)-h(\rho_{L_T}(T))\Le h(T_0)\Le h(F)+h(B).
+\]
+By Lemmas~\ref{lem:15-3-narrow-bounds} and~\ref{lem:15-2-local-parameters}, $B$ generates a soluble group of derived length at most $\lceil4\log_2 Z\rceil$. The original model $\pi_R$ satisfies the local matrix hypotheses and \eqref{eq:local-volume} for this $s$ with $X=Z$. Hence Lemma~\ref{lem:7-1-soluble-table} gives $h(B)\ll d$ in both cases.
+
+By Proposition~\ref{prop:15-2-short-lifts} there is a symmetric set $S_0\ni1$ of lifts onto $E$ of $C$-length $W^{O(1)}$. In $A$ these words have length at most $2Z_0^cW^{O(1)}\Le s$ by $\ell=o(\log Z_0)$. The restriction to $\langle S_0\rangle$ has soluble kernel contained in $\operatorname{Rad}J$. By Lemma~\ref{lem:15-2-local-parameters} again, the kernel has derived length at most $\lceil4\log_2 Z\rceil$.
+
+Write $l$ for the number of factors of $E$. Apply Lemma~\ref{lem:7-2-visible-size}, first with $\pi_R$, and in the second case with the given model. Both use the same volume bound. The implied constant in the second case may depend on $\gamma$. With Lemma~\ref{lem:11-1-automorphisms} this gives
+\[
+ h(F)\Le2h(E)+\log(l!)\ll
+ \begin{cases}
+ d\log(2d)&\text{in the first case},\\
+ w^2\log(2w)&\text{in the second case}
+ \end{cases}.
+\]
+Here $\log(6d)=O(w)$ by Lemma~\ref{lem:15-3-narrow-bounds}, and if $E=1$ then $F=1$ since $C_F(E)=1$. Combining the estimates proves the claims since $dw=o(b)$ and $w^3\log(2w)=o(b)$.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/3_narrow.md#15_windows/3_narrow::def::effective
+\begin{definition}\label{def:15-3-effective}
+Write $s_0=Z_0^4$ and $D_0'=s_0 Z^{300}$. The additional data are a local model $\tau$ on $V_{D_0'}$ of dimension $p_1\Le3d$ with
+\[
+ \begin{gathered}
+   \text{error}\Le 10 Z^{-2000},\qquad
+   p_1^{-1}|\operatorname{tr}\tau(x)|\Le1-10^{-36}/4,\qquad
+   \min_{|\zeta|=1}\norm{\tau(x)-\zeta I}\Ge 5\cdot10^{-5}
+                               \quad(1\ne x\in V_{D_0'}).
+ \end{gathered}
+\]
+Require a finite-dimensional unitary representation $\widehat U$ of $Q$ and a rank $p_1$ projection $\Pi$ supporting this model such that for $x\in V_{D_0'}$,
+\[
+ \norm{[\Pi,\widehat U_x]_{\mathrm{add}}}\Le 2q_R^{-6}+Z^{-1960},\qquad
+ \norm{\Pi\widehat U_x\Pi-\tau(x)}\Le q_R^{-12}+Z^{-3920}.
+\]
+Here the model is extended by zero off the range of $\Pi$.
+\end{definition}
+
+% PP Pseudo-Proofs/15_windows/3_narrow.md#15_windows/3_narrow::prop::trace_or_step
+\begin{proposition}\label{prop:15-3-trace-or-step}
+Under the two word ball assumptions, at least one of the following holds.
+\begin{enumerate}
+\item There are data as in Definition~\ref{def:15-3-effective}. The stronger estimate of Lemma~\ref{lem:15-3-loss} holds for $c=2$.
+\item There is a transition as in Lemma~\ref{lem:13-6-centralizer} with $r'=rR$, $\delta'\Le\delta$ and $b'\Ge b/3$. Its loss parameter can be taken to be zero.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the simultaneous tests fix $k_0=10^{12}$ and
+\[
+ R'=D_0'(Z^2)^{10 k_0}.
+\]
+This is a fixed power of $Z_0$. By Lemmas~\ref{lem:15-3-narrow-bounds} and~\ref{lem:15-2-local-parameters}, $R'+2<q_R$, $h(V_{R'})\Le Z_0$ and the error of $\pi_R$ is at most $Z^{-2000}$. Also $3d\Le Z^3$, since $\log(6d)=O(w)=o(\log Z_0)$. The scalar separation is given by Lemma~\ref{lem:15-1-models}. These verify the averaging hypotheses at \eqref{eq:averaging} with parameter $Z^2$, output radius $D_0'$ and input radius $R'$. The output ball contains $A$, so has more than one element.
+
+\noindent\emph{Successful tests.} If the commutator condition \eqref{eq:simultaneous} holds, apply Proposition~\ref{prop:72-trace-gap} and Corollary~\ref{cor:6-2-realization}. By Lemma~\ref{lem:15-1-models} the original projection has commutator norm at most $q_R^{-6}$ on the entire input ball. This gives precisely Definition~\ref{def:15-3-effective}. Also $10 Z^{-2000}\Le Z^{-1000}$ for large $Z$, so we have the stronger case of Lemma~\ref{lem:15-3-loss} at $s=s_0$.
+
+\noindent\emph{Failure of a test.} In the remaining case, take nonidentity $x_1,\ldots,x_{k_0},z\in V_{R'}$ violating the tests. In particular for each $g\in A$ fewer than $k_0/24$ of the $x_i$ fail to commute with $z^g$. Averaging over $i$ gives one $x_i$ commuting with $z^g$ for at least $23|A|/24$ values of $g\in A$. Each distinct successful conjugate lies in the first of the following sets, and its multiplicity is bounded by the size of the second,
+\[
+ C_Q(x_i)\cap V_{R'+2},\qquad C_Q(z)\cap V_2.
+\]
+Indeed, two equal conjugates give a left difference of conjugators centralizing $z$. The larger set $T$ is symmetric, contains $1$ and has $h(T)\Ge b/2-O(1)$.
+
+Since $R'=Z_0^{90004+6000k_0}$, the constant $c=90005+6000k_0$ gives $R'+2\Le Z_0^c$. Use the first estimate of Lemma~\ref{lem:15-3-loss} with this $c$, so $h(\rho_{\langle T\rangle}(T))\Ge b/3$. The element centralized by $T$ belongs to $V_{R'}$, and $V_{R'+2}\subseteq A^R\subseteq D_R$. Hence Lemma~\ref{lem:12-1-representatives} gives original length at most $2P^5$. Apply Lemma~\ref{lem:13-6-centralizer} with $t=R$. The size bound gives \eqref{eq:loss-parameter} with $\beta=0$.
+\end{proof}
+\fi
+
+\section{A centralizer and powers of its defining element}\label{sec:pp-15-4}
+\ifoutline\else
+For the lemmas in this section assume the data of Definition~\ref{def:15-3-effective}. We choose an interval of radii on which both volume and the largest centralizer intersection change little. We first apply the dimension obstruction to bound the centralizer intersection from below. If the logarithmic loss is large, a second application of the coefficient estimates lets us bound the probability of a given order. We then obtain the distinct powers required in \eqref{eq:power-conditions}.
+
+% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::def::grid
+\begin{definition}\label{def:15-4-grid}
+Use $V_s=A^{\lfloor s\rfloor}$ as above and set, for $s\Ge1$,
+\[
+ \Gamma_A(s)=\max_{1\ne x\in V_s}h(C_Q(x)\cap V_s),\qquad
+ \Gamma_*(s)=\max\{\Gamma_A(s),b/w^2\},\qquad q_0=\lceil w^{600}\rceil.
+\]
+Take any interval $[a,q_0a]\subseteq[1,Z_0]$ with integral $a\Ge1$ satisfying
+\begin{equation}\label{eq:grid-choice}
+ h(V_{q_0a})-h(V_a)\Le b/\sqrt w,\qquad
+ \Gamma_*(q_0a)\Le2\Gamma_*(a).
+\end{equation}
+Write $s=a\lceil w^{10}\rceil$ and $g=\Gamma_A(s)$.
+\end{definition}
+
+% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::interval
+\begin{lemma}\label{lem:15-4-interval}
+At least one such interval exists.
+\end{lemma}
+\begin{proof}
+There are $\lfloor\log Z_0/\log q_0\rfloor\gg j^{3/4}\ell/\log w$ consecutive full intervals on the geometric progression starting at $1$. The total increase in log size is at most $b$, since $Z_0<R$ by Lemma~\ref{lem:15-3-narrow-bounds} and $h(V_R)\Le2b$. Thus at most $\sqrt w$ intervals violate the first inequality. Since $\Gamma_*$ increases from at least $b/w^2$ to at most $2b$, at most $\log_2(2w^2)$ violate the second. By $w\ll\sqrt j\,\ell$ the number of intervals divided by $\sqrt w+\log w$ tends to infinity.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::application
+\begin{lemma}\label{lem:15-4-application}
+Suppose on a subsequence that $w'\to\infty$, $w'=O(w)$, $a\Le t$ and
+\[
+ t(w')^6\Le q_0a,\qquad w'\Gamma_A(t(w')^6)=o(b).
+\]
+Then $w'\ne\log(2p_1)$ eventually. There is a state $\sigma$ supported on $\Pi$ with
+\[
+ p_1\norm{\sigma}\ll1,\qquad
+ |\operatorname{tr}(\sigma\tau(x))|\Le2e^{-w'}
+                 \qquad(1\ne x\in V_{2t}).
+\]
+\end{lemma}
+\begin{proof}
+We check \eqref{eq:slow-volume}, \eqref{eq:vector-error} and \eqref{eq:test-fibres} for the balls $V_{tz}$ indexed by $z$, with width $w'$ and $n=\lceil(w')^2\rceil$ and radius $(w')^6$, and use $a_0=p_1$ in Definition~\ref{def:8-1-density}. The domain is $\Omega=V_{D_0'}$ of Definition~\ref{def:15-3-effective}, containing $V_{q_0a}$. Here $H=h(V_t)\Ge b$, $(w')^2=o(b)$ and the log size increment to $V_{t(w')^6}$ is at most $b/\sqrt w=o(H)$. The hypothesized centralizer bound applies to the entire test ball. By Lemma~\ref{lem:15-3-narrow-bounds}, $w'=o(\log Z_0)$, so the operator error is at most $10 Z^{-2000}\Le e^{-100w'}$.
+
+The initial state $I/p_1$ has density one and has the required coefficient gap by Definition~\ref{def:15-3-effective}. Both conclusions now follow from Proposition~\ref{prop:133-detection}, restricting to a further subsequence of equalities if the first failed.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::intersection
+\begin{lemma}\label{lem:15-4-intersection}
+For every interval as in Definition~\ref{def:15-4-grid},
+\[
+ g\gg b/w,\qquad \Gamma_A(q_0a)\Le2g,\qquad
+ 0\Le\beta=\log(2b/g)\Le\log w+O(1).
+\]
+\end{lemma}
+\begin{proof}
+Put $w_1=\log(2p_1)$. Apply Lemma~\ref{lem:1-1-matrix-packing} to $A$ and $\tau$ with $\alpha=5\cdot10^{-5}$ using Definition~\ref{def:15-3-effective}. This gives $b=O(p_1^2)$. Hence $w_1\to\infty$ and $w_1=O(w)$ by $p_1\Le3d$ and Lemma~\ref{lem:15-3-narrow-bounds}.
+
+If $g=o(b/w)$ on a subsequence then $a w_1^6\Le s$ and $w_1\Gamma_A(a w_1^6)=o(b)$. This contradicts Lemma~\ref{lem:15-4-application} with $t=a$ and $w'=w_1$. Failure of the uniform lower bound would give just such a subsequence. Thus $\Gamma_*(a)\Le g$ for large indices, and \eqref{eq:grid-choice} gives the second bound. The last bounds follow from $g\Le h(A^R)\Le2b$ and the lower bound.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::order
+\begin{lemma}\label{lem:15-4-order}
+Choose any $1\ne y\in V_s$ attaining $g=h(C_Q(y)\cap V_s)$. With $\beta$ as in Lemma~\ref{lem:15-4-intersection}, along every subsequence where $\beta\to\infty$ we have, eventually,
+\[
+ \operatorname{ord}(y)>k=\lfloor e^{\beta/10}\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+Write $w'=1000\beta$ and use $B_z=V_{4sz}$. Since $k\ll w^{1/10}$ and $\beta\Le\log w+O(1)$ by Lemma~\ref{lem:15-4-intersection},
+\[
+ 4s k^{300}(w')^6< q_0a,\qquad
+ w'\Gamma_A(q_0a)/b\ll\beta e^{-\beta}=o(1).
+\]
+Thus Lemma~\ref{lem:15-4-application} with $t=4s k^{300}$ gives a state $\sigma$ supported on $\Pi$ of bounded density $p_1\norm{\sigma}\ll1$. Its coefficients on nonidentity elements of $B_{k^{300}}$ have absolute values at most $2e^{-w'}$ in the local model.
+
+Use the true representation $\widehat U$ from Definition~\ref{def:15-3-effective}. The state has trace one and is supported on the compression space. For $z\in B_{k^{300}}$,
+\[
+ \begin{aligned}
+   \norm{(I-\Pi)\widehat U_z\sqrt{\sigma}}_2
+        &\Le 2q_R^{-6}+Z^{-1960}\ll k^{-1000},\\
+   |\operatorname{tr}(\sigma\widehat U_z)|
+        &\Le 2e^{-w'}+q_R^{-12}+Z^{-3920}\ll k^{-40}
+                                  \qquad(z\ne1).
+ \end{aligned}
+\]
+Indeed the first bound uses $\norm{\sqrt\sigma}_2=1$ and the commutator norm. The second uses the operator error in the compression. The powers of $q_R,Z$ suffice since $\log k=O(\log w)$ and $w=o(\log Z_0)$ by Lemma~\ref{lem:15-3-narrow-bounds}.
+
+Set $F=h(B_1)$. Then $b\Le F\Le2b$, $k^{12}=o(b)$, $p_1\log k=o(b)$ by Lemma~\ref{lem:15-3-narrow-bounds}, and $h(B_{k^{300}})-F\Le b/\sqrt w$. All centralizer intersections on $B_{k^{300}}$ for its nonidentity elements have log size at most $2g=o(F)$. Apply Proposition~\ref{prop:14-2-pair} with $K=k$, $E=\Pi$ and density parameter zero. For independent uniform $x_1,x_2\in B_1$, \eqref{eq:pair-orders} gives
+\[
+ \Pr(\operatorname{ord}(x_1^{-1}x_2)=t_0)
+              \Le e^{-cF/t_0}\qquad(2\Le t_0\Le k),
+\]
+with an absolute $c>0$.
+
+For a lower bound use $y^{V_s}\subseteq V_{3s}$. Each conjugate has at most $\exp(\Gamma_A(2s))$ preimages in $V_s$, since left differences of two preimages centralize $y$. Every $x_1\in V_s$ and every conjugate $y'$ give a distinct ordered pair $(x_1,x_1y')$ in $B_1^2$. Therefore
+\[
+ \begin{aligned}
+  \Pr(x_1^{-1}x_2\in y^{V_s})
+    &\Ge \exp\bigl(-\Gamma_A(2s)-2(h(V_{4s})-h(V_s))\bigr)\\
+    &\Ge \exp\Bigl(-2g-2b/\sqrt w\Bigr)=\exp(-o(F/k)).
+ \end{aligned}
+\]
+In the last estimate $kg/b\Le2e^{-.9\beta}$ and $k/\sqrt w=o(1)$. Every conjugate has the same order, so an order at most $k$ contradicts the upper bound.
+\end{proof}
+
+% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::prop::low_step
+\begin{proposition}\label{prop:15-4-low-step}
+Under the two word ball assumptions alone there is a transition by one full inverse image with
+\[
+ r'=rR,\qquad \delta'\Le\delta,
+\]
+and a loss parameter as in Definition~\ref{def:13-6-cost}.
+\end{proposition}
+\begin{proof}
+If the second case of Proposition~\ref{prop:15-3-trace-or-step} applies, use its transition with $\beta=0$. Otherwise use the data in its first case. Take an interval by Lemma~\ref{lem:15-4-interval} and choose $y$ as in Lemma~\ref{lem:15-4-order}. Form the table
+\[
+ T=C_Q(y)\cap V_s.
+\]
+Since $s\Le Z_0<R$, $T$ and $y$ lie in $D_R$. They have original lengths at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By the stronger bound of Lemma~\ref{lem:15-3-loss} with $c=2$ and by Lemma~\ref{lem:15-4-intersection}, the image of $T$ has log size at least $g-o(b/w)\Ge g/2$. Use Lemma~\ref{lem:13-6-centralizer} with $t=R$. We get $b'\Ge g/2$ and $\log^+(b/b')\Le\beta$.
+
+Along a subsequence with $\beta\to\infty$, use $k$ from Lemma~\ref{lem:15-4-order}. Then $\log k\sim\beta/10$ and $k\ll w^{1/10}=P^{o(1)}$. To obtain the family apply Lemma~\ref{lem:13-6-rescale} to the original word balls $V_z$, with lower radius $s$ and upper radius $q_0a$. Indeed
+\[
+ 10ks(10\log k)^6<q_0a,\qquad
+ (10\log k)^2+(10\log k)\Gamma_A(q_0a)=o(b),
+\]
+by Lemma~\ref{lem:15-4-intersection} and $g/b=2e^{-\beta}$. The volume increment is at most $b/\sqrt w$ by Definition~\ref{def:15-4-grid}, and $V_{q_0a}\subseteq D_R$ has the original length bound by Lemma~\ref{lem:12-1-representatives}. This gives all the conditions in Definition~\ref{def:13-6-cost} for the chosen $T$.
+\end{proof}
+\fi

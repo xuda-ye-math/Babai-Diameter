@@ -1,14 +1,14 @@
 Let $G$ be a nonabelian finite simple group and let $S$ be any generating set of $G$.
-\ifnum\StopAfterPart<13
+\ifnum\StopAfterPart<7
   This excerpt treats the displacement of vectors in the regular representation and the construction of local unitary models for the undirected Cayley graph of $(G,S)$.
   \ifnum\StopAfterPart>1
-    It also gives polynomial bounds for the lengths of words in products of small simple sections.
+    It also treats lifts of generators of simple sections.
   \fi
 \else
   We prove that the undirected Cayley diameter satisfies
   \begin{equation*}
-    \log\Delta(G,S)\Le C(\log X)^{3/2},\qquad X=\lceil\log|G|\rceil,
+    \log\Delta(G,S)\Le C\log X\log\log X,\qquad X=\lceil\log|G|\rceil,
   \end{equation*}
   with an absolute constant $C$.
-  Using the polynomial diameter bound for alternating groups, we reduce to classical groups and use rank bounds on successive subquotients to construct an element of small displacement and small projective support in a putative counterexample.
+  The proof uses the polynomial diameter bound for alternating groups and controls successive passages to subgroups by entropy estimates in one local unitary model.
 \fi

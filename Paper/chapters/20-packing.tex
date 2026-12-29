@@ -1,0 +1,633 @@
+\chapter{Central phases and projection bounds}\label{ch:packing}
+\ifoutline\else
+We bound the number of short elements in a soluble group by counting their conjugation actions. First we use spectral projections to count the images of a commuting family. We then count arrays of central commutators. Both counts are at most exponential in the rank of a single projection. To avoid repeating this estimate at every level of the derived series, we choose the families of tests for all levels together.
+
+For a quotient in the iteration, a large fibre of the projection \eqref{eq:passage} contains a large subset whose differences generate a group of small derived length. Applying the count to this subset will give a bound for the loss of logarithmic size under projection.
+\fi
+
+\section{A bound for separated elements of a soluble group}\label{sec:pp-17-2}
+\ifoutline\else
+In this section we use the parameters of \eqref{eq:short-depth} and \eqref{eq:short-scales} and the bound of $M_0$ on strict decreases under intersection with centralizers in $V_T$. When we impose \eqref{eq:invariant-state}, we take $k^{-2}\Le\delta\Le1$, an exact unitary representation $U$ of the ambient group and a state $\rho$ of rank at most $2d$. All constants may depend on $c_0$.
+
+\subsection*{Conjugates of a commuting family}
+
+We construct vectors indexed by spectral labels. Each element of a commuting family acts approximately by its eigenvalue on these vectors, and conjugation approximately transports their labels. We need both approximations in mean square with respect to the same law.
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::as::conjugates
+\leavevmode\phantomsection\label{hyp:17-2-conjugates}%
+Assume \eqref{eq:invariant-state}, let $1\in\mathcal A=\mathcal A^{-1}\subseteq V_q$ with $q\Ge1$, and assume
+\begin{equation}\label{eq:commuting-family}
+ N^3(q+2L)<T,\qquad
+ \bigcup_{g\in\mathcal H^N}\mathcal A^g
+             \quad\text{is pairwise commuting}.
+\end{equation}
+Use the joint spectral decomposition for the conjugates with $g\in\mathcal H^{N-4}$. Write $P_\chi$ for its projections, with mass $p_\chi=\operatorname{tr}(\rho P_\chi)$. For any product $x$ of elements in this commuting family, $\chi(x)$ denotes the eigenvalue of $U_x$ on $P_\chi$. Set
+\begin{equation}\label{eq:conjugate-products}
+ \mathcal C_j=\Bigl\{\prod_{i=1}^j a_i^{g_i}:
+                 a_i\in\mathcal A,\ g_i\in\mathcal H^j\Bigr\}
+                      \qquad(1\Le j\Le J).
+\end{equation}
+The sets are nested by padding with $1$. Each is in $V_T$ since its elements have radius at most $j(q+4jL)$. Left multiplication by one $a\in\mathcal A$ or conjugation by one $g\in\mathcal H$ sends $\mathcal C_j$ into $\mathcal C_{j+1}$ for $j<J$.
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::lem::vectors
+\begin{lemma}\label{lem:17-2-vectors}
+For the family in \eqref{eq:commuting-family} and the state in \eqref{eq:invariant-state} there are $1\Le j<J$ and a probability law $\mu$ on $\mathcal C_j$ with the following properties. Form the unit vectors
+\[
+ u_\chi=(\sqrt{\mu(x)}\chi(x))_{x\in\operatorname{supp}\mu}.
+\]
+We allow the same padding by zeros for every vector. For each $a\in\mathcal A$ and $g\in\mathcal H$ there are unitaries $D_a,F_g$ on this space with
+\begin{equation}\label{eq:label-vectors}
+ \begin{aligned}
+   \mathbb E_\chi\norm{D_a u_\chi-\chi(a)u_\chi}^2&\Le m^{-30},\\
+   \mathbb E_\chi\norm{F_g u_\chi-
+          (\sqrt{\mu(x)}\chi(x^{g^{-1}}))_{x\in\operatorname{supp}\mu}}^2
+                &\Le m^{-30}.
+ \end{aligned}
+\end{equation}
+Here $\chi$ has law $p_\chi$.
+\end{lemma}
+\begin{proof}
+\emph{Small entropy increment.} In the Hilbert space of matrices put $v_x=U_x\sqrt\rho$, a unit vector. For each $j$ consider the state
+\[
+ \Omega=\sum_x\mu(x)v_xv_x^*.
+\]
+Maximize its entropy over probability laws on $\mathcal C_j$ supported on at most $2^j$ elements. The summands use outer products in the matrix space. The maximum $s_j$ exists by compactness of a finite union of simplices and continuity of entropy. These maxima are nondecreasing.
+
+Let $P$ project onto the support of $\rho$. We have $v_x=v_xP$ and
+\[
+ \norm{(I-P)v_x}_2^2
+   =\operatorname{tr}((I-P)(U_x\rho U_x^*-\rho))\Le T^{-1},
+\]
+by \eqref{eq:invariant-state} and trace norm duality. Hence $\Omega$ gives mass at least $1-T^{-1}$ to the subspace of matrices $PAP$ of dimension at most $(2d)^2$. Thus the largest $(2d)^2$ eigenvalues, or all if fewer, carry at least that much mass. This follows by writing the trace against the subspace projection in an eigenbasis. Since the rank of $\Omega$ is at most $2^j$, separating these two parts of the spectrum gives
+\[
+ s_j\Le\log2 +2\log(2d)+T^{-1}j\log2=O(k).
+\]
+Fix $j<J$ with $s_{j+1}-s_j\ll k/J$ and a maximizing $\mu$.
+
+\noindent\emph{Changing all vectors at once.} Form $\Omega'$ by replacing all $v_x$ by $v_{ax}$, or all by $v_{x^{g^{-1}}}$, with the same weights. The first replacement acts unitarily by left multiplication. For the second,
+\[
+ \norm{v_{x^{g^{-1}}}-U_g^*v_xU_g}_2
+   =\norm{U_g\sqrt\rho-\sqrt\rho U_g}_2\Le T^{-1/2},
+\]
+by Lemma~\ref{lem:17-1-distances} and \eqref{eq:invariant-state}. The corresponding state is within trace norm $2T^{-1/2}$ of a unitary image of $\Omega$ by \eqref{eq:vector-trace}. The two states being compared have combined support dimension at most $2^{j+1}$ and operator norm at most one. Consequently Lemma~\ref{lem:13-1-continuity} gives
+\[
+ |S(\Omega')-s_j|\ll T^{-1/2}(J+\log T)=o(J^{-1}).
+\]
+By the product rule for \eqref{eq:conjugate-products}, $(\Omega+\Omega')/2$ is admissible at the next index, including the support bound $2^{j+1}$. Hence Lemma~\ref{lem:17-1-distances} gives
+\[
+ \norm{\Omega-\Omega'}_1\ll\sqrt{k/J}\Le m^{-40},
+\]
+for sufficiently large $k$, absorbing the implied constant.
+
+\noindent\emph{Reading the rows.} The matrices $P_\chi\sqrt\rho$ are pairwise orthogonal with squared norms $p_\chi$. Thus all vectors used in $\Omega,\Omega'$ can simultaneously be written isometrically as $(\sqrt{p_\chi}\chi(x))_\chi$ with the corresponding arguments $x$. Use these coordinates, omitting zero masses. Form a matrix $A$ with columns $\sqrt{\mu(x)}v_x$ and $A'$ with the changed columns. Pad to square matrices of the same size with zero rows or columns as needed, also padding the states by zeros. By singular value decomposition,
+\[
+ A=\sqrt\Omega\, Q,\qquad A'=\sqrt{\Omega'}\, Q',
+\]
+with $Q,Q'$ unitary, since $AA^*=\Omega$ and $A'(A')^*=\Omega'$. Thus
+\[
+ \norm{A Q^*Q'-A'}_2^2
+      =\norm{\sqrt\Omega-\sqrt{\Omega'}}_2^2\Le m^{-40},
+\]
+by Lemma~\ref{lem:17-1-distances}. The row indexed by $\chi$ in $A$ is $\sqrt{p_\chi}\,u_\chi^{\mathsf T}$. Transposing the right factor $Q^*Q'$ gives a unitary acting on the column vectors $u_\chi$. The corresponding row of $A'$ gives the desired target in each case, since $\chi(ax)=\chi(a)\chi(x)$. Summing the squared row errors proves the lemma.
+\end{proof}
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::lem::conjugation
+\begin{lemma}\label{lem:17-2-conjugation}
+For the family in \eqref{eq:commuting-family} and the state in \eqref{eq:invariant-state} consider the lists
+\[
+ (a^g)_{a\in\mathcal A}\qquad(g\in\Gamma\cap V_2).
+\]
+The number of distinct lists is at most $\exp(O(d))$, with a constant depending only on $c_0$.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{At most $2d$ points.} Take $j,\mu,u_\chi,D_a,F_g$ from Lemma~\ref{lem:17-2-vectors}. Apply Lemma~\ref{lem:17-1-spectral-blocks} to the commuting family $\mathcal C_j$, retaining the refined labels for the conjugates with $g\in\mathcal H^{N-4}$. For each block of positive mass and rank choose one vector $u_\chi$ in it as representative. Map all positive-mass labels in rank-zero blocks to an arbitrary one of these representatives, which exist by the mass bound. The representatives $w_i$ and map $\chi\mapsto\tau(\chi)$ can be chosen so that
+\[
+ \mathbb E_\chi\norm{u_\chi-w_{\tau(\chi)}}^2\ll m^{-1}.
+\]
+Indeed choose the representative in each positive-rank block by its conditional law. For two independent labels in a common block bound the squared difference at $x$ by twice each squared deviation from $\zeta_b(x)$, added together. Sum with the block weights, then average over $\mu(x)$. The bound of Lemma~\ref{lem:17-1-spectral-blocks} applies to every $x$, and the rank-zero mass contributes at most $4m^{-10}$. Fix choices achieving this average bound. Give the indices the probabilities induced by $\tau$.
+
+\noindent\textup{(2)}\enspace \emph{Coupling three indices.} For $g\in\mathcal H$ use the relation
+\begin{equation}\label{eq:label-relation}
+ (i,l)\in R_g
+ \quad\text{if}\quad \norm{F_g w_i-w_l}\Le m^{-1/4}.
+\end{equation}
+Unitarity gives distortion at most $2m^{-1/4}\Le L^{-1}$. To check the coupling condition \eqref{eq:triple} for $g,h,hg\in\mathcal H$, measure simultaneously on $\rho$ the three projection families
+\[
+ P_\chi,\qquad U_g^*P_\psi U_g,\qquad
+                  U_{hg}^*P_\xi U_{hg}.
+\]
+They commute because each consists of joint spectral projections for operators from the family in \eqref{eq:commuting-family}. Conjugating back adds at most two factors of $\mathcal H$ to the $N-4$ allowed in the initial spectral decomposition. Hence the probability of a triple is
+\[
+ \operatorname{tr}(\rho P_\chi U_g^*P_\psi U_g U_{hg}^*P_\xi U_{hg}).
+\]
+Its first marginal is $p_\chi$. The other two marginals differ from the same law by total variation at most $1/T$, using \eqref{eq:invariant-state} and Lemma~\ref{lem:20-1-measurement}.
+
+Correct each of the last two labels to this law by a coupling changing it with probability at most $1/T$. Such a coupling keeps the minimum of the two masses at each label and matches the remaining masses arbitrarily. Use the associated conditional distributions given the measured labels, so both corrections succeed without change except on an event of probability at most $2/T$.
+
+On the unchanged triples of positive probability we have, for $x\in\mathcal C_j\cup\mathcal A$,
+\[
+ \psi(x)=\chi(x^{g^{-1}}),\qquad
+ \xi(x)=\psi(x^{h^{-1}})=\chi(x^{(hg)^{-1}}).
+\]
+In fact a vector in the joint range becomes a vector of label $\psi$ after $U_g$ and of label $\xi$ after $U_{hg}$. Use $U_xU_g=U_g U_{x^{g^{-1}}}$ and the corresponding identities for $h,hg$. The conjugated elements have defined eigenvalues on the initial labels since $j+2\Le N-4$.
+
+Thus on the unchanged triples $u_\psi$ is exactly the target vector for $F_g u_\chi$ in \eqref{eq:label-vectors}, and the same holds on the other two legs. The corrected marginals are all the prescribed law, so the squared errors for each leg from Lemma~\ref{lem:17-2-vectors} and step~1 have expectation $O(m^{-1})$ when restricted to unchanged triples. Markov's inequality and a union bound give failure probability $O(m^{-1/2})+2/T<L^{-1}$ for the three relations \eqref{eq:label-relation} on the representative indices. This also gives the single-pair couplings, by setting $h=1$.
+
+\noindent\textup{(3)}\enspace \emph{Tests and phases.} By the centralizer bound choose $a_1,\ldots,a_l\in\mathcal A$, $l\Le M_0$, testing centralization of the whole family on $V_4$. If no tests are needed every $g\in\Gamma\cap V_2$ centralizes the family and the claim follows. For each such $g$ use the preceding coupling for $g^{-1}$ to select, for every possible source label $\chi$ except a set of mass $o(k^{-30})$, a label $\psi$ with
+\[
+ \begin{gathered}
+        (\tau(\chi),\tau(\psi))\in R_{g^{-1}},\qquad
+        \psi(a_i)=\chi(a_i^g),\\
+        \norm{D_{a_i} w_{\tau(\psi)}-\psi(a_i)w_{\tau(\psi)}}
+                    \Le k^{-30} \qquad (1\Le i\Le l).
+ \end{gathered}
+\]
+Indeed step~2 supplies the first line except on the relation or correction failures. The mean squared residual for each test in the second line is $O(m^{-1})$ by Lemma~\ref{lem:17-2-vectors} and step~1 applied to the corrected output law. The sum of failure probabilities is $O(m^{-1/2}+1/T+k^{61}/m)=o(k^{-30})$. The source mass admitting no such output is at most this sum.
+
+Use Proposition~\ref{prop:17-1-clusters} with $2d$ as its index bound. The inequalities in \eqref{eq:weighted-points} with this index bound follow from \eqref{eq:short-depth}. Record the resulting class of $g^{-1}$. For each high class of indices select one of the outputs just obtained from a source there, if any. Record its $l$ phases $\psi(a_i)$ in arcs of diameter at most $k^{-20}$, using $O(k^{20})$ arcs per coordinate, or record absence. The log number of choices beyond the class of $g^{-1}$ is
+\[
+ O\biggl(\frac d{k^4}(1+l\log k)\biggr)=O(d).
+\]
+\noindent\textup{(4)}\enspace \emph{Equality from the record.} For unit vectors $w,w'$ with residuals at most $k^{-30}$ for the same unitary at phases $z,z'$, we have $|z-z'|\Le2\norm{w-w'}+2k^{-30}$ by subtraction. Consider $g,h$ with identical records. On the light set the selected representative outputs for the same input are within $k^{-30}$ by Proposition~\ref{prop:17-1-clusters}, outside its pairwise exception. Within each high class, for any fixed $g$ the selected outputs are within $k^{-30}+L^{-1}$ of each other by distortion. Comparing first to the chosen output within that class for each of $g,h$, then using the recorded arcs, gives phase differences $O(k^{-20})$.
+
+The mass discarded in Proposition~\ref{prop:17-1-clusters}, its light exception, and the two sets of failures in step~3 together have mass $O(k^{-30})$. For each $i$ we conclude
+\[
+ \begin{aligned}
+    \norm{(U_{(a_i^g)^{-1}a_i^h}-I)\sqrt\rho}_2^2
+      &=\mathbb E_\chi|\chi(a_i^g)-\chi(a_i^h)|^2\\
+      &\ll k^{-30}+k^{-40}<\delta^2/9,
+ \end{aligned}
+\]
+for sufficiently large $k$. Both arguments act diagonally on the chosen spectral spaces and their left difference has radius at most $2q+8<T$. Therefore \eqref{eq:invariant-state} implies $a_i^g=a_i^h$. Now $h^{-1}g\in V_4$ centralizes the tests, hence all of $\mathcal A$. The total number of records is at most $\exp(O(d))$, giving the stated bound.
+\end{proof}
+
+\subsection*{Central commutators}
+
+We will use commutators which commute with the elements from which they are formed. On a spectral block they act approximately by phases. We count the possible phases using the rank assigned to that block.
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::def::arrays
+\begin{definition}\label{def:17-2-arrays}
+With the parameters in \eqref{eq:short-scales}, take a nonempty $Y\subseteq V_u$, $1\Le u\Le T^{1/5}$, and tests $x_i,z_j\in V_u$, at most $M_0$ of each kind. Take a commuting family $\mathcal Z\subseteq V_T$. All elements of $Y$ and all tests centralize $\mathcal Z$. Use one of the following arrays for $y\in Y$, requiring every entry to be in $\mathcal Z$,
+\begin{equation}\label{eq:phase-arrays}
+ A(y)=([y,x_i])_i
+    \qquad\text{or}\qquad
+ A(y)=([x_i^y,z_j])_{i,j}.
+\end{equation}
+In the vector case only the tests $x_i$ are used. An array with no entries has a single possible value.
+\end{definition}
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::lem::near_vectors
+\begin{lemma}\label{lem:17-2-near-vectors}
+Let $1\Le r\Le k^4$ and let $Q$ be an orthogonal projection of rank $r$. Consider an indexed family of unit vectors $w$ in the Hilbert space of matrices satisfying $\norm{w-QwQ}_2\Le k^{-70}$. Suppose that for every pair of distinct indices there is a unitary on the matrix space under which both vectors are approximate eigenvectors with residual norms at most $k^{-70}$ and unit eigenvalue parameters at distance at least $k^{-30}$. The unitary may depend on the pair. For sufficiently large $k$ there are at most $r^2$ members.
+\end{lemma}
+\begin{proof}
+If $w,w'$ have parameters $z,z'$ for the chosen unitary, invariance of the inner product gives
+\[
+ |1-\bar z z'|\,|\langle w,w'\rangle|\Le2k^{-70}.
+\]
+Thus the absolute inner products are at most $2k^{-40}$. If there were $r^2+1$ members, compress them to $Q$ on both sides. In their Gram matrix the diagonal entries are at least $(1-k^{-70})^2$ and the off-diagonal moduli are at most $2k^{-40}+2k^{-70}$. As $r^2\Le k^8$, the matrix is strictly diagonally dominant, hence nonsingular by testing a kernel vector at a largest coordinate. The compressed space has dimension $r^2$, a contradiction.
+\end{proof}
+
+For a matrix of phases, the preceding dimension argument bounds the number of rows and columns needed to determine the others to a given accuracy. To count their entries we compress the commutators once more and use their determinants.
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::lem::phase_rank
+\begin{lemma}\label{lem:17-2-phase-rank}
+Consider the data of Definition~\ref{def:17-2-arrays} with an exact unitary representation $U$. Let $S$ be a positive semidefinite matrix with $\norm{S}_2=1$ and $Q$ an orthogonal projection of rank $r\Ge1$. For each $a\in\mathcal Z$ let $\zeta(a)$ be a unit phase. Suppose for every $y\in Y$,
+\begin{equation}\label{eq:phase-conditions}
+ \begin{gathered}
+       \norm{(I-Q)S}_2\Le k^{-100},\qquad
+       \norm{U_b S-S U_b}_2\Le k^{-100}
+                        \quad(b=y\ \text{or any test}),\\
+       \norm{(U_a-\zeta(a)I)S}_2\Le k^{-100}
+                         \quad(a\ \text{an entry of }A(y)).
+ \end{gathered}
+\end{equation}
+The phase arrays obtained by applying $\zeta$ entrywise in \eqref{eq:phase-arrays} can be partitioned into $\exp(O(r))$ classes of diameter at most $k^{-10}$ in the maximum coordinate distance.
+\end{lemma}
+\begin{proof}
+If $r>k^4$, record every phase in arcs of diameter $k^{-20}$. There are $O(k^2)$ entries and the log cost $O(k^2\log k)$ is $O(r)$. Assume $r\Le k^4$ and the array is nonempty.
+
+\noindent\textup{(1)}\enspace \emph{Vectors of phases.} For a group element $b$ set $w_b=U_b S$. If $b$ is a product of $l$ factors among tests and members of $Y$ and their inverses, then
+\[
+ \norm{U_b S-S U_b}_2\Le l k^{-100},\qquad
+ \norm{w_b-Q w_b Q}_2\Le(l+2) k^{-100}.
+\]
+The first follows by expanding the product and using unitarity. In the second estimate the right tail has norm $\norm{S(I-Q)}_2=\norm{(I-Q)S}_2$. For the left tail commute $S$ to the left first.
+
+For the vector $A(y)$ take a maximal set of phase vectors at pairwise distance at least $k^{-30}$ and one $y$ for each. Under conjugation by $U_{x_i}$ the vector $w_y$ has approximate eigenvalue $\overline{\zeta([y,x_i])}$ with residual at most $2k^{-100}$. Indeed, commute $S$ past $U_{x_i}^*$ and use
+\[
+ x_i y x_i^{-1}=[y,x_i]^{-1}y=y[y,x_i]^{-1}.
+\]
+For an inverse unitary the residual at the conjugate phase has the same norm. Each pair is distinguished by one coordinate, so Lemma~\ref{lem:17-2-near-vectors} gives at most $r^2$ choices. Assigning every vector to a nearest one gives diameter at most $2k^{-30}$. This settles the vector case.
+
+\noindent\textup{(2)}\enspace \emph{Rows and columns of a matrix.} Write $c_{ij}(y)=\zeta([x_i^y,z_j])$. For a row set $I_0$ consider the functions
+\[
+ (j,y)\longmapsto\prod_{i\in F}c_{ij}(y),
+             \qquad F\subseteq I_0.
+\]
+Choose $I_0$ inclusion-maximal subject to the condition that the functions indexed by different subsets be pairwise at distance at least $k^{-30}$ in the supremum norm. The empty product is one. We prove $2^{|I_0|}\Le r^2$. In fixed index order let $x_F=\prod_{i\in F}x_i$ and take $w_{x_F}$. For each $j,y$,
+\[
+ [x_i,z_j^{y^{-1}}]=[x_i^y,z_j]^{y^{-1}}=[x_i^y,z_j].
+\]
+The last equality uses centralization by $y$. These commutators commute with all factors. Thus $[x_F,z_j^{y^{-1}}]$ is their product, by moving $z_j^{y^{-1}}$ successively through the factors.
+
+Under conjugation by $U_{z_j^{y^{-1}}}$ the vector $w_{x_F}$ has approximate eigenvalue $\prod_{i\in F}\overline{c_{ij}(y)}$. The residual is at most $(3+|F|)k^{-100}$, from commuting $S$ past a three-letter word and replacing the inverse commutator factors on $S$ successively by their phases. Indeed, replacing the factors from right to left for unitaries $V_u$ and phases $\alpha_u$ gives
+\begin{equation}\label{eq:phase-product}
+ \Bigl\lVert \bigl(V_1\cdots V_l-\alpha_1\cdots\alpha_l I\bigr)S\Bigr\rVert _2
+    \Le\sum_{u=1}^l\norm{(V_u-\alpha_u I)S}_2.
+\end{equation}
+Since $|F|\Le M_0\Le c_0k$, the compression error and residual are below $k^{-70}$. Applying Lemma~\ref{lem:17-2-near-vectors} proves the row bound.
+
+Choose a column set $J_0$ maximal for the corresponding products of columns as functions of $(i,y)$. For a subset $F$ of these columns use $z_F=\prod_{j\in F}z_j$ and $w_{z_F}$. Conjugating $z_F$ by $x_i^y$ gives $\Bigl(\prod_{j\in F}[x_i^y,z_j]\Bigr)z_F$. The resulting approximate eigenvalue is $\prod_{j\in F}c_{ij}(y)$, with the same bound $(3+|F|)k^{-100}$ by \eqref{eq:phase-product} and expansion of the three-letter conjugating word. Hence $2^{|J_0|}\Le r^2$ as well.
+
+By maximality, on adding any unchosen row two different subset products have distance less than $k^{-30}$. Exactly one product must use the new row, since a common new factor could be cancelled. Thus the new row, as a function of $(j,y)$, is within $k^{-30}$ of a product of the chosen rows with fixed exponents in $\{-1,0,1\}$. The same conclusion holds for columns as functions of $(i,y)$, with exponents independent of both variables.
+
+It follows that if two arrays agree within $k^{-30}$ on $I_0\times J_0$, then on any chosen row they differ by at most $(2+|J_0|)k^{-30}$ using the column expressions. On the entire matrix they differ by at most $(2+|I_0|)(2+|J_0|)k^{-30}<k^{-10}$. These bounds use the sum of the errors for products of unit numbers and include empty selected sets.
+
+\noindent\textup{(3)}\enspace \emph{Rounding to roots of unity.} We show that the selected entries can be recorded at a cost depending only on $r$. The largest $r$ eigenvalues of $S$ have sum of squares at least $1-k^{-200}$ since $\operatorname{tr}(QS^2)\Ge1-k^{-200}$. There are at most $64r$ eigenvalues at least $1/(8\sqrt r)$. In the interval $[1/(4\sqrt r),1/(2\sqrt r)]$ choose a threshold of distance at least $c r^{-3/2}$ from every eigenvalue, with $c>0$ an absolute constant. Indeed the total lengths excluded by the $64r$ intervals are at most $128c/\sqrt r$, and smaller eigenvalues are already far enough away.
+
+Let $E$ project above the threshold, with rank $a$. We have $1\Le a\Le16r$ by the first $r$ eigenvalues and $\operatorname{tr}(S^2)=1$. This projection is common to all arrays. For the unitary $V$ of any test or member of $Y$, entrywise comparison across the cut in an eigenbasis of $S$ gives
+\[
+ \norm{VE-EV}_2\ll r^{3/2}\norm{VS-SV}_2
+                \Le r^{3/2} k^{-100}.
+\] The same holds for the adjoint. In particular $EVE$ on the range of $E$ has a unitary polar factor at operator distance $O(r^{3/2} k^{-100})$. Indeed its singular values $s$ satisfy $1-s^2\Le\norm{(I-E)VE}^2$. Use the inverse polar factor for inverse letters. Each such unitary, viewed as an operator from the range of $E$ into the full space, differs from the corresponding restriction by $O(r^{3/2} k^{-100})$ in operator norm, including leakage.
+
+For an array entry $b$ the bound on $(U_b-\zeta(b)I)S$ gives $\norm{(U_b-\zeta(b)I)E}_2\Le4\sqrt r\, k^{-100}$. Substitute the compressed unitaries in the commutator word for $b$, expanding $x_i^y$ if used. There are at most eight letters. Replacing them from right to left costs $O(r^{3/2} k^{-100})$ in operator norm since the replaced suffix preserves the range of $E$. We obtain a unitary of determinant one on that range at distance $O(r^{3/2} k^{-100})$ from $\zeta(b)I$. Its $a$ eigenvalues each have this error from the phase. Multiplying gives
+\[
+ |1-\zeta(b)^a|\ll r^{5/2} k^{-100}.
+\]
+The angular distance of $\zeta(b)$ to a nearest $a$-th root of unity is at most $\pi|1-\zeta(b)^a|/(2a)$, by taking the principal argument of $\zeta(b)^a$. This is less than $k^{-40}$ for large $k$. Record one such root per selected entry. Equal records give errors below $k^{-30}$ on the selected entries and thus below $k^{-10}$ everywhere by step~2. The log number of records is at most $|I_0||J_0|\log(16r)=O(\log^3(2r))=O(r)$.
+\end{proof}
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::lem::commutators
+\begin{lemma}\label{lem:17-2-commutators}
+Assume \eqref{eq:invariant-state} and the hypotheses of Definition~\ref{def:17-2-arrays}. The number of distinct group-valued arrays $A(y)$ is at most $\exp(O(d))$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:17-1-spectral-blocks} to $\mathcal Z$. Each $U_x$ with $x\in C(\mathcal Z)$ preserves the $B_b$ since these come from the joint spectrum of $\mathcal Z$. Write $S_b=\sqrt{\sigma_b}$. For $x\in C(\mathcal Z)\cap V_T$, the square root estimate of Lemma~\ref{lem:17-1-distances} gives
+\[
+ \begin{aligned}
+     \sum_b p_b\norm{U_x S_b-S_b U_x}_2^2
+       &\Le\sum_b p_b\norm{U_x\sigma_b U_x^*-\sigma_b}_1\\
+       &=\Bigl\lVert \sum_b B_b(U_x\rho U_x^*-\rho)B_b\Bigr\rVert _1
+          \Le T^{-1}.
+ \end{aligned}
+\]
+The equality uses the direct sum and the last step uses trace norm contraction by block diagonalization as in Lemma~\ref{lem:17-1-spectral-blocks}, then \eqref{eq:invariant-state}.
+
+For each $y$, call a block of positive mass good if $r_b>0$ and the bounds in \eqref{eq:phase-conditions} hold there for this $y$, using $S_b,Q_b$ and phases $\zeta_b$. The total mass of other blocks is $o(k^{-40})$. Indeed zero-rank blocks have mass at most $m^{-10}$, and Markov's inequality for the squared errors bounds the remaining bad mass by
+\[
+ O\Bigl(k^{200}\bigl(m^{-10}+(1+2M_0)T^{-1}
+                        +(M_0+M_0^2)m^{-1}\bigr)\Bigr)
+                            =o(k^{-40}),
+\]
+using \eqref{eq:short-scales}, the preceding estimate and \eqref{eq:spectral-blocks}.
+
+For each positive-mass, positive-rank block record whether it is good. On a good block use the class of Lemma~\ref{lem:17-2-phase-rank} for the subfamily of all $y$ for which it is good, omitting the phase record if that subfamily is empty. There are at most $2d$ such blocks and $\sum_b r_b\Le2d$, so these records have log count $O(d)$.
+
+For $y,y'$ with the same records take corresponding array entries $a,a'$. Since both preserve every block we have
+\[
+ \begin{aligned}
+   \norm{(U_a-U_{a'})\sqrt\rho}_2^2
+     &=\sum_b p_b\norm{(U_a-U_{a'})S_b}_2^2\\
+     &\Le (2k^{-100}+k^{-10})^2+4o(k^{-40}) < \delta^2/9.
+ \end{aligned}
+\]
+Here the first equality follows by tracing the block diagonal operator $(U_a-U_{a'})^*(U_a-U_{a'})$ against $\rho$. The elements $a,a'$ are words of length at most eight in $V_u$, so $a^{-1}a'\in V_{16u}\subseteq V_T$. By \eqref{eq:invariant-state} this forces $a=a'$. The same holds at every entry.
+\end{proof}
+
+\subsection*{Tests for the derived series}
+
+We choose sets in the derived groups so that elements from different levels commute and commutators within a level are central. The centralizer bound allows the radii at the leaves of the commutator trees to vary in an interval without changing the tests they impose on short elements.
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::lem::layers
+\begin{lemma}\label{lem:17-2-layers}
+With the parameters and centralizer bound above, suppose $t\Ge1$. There are nested symmetric sets containing $1$,
+\[
+ B_0\subseteq B_1\subseteq\cdots\subseteq B_{16}
+                      \subseteq\Gamma\cap V_{r_0},
+\]
+with the following properties. For $0\Le l<16$ and $g\in\Gamma\cap V_{v/2}$, $B_l^g\subseteq B_{l+1}$. Every commutator of two members of $B_{16}$ is central in $\langle B_{16}\rangle$. Moreover $\Gamma\cap V_2\cap C(B_0)$ is pairwise commuting.
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Choosing short leaves.} Set $\mathcal T_0(A)=A$ and define $\mathcal T_{j+1}(A)$ to be the set of single commutators of pairs in $\mathcal T_j(A)$. On symmetric sets containing $1$ the resulting sets also have these properties, since $[x,y]^{-1}=[y,x]$. If $A\subseteq\Gamma\cap V_b$, then $\mathcal T_j(A)\subseteq\Gamma^{(j)}\cap V_{4^j b}$ by the commutator formula and the ball product rule.
+
+For $i=0,\ldots,t-1$, in that order, define a subgroup $H_i$, sets $E_i(b)$ and then a radius $a_i$ using
+\[
+ H_i=\Gamma\cap\bigcap_{j<i} C(E_j(a_j)),\qquad
+ E_i(b)=\mathcal T_{t-1-i}(H_i\cap V_b).
+\]
+Give the successive $i$ disjoint intervals of length $1000(M_0+1)v$ in $[2,s_0]$ in decreasing order, possible by \eqref{eq:short-scales}. In the interval assigned to $i$, choose $[a_i,a_i+100v]$ such that
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::eq::stable_tests
+\begin{equation}\label{eq:stable-tests}
+ \Gamma\cap V_{s_0}\cap C(E_i(a_i))
+      =\Gamma\cap V_{s_0}\cap C(E_i(a_i+100v)).
+\end{equation}
+The assigned interval contains $M_0+1$ disjoint candidate intervals of length $100v$. For every failed interval $[a,a+100v]$ choose a candidate in $\Gamma\cap V_{s_0}$ centralizing $E_i(a)$ and a test in $E_i(a+100v)$ failing to commute with it. Since $E_i(b)$ grows with $b$, all tests selected at earlier intervals in order of increasing radius commute with this candidate. Thus failure on all the intervals would give more than $M_0$ strict decreases. The tests lie in $V_{4^t s_0}=V_{r_0}$ and the candidates in $V_{s_0}$, so the centralizer bound rules this out.
+
+\noindent\textup{(2)}\enspace \emph{Conjugation.} For $0<b\Le s_0$ and $g\in\Gamma\cap V_{v/2}$ we have
+\[
+ (H_i\cap V_b)^g\subseteq H_i\cap V_{b+v},\qquad
+             E_i(b)^g\subseteq E_i(b+v).
+\]
+Prove this in increasing order of $i$. For $i=0$ the first inclusion uses $H_0=\Gamma$. In general $x\in H_i\cap V_b$ centralizes each $E_j(a_j)$ for $j<i$, and hence $E_j(a_j+100v)$ by \eqref{eq:stable-tests} applied to this short leaf. By induction $E_j(a_j)^{g^{-1}}\subseteq E_j(a_j+v)$. Thus $x^g$ centralizes every $E_j(a_j)$ for $j<i$ and its radius is at most $b+v$. This proves the first inclusion. Conjugating each leaf of a commutator tree proves the second. Only the leaves need to be in $V_{s_0}$ for \eqref{eq:stable-tests}.
+
+\noindent\textup{(3)}\enspace \emph{Assembling the sets.} Take $B_l=\bigcup_{0\Le i<t} E_i(a_i+lv)$ for $0\Le l\Le16$. Step~2 gives the stated conjugation property. In $B_{16}$ the leaves of any later layer $i$ centralize the values in each earlier layer $j$, by the definition of $H_i$ and \eqref{eq:stable-tests}. Hence values from different layers commute.
+
+Within layer zero the values belong to $\Gamma^{(t-1)}$, an abelian group. Within layer $i\Ge1$ a commutator of two values belongs to $E_{i-1}(a_{i-1})$, since its tree has height one greater, $H_i\Le H_{i-1}$ and $a_i+16v\Le a_{i-1}$ by the interval order. As a value in an earlier layer it centralizes layer $i$. As a commutator of layer $i$ it centralizes every other layer. This proves centrality.
+
+Finally any $x\in\Gamma\cap V_2\cap C(B_0)$ belongs to $H_{t-1}\cap V_{a_{t-1}}=E_{t-1}(a_{t-1})\subseteq B_0$. Since all such $x$ centralize $B_0$, they commute pairwise.
+\end{proof}
+
+We use the same sets $B_l$ through four successive choices of a subset. We first centralize the commutators of elements of $B_8$. We then compare conjugates of elements of $B_0$ modulo the centralizer of $B_4$. This reduces the last two choices to a commuting family and a vector of central commutators.
+
+% PP Pseudo-Proofs/17_packing/2_phases.md#17_packing/2_phases::prop::packing
+\begin{proposition}\label{prop:17-2-packing}
+Assume \eqref{eq:short-depth}, \eqref{eq:short-scales} and the bound of $M_0$ on strict decreases in $V_T$. Let $E\subseteq V_1$ be nonempty with $\Gamma=\langle E^{-1}E\rangle$. Suppose that in an exact finite dimensional unitary representation $U$ there are an orthogonal projection $\Pi$ of rank $d$, a state $\omega=\Pi\omega\Pi$ and $k^{-2}\Le\delta\Le1$ such that
+\[
+ \begin{aligned}
+     \norm{(I-\Pi)U_g\sqrt\omega}_2&\Le\mathcal R^{-1}
+                              &&(g\in V_{\mathcal R}),\\
+     \norm{(U_g-I)\sqrt\omega}_2&\Ge\delta
+                              &&(1\ne g\in V_{\mathcal R}).
+ \end{aligned}
+\]
+For all sufficiently large $k$,
+\begin{equation}\label{eq:soluble-packing}
+ h(E)\ll_{c_0} d(1+\log(1/\delta)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $t=0$, every left difference is $1$, so $|E|=1$. Otherwise use Lemma~\ref{lem:17-1-invariant-state} and henceforth write $U$ for the enlarged representation with a state $\rho$ of rank at most $2d$ satisfying \eqref{eq:invariant-state}. Fix the sets of Lemma~\ref{lem:17-2-layers} for the original $\Gamma$.
+
+At the start and after each selection of a largest class, multiply the current set on the left by the inverse of one of its members. Call the resulting table $Y$. It always consists of a subset of $E$ translated by the inverse of one of the members of that subset. Indeed, a further translation by $(a^{-1}b)^{-1}$ replaces $a^{-1}e$ by $b^{-1}e$. Hence
+\[
+ Y\subseteq\Gamma\cap V_2,\qquad
+ Y^{-1}Y\subseteq E^{-1}E\subseteq V_2.
+\]
+All log size losses at a selection are at most the log number of classes.
+
+\noindent\textup{(1)}\enspace \emph{Centralizing the commutators.} Let $\mathcal Z$ consist of all single commutators of pairs in $B_8$, their inverses and $1$. They have radius at most $4r_0$. An element of $\mathcal H^N$ has radius at most $2NL<v/2$. Its conjugates of elements of $\mathcal Z$ are commutators of pairs in $B_9$ or their inverses, or $1$. They all lie in the center of $\langle B_{16}\rangle$.
+
+Thus \eqref{eq:commuting-family} holds with $q=4r_0$ by the radius inequalities in \eqref{eq:short-room}. Apply Lemma~\ref{lem:17-2-conjugation} to partition $Y$ according to the full list of conjugates of $\mathcal Z$. The loss is $O(d)$. After selection and translation $Y$ centralizes $\mathcal Z$ since elements giving the same conjugates have left difference in its centralizer.
+
+\noindent\textup{(2)}\enspace \emph{Comparing the conjugates of tests.} By the centralizer bound select $x_i\in B_0$ and $z_j\in B_4$, at most $M_0$ each, testing centralization of $B_0$ and $B_4$ respectively on $V_{10r_0}$. We have $x_i^y\in B_1$ for $y\in Y$, so $[x_i^y,z_j]\in\mathcal Z$. All tests centralize $\mathcal Z$ by Lemma~\ref{lem:17-2-layers}. Use Lemma~\ref{lem:17-2-commutators} in the matrix case with $u=r_0$, selecting a largest class $Y_*$ at loss $O(d)$.
+
+For $y,y'\in Y_*$ put $a=x_i^y$, $b=x_i^{y'}$. Equality of the commutators with $z_j$ gives $az_ja^{-1}=bz_jb^{-1}$, so $a^{-1}b$ centralizes every $z_j$. It has radius at most $2r_0$, hence centralizes $B_4$. In particular it commutes with $a$, so $ba^{-1}=a^{-1}b$. Since $B_3^y\subseteq B_4$, conjugating by $y^{-1}$ gives
+\[
+ [y^{-1}y',x_i]=(ba^{-1})^{y^{-1}}\in C(B_3)\cap B_1^2.
+\]
+Membership in $B_1^2$ follows by writing the value as $x_i^{y^{-1}y'}x_i^{-1}$ and using $y^{-1}y'\in V_2$. Let $\mathcal A$ consist of all these values over all pairs in $Y_*$ and all $i$, together with their inverses and $1$.
+
+\noindent\textup{(3)}\enspace \emph{Centralizing the original tests.} For each $g\in\mathcal H^N$, $\mathcal A^g\subseteq B_2^2\cap C(B_2)$ since $B_1^g\subseteq B_2$ and $B_2^{g^{-1}}\subseteq B_3$. This last intersection is pairwise commuting. Thus \eqref{eq:commuting-family} holds for $\mathcal A$ with $q=2r_0$. Translate $Y_*$ as prescribed and use Lemma~\ref{lem:17-2-conjugation} to group the translated elements by their action on $\mathcal A$. After selection and translation at loss $O(d)$, $Y$ centralizes $\mathcal A$.
+
+Each current $y$ is a left difference of a pair from $Y_*$. Thus every $[y,x_i]$ belongs to $\mathcal A$. The $x_i$ centralize this family since $\mathcal A\subseteq C(B_3)$. Apply Lemma~\ref{lem:17-2-commutators} in the vector case, using $\mathcal A$ as the central family and $u=r_0$. After one more selection and translation at loss $O(d)$, $Y$ centralizes all $x_i$, since equal commutators with $x_i$ give equal conjugates of $x_i$. The tests in step~2 imply $Y\subseteq C(B_0)$.
+
+\noindent\textup{(4)}\enspace \emph{The remaining commuting table.} By Lemma~\ref{lem:17-2-layers} the current $Y$ is pairwise commuting. Apply Lemma~\ref{lem:17-1-spectral-blocks} to $Y$. For each positive-mass block of positive rank record the phase of an element in an arc of diameter at most $\delta/100$, using $O(1/\delta)$ arcs. There are at most $2d$ such blocks. For equal records of $y,y'$ the mean squared difference of their eigenvalues is at most
+\[
+ O(m^{-1})+3(\delta/100)^2+4m^{-10}<\delta^2/9.
+\]
+Indeed on the recorded blocks use the two mean squared phase errors and the distance between the recorded phases, squaring the sum with factor three. The remaining mass is at most $m^{-10}$. By the joint spectral formula this mean squared difference is $\norm{(U_{y^{-1}y'}-I)\sqrt\rho}_2^2$. Since $y^{-1}y'\in V_2$, \eqref{eq:invariant-state} gives $y=y'$. Thus the final log size is $O(d(1+\log(1/\delta)))$. Adding the four earlier losses of $O(d)$ proves the result.
+\end{proof}
+\fi
+
+\section{Projection of a table with separated elements}\label{sec:pp-17-3}
+\ifoutline\else
+A change of quotient may identify entries in a short table. We estimate a largest fibre before requiring anything of the new quotient. The projection and the density matrices here are on the exact representation of the current quotient.
+
+% PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::as::window
+\leavevmode\phantomsection\label{hyp:17-3-window}%
+For this section and the next take the data of Definition~\ref{def:12-1-state} with the query bound \eqref{eq:query}. With $f=h(D_1)$ assume
+\begin{equation}\label{eq:large-growth}
+ f\Ge b_*,\qquad
+ h(D_v)\Le f v^{1/\ell}\qquad(R^{1200}\Le v\Le U_*).
+\end{equation}
+Use the complexification of the exact orthogonal action $U_x$ of $Q$ in the state. Let $\Pi$ be an orthogonal projection there, of rank $d$, with
+\begin{equation}\label{eq:large-rank}
+ 1\Le d\ll\frac f{j\ell},\qquad
+ \norm{\Pi U_g-U_g\Pi}_2\ll R^{-249}\sqrt f
+                     \qquad(g\in D_{R^{.1}}).
+\end{equation}
+All bounds are uniform for fixed constants in these hypotheses.
+
+% PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::def::loss
+\begin{definition}\label{def:17-3-loss}
+For a nonempty $T\subseteq Q$, set $L=\langle T\rangle$ and use the map $\rho_L$ from Definition~\ref{def:12-1-passage}. Put
+\begin{equation}\label{eq:fibre-size}
+ \kappa(T)=\max_{a\in\rho_L(T)}
+               h(T\cap\rho_L^{-1}(a)).
+\end{equation}
+Summing the fibre sizes gives $0\Le h(T)-h(\rho_L(T))\Le\kappa(T)$. This includes the case of a trivial target.
+\end{definition}
+
+% PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::lem::reduction
+\begin{lemma}\label{lem:17-3-reduction}
+Assume \eqref{eq:large-growth} and \eqref{eq:large-rank}. Uniformly for nonempty $T\subseteq D_{R^{.08}}$ there is a nonempty $E\subseteq T$ with
+\begin{equation}\label{eq:fibre-reduction}
+ \operatorname{dl}\langle E^{-1}E\rangle\Le10^7\ell,
+ \qquad \kappa(T)\Le 2h(E)+o(f/W).
+\end{equation}
+Also, starting from any subset of $D_{R^{.1}}$ and intersecting successively with centralizers of elements of that ball gives fewer than $M$ strict decreases.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:10-1-slack} we have $R^{.1}<U_*$, so Lemma~\ref{lem:12-1-representatives} gives original length at most $2P^5$ on $D_{R^{.1}}$. The bound for centralizer chains follows directly from Lemma~\ref{lem:11-2-chains} in the current quotient, with $M$ from \eqref{eq:chain-length}.
+
+Take a largest fibre $T_0$ of $\rho_L$ on $T$. Keep $L=\langle T\rangle$ fixed and apply Lemma~\ref{lem:12-2-fibres} to $T_0\subseteq L$. Since $h(\rho_L(T_0))=0$, this gives $B\subseteq T_0$ with soluble group $\langle B^{-1}B\rangle$ and
+\[
+ h(B)\Ge\kappa(T)-O(W^2\log(2W)),\qquad
+ |x|\Le4P^5\Le P^6\quad(x\in B^{-1}B),
+\]
+in original length. By the product property of the displacement balls,
+\[
+ B^{-1}B\subseteq D_{2R^{.08}}\subseteq D_{R^{1170}}.
+\]
+By Lemma~\ref{lem:10-1-slack} and $f\Ge b_*$, $W^2\log(2W)+f/W^5=o(f/W)$. If $h(B)<f/W^5$, we may take any singleton in $B$ for $E$. Otherwise the full growth interval of \eqref{eq:large-growth} and the bounds on the left differences allow Proposition~\ref{prop:16-5-table-depth} in $Q$. We obtain $E\subseteq B$ with the asserted derived length and
+\[
+ h(E)\Ge(1-(\log P)^{-6})h(B)\Ge h(B)/2.
+\]
+This proves the estimate with a uniform error in both cases.
+\end{proof}
+
+% PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::lem::gap_bound
+\begin{lemma}\label{lem:17-3-gap-bound}
+Assume \eqref{eq:large-growth} and \eqref{eq:large-rank}. Take $0\Le\alpha\Le .08$, $\alpha+.009\Le\tau\Le .1$ and $W^{-2}\Le\varepsilon\Le1$. Suppose there is a state $\omega$ on the representation space with
+\[
+ \omega\preceq C R^{200}\Pi/f,\qquad
+ \norm{(U_x-I)\sqrt\omega}_2\Ge\varepsilon
+                \qquad(1\ne x\in D_{R^\tau}),
+\]
+where $C$ is fixed. Then for every nonempty $T\subseteq D_{R^\alpha}$,
+\begin{equation}\label{eq:separation-cost}
+ \kappa(T)\Le O\bigl(d(1+\log(1/\varepsilon))\bigr)+o(f/W).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $E$ as in Lemma~\ref{lem:17-3-reduction}. For the local parameters of \eqref{eq:short-depth} use $k=W$, $\Gamma=\langle E^{-1}E\rangle$, $M_0=M$ and the increasing balls
+\[
+ V_s=D_{R^\alpha s}.
+\]
+In particular $E\subseteq V_1$. We may fix $c_0$ independently of the state and table. Indeed $\operatorname{dl}\Gamma\Le10^7\ell$, $M=O(W)$ by Definition~\ref{def:11-2-limit}, and $\log(4d)=O(W)$ by the rank bound and $f\Le h(Q)<Y$ from Lemma~\ref{lem:10-1-slack}. The resulting local radius $\mathcal R$ of \eqref{eq:short-scales} is a fixed power of $W$. Thus $\mathcal R=R^{o(1)}$ by Lemma~\ref{lem:10-1-slack}, and
+\[
+ V_{\mathcal R}\subseteq D_{R^\tau}\subseteq D_{R^{.1}}.
+\]
+This also verifies the centralizer chain hypothesis by Lemma~\ref{lem:17-3-reduction}. The density inequality implies $\Pi\sqrt\omega=\sqrt\omega$ and $\norm{\sqrt\omega}\Le\sqrt C R^{100}/\sqrt f$. For $g\in V_{\mathcal R}$ we have
+\[
+ \begin{aligned}
+   \norm{(I-\Pi)U_g\sqrt\omega}_2
+      &\Le\norm{U_g\Pi-\Pi U_g}_2\norm{\sqrt\omega}\\
+      &\ll R^{-149}=o(\mathcal R^{-1}),
+ \end{aligned}
+\]
+so the leakage is at most $\mathcal R^{-1}$ for all sufficiently large indices. Hence Proposition~\ref{prop:17-2-packing} applies with its gap equal to $\varepsilon$. By \eqref{eq:soluble-packing} we have $h(E)\ll d(1+\log(1/\varepsilon))$. Substitution into \eqref{eq:fibre-reduction} proves the claim.
+\end{proof}
+
+In \eqref{eq:separation-cost} a fixed separation saves a factor of order $\ell$ compared with separation $W^{-2}$. We record the two consequences with the radii on which we will use them.
+
+% PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::prop::separated_loss
+\begin{proposition}\label{prop:17-3-separated-loss}
+Assume \eqref{eq:large-growth} and \eqref{eq:large-rank} and let $\omega$ be a state with $\omega\preceq C R^{200}\Pi/f$ for a fixed $C$. For each nonempty $T\subseteq Q$ put $L=\langle T\rangle$. The following bounds are uniform.
+\begin{enumerate}
+\item If $\norm{(U_x-I)\sqrt\omega}_2\Ge W^{-2}$ for $1\ne x\in D_{R^{.1}}$, then
+\[
+ h(T)-h(\rho_L(T))\Le\kappa(T)=o(f)
+                     \qquad(T\subseteq D_{R^{.08}}).
+\]
+\item If $\norm{(U_x-I)\sqrt\omega}_2\Ge1/8$ for $1\ne x\in D_{R^{.05}}$, then
+\[
+ h(T)-h(\rho_L(T))\Le\kappa(T)=o\biggl(\frac{f}{\ell\sqrt j}\biggr)
+                     \qquad(T\subseteq D_{R^{.041}}).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Weak separation.} Apply \eqref{eq:separation-cost} with $(\alpha,\tau,\varepsilon)=(.08,.1,W^{-2})$. By \eqref{eq:large-rank}, $d(1+2\ell)\ll f/j=o(f)$ since $j\to\infty$ by Lemma~\ref{lem:10-1-slack}. This proves the claim by \eqref{eq:fibre-size}.
+
+\noindent\emph{Strong separation.} Use \eqref{eq:separation-cost} with $(\alpha,\tau,\varepsilon)=(.041,.05,1/8)$. Now $d(1+\log8)\ll f/(j\ell)$ by \eqref{eq:large-rank}. Both $1/(j\ell)$ and $1/W$ are $o(1/(\ell\sqrt j))$ by \eqref{eq:radii} and Lemma~\ref{lem:10-1-slack}. Again apply \eqref{eq:fibre-size}.
+\end{proof}
+\fi
+
+\section{Small coefficients and commuting sets}\label{sec:pp-17-4}
+\ifoutline\else
+For a commuting table the diagonal of the given projection, divided by its rank, defines a probability measure on joint eigenvectors. Normalizing the squared moduli in each nonzero row gives a reversible transition matrix. This puts the eigenvalue vectors near a space of dimension linear in the rank. We use the density upper bound on the original state when changing the measure.
+
+% PP Pseudo-Proofs/17_packing/4_small.md#17_packing/4_small::lem::commuting_table
+\begin{lemma}\label{lem:17-4-commuting-table}
+Assume \eqref{eq:large-growth} and \eqref{eq:large-rank}. Let $\omega$ be a state with
+\[
+ \omega\preceq C R^{200}\Pi/f,\qquad
+ |\operatorname{tr}(\omega U_x)|\Le W^{-40}
+                       \quad(1\ne x\in D_{R^{.01}}),
+\]
+for fixed $C$. If $\varnothing\ne Y_0\subseteq D_{R^{.004}}$ is pairwise commuting, then
+\[
+ h(Y_0)\ll\ell(1+dW^{-78}).
+\]
+\end{lemma}
+\begin{proof}
+\emph{A reversible kernel.} Simultaneously diagonalize the commuting unitaries $U_y$ for $y\in Y_0$, and let $\chi_i(y)$ be the eigenvalue in position $i$. In this basis put
+\[
+ p_i=\Pi_{ii},\qquad \pi_i=p_i/d,\qquad q_i=\omega_{ii}.
+\]
+Both $\pi$ and $q$ are probabilities, with $q_i\Le C R^{200}(d/f)\pi_i$. Where $p_i=0$ the whole row and column of $\Pi$ vanish, since $\sum_j|\Pi_{ij}|^2=p_i$ by $\Pi^2=\Pi$. Also $q_i=0$ there. Omit these indices and set
+\begin{equation}\label{eq:reversible}
+ K_{ij}=|\Pi_{ij}|^2/p_i.
+\end{equation}
+The row sums are one and $\pi_i K_{ij}=\pi_j K_{ji}$, giving stationarity and self-adjointness on $L^2(\pi)$. The operator is positive semidefinite since the matrix $(|\Pi_{ij}|^2)_{ij}$ is the Gram matrix of $\Pi e_i\otimes\overline{\Pi e_i}$. It is a contraction by Jensen's inequality and stationarity. Its trace is $\sum_i p_i=d$, so the spectral subspace $F$ for $[1/2,1]$ has dimension at most $2d$.
+
+\noindent\emph{Eigenvalue vectors.} For $\chi(y)=(\chi_i(y))_i$, \eqref{eq:reversible} gives
+\[
+ \begin{aligned}
+   \langle\chi(y),(I-K)\chi(y)\rangle_\pi
+    &=\frac{1}{2d}\sum_{i,j}|\Pi_{ij}|^2
+                               |\chi_i(y)-\chi_j(y)|^2\\
+    &=\frac{\norm{\Pi U_y-U_y\Pi}_2^2}{2d}
+      \ll R^{-498}f/d,
+ \end{aligned}
+\]
+by \eqref{eq:large-rank}. The squared distance in $L^2(\pi)$ to $F$ is at most twice this expression, by the spectral bound on $F^\perp$. Map $F$ to $L^2(q)$ by restricting functions to the support of $q$. In this space the squared distance of $\chi(y)$ to the image is at most
+\[
+ O\biggl(R^{200}\frac d f R^{-498}\frac f d\biggr)
+      =O(R^{-298}).
+\]
+In particular the image is nonzero, since the vectors have norm one in $L^2(q)$. For distinct $y,z\in Y_0$ the displacement product rule gives $1\ne y^{-1}z\in D_{2R^{.004}}\subseteq D_{R^{.01}}$ for large $W$. Thus
+\[
+ |\langle\chi(y),\chi(z)\rangle_q|
+   =|\operatorname{tr}(\omega U_{y^{-1}z})|\Le W^{-40}.
+\]
+Project orthogonally in $L^2(q)$ onto the image of $F$ and normalize. Each of these two operations changes a vector by $O(R^{-149})$, the second by the reverse triangle inequality. By Lemma~\ref{lem:10-1-slack} the resulting unit vectors have pairwise inner product moduli at most $\zeta=W^{-39}$ for all sufficiently large indices.
+
+\noindent\emph{Counting by tensor powers.} Put $l=\lceil20e d\zeta^2\rceil$. Take the $l$-fold tensor power of each resulting vector. These tensors lie in the symmetric power, of dimension at most
+\begin{equation}\label{eq:power-dimension}
+ D_l=\binom{2d+l-1}{l}\Le\biggl(\frac{e(2d+l)}l\biggr)^l,
+ \qquad D_l\zeta^{2l}\Le(1/10+e\zeta^2)^l<1/2.
+\end{equation}
+Indeed, each coefficient of a symmetric tensor depends only on the multiplicities of the $2d$ basis indices, which sum to $l$. Inserting $2d-1$ separators into a row of $l$ marks gives the binomial count. The estimate uses $l!\Ge(l/e)^l$, obtained by comparing $\sum_{i=1}^l\log i$ to $\int_1^l\log x\,\D x$. Write $N=|Y_0|$ and let $A$ be the Gram matrix of the tensors. Since $\operatorname{rank}A\Le D_l$ by \eqref{eq:power-dimension}, Cauchy--Schwarz on the nonzero eigenvalues gives
+\[
+ N^2=(\operatorname{tr} A)^2
+      \Le D_l\operatorname{tr}(A^2)
+      \Le D_l(N+N^2\zeta^{2l}).
+\]
+Hence $N\Le2D_l$. Since $d/l\Le1/(20e\zeta^2)$, including when $l=1$, we have $\log D_l=O(l\ell)$. This proves the lemma.
+\end{proof}
+
+For this stronger estimate on commuting sets we can afford to treat the derived groups separately. At each level we first identify central commutators, then determine the conjugates of a short list of tests.
+
+% PP Pseudo-Proofs/17_packing/4_small.md#17_packing/4_small::lem::commuting_reduction
+\begin{lemma}\label{lem:17-4-commuting-reduction}
+Let $(V_s)$ be increasing balls in a finite group. Let $\varnothing\ne E\subseteq V_1$ have $t=\operatorname{dl}\langle E^{-1}E\rangle<\infty$ and put $s_i=100^{i+1}$ for $0\Le i\Le t$. Suppose that on any subset of $V_{s_t}$ successive intersections with centralizers of elements of $V_{s_t}$ give at most $M_0$ strict decreases. Let $b_0$ be the largest log size of a nonempty pairwise commuting subset of $V_{s_t}$. Then
+\begin{equation}\label{eq:commuting-cost}
+ h(E)\Le\bigl(1+t(M_0+M_0^2)\bigr)b_0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $t=0$, then $|E|=1$. Otherwise start with $E$ and retain a subset at each step. Process $i=t-1,t-2,\ldots,0$ in this order. For the current subset $E'$ put $\Gamma=\langle(E')^{-1}E'\rangle$. On entering step $i$ we require
+\[
+ \Gamma^{(i+1)}\cap V_{s_{i+1}}\subseteq Z(\Gamma).
+\]
+This holds initially by the definition of $t$. Fix the current group throughout this step and write $A_a=\Gamma^{(i)}\cap V_{a s_i}$.
+
+Choose at most $M_0$ tests $x_j\in A_1$ detecting centralization of $A_1$ on $V_2$. Choose at most $M_0$ tests $z_l\in A_4$ detecting centralization of $A_4$ on $V_{10s_i}$. To make each choice, successively add a test removing some remaining candidate until no further such test exists. Both test sets and candidate sets lie in $V_{s_t}$.
+
+For $a_0\in E'$ translate to $Y=a_0^{-1}E'\subseteq\Gamma\cap V_2$. Then $Y^{-1}Y=(E')^{-1}E'\subseteq V_2$. For $y\in Y$ record every $[x_j^y,z_l]$. Both arguments are in $\Gamma^{(i)}$ by normality. Each commutator has radius at most $2(s_i+4)+8s_i\Le s_{i+1}$ and thus is central in $\Gamma$ by the entry condition. For each coordinate the possible values form a commuting table, so a largest class loses at most $M_0^2 b_0$ in log size.
+
+Fix $y_0$ in this class. Put
+\[
+ c_j(y)=(x_j^{y_0})^{-1}x_j^y.
+\]
+Each $c_j(y)$ centralizes all $z_l$ by the equal commutators. It lies in $\Gamma^{(i)}$ and has radius at most $2(s_i+4)\Le4s_i$. Hence it belongs to $A_4$ and centralizes $A_4$ by the second set of tests. Each coordinate of the list $(c_j(y))_j$ therefore has commuting values. Retaining a largest class of this second list costs at most $M_0 b_0$.
+
+For any two surviving elements $y,y'$ the equalities $x_j^y=x_j^{y'}$ give $y^{-1}y'\in V_2$ centralizing all $x_j$, hence centralizing $A_1$. Take the corresponding subset $E''$ of $E'$ by undoing the translation. Its group $\Gamma'=\langle(E'')^{-1}E''\rangle$ centralizes $A_1$. Since $\Gamma'\Le\Gamma$,
+\[
+ (\Gamma')^{(i)}\cap V_{s_i}\subseteq A_1\cap\Gamma'
+                                    \subseteq Z(\Gamma').
+\]
+This gives the entry condition for the next step. After step zero the surviving left differences all belong to the center of the final group, since $V_2\subseteq V_{s_0}$. Translating this last subset by the inverse of one member therefore gives a commuting table in $V_{s_t}$ of the same size. Its log size is at most $b_0$. Adding the losses over the $t$ steps proves the bound.
+\end{proof}
+
+% PP Pseudo-Proofs/17_packing/4_small.md#17_packing/4_small::prop::small_loss
+\begin{proposition}\label{prop:17-4-small-loss}
+Assume \eqref{eq:large-growth} and \eqref{eq:large-rank} and let $\omega$ be a state with
+\[
+ \omega\preceq C R^{200}\Pi/f,\qquad
+ |\operatorname{tr}(\omega U_x)|\Le W^{-40}
+                       \qquad(1\ne x\in D_{R^{.01}}),
+\]
+for fixed $C$. Uniformly for nonempty $T\subseteq D_{R^{.003}}$ and $L=\langle T\rangle$,
+\[
+ h(T)-h(\rho_L(T))\Le\kappa(T)=o(f/W).
+\]
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:17-3-reduction} to obtain $E\subseteq T$ with $t=\operatorname{dl}\langle E^{-1}E\rangle\Le10^7\ell$. For Lemma~\ref{lem:17-4-commuting-reduction} take $V_s=D_{R^{.003}s}$, increasing balls by Definition~\ref{def:12-displacement}. By Lemma~\ref{lem:10-1-slack},
+\[
+ s_t=100^{t+1}\Le W^{O(1)}=R^{o(1)},\qquad
+ V_{s_t}\subseteq D_{R^{.004}},
+\]
+eventually. Thus the chain bound holds with $M_0=M=O(W)$ by Lemma~\ref{lem:17-3-reduction} and Definition~\ref{def:11-2-limit}. Apply Lemma~\ref{lem:17-4-commuting-table} to every commuting subset in the required ball. By \eqref{eq:commuting-cost} this gives
+\[
+ h(E)\ll(1+W^2\ell)\ell(1+dW^{-78})=o(f/W).
+\]
+Indeed $d\ll f$ by \eqref{eq:large-rank}, and after division by $f/W$ the right-hand bound is $O(W^3\ell^2/f+W^{-75}\ell^2)=o(1)$ since $f\Ge b_*$ and Lemma~\ref{lem:10-1-slack} holds. Substituting into Lemma~\ref{lem:17-3-reduction} and using Definition~\ref{def:17-3-loss} proves the claim.
+\end{proof}
+\fi

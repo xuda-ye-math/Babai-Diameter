@@ -1,0 +1,280 @@
+\chapter{Displacement on successive quotients}\label{ch:states}
+\ifoutline\else
+A set of generators for a quotient may come from very different words in the original group. To control word length we follow a vector on a space of cosets. Passing to a larger kernel replaces the entries over each new coset by their Euclidean norm. This map preserves the norm of a vector and can only decrease the distance between two vectors.
+\fi
+
+\section{States on coset spaces}\label{sec:pp-12-1}
+\ifoutline\else
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::def::state
+\begin{definition}\label{def:12-1-state}
+A state of the iteration starts with an admissible quotient as in Definition~\ref{def:11-2-quotient}, with $U=\langle H\cap B_{2P^5}\rangle$. On the space of real functions on right cosets $Ng$ use the orthogonal action of $Q$ on $\ell^2(N\backslash G;\mathbb R)$ induced by
+\[
+ h\cdot(Ng)=Nhg\qquad(h\in H).
+\]
+This action is well defined since $N\triangleleft H$. Denote its operators by $U_x$ for $x\in Q$. For $N\Le N'$ write
+\begin{equation}\label{eq:fibre-map}
+ (\mathcal R_{N,N'}w)(N'g)=
+   \Bigl(\sum_{Nu\subseteq N'g}|w(Nu)|^2\Bigr)^{1/2},\qquad
+ v_N=\mathcal R_{1,N}v_*.
+\end{equation}
+The sum counts distinct cosets. The rest of the state consists of a real vector $p$ on $N\backslash G$, a radius $r>0$ and a finite set, called the table, $A=A^{-1}\ni1$ generating $Q$. Put
+\begin{equation}\label{eq:state-data}
+ \begin{gathered}
+ v=p/r,\qquad \ell_w(x)=\norm{(U_x-I)w},\qquad
+ D_t=\{x\in Q:\ell_v(x)\Le t\},\qquad
+ \delta=\norm{p-v_N},\\
+ A\subseteq D_1,\qquad b=h(A)\Ge\log 2,\qquad f=h(D_1).
+ \end{gathered}
+\end{equation}
+The last line includes requirements on the table. The unsubscripted $D=\mathcal P(H)$ is the residual in the original group. For $t>0$, the subscripted $D_t$ is a displacement ball in the quotient.
+\end{definition}
+
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::as::ready
+\leavevmode\phantomsection\label{hyp:12-1-ready}%
+Before taking a step we impose the bound
+\begin{equation}\label{eq:query}
+ r U_*+2\delta\Le P^2.
+\end{equation}
+We call this the query bound. It is an input condition for a step. At the output it has to be proved anew.
+
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::lem::representatives
+\begin{lemma}\label{lem:12-1-representatives}
+For $x\in Q$, if $\ell_p(x)+2\delta\Le P^2$ then $|x|\Le 2P^5$. In particular this holds throughout $D_{U_*}$ under the query bound \eqref{eq:query}.
+\end{lemma}
+\begin{proof}
+We have $\ell_{v_N}(x)\Le P^2$ and $\norm{v_N}=\norm{v_*}\Ge P^3$ by \eqref{eq:original-data} and summation over the fibres. If the supports of $v_N$ and $U_xv_N$ were disjoint, their distance would be $\sqrt2\norm{v_N}>P^2$. For any lift $h\in H$ of $x$, there are $a,b_1\in B_{P^5}$ with $Nha=Nb_1$. Thus $b_1a^{-1}\in Nh\subseteq H$ is a lift of length at most $2P^5$. For the last assertion use $\ell_p(x)\Le r U_*$ and \eqref{eq:query}.
+\end{proof}
+
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::def::passage
+\begin{definition}\label{def:12-1-passage}
+For a subgroup $L\Le Q$ put
+\begin{equation}\label{eq:passage}
+ H_L=q^{-1}(L),\qquad D_L=\mathcal P(H_L),\qquad
+ N_L=C_{H_L}(D_L),\qquad Q_L=H_L/N_L.
+\end{equation}
+We have $D_L\Le D$, hence $N\Le N_L$, by Lemma~\ref{lem:11-1-functoriality}. Write $\rho_L:L\twoheadrightarrow Q_L$ for the induced map and $q_L:H_L\twoheadrightarrow Q_L$ for the quotient. These data are defined even for $D_L=1$.
+\end{definition}
+
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::lem::projection
+\begin{lemma}\label{lem:12-1-projection}
+For any $L\Le Q$ we have
+\[
+ q(D_L)=\mathcal P(L),\qquad
+ \ker\rho_L=C_L(\mathcal P(L))=N_L/N\in\mathcal C.
+\]
+If $z\in Q$ centralizes $\mathcal P(L)$ then every lift of $z$ in $H$ centralizes $D_L$. If $L$ has generators of original length at most $2P^5$ then
+\[
+ U_L=\langle H_L\cap B_{2P^5}\rangle,\qquad
+ H_L=U_LN=U_LN_L,\qquad D_L=\mathcal P(U_L).
+\]
+Under this generation hypothesis, $H_L,U_L$ give an admissible quotient whenever $\rho_L(L)\ne1$.
+\end{lemma}
+\begin{proof}
+The image assertion follows by Lemma~\ref{lem:11-1-functoriality}. Since $D_L\Le D$ is perfect, Lemma~\ref{lem:11-1-centralizers} applies to every lift in $H$, including lifts outside $H_L$. On $H_L$ this proves the formula for the kernel. The same lemma for $H_L$ gives $N_L\in\mathcal C$.
+
+The short representatives of the given generators lie in $H_L$ by the full inverse image property. Thus $U_L$ maps onto $L$, giving the asserted products. By Lemma~\ref{lem:11-1-functoriality}, $\mathcal P(U_L)\Le D_L$ and it is normalized by $U_L$. It is centralized by $N$, hence normal in $H_L$.
+
+The quotient of $H_L$ by $\mathcal P(U_L)$ is an extension of a quotient of $N\in\mathcal C$ by a quotient of $U_L/\mathcal P(U_L)\in\mathcal C$, using the image of $N$ as normal subgroup. This proves the reverse inclusion. If $D_L=1$ then $N_L=H_L$, so a nontrivial image suffices.
+\end{proof}
+
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::lem::transfer
+\begin{lemma}\label{lem:12-1-transfer}
+Start with a state, take one or more successive full inverse images, and use primes for the final group and kernel. At each passage assume that the subgroup used is generated by elements with representatives of length at most $2P^5$ in the preceding group. Suppose the final quotient $Q'$ is nontrivial. We have
+\[
+ H'\Le H,\qquad D'\Le D,\qquad N\Le N'.
+\]
+Let $w$ be any vector on $N\backslash G$ and $t>0$. Suppose $A'=(A')^{-1}\ni1$ generates $Q'$ and for each $x'\in A'$ some $h\in H'$ mapping to $x'$ satisfies $\ell_w(q(h))\Le t$. Then there is a state with
+\begin{equation}\label{eq:transfer}
+ p'=\mathcal R_{N,N'}(rw),\qquad r'=rt,\qquad
+ \delta'\Le\delta+r\norm{w-v},
+\end{equation}
+and table $A'$. When $w=v$ this costs only the indicated multiplier $t$, even over several passages.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:12-1-projection} successively. Each intermediate residual contains the last residual, which is nontrivial. The kernel inclusions follow at each passage by Definition~\ref{def:12-1-passage}. In particular the quotient data at the end satisfy all the group requirements in Definition~\ref{def:12-1-state}.
+
+Each map $\mathcal R_{N,N'}$ in \eqref{eq:fibre-map} preserves the norm and contracts distances, by the reverse triangle inequality on each fibre followed by summation of squares. For nested kernels the maps compose by summing the squares over the finer partition first. They intertwine translations by $H'$ because elements of $H'$ normalize both $N$ and $N'$, permuting the fibres with their contents. In particular
+\[
+ \begin{aligned}
+     \norm{p'-v_{N'}}&\Le\norm{rw-v_N}\Le r\norm{w-v}+\delta,\\
+     \norm{(U_{x'}-I)p'}&\Le r\ell_w(q(h))\Le rt
+                       \qquad(x'\in A').
+ \end{aligned}
+\]
+As $A'$ generates a nontrivial quotient and contains $1$, it has at least two elements. These are the required state conditions.
+\end{proof}
+\fi
+
+\section{Fibres and strict decreases}\label{sec:pp-12-2}
+\ifoutline\else
+A table $T\subseteq L$ may shrink under $\rho_L$. We bound the loss in logarithmic size by finding a large subset with soluble differences. We measure strict decreases in the original group.
+
+% PP Pseudo-Proofs/12_states/2_fibres.md#12_states/2_fibres::lem::fibres
+\begin{lemma}\label{lem:12-2-fibres}
+Suppose $\varnothing\ne T\subseteq L\Le Q$ consists of elements of original length at most $P^{40}$. There is a nonempty $B\subseteq T$ with
+\[
+ h(B)\Ge h(T)-h(\rho_L(T))-O(W^2\log(2W)),\qquad
+ \langle B^{-1}B\rangle\ \text{soluble}.
+\]
+The differences lie in $\ker\rho_L$ and have original length at most twice the maximum in $T$.
+\end{lemma}
+\begin{proof}
+Take a largest fibre $T_0$ in $T$, with $h(T_0)\Ge h(T)-h(\rho_L(T))$, and $a\in T_0$. Then $J=\langle a^{-1}T_0\rangle\Le\ker\rho_L$ belongs to $\mathcal C$ by Lemmas~\ref{lem:12-1-projection} and~\ref{lem:11-1-functoriality}. Its displayed generators have lengths at most $2P^{40}$. Apply Lemma~\ref{lem:11-3-radical-bound} to $J$. Choose $B\subseteq T_0$ corresponding to a largest part of $a^{-1}T_0$ in a single coset of $\operatorname{Rad}J$. Then $B^{-1}B\subseteq\operatorname{Rad}J$ and $h(B)\Ge h(T_0)-h(J/\operatorname{Rad}J)$, as required.
+\end{proof}
+
+% PP Pseudo-Proofs/12_states/2_fibres.md#12_states/2_fibres::def::certificate
+\begin{definition}\label{def:12-2-certificate}
+Consider a transition from $H$ to $H'\Le H$. An intermediate layer consists of an admissible quotient on a group $H'\Le H_0\Le H$. Use the subscript $0$ for the quotient data there, so $D_0=\mathcal P(H_0)$ and $q_0:H_0\to Q_0$. We allow $H_0=H$.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item A strict witness at that layer is an element $1\ne z\in Q_0$ of original length at most $P^9$ centralizing $q_0(\mathcal P(H'))$.
+\item A subgroup certificate at that layer is a subgroup $K\Le Q_0$ outside $\mathcal C$, generated by elements of original length at most $P^9$, with $[K,q_0(\mathcal P(H'))]=1$.
+\end{itemize}
+A subgroup certificate supplies a strict witness by taking any nonidentity generator. The centralization condition is imposed on the image of the new residual. In particular if $H'=q_0^{-1}(L)$ it suffices to centralize $\mathcal P(L)$ by Lemma~\ref{lem:12-1-projection}.
+\end{definition}
+
+% PP Pseudo-Proofs/12_states/2_fibres.md#12_states/2_fibres::lem::strict
+\begin{lemma}\label{lem:12-2-strict}
+A strict witness gives $a\in H_0\cap B_{P^9}$ and $d_0\in D_0\cap B_{P^8}$ such that
+\[
+ [a,d_0]\ne1,\qquad [a,\mathcal P(H')]=1.
+\]
+In any finite sequence of transitions with the groups nested by inclusion, fewer than $M$ transitions can carry strict witnesses. The same bound applies when several inverse images are combined in a transition.
+\end{lemma}
+\begin{proof}
+Take a shortest representative $a$ in $H_0$. Since the kernel is $C_{H_0}(D_0)$, this representative fails to commute with $D_0$. By Lemma~\ref{lem:11-1-functoriality}, $\mathcal P(H')$ is a perfect subgroup of $D_0$. Hence Lemma~\ref{lem:11-1-centralizers} gives the asserted commutation with it. By admissibility $D_0=\mathcal P(U_0)$ with $U_0$ generated at original length at most $P^6$. By Lemmas~\ref{lem:11-1-generation} and~\ref{lem:10-1-slack} we can generate $D_0$ with original lengths at most $P^6Y^{O(1)}\Le P^8$. Choose a generator not commuting with $a$.
+
+Intersect $B_{P^{100}}$ in the original group with the centralizers of the successive $a$ in chronological order. Each corresponding $d_0$ survives the earlier intersections, by nesting and Lemma~\ref{lem:11-1-functoriality}, and is lost at this intersection. Now apply Lemma~\ref{lem:11-2-chains}.
+\end{proof}
+\fi
+
+\section{Commuting normal closures}\label{sec:pp-12-3}
+\ifoutline\else
+Two elements with commuting normal closures permit a transition to a smaller group. With only one element in a controlled displacement ball we keep a substantial table. If both elements are in a given word ball we can instead decrease an integer attached to the residual.
+
+% PP Pseudo-Proofs/12_states/3_disjoint.md#12_states/3_disjoint::def::disjoint
+\begin{definition}\label{def:12-3-disjoint}
+Call $x,y\in L\Le Q$ disjoint in $L$ if $x,y\ne1$ and $[x^L,y]=1$. This is equivalent to $[x^L,y^L]=1$ by conjugating the entire relation. The two normal closures in $L$ then commute elementwise.
+\end{definition}
+
+% PP Pseudo-Proofs/12_states/3_disjoint.md#12_states/3_disjoint::prop::one_near
+\begin{proposition}\label{prop:12-3-one-near}
+Let $A=A^{-1}\ni1$ generate $Q$. Let $x,y$ be disjoint in $Q$ and suppose the elements of $A\cup\{x,y\}$ have original lengths at most $P^6$. There is a table $T=T^{-1}\ni1$ such that, with $L=\langle T\rangle$,
+\[
+ h(\rho_L(T))\Ge h(A)/(2M).
+\]
+Each member of $T$ has an expression using at most one letter $x^{\pm1}$ and at most $2M+2+4b_0$ letters from $A$. There is a subgroup certificate at $H$ for $H_L$. Its subgroup centralizes $L$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:11-4-orbit} choose fewer than $M$ conjugates $u\in x^{A^M}$ whose simultaneous centralizer on $A^{-1}A$ agrees with that of $x^Q$. For each $a\in A$ record the values $u^a$.
+
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item If $h(u^A)\Ge h(A)/(2M)$ for some $u$, take $B=u^A$ and $z=y$. By Definition~\ref{def:12-3-disjoint}, $B$ centralizes $z^Q$.
+\item Otherwise there are at most $\exp(h(A)/2)$ records. Fix $a_0'$ in a largest record class $A'$ and put $B=(a_0')^{-1}A'$ and $z=x$. We have $h(B)\Ge h(A)/2$. Every element of $B$ centralizes the chosen tests and lies in $A^{-1}A$, hence centralizes $z^Q$.
+\end{itemize}
+In both cases put
+\[
+ T=(B\cup B^{-1}\cup\{1\})^{A^{2b_0}},\qquad K=\langle z^Q\rangle.
+\]
+Then $[L,K]=1$ by normality. Counting letters gives the stated bound. By Lemma~\ref{lem:11-normal-generation}, $K$ is generated by conjugates with conjugators in $A^{2Y}$, since $h(Q)<Y$ by Lemma~\ref{lem:10-1-slack}. Their original lengths are at most $(4Y+1)P^6\Le P^9$. If $K\in\mathcal C$, Proposition~\ref{prop:11-3-exclusion} gives $K=1$, contradicting $z\ne1$. This proves the certificate claim by Definition~\ref{def:12-2-certificate}.
+
+Finally, let $u\in B^{-1}B\cap\ker\rho_L$. It has original length at most $2(2M+3)P^6<P^{10}$ and satisfies $u^{A^{2b_0}}\subseteq L$. By Lemma~\ref{lem:12-1-projection} the kernel is a normal subgroup of $L$ in $\mathcal C$. Hence Corollary~\ref{cor:11-4-kernel-test} gives $u=1$. Thus $\rho_L$ is injective on $B\subseteq T$, proving the size estimate.
+\end{proof}
+
+% PP Pseudo-Proofs/12_states/3_disjoint.md#12_states/3_disjoint::prop::internal
+\begin{proposition}\label{prop:12-3-internal}
+Let $A=A^{-1}\ni1$ generate $L\Le Q$ and suppose every element of $A^{8b_0}$ has original length at most $2P^5$. Assume
+\[
+ C_Q(\mathcal P(L))\cap q(\Omega_{P^6})=\{1\}.
+\]
+If $x,y$ are disjoint in $L$ with $x\in A^{4M+12}$ and $|y|\Le P^6$, there is a second passage from $H_L$ to $H'$ such that the final quotient has a symmetric generating table $A'\ni1$ with
+\[
+ h(A')\Ge h(A)/(2M).
+\]
+Each member has a representative $h\in H'$ with $q(h)\in A^{8b_0}$ and $|h|\Le2P^5$. Both passages use generators of original lengths at most $2P^5$. The transition has a subgroup certificate at $H_L$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:12-1-projection} the first map $\rho_L$ is injective on $A$ because $A^{-1}A\subseteq A^{8b_0}$ misses the nontrivial kernel elements. Also $x,y$ survive it, since $4M+12<8b_0$ and both elements have original lengths at most $P^6$. Hence $H_L$ gives an admissible quotient. A shortest original representative of any element of $L$ lies in $H_L$, so the lengths of its images are no larger.
+
+Apply Proposition~\ref{prop:12-3-one-near} in $Q_L$ with alphabet $\rho_L(A)$ and pair $\rho_L(x),\rho_L(y)$, still disjoint since $\rho_L$ is onto. Let $T'$ be the resulting table and $L'=\langle T'\rangle$. Take $H'=q_L^{-1}(L')$ and $A'=\rho_{L'}(T')$ with the second projection formed at $H_L$. This gives the claimed certificate and size.
+
+Every member of $T'$ lifts to a word in $A$ of length at most $4M+12+2M+2+4b_0\Le8b_0$, by expanding $x$. A shortest original representative of this word belongs to $H_L$ and then to $H'$ by the two full inverse images. It has length at most $2P^5$ by hypothesis. This proves the remaining claims.
+\end{proof}
+
+% PP Pseudo-Proofs/12_states/3_disjoint.md#12_states/3_disjoint::def::width
+\begin{definition}\label{def:12-3-width}
+For the residual $D$ of a state let its width $\omega(D)$ be the maximum number of pairwise commuting nontrivial perfect subgroups of $D$ each generated by elements of original length at most $P^6$. Here commuting means that every element of one subgroup commutes with every element of the other.
+\end{definition}
+
+% PP Pseudo-Proofs/12_states/3_disjoint.md#12_states/3_disjoint::lem::range
+\begin{lemma}\label{lem:12-3-range}
+At every state $1\Le\omega(D)<M$. Width never increases when we pass to another state with subgroup contained in the old one.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:11-1-generation}, $D=\mathcal P(U)$ has generators of lengths at most $2P^5Y^{O(1)}\Le P^6$ by Lemma~\ref{lem:10-1-slack}. It is nontrivial and perfect, so supplies one subgroup. From each subgroup of a family as in Definition~\ref{def:12-3-width} select two noncommuting generators $s_i,t_i$, possible since a nontrivial perfect group is nonabelian. Intersect $B_{P^{100}}$ with the centralizers of the $s_i$ in order. At step $i$ the element $t_i$ is lost for the first time. Now apply Lemma~\ref{lem:11-2-chains}. Monotonicity follows from Lemma~\ref{lem:11-1-functoriality} and the use of the original length at every stage.
+\end{proof}
+
+% PP Pseudo-Proofs/12_states/3_disjoint.md#12_states/3_disjoint::lem::width_drop
+\begin{lemma}\label{lem:12-3-width-drop}
+Assume the current state satisfies \eqref{eq:query}. Let $a\Ge1$ be an integer with $a+2b_0\Le U_*$. If $A^a$ contains two elements disjoint in $Q$, there is a state obtained by one passage, with
+\[
+ \omega(D')\Le\tfrac12\omega(D),\qquad b'\Ge\log 2,\qquad
+ r'=(a+2b_0)r,\qquad \delta'\Le\delta.
+\]
+\end{lemma}
+\begin{proof}
+For the two elements $x,y$ use, for $z=x,y$, the table
+\[
+ T_z=\{z,z^{-1},1\}^{A^{b_0}}\subseteq A^{a+2b_0},
+ \qquad L_z=\langle T_z\rangle.
+\]
+By Lemma~\ref{lem:12-1-representatives} all entries and the two elements are of original length at most $2P^5$. By Proposition~\ref{prop:11-4-sparse} the group $L_z$ contains a subgroup outside $\mathcal C$, since $O(W^4)<b_0$. Thus $L_z\notin\mathcal C$ by Lemma~\ref{lem:11-1-functoriality}. Since $\ker\rho_{L_z}\in\mathcal C$ by Lemma~\ref{lem:12-1-projection}, we have $\rho_{L_z}(L_z)\ne1$. Use Lemma~\ref{lem:12-1-transfer} with $w=v$ and $t=a+2b_0$ to obtain both states, with respective tables $\rho_{L_z}(T_z)$.
+
+By Definition~\ref{def:12-3-disjoint} the two groups $L_x,L_y$ commute elementwise in $Q$. As $D_{L_x},D_{L_y}\Le D$ and $q(D_{L_z})\Le L_z$, the lifting assertion in Lemma~\ref{lem:12-1-projection} shows that the two new residuals commute elementwise. Families attaining their widths can be combined inside $D$. A common subgroup would have to commute with itself, contrary to nontrivial perfectness. Their widths therefore sum to at most $\omega(D)$, giving the conclusion for the smaller one.
+\end{proof}
+\fi
+
+\section{Conjugation by words in a subgroup}\label{sec:pp-12-4}
+\ifoutline\else
+The element used to detect a failure of centralization can be outside the subgroup generated by the current list. We first include this element in an auxiliary alphabet. At the end only conjugators from the original list are needed.
+
+% PP Pseudo-Proofs/12_states/4_sparse.md#12_states/4_sparse::lem::external
+\begin{lemma}\label{lem:12-4-external}
+Let $A=A^{-1}\ni1$ generate $L\Le Q$. Suppose $z\in Q$ with $[z,\mathcal P(L)]\ne1$ and all elements of $A\cup\{z\}$ have original lengths at most $P^6$. Then there is $D_z$ with
+\[
+ 1\in D_z\subseteq A^{O(W^4)},\qquad
+ |D_z|=O(W^8\log(2W)),\qquad
+ K_z=\langle z^{D_z}\rangle\notin\mathcal C.
+\]
+In particular the displayed generating set of $K_z$ has original lengths at most $P^9$.
+\end{lemma}
+\begin{proof}
+Lift $A\cup\{z,z^{-1}\}$ to a symmetric set in $H$ with the indicated length bound, using both choices of inverse lifts if needed. Include $1$. Let $H_1$ be the group it generates and $L_1=q(H_1)=\langle L,z\rangle$. By Lemma~\ref{lem:11-1-functoriality},
+\[
+ D_1'=\mathcal P(H_1)\Le D,\qquad
+ q(D_1')=\mathcal P(L_1)\Ge\mathcal P(L).
+\]
+In particular $D_1'\ne1$. The map $q$ induces an isomorphism
+\[
+ H_1/C_{H_1}(D_1')\ \simeq\ L_1/C_{L_1}(\mathcal P(L_1)).
+\]
+Indeed, centralization of $D_1'$ implies centralization of its image and the converse for a lift follows by Lemma~\ref{lem:11-1-centralizers} since $D_1'$ is perfect. The left side is an admissible quotient with the generating subgroup taken to be $H_1$ itself. On the right the image of $z$ is nontrivial.
+
+Apply Proposition~\ref{prop:11-4-sparse} to this quotient and the image of the lifted alphabet. Every image has length at most $P^6$ there. We obtain $O(W^4\log(2W))$ words $g$ of length $O(W^4)$ in $A\cup\{z,z^{-1}\}$ such that the images of the elements $z^g$ generate a subgroup outside $\mathcal C$.
+
+In each word move the letters from $A$ to the right, obtaining
+\[
+ g=(z^{a_1})^{e_1}\cdots(z^{a_s})^{e_s}a',
+ \qquad e_i\in\{1,-1\}.
+\]
+Here $a_i$ is the ordered product of the $A$ letters preceding the indicated occurrence of $z^{e_i}$, and $a'$ uses all the $A$ letters. This follows by repeatedly writing $a z^e=(z^a)^e a$. Thus $z^g$ lies in the group generated by the $z^{a_i}$ and $z^{a'}$.
+
+Take $D_z$ to consist of these conjugators for all the words, together with $1$. Its length and cardinality bounds follow by counting. If $K_z$ belonged to $\mathcal C$, then its image in the right-hand quotient and all subgroups of that image would belong to $\mathcal C$ by Lemma~\ref{lem:11-1-functoriality}, a contradiction. The original length bound follows from $(1+O(W^4))P^6\Le P^9$.
+\end{proof}
+
+\medskip
+By subadditivity, replacing $A$ by $A^t$ for an integer $t>1$ gives a state of radius $tr$ with the same $p$ in \eqref{eq:state-data}. When $b<\log R$ we shall use $t=R$ to reach this threshold. Once $b\Ge\log R$ we seek growth of $b$ in exchange for the increased radius.
+
+If growth is slow, we try to halve the width or pass to a subgroup. Lemma~\ref{lem:12-2-strict} bounds the number of steps with strict witnesses. To estimate the sum of the losses in $\log b$, we treat separately the steps constructed with a subgroup certificate and those constructed from a centralizer.
+
+When the hypotheses of \eqref{eq:transfer} hold with $t<1$, the radius decreases. A change of center can increase $\delta$ by at most $r\norm{w-v}$. We shall bound the sum of these costs and the radius to maintain \eqref{eq:query}.
+\fi

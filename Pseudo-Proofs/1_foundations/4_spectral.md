@@ -33,7 +33,11 @@ $$
  0\le\mathsf I(Z;D)\le S(B)-\mathbb E_Z S(A_Z)\le\log n .
 $$
 
-The total variation distance between the measurements of any two states $A,B$ is at most $\tfrac12\|A-B\|_1$.
+The total variation distance between the measurements of any two states $A,B$ is at most $\tfrac12\|A-B\|_1$. For vectors $u,v$ of norm at most one,
+
+$$
+ \|uu^*-vv^*\|_1\le 2\|u-v\|.
+$$
 
 **Proof.**
 
@@ -87,50 +91,3 @@ $$
 $$
 
 Add the bound with $B$ in place of $A$ and apply the squared triangle inequality through $\sqrt M$. $\blacksquare$
-
----
-
-<a id="1_foundations/4_spectral::def::truncation"></a>`def::truncation` << [def::information](#1_foundations/4_spectral::def::information)
-
-**Definition (Truncated spectral functional).**
-For $0<a\le\theta/4$, set
-
-$$
-    \phi(x)=\int_a^\theta \frac{x}{x+s}\,ds,\qquad
-    \Phi(A)=\operatorname{tr}\phi(A),\qquad
-    \mathcal D(A,B)=\operatorname{tr}\big(\phi(B)+\phi'(B)(A-B)-\phi(A)\big)
-$$
-
-for $x\ge0$ and states $A,B$. The interval of integration is kept fixed when comparing different states.
-
----
-
-<a id="1_foundations/4_spectral::lem::truncation"></a>`lem::truncation` << [def::truncation](#1_foundations/4_spectral::def::truncation)
-
-**Lemma (Control outside a spectral projection).**
-One has $0\le\Phi(A)\le\log(\theta/a)$ and $\mathcal D(A,B)\ge0$. If $B=\mathbb E_Z A_Z$, then $\mathbb E_Z\mathcal D(A_Z,B)=\Phi(B)-\mathbb E_Z\Phi(A_Z)$. For $P=\mathbf1_{(\theta/2,\infty)}(B)$ and every $F$ with $\|F\|\le1$ and $a\|F\|_2^2\le1$,
-
-$$
-  \big|\operatorname{tr}F\big(A-B-P(A-B)P\big)\big|\le2\sqrt{54\mathcal D(A,B)} .
-$$
-
-If the dimension is at most $1/a$, the same bound holds for $\|A-B-P(A-B)P\|_1$.
-
-**Proof.**
-
-1. **Spectral identity.** The integrand defining $\phi(x)$ is between $0$ and $x/s$, giving the stated range. Averaging cancels the linear term in $\mathcal D$. Write $b_j,c_k$ for the eigenvalues in orthonormal eigenbases $u_j,w_k$ of $A,B$. The scalar difference of the tangent at $c$ and the value at $b$ of $x/(x+s)$ equals $s(b-c)^2/((b+s)(c+s)^2)$. Expanding the trace in the two bases therefore gives
-
-   $$
-   \mathcal D(A,B)=\sum_{j,k}|\langle u_j,w_k\rangle|^2(b_j-c_k)^2
-                     \int_a^\theta \frac{s}{(b_j+s)(c_k+s)^2}\,ds\ge0 .
-   $$
-
-2. **Rows at low eigenvalues.** For $c_k\le\theta/2$ the integration includes $[r,2r]$ with $r=\max(a,c_k)$. There $s\ge r$, $b_j+s\le 2(b_j+c_k+a)$ and $c_k+s\le3r$. Thus the integral is at least $1/(18(b_j+c_k+a))$. Put $Q=I-P$, $T=A-B$. Using $\langle w_k,T u_j\rangle=(b_j-c_k)\langle w_k,u_j\rangle$ and Cauchy–Schwarz gives
-
-   $$
-   |\operatorname{tr}FQT|^2
-     \le18\mathcal D(A,B)\sum_{j,k}(b_j+c_k+a)|\langle u_j,Fw_k\rangle|^2
-     \le54\mathcal D(A,B).
-   $$
-
-   The two eigenvalue sums contribute at most one each by contractivity. The constant term contributes at most $a\|F\|_2^2\le1$. As $T-PTP=QT+PTQ$, the other term follows by taking adjoints and using the same estimate with $PF^*$. In dimension at most $1/a$ every contraction is allowed, so duality gives the trace norm bound. $\blacksquare$

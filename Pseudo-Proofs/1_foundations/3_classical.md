@@ -8,19 +8,10 @@ imports:
 
 ---
 
-<a id="1_foundations/3_classical::def::support"></a>`def::support`
+<a id="1_foundations/3_classical::def::classical"></a>`def::classical`
 
-**Definition (Projective support).**
-For a classical simple group $P$ use the natural cover $\widetilde P$ of type $\mathrm{SL},\mathrm{SU},\mathrm{Sp}$ or $\Omega$ on a vector space of dimension $a$ over its full scalar field. Use the symplectic realization in odd orthogonal dimension in even characteristic. We use these descriptions only for $a$ larger than an absolute constant. By [Wilson](../references.md#references::ref::Wilson) the action is irreducible, the kernel consists of scalars and $a^2\ll\log|P|$.
-
-For $x\in P$ choose a lift $Y$ and put
-
-$$
- p(x)=\min_{\lambda}\operatorname{rank}(Y-\lambda I),
- \qquad \delta=2^{-32},
-$$
-
-where the minimum is over the algebraic closure. We call $x$ large in support if $p(x)>\delta a$. The minimum is independent of the lift and invariant under conjugation and inversion. It is zero exactly at $1$, and $p(xy)\le p(x)+p(y)$ by subtracting the product of the two minimizing scalars. If $p(x)<a/2$, the eigenspace of dimension greater than $a/2$ is unique. Frobenius fixes its eigenvalue, so the lift may be rescaled over the scalar field to give $\operatorname{rank}(Y-I)=p(x)$. The rescaled matrix need only represent the same projective map.
+**Definition (Natural classical action).**
+For a classical simple group $P$ use the natural cover $\widetilde P$ of type $\mathrm{SL},\mathrm{SU},\mathrm{Sp}$ or $\Omega$ on a vector space of dimension $a$ over its full scalar field. Use the symplectic realization in odd orthogonal dimension in even characteristic. We use these descriptions only for $a$ larger than an absolute constant. By [Wilson](../references.md#references::ref::Wilson) the kernel of $\widetilde P\to P$ consists of scalars and $a^2\ll\log|P|$.
 
 ---
 
@@ -34,11 +25,11 @@ $$
 $$
 
 **Proof.**
-By [Wilson](../references.md#references::ref::Wilson) it suffices to consider groups of Lie type and a finite list. In Lie rank $r$ and field parameter $q$ the order formulas give $\log|T|\ll r^2\log q$. The minimum degree bound in [NikolovPyber](../references.md#references::ref::NikolovPyber) gives $r\log q\ll \log(2n)$. This proves the estimate since $q\ge2$. Absorb the finite list in the constant. $\blacksquare$
+By [Wilson](../references.md#references::ref::Wilson) it suffices to consider groups of Lie type and a finite list. With untwisted Lie rank $r$ and field parameter $q$ the order formulas give $\log|T|\ll r^2\log q$. The minimum degree bound in [NikolovPyber](../references.md#references::ref::NikolovPyber) uses rank $r$ except for ${}^2B_2,{}^2G_2,{}^2F_4$, where it uses $1,1,2$ respectively. This is always at least $r/2$, so $r\log q\ll\log(2n)$. This proves the estimate since $q\ge2$. Absorb the finite list in the constant. $\blacksquare$
 
 ---
 
-<a id="1_foundations/3_classical::lem::simultaneous"></a>`lem::simultaneous` << [def::support](#1_foundations/3_classical::def::support), [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter)
+<a id="1_foundations/3_classical::lem::simultaneous"></a>`lem::simultaneous` << [def::classical](#1_foundations/3_classical::def::classical), [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter)
 
 **Lemma (One short conjugator).**
 Let $P$ be classical of sufficiently large natural dimension $a$, with any generating set. For any list $x_1,\ldots,x_k$ of nonidentity elements of $P$ and any $z\ne1$ there is a word $g$ of length at most $a^{4k}$ such that

@@ -23,20 +23,14 @@ Unitarity gives $\ell(g^{-1})=\ell(g)$ and $\ell(gh)\le\ell(g)+\ell(h)$, so thes
 
 ---
 
-<a id="1_foundations/2_displacement::def::inverse_gap"></a>`def::inverse_gap` << [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter)
+<a id="1_foundations/2_displacement::def::regular"></a>`def::regular` << [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter)
 
-**Definition (Inverse displacement constant).**
-For a nontrivial finite group $G$ use the real left regular representation $(U_g f)(x)=f(g^{-1}x)$ on the orthogonal complement of the constants. For a symmetric generating set $S$ containing $1$ put
-
-$$
-        D_0(S)^{-1}=\min_{\|w\|=1}\max_{s\in S}\|(U_s-I)w\|.
-$$
-
-Compactness gives a minimum, and an invariant unit vector in this space is impossible. The minimum is therefore positive.
+**Definition (Left translations).**
+Write $U_g f(x)=f(g^{-1}x)$ on $\ell^2(G)$ over the reals, with its complexification when needed. Both the full space and the orthogonal complement of the constants carry this orthogonal action. For a symmetric generating set $S$ containing $1$ we use $|\cdot|_S$ for word length.
 
 ---
 
-<a id="1_foundations/2_displacement::lem::cutoff"></a>`lem::cutoff` << [def::inverse_gap](#1_foundations/2_displacement::def::inverse_gap), [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter)
+<a id="1_foundations/2_displacement::lem::cutoff"></a>`lem::cutoff` << [def::regular](#1_foundations/2_displacement::def::regular), [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter)
 
 **Lemma (A vector supported near the identity before centering).**
 Let $L,b\ge1$ be integers with $2Lb<\Delta(G,S)$ and $\log|B_{Lb}|<L\log2$. There is a unit vector $w$ orthogonal to the constants such that
@@ -45,6 +39,8 @@ $$
  \max_{s\in S}\|(U_s-I)w\|\le3/b,\qquad
  \|(U_g-I)w\|<1\ \Longrightarrow\ |g|_S\le2Lb .
 $$
+
+On the full space there is also a nonnegative vector $v$ supported on $B_{Lb}$ with $\|v\|\ge b/2$ and $\|(U_s-I)v\|\le1$ for every $s\in S$.
 
 **Proof.**
 Some $0\le j<L$ satisfies $|B_{(j+1)b}|\le2|B_{jb}|$ by repeated doubling. Put
@@ -60,20 +56,4 @@ $$
        \|f-\bar f\|^2\ge\tfrac12\|f\|^2\ge b^2|B_{jb}|/2.
 $$
 
-Each letter changes $f$ by at most one at each point and on at most $4|B_{jb}|$ points. Thus the first bound holds. A disjoint translate changes $f$ by $\sqrt2\|f\|$ in norm, proving the implication. $\blacksquare$
-
----
-
-<a id="1_foundations/2_displacement::lem::comparison"></a>`lem::comparison` << [def::inverse_gap](#1_foundations/2_displacement::def::inverse_gap), [1_foundations/1_notation::def::diameter](1_notation.md#1_foundations/1_notation::def::diameter), [1_foundations/1_notation::def::scale](1_notation.md#1_foundations/1_notation::def::scale)
-
-**Lemma (Comparison with diameter).**
-For $X\ge\max(1,\log|G|)$ and every such $S$,
-
-$$
-              \sqrt 2 D_0(S)\le\Delta(G,S)\le 200X D_0(S).
-$$
-
-**Proof.**
-Write $\Delta=\Delta(G,S)$. The average over $G$ of $U_g w$ vanishes for every unit vector in the representation. Hence the mean squared displacement is $2$. Each displacement is at most $\Delta$ times the largest generator displacement, proving the first inequality.
-
-Since $D_0(S)^{-1}\le2$, the second inequality holds for $\Delta\le100X$. Otherwise let $b=\lfloor\Delta/(20X)\rfloor$. Take $L=\lceil2X\rceil$. Then $2Lb\le 6Xb<\Delta$ and $\log|B_{Lb}|\le X<L\log2$. By [cutoff](#1_foundations/2_displacement::lem::cutoff), $D_0(S)^{-1}\le3/b$. Since $b\ge\Delta/(25X)$, this suffices. $\blacksquare$
+Each letter changes $f$ by at most one at each point and on at most $4|B_{jb}|$ points. Hence $v=f/(2\sqrt{|B_{jb}|})$ has all the asserted properties. The displayed lower bound for $\|f-\bar f\|$ gives $\|(U_s-I)w\|\le 2\sqrt 2/b$. A disjoint translate changes $f$ by $\sqrt2\|f\|$ in norm, proving the implication. $\blacksquare$

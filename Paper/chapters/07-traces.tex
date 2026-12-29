@@ -1,0 +1,405 @@
+\chapter{Trace estimates and centralizer chains}\label{sec:traces}
+\ifoutline\else
+The operator norm detects a change on a single line. To detect it in the normalized trace we look for a subspace on which every nonidentity element of a given ball moves a positive proportion of the directions. The choice of subspace uses a hypothesis about simultaneous commutators. Once we have a trace gap, we can bound the length of a chain of centralizers without this hypothesis.
+\fi
+
+\section{Averages and spectral projections}\label{sec:71}
+\ifoutline\else
+We average conjugates of a matrix over a ball and then insert a second unitary between successive averages. All the matrix products are exact. To compare one of them with the value of the model we shall specify a group word and bound the lengths of its prefixes.
+
+% PP Pseudo-Proofs/6_local/1_averages.md#6_local/1_averages::as::averaging
+\leavevmode\phantomsection\label{hyp:71-averaging}%
+Let $X$ be a sufficiently large integer and $(V_t)$ increasing balls in a finite group $G$. Fix $s\Ge1$ and put
+\begin{equation}\label{eq:averaging}
+ \begin{gathered}
+     k=10^{12},\qquad \eta=1/k,\qquad J=10^{90},\\
+     l=\lceil s X^{4k+10}\rceil,\qquad R\Ge sX^{10k}.
+ \end{gathered}
+\end{equation}
+Assume $\log|V_R|\Le X$. Let $\pi$ be a local unitary model on $V_R$ of dimension $d\Le X^3$ and error at most $X^{-1000}$. We retain these hypotheses for this section and the next.
+
+% PP Pseudo-Proofs/6_local/1_averages.md#6_local/1_averages::lem::short_average
+\begin{lemma}\label{lem:71-short-average}
+There is an integer $v$ with $l\Le v\Le lX^{1500}$ with the following property. Define
+\begin{equation}\label{eq:ball-average}
+ \mathcal M(B)=\frac1{|V_v|}
+         \sum_{g\in V_v}\pi(g)B\pi(g)^*.
+\end{equation}
+This positive trace-preserving map satisfies
+\[
+ \norm{\pi(u)\mathcal M(B)-\mathcal M(B)\pi(u)}
+                 \Le 4X^{-1000}\norm{B}
+              \qquad (u\in V_l).
+\]
+It is a contraction in the operator and unnormalized Hilbert--Schmidt norms.
+\end{lemma}
+\begin{proof}
+Put $L=\lfloor X^{1500}\rfloor$. Since $(L+1)l\Le R$, if every ratio $|V_{(i+1)l}|/|V_{il}|$ for $1\Le i\Le L$ exceeded $1+X^{-1000}$, then
+\[
+ \log|V_R|\Ge\log|V_{(L+1)l}|>
+       L\log(1+X^{-1000})\Ge \tfrac12 L X^{-1000}>X.
+\]
+Take $v=il$ for a ratio at most $1+X^{-1000}$. For $u\in V_l$ the sets $uV_v$ and $V_v$ have the same size, and their union is contained in $V_{v+l}$. Their symmetric difference has size at most $2X^{-1000}|V_v|$. Also $v+l\Le R$.
+
+In $\pi(u)\mathcal M(B)\pi(u)^*$ replace $\pi(u)\pi(g)$ by $\pi(ug)$. The two factors on either side of $B$ cost at most $2X^{-1000}\norm{B}$ in total. The symmetric difference costs at most the same amount when we return to the average on $V_v$. Multiplying on the right by $\pi(u)$ gives the estimate. Each summand is a positive trace-preserving isometry in both norms, so its average has the asserted properties.
+\end{proof}
+
+% PP Pseudo-Proofs/6_local/1_averages.md#6_local/1_averages::lem::interleaved_average
+\begin{lemma}\label{lem:71-interleaved-average}
+Fix the map $\mathcal M$ in \eqref{eq:ball-average} with $v$ as in Lemma~\ref{lem:71-short-average}. Let $W$ be a unitary matrix, $0\preceq B\preceq4I$ and $r=\operatorname{tr}B$. There is a finite distribution of products $L$ of at most $J$ factors $\pi(g)$ with $g\in V_v$ and at most $J$ factors $W$, for which
+\[
+ \begin{gathered}
+ M=\mathbb E\, LBL^*,\qquad 0\preceq M\preceq4I,\qquad
+     \operatorname{tr}M=r,\\
+ \max_{u\in V_l}\norm{\pi(u)M-M\pi(u)}\Le16 X^{-1000},\qquad
+             \norm{MW-WM}_2^2\Le16r/J.
+ \end{gathered}
+\]
+If $W=\pi(w)$ with $w\in V_t$ and $J(v+t)\Le R$, each product has a corresponding $g_L\in V_{J(v+t)}$ satisfying $\norm{L-\pi(g_L)}\Le2J X^{-1000}$.
+\end{lemma}
+\begin{proof}
+Set $M_0=\mathcal M(B)$ and
+\[
+ M_{j+1}=\mathcal M\bigl((M_j+WM_jW^*)/2\bigr)
+                   \qquad(0\Le j<J).
+\]
+The trace and positive order bounds hold at every step. The commutator estimate on $V_l$ follows from Lemma~\ref{lem:71-short-average} applied to the argument of the outermost average. The parallelogram identity and Hilbert--Schmidt contraction give
+\[
+ \begin{aligned}
+  \norm{M_{j+1}}_2^2
+    &\Le \tfrac12(\norm{M_j}_2^2+\norm{WM_jW^*}_2^2)
+                           -\tfrac14\norm{M_j-WM_jW^*}_2^2\\
+    &= \norm{M_j}_2^2-\tfrac14\norm{M_j W-WM_j}_2^2.
+ \end{aligned}
+\]
+Since $\norm{M_0}_2^2\Le4r$, one of $M_0,\ldots,M_{J-1}$ has the required bound. Expanding that average gives products with one initial short factor and at most $J-1$ further pairs, each consisting of a short factor and an optional $W$. Multiplying the corresponding group elements in the same order gives $g_L$. All partial products belong to $V_{J(v+t)}$, so the error follows from the product estimate in Definition~\ref{def:11-model}.
+\end{proof}
+
+In passing to a spectral projection we control the two commutators in different ways. We average the squared Hilbert--Schmidt norm over the cut and use a gap in the spectrum for the operator norm.
+
+% PP Pseudo-Proofs/6_local/1_averages.md#6_local/1_averages::lem::spectral_block
+\begin{lemma}\label{lem:71-spectral-block}
+Let $W$ be unitary, $0\preceq M\preceq4I$ and $r=\operatorname{tr} M$. Suppose
+\[
+ \max_{g\in V_l}\norm{\pi(g)M-M\pi(g)}\Le16X^{-1000},\qquad
+                 \norm{MW-WM}_2^2\Le16r/J.
+\]
+There is a spectral projection $P$ of $M$ such that, with $F=I-P$,
+\begin{equation}\label{eq:average-cut}
+ \begin{gathered}
+    \operatorname{rank}P\Le r/\eta,\qquad FMF\preceq2\eta F,\\
+    \norm{PW-WP}_2^2\Le10^{-20}r,\qquad
+         \max_{g\in V_l}\norm{\pi(g)P-P\pi(g)}\Le X^{-980}.
+ \end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In an eigenbasis of $M$ write $\alpha_i$ for the eigenvalues and $P_u$ for the projection onto those greater than $u$. For $\eta\Le u\Le2\eta$ the rank and complementary spectrum bounds hold. The squared difference of the two diagonal entries of $P_u$ at $i,j$ integrates to at most $|\alpha_i-\alpha_j|$, and vanishes when both eigenvalues are below $\eta$. Therefore
+\[
+ \begin{aligned}
+  \int_{\eta}^{2\eta}\norm{P_u W-WP_u}_2^2\,\D u
+    &\Le\sum_{\max(\alpha_i,\alpha_j)\Ge\eta}
+                 |W_{ij}|^2|\alpha_i-\alpha_j|\\
+    &\Le\Bigl(\sum_{\max(\alpha_i,\alpha_j)\Ge\eta}|W_{ij}|^2\Bigr)^{1/2}
+            \Bigl(\sum_{i,j}|W_{ij}|^2(\alpha_i-\alpha_j)^2\Bigr)^{1/2}\\
+    &\Le\sqrt{2r/\eta}\,\norm{MW-WM}_2
+     \Le 4r\sqrt{2/(\eta J)}.
+ \end{aligned}
+\]
+At most $r/\eta$ eigenvalues are at least $\eta$. The corresponding rows and columns of $W$ each have squared norm one, which bounds the first factor. Exclude points at distance less than $X^{-10}$ from the spectrum. This removes length at most $2dX^{-10}=o(\eta)$, so a remaining point satisfies
+\[
+ \norm{P_u W-WP_u}_2^2\Le 8r\sqrt{2/(\eta^3 J)}
+                                \Le10^{-20}r.
+\]
+For this cut, two eigenvalues on opposite sides are separated by at least $X^{-10}$. Every entry of $\pi(g)$ joining the two sides is thus bounded by $16X^{-990}$, by dividing the corresponding entry of its commutator with $M$ by the eigenvalue difference. These entries, up to signs, are the only possibly nonzero entries of $\pi(g)P_u-P_u\pi(g)$. Its operator norm is at most $16dX^{-990}\Le X^{-980}$. Take $P=P_u$.
+\end{proof}
+\fi
+
+\section{A trace gap on a smaller ball}\label{sec:72}
+\ifoutline\else
+We apply the spectral cut to the mean square displacement of one element under conjugation. If the cut does not give a trace gap, a commutator gives another nonidentity element with smaller squared displacement.
+
+% PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::def::trace_gap
+\begin{definition}\label{def:72-gap-definition}
+A local unitary model $\sigma$ of dimension $p$ on $\Omega$ has trace gap $\gamma>0$ if
+\begin{equation}\label{eq:trace-gap}
+ p^{-1}\operatorname{Re}\operatorname{tr}\sigma(x)
+              \Le1-\gamma\qquad(1\ne x\in\Omega).
+\end{equation}
+We call the bound with $p^{-1}|\operatorname{tr}\sigma(x)|$ in place of the real part an absolute trace gap.
+\end{definition}
+
+% PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::as::tests
+\leavevmode\phantomsection\label{hyp:7-2-tests}%
+In addition to the averaging hypotheses with parameters \eqref{eq:averaging}, assume $V_s\ne\{1\}$ and
+\begin{equation}\label{eq:scalar-gap}
+ \min_{|\lambda|=1}\norm{\pi(w)-\lambda I}
+          \Ge 5\cdot10^{-5}\qquad(1\ne w\in V_R).
+\end{equation}
+We use the following simultaneous commutator condition. For any $x_1,\ldots,x_k,z\in V_R\setminus\{1\}$, allowing repetitions, there is a $g$ such that
+\begin{equation}\label{eq:simultaneous}
+ g\in V_{X^{4k}},\qquad \bigl|\{i:[x_i,z^g]\ne1\}\bigr|\Ge k/24.
+\end{equation}
+We assume this condition throughout the rest of the section.
+
+% PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::lem::failed_cut
+\begin{lemma}\label{lem:72-failed-cut}
+Let $v$ be as in Lemma~\ref{lem:71-short-average}. Take $1\ne w\in V_t$, with $t\Ge1$ and $20J(t+v)\Le R$. Set
+\[
+ W=\pi(w),\qquad D=W-I,\qquad r=\norm{D}_2^2.
+\]
+Then $r\Ge10^{-12}$. Suppose that $P$ is an orthogonal projection with
+\[
+ p=\operatorname{rank}P\Le r/\eta,\qquad
+ \norm{PW-WP}_2^2\Le10^{-20}r,\qquad
+ \max_{g\in V_l}\norm{\pi(g)P-P\pi(g)}\Le X^{-980}.
+\]
+If $p=0$ or some $1\ne y_0\in V_s$ has $|\operatorname{tr}(P\pi(y_0))|>(1-10^{-36})p$, then there exists $1\ne z\in V_{2t+2l}$ such that, for every $h\in V_l$,
+\[
+ \begin{gathered}
+     U=\pi(h)(\pi(z)-I)\pi(h)^*,\qquad
+     \norm{U}\Le2,\qquad \norm{U}_2^2\Le4r+X^{-900},\\
+                 \norm{UP}_2^2=\norm{PU}_2^2\Le10^{-14} r.
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+The lower bound on $r$ follows from the operator separation and the inequality $\norm{D}_2\Ge\norm{D}$. When $p=0$ take any nonidentity $y_0\in V_s$. In either case there is $|\alpha|=1$ with
+\[
+ \begin{aligned}
+     \norm{(\pi(y_0)-\alpha I)P}_2^2
+       &=2p-2|\operatorname{tr}(P\pi(y_0))|\\
+       &\Le10^{-35}p\Le10^{-23}r.
+ \end{aligned}
+\]
+Indeed, expansion of the square gives the first equality on choosing the phase of the trace, with any phase allowed for trace zero. Apply \eqref{eq:simultaneous} to $k$ copies of $w$ and to $y_0$. This gives $g\in V_{X^{4k}}$ such that $y=y_0^g$ does not commute with $w$. We have $y\in V_l$ since $s+2X^{4k}\Le l$. Put $V=\overline\alpha\,\pi(y)$. Moving $P$ past $\pi(g)^*$ and using the product error gives
+\[
+ \norm{(V-I)P}_2\Le 10^{-23/2}\sqrt r+
+         2\sqrt d\,\bigl(X^{-980}+X^{-1000}\bigr)
+                       \Le 10^{-11}\sqrt r.
+\]
+Take $z=[w,y]$ and set $Z=\pi(z)-I$. The scalar multiplying $\pi(y)$ cancels in the commutator. Hence
+\[
+ \begin{aligned}
+      Z&=(DV-VD)W^*V^*+E\\
+       &=W(V-I)W^*V^*+(V^*-I)+E,\qquad
+                       \norm{E}\Le3X^{-1000}.
+ \end{aligned}
+\]
+The first line yields $\norm{Z}_2\Le2\sqrt r+3\sqrt d X^{-1000}$. Since $r\Le4d$ and $d\Le X^3$, squaring gives $\norm{Z}_2^2\Le4r+X^{-900}$.
+
+In the second line multiply by $P$ on the right. Replacing $V^*P$ by $P$ costs at most $2\norm{(V-I)P}_2$, since $V^*-I=-V^*(V-I)$. Moving $P$ through $W^*$ costs at most $2\norm{PW-WP}_2$. The two terms still involving $V-I$ or $V^*-I$ each cost at most $\norm{(V-I)P}_2$. Consequently
+\[
+ \norm{ZP}_2\Le 2\norm{PW-WP}_2+4\norm{(V-I)P}_2+
+                             3\sqrt d\,X^{-1000}.
+\]
+For $h\in V_l$, moving $P$ through $\pi(h)^*$ costs at most $2\sqrt d X^{-980}$ more. The resulting bound is less than $10^{-7}\sqrt r$. The matrix $U$ is normal, so $\norm{PU}_2^2=\operatorname{tr}(P UU^*)=\operatorname{tr}(P U^*U)=\norm{UP}_2^2$. Unitary conjugation preserves both norms, and $\norm{Z}\Le2$.
+\end{proof}
+
+% PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::lem::displacement_step
+\begin{lemma}\label{lem:72-displacement-step}
+Take $v$ from Lemma~\ref{lem:71-short-average}. Let $1\ne w\in V_t$ with $t\Ge1$ and $20J(t+v)\Le R$. Write $r=\norm{\pi(w)-I}_2^2$. At least one of the following holds.
+\begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
+\item There is a nonzero orthogonal projection $P$ of rank $p\Le r/\eta$ with
+\[
+ \max_{u\in V_l}\norm{\pi(u)P-P\pi(u)}\Le X^{-980},
+   \qquad |\operatorname{tr}(P\pi(y))|\Le(1-10^{-36})p
+                                    \quad(1\ne y\in V_s).
+\]
+\item There exists $1\ne w'\in V_{20J(t+v)}$ with $\norm{\pi(w')-I}_2^2\Le r/2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+\emph{Selecting conjugates.} Put $W=\pi(w)$ and $D=W-I$. Apply Lemma~\ref{lem:71-interleaved-average} with $B=DD^*$ and then Lemma~\ref{lem:71-spectral-block} to $M=\mathbb E\,LBL^*$. Use $P,F$ from \eqref{eq:average-cut}. If the first conclusion fails, Lemma~\ref{lem:72-failed-cut} applies to this $P$ and gives $z\ne1$. We have $r\Ge10^{-12}$.
+
+Take independent copies $L_1,\ldots,L_k$ of $L$ with corresponding group elements $g_i$. Set
+\[
+ D_i=L_i D L_i^*,\qquad B_i=F D_iD_i^* F,\qquad
+                     S=\sum_{i=1}^k B_i.
+\]
+Each $D_i$ is normal. The $B_i$ are positive, with $\norm{B_i}\Le4$, $\operatorname{tr}B_i\Le r$ and $\mathbb E B_i=FMF\preceq2\eta I$. In particular $\operatorname{tr}(B_i^2)\Le4r$. For $i\ne j$, independence gives
+\[
+ \mathbb E\operatorname{tr}(B_i B_j)
+    =\operatorname{tr}\bigl((\mathbb E B_i)(\mathbb E B_j)\bigr)
+    \Le2\eta r.
+\]
+Thus $\mathbb E\operatorname{tr} S^2\Le 4kr+2\eta k(k-1)r\Le6kr$. Fix a realization with $\norm{S}_2^2\Le6kr$.
+
+\noindent\emph{One conjugator and two estimates.} Apply \eqref{eq:simultaneous} to $w^{g_1},\ldots,w^{g_k}$ and $z$. Their radii are at most $t+2J(t+v)$ and $2t+2l$, both at most $R$. There is $h\in V_{X^{4k}}\subseteq V_l$ such that at least $k/24$ of the commutators $[w^{g_i},z^h]$ are nonidentity. Write $U=\pi(h)(\pi(z)-I)\pi(h)^*$. For the first sum below split $U=FU+PU$ in each $D_i U$. For the second split $U=UF+UP$ in each $U D_i$. Normality gives $F D_i^*D_i F=B_i$ as well. Hence
+\[
+ \begin{aligned}
+   \sum_i\norm{D_iU}_2^2
+    &\Le2\operatorname{tr}(UU^* S)+8k\norm{PU}_2^2
+      \Le20\sqrt{k}\,r+8\cdot10^{-14}kr,\\
+   \sum_i\norm{UD_i}_2^2
+    &\Le2\operatorname{tr}(U^*U S)+8k\norm{UP}_2^2
+      \Le20\sqrt{k}\,r+8\cdot10^{-14}kr.
+ \end{aligned}
+\]
+Indeed, the trace terms without the factor two are bounded by $\norm{S}_2\norm{U}\norm{U}_2\Le\sqrt{6kr}\cdot 2\sqrt{4r+X^{-900}}<10\sqrt k\,r$. The bounds on $PU$ and $UP$ hold for the chosen $h$ by Lemma~\ref{lem:72-failed-cut}. Therefore
+\[
+ \sum_i\norm{D_iU-UD_i}_2^2
+       \Le(80/\sqrt k+32\cdot10^{-14})kr<10^{-4}kr.
+\]
+Some $i$ with $[w^{g_i},z^h]\ne1$ has $\norm{D_iU-UD_i}_2^2\Le24\cdot10^{-4}r$.
+
+\noindent\emph{Returning to the group.} Take $w'=[w^{g_i},z^h]$. All its partial products, including those in the expressions for $g_i$ and $z$, belong to the model domain. Indeed the sum of the individual radius bounds is at most
+\[
+ 2\bigl(t+2J(t+v)\bigr)+2(2t+4l)\Le20J(t+v).
+\]
+The two matrices $D_i+I$ and $U+I$ are unitary. Their additive commutator is $D_iU-UD_i$. Multiplying it on the right by their two adjoints in order gives their multiplicative commutator minus $I$. Replacing each $L_i$ in that product by $\pi(g_i)$ costs at most $2J X^{-1000}$ per occurrence. The product rule costs at most $12X^{-1000}$ more for the word on $g_i,w,h,z$ and their inverses. Thus
+\[
+ \norm{\pi(w')-I}_2
+  \Le\sqrt{24\cdot10^{-4}r}+(8J+12)\sqrt d\,X^{-1000}
+  \Le\sqrt{r/2},
+\]
+using $r\Ge10^{-12}$. This proves the second conclusion.
+\end{proof}
+
+% PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::thm::trace_gap
+\begin{proposition}\label{prop:72-trace-gap}
+Under the averaging hypotheses, scalar separation \eqref{eq:scalar-gap} and the commutator condition \eqref{eq:simultaneous}, with $V_s\ne\{1\}$, there is a local unitary model on $V_s$ of dimension at most $3d$, error at most $10X^{-1000}$ and absolute trace gap $10^{-36}/4$. It retains operator distance at least $5\cdot10^{-5}$ from every unit scalar at all nonidentity elements.
+
+More precisely, the model is the direct sum of $\pi|_{V_s}$ and $\lceil d/p\rceil$ copies of the polar compression to a single projection $P$ of rank $p>0$ with $\norm{[P,\pi(x)]_{\mathrm{add}}}\Le X^{-980}$ on $V_s$. Here $[A,B]_{\mathrm{add}}=AB-BA$.
+\end{proposition}
+\begin{proof}
+Start with any $1\ne x\in V_s$. Apply Lemma~\ref{lem:72-displacement-step} starting at $w=x$ and $t=s$. Whenever the projection is unavailable, pass to $w'$, halving the squared displacement.
+
+Let $m=\lceil30\log(2X)\rceil$. The radius update $t'=20J(t+v)$ satisfies $t'+v\Le40J(t+v)$. The largest radius needed through $m$ steps is at most
+\[
+ (40J)^m(s+v)\Le X^{7000}(s+v)\Le s X^{5k}< R.
+\]
+Here $30\log(40J)<6400$ and $v\Le l X^{1500}\Le2sX^{4k+1510}$. If all $m$ steps halved the squared displacement, the final nonidentity element would have squared distance to $I$ at most $4d\,2^{-m}<10^{-10}$. By \eqref{eq:scalar-gap} with $\lambda=1$, this squared norm is at least $(5\cdot10^{-5})^2>10^{-10}$, a contradiction. Thus the iteration must give a projection. This projection $P$ has rank $1\Le p\Le d$, commutes with $\pi(y)$ up to $X^{-980}$ for $y\in V_s$ and satisfies
+\[
+ |\operatorname{tr}(P\pi(y))|\Le(1-10^{-36})p
+                          \qquad(1\ne y\in V_s).
+\]
+Apply Lemma~\ref{lem:1-1-polar} on $V_s$ with commutator bound $X^{-980}$. The model $\sigma$ has error at most $X^{-1000}+4X^{-1960}$ and absolute trace gap at least $10^{-36}-X^{-1960}\Ge10^{-36}/2$, since the normalized trace changes by at most the operator norm error.
+
+Take the direct sum of $\pi$ restricted to $V_s$ and $\lceil d/p\rceil$ copies of $\sigma$. The first summand preserves the scalar separation. The compressed summands occupy at least half the dimension, giving the stated absolute gap by the triangle inequality. The total dimension is at most $3d$, and the product error is bounded by the largest summand error.
+\end{proof}
+
+% PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::cor::realization
+\begin{corollary}\label{cor:6-2-realization}
+Under the hypotheses of Proposition~\ref{prop:72-trace-gap}, suppose $\pi$ is the polar compression of a unitary representation $U$ to $E$, with $\norm{[E,U_x]_{\mathrm{add}}}\Le \xi<1$ on $V_R$. The output model $\tau$ of Proposition~\ref{prop:72-trace-gap} can be placed on the range of a projection $\Pi$ in a direct sum $\widehat U$ of copies of $U$, so that for $x\in V_s$,
+\[
+ \norm{[\Pi,\widehat U_x]_{\mathrm{add}}}\Le 2\xi+X^{-980},\qquad
+ \norm{\Pi\widehat U_x\Pi-\tau(x)}\Le\xi^2+X^{-1960}.
+\]
+In the second expression extend the model by zero. The first commutator has rank at most $2\operatorname{rank}\Pi$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:1-1-polar}, the first compression differs from $\pi(x)$ by at most $\xi^2$. Extend the second projection $P$ by zero outside $E$. The block $(I-P)U_xP$ has a part outside $E$ of norm at most $\xi$ and a part in $E-P$ of norm at most $X^{-980}+\xi^2$. Apply the same estimate to the inverse for the other block. The norm of the commutator is the larger of the two norms.
+
+The compression $PU_xP$ differs from $P\pi(x)P$ by at most $\xi^2$. A second use of Lemma~\ref{lem:1-1-polar} adds at most $X^{-1960}$. Take the direct sum of $E$ and the prescribed copies of $P$. Operator norm takes the maximum over summands. Each of the two terms of the commutator has rank at most the rank of $\Pi$.
+\end{proof}
+\fi
+
+\section{Chains of centralizers}\label{sec:73}
+\ifoutline\else
+In this section let $(V_t)$ be arbitrary increasing balls in a finite group $G$. We no longer assume the averaging or simultaneous commutator hypotheses. We begin with a bound on the depth of a sequence of binary tests, in which each test can depend on all previous answers. A centralizer chain supplies such tests in the Hilbert space of matrices. We use only the real part of the trace as in \eqref{eq:trace-gap}.
+
+% PP Pseudo-Proofs/6_local/3_chains.md#6_local/3_chains::lem::binary_tests
+\begin{lemma}\label{lem:73-binary-tests}
+In a complex space of dimension $D$, let $T_{b_{<i}}$ be a Hermitian contraction for each prefix $b_{<i}=(b_1,\ldots,b_{i-1})$ of a sign sequence of length $m$. Suppose that to every $b\in\{-1,1\}^m$ we can assign a unit vector $v_b$ satisfying
+\begin{equation}\label{eq:binary-tests}
+ b_i\langle v_b,T_{b_{<i}}v_b\rangle\Ge\delta>0
+                                    \qquad(1\Le i\Le m).
+\end{equation}
+Then $m\Le2\delta^{-2}\log D$.
+\end{lemma}
+\begin{proof}
+First let $A$ be Hermitian and $T$ a Hermitian contraction. Write $F(t)=\operatorname{tr}\exp(A+tT)$ and $B=A+tT$. Differentiation gives
+\[
+ F'(t)=\operatorname{tr}(T e^B),\qquad
+ F''(t)=\int_0^1\operatorname{tr}
+                  \bigl(T e^{(1-u)B} T e^{uB}\bigr)\,\D u.
+\]
+For the first formula differentiate the power series and use cyclicity. For the second, differentiating $e^B$ gives the sum of all insertions of $T$ in its series. It equals $\int_0^1 e^{(1-u)B}T e^{uB}\,\D u$, since the coefficient of $B^a T B^b$ is $\int_0^1(1-u)^a u^b\,\D u/(a!b!)=1/(a+b+1)!$. The finite dimensional series converge absolutely and locally uniformly, including their derivatives.
+
+In an eigenbasis of $B$ with eigenvalues $\beta_i$, convexity bounds the integrand by
+\[
+ \sum_{i,j}|T_{ij}|^2 e^{u\beta_i+(1-u)\beta_j}
+    \Le\sum_{i,j}|T_{ij}|^2 \bigl(u e^{\beta_i}+(1-u)e^{\beta_j}\bigr)
+    \Le F(t).
+\]
+The last inequality uses that each row and each column of a contraction has squared norm at most one. Thus $G(t)=(F(t)+F(-t))/2$ satisfies $G''\Le G$, $G(0)=F(0)$ and $G'(0)=0$. For $t\Ge0$,
+\[
+ G(t)=G(0)\cosh t+
+     \int_0^t\sinh(t-s)(G''(s)-G(s))\,\D s
+           \Le F(0)e^{t^2/2}.
+\]
+The identity follows by integration by parts twice, and $\cosh t\Le e^{t^2/2}$ follows termwise from $(2j)!\Ge 2^j j!$.
+
+Now let the signs be independent and uniform, and put $S_i=\sum_{j=1}^i b_j T_{b_{<j}}$. Conditional on $b_{<i}$, use the preceding estimate with $A=\theta S_{i-1}$, $T=T_{b_{<i}}$ and $t=\theta>0$. Iteration from $S_0=0$ yields
+\[
+ \mathbb E\operatorname{tr}e^{\theta S_m}\Le D e^{m\theta^2/2}.
+\]
+Every realized $S_m$ has largest eigenvalue at least $\delta m$ by testing on $v_b$ and summing \eqref{eq:binary-tests}. Thus $e^{\theta\delta m}\Le D e^{m\theta^2/2}$. Take $\theta=\delta$ and take logarithms.
+\end{proof}
+
+% PP Pseudo-Proofs/6_local/3_chains.md#6_local/3_chains::lem::short_chain
+\begin{lemma}\label{lem:73-short-chain}
+Let a local unitary model $\pi$ on $V_R$ have dimension $d$, trace gap $0<\gamma<1$ and error at most $\omega$ with $100\omega\Le\gamma$. Let $u,v\Ge1$. Starting at $V_v$, consider the successive intersections
+\[
+ V_v\cap\bigcap_{j\Le i} C_G(x_j),
+                  \qquad x_j\in V_u.
+\]
+Suppose $m$ successive strict drops are witnessed. If $R\Ge 2u+4mv$, then
+\begin{equation}\label{eq:short-chain}
+ m\Le256\gamma^{-2}\log d.
+\end{equation}
+In particular, if $m_0=\lceil10^4\gamma^{-2}\log(2d)\rceil$ and $R\Ge10(u+m_0v)$, there are fewer than $m_0$ strict drops. This also holds when the candidate set $V_v$ is replaced by a subset.
+\end{lemma}
+\begin{proof}
+Keep only the $m$ tests giving strict drops and renumber them. We can choose $y_i\in V_v$ with $[x_i,y_i]\ne1$ and $[x_j,y_i]=1$ for $j<i$. Deleting tests preserves these witnesses.
+
+For a sign sequence $b$ put $e_i=(1+b_i)/2$ and define
+\[
+ w_b=y_m^{e_m}\cdots y_1^{e_1},\qquad
+ v_b=d^{-1/2}\pi(w_b),\qquad
+ a_i=y_{i-1}^{e_{i-1}}\cdots y_1^{e_1}.
+\]
+Here $a_1=1$. In the Hilbert--Schmidt space of dimension $d^2$, $v_b$ is a unit vector. The element $a_i$ is determined by $b_{<i}$. Since all $y_j$ for $j>i$ commute with $x_i$,
+\[
+ [x_i,w_b a_i^{-1}]=1\quad\Longleftrightarrow\quad b_i=-1.
+\]
+Define operators
+\[
+ L_i(A)=\tfrac12\bigl(\pi(x_i)A-A\pi(x_i)\bigr),\qquad
+ R_i(A)=A\pi(a_i)^*,\qquad
+ T_{b_{<i}}=R_i^*L_i^* L_i R_i-(\gamma/4) I.
+\]
+The first is contractive and the second is unitary. Hence $T_{b_{<i}}$ is a Hermitian contraction. Put $z=w_b a_i^{-1}$. Replacing $R_i v_b$ by $\pi(z)/\sqrt d$ costs at most $\omega$ in Hilbert--Schmidt norm. Multiplying the additive commutator on the right by $\pi(x_i)^*\pi(z)^*$ preserves its norm. In the resulting four-factor product the group commutator costs at most $3\omega/2$ after division by $2\sqrt d$. Every product used lies in $V_{2u+4mv}$. Both norms being compared are at most one. On squaring we obtain
+\[
+ \bigl|\norm{L_i R_i v_b}_2^2-
+      \tfrac12\bigl(1-d^{-1}\operatorname{Re}\operatorname{tr}\pi([x_i,z])\bigr)
+                  \bigr|\Le 5\omega.
+\]
+The subtracted expression equals zero for $b_i=-1$ and is at least $\gamma/2$ otherwise. Subtracting $\gamma/4$ from the quadratic form therefore gives signed margin at least $\gamma/8$. By Lemma~\ref{lem:73-binary-tests},
+\[
+ m\Le2(8/\gamma)^2\log(d^2)=256\gamma^{-2}\log d.
+\]
+Applying this to the first $m_0$ strict drops proves the last assertion. For a subset of $V_v$ we may discard redundant tests first. Each remaining witness also gives a strict drop starting from $V_v$.
+\end{proof}
+
+The bound \eqref{eq:short-chain} makes it possible to test commutation with an entire orbit by a short list. The argument below separates the length of the list from the word radius needed to generate the normal closure.
+
+% PP Pseudo-Proofs/6_local/3_chains.md#6_local/3_chains::lem::orbit_tests
+\begin{lemma}\label{lem:7-3-orbit-tests}
+In a finite group $G$ take $1\in S=S^{-1}$, sets $A,C\subseteq G$ and integers $m,L\Ge1$. Write $A^D=\{gag^{-1}:a\in A,\ g\in D\}$. Assume that intersecting $C$ successively with centralizers of elements of $A^{S^m}$ gives fewer than $m$ strict drops, in any order.
+
+There is a list of fewer than $m$ elements of $A^{S^m}$ with the following property. If $y$ commutes with the list and $y^{S^L}\subseteq C$, then $y$ commutes with $A^{S^L}$. If in addition
+\[
+ h\bigl((\{1\}\cup A^{S^L})^L\bigr)<L\log2,
+\]
+then every such $y$ commutes with $A^{\langle S\rangle}$, even when $A$ is not contained in $\langle S\rangle$. The displayed condition holds in particular if $\log|G|<L\log2$.
+\end{lemma}
+\begin{proof}
+Put $E_j=C\cap C_G(A^{S^j})$, with $C_G$ denoting the pointwise centralizer. The $m$ transitions from $E_0$ through $E_m$ cannot all be strict, since each strict transition would supply a new test and a witness passing all earlier tests. Choose $j<m$ with $E_j=E_{j+1}$. Test the members of $A^{S^j}$ one at a time on $C$, keeping only those causing a strict drop. This gives the required list for membership in $E_j$ within $C$.
+
+If $z\in E_j$ and $s\in S$ with $z^s\in C$, then $z^s\in E_j$. Indeed $z\in E_{j+1}$ and $[z^s,a^g]=[z,a^{s^{-1}g}]^s$ for $a\in A$, $g\in S^j$. Thus every $y$ as above passing the list satisfies $y^{S^L}\subseteq E_j$. Moving the conjugations back proves the first assertion.
+
+If the subgroups $\langle A^{S^i}\rangle$ strictly increase through all $L$ steps, choose at each step one new generator outside the preceding subgroup. As in Lemma~\ref{lem:1-1-short-closure}, taking or omitting each in turn gives $2^L$ distinct products in the displayed set. Thus under the extra condition two consecutive subgroups agree. The common subgroup is invariant under $S$ and contains the full orbit.
+\end{proof}
+\fi

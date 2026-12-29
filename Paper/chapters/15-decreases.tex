@@ -1,0 +1,497 @@
+\chapter{The cost of passing to a subgroup}\label{ch:decreases}
+\ifoutline\else
+A subgroup certificate gives more than a single strict witness. Each certificate supplies a nontrivial perfect subgroup of the original group, and the subgroups arising at different positions commute. We shall prove that only $O(W/\ell)$ positions can have such certificates. A centralizer passage may give only one witness. In that case we use the size of a family of powers to estimate the loss at the passage.
+\fi
+
+\section{Test words in a residual subgroup}\label{sec:pp-13-4}
+\ifoutline\else
+We need a family of tests in one subgroup. A small almost invariant subspace can make many tests ineffective. We choose a word which is nontrivial in a simple quotient and close to the identity on every such subspace. Its displacement supplies a matrix weight for the tests.
+
+% PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::as::test_group
+\leavevmode\phantomsection\label{hyp:13-4-test-group}%
+For the first two sections fix the original model of dimension $d=d_*$ in \eqref{eq:original-data} with $a=b=10^7$ and error at most $\epsilon=P^{-10^7}$. For this section let $1\ne L\Le G$ satisfy $\mathcal P(L)=L$. Let $F=F^{-1}\ni1$ generate $L$, with $F\subseteq B_{P^{10}}$. Put
+\begin{equation}\label{eq:test-parameters}
+ r_0=\lfloor W^{1/5}\rfloor,\qquad \delta=r_0^{-10},\qquad
+ k=\lfloor W^{1/20}\rfloor,\qquad C_1=2/\gamma_*.
+\end{equation}
+Write $U_x=\pi_*(x)$ for the original matrices. We can use every word in $F^{P^{50}}\subseteq B_{P^{60}}$ and every prefix of such a word. For matrices on $\mathbb C^d$ set
+\[
+ \tau(A)=\operatorname{tr}(A)/d,\qquad
+ \norm{A}_{\mathrm{av}}^2=\tau(A^*A),\qquad [A,B]_{\mathrm{add}}=AB-BA.
+\]
+All lengths in $F$ count letters in that alphabet. The estimates are uniform in $L,F$ for sufficiently large sequence indices.
+
+% PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::lem::root_word
+\begin{lemma}\label{lem:13-4-root-word}
+One can choose a symmetric alphabet $F_1$ with $F\subseteq F_1\subseteq F^{P^{o(1)}}$ and a word $1\ne w\in F_1$ such that every orthogonal projection $E$ of rank at most $2r_0$ satisfies
+\begin{equation}\label{eq:test-word}
+ \max_{x\in F_1}\norm{[E,U_x]_{\mathrm{add}}}\Le P^{-2}
+ \quad\Longrightarrow\quad \norm{(I-U_w)E}\Le 2\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The simple quotient.} Take the quotient $T$ by a maximal proper normal subgroup of $L$. By Lemma~\ref{lem:11-1-functoriality}, $\mathcal P(T)=T\ne1$. Thus $T$ is nonabelian simple and lies outside $\mathcal C$. In particular the cutoff \eqref{eq:class-cutoff} gives
+\[
+ \log|T|>(\log 2)W^{5/2}>1000r_0^2\log(2r_0)+1,
+\]
+since $r_0^2\log(2r_0)=O(W^{2/5}\log W)$. Put $l=\lceil\exp(1000r_0^2\log(2r_0))\rceil$. Then $l<|T|$ and $\log l=o(W)$. Choose $l$ words of $F$-length at most $l$ with distinct images in $T$. In the image alphabet every ball grows by at least one until it fills $T$, since equality of successive balls implies stability under the generators.
+
+\noindent\emph{A tree of commutators.} Use the left differences $u^{-1}v$ of the chosen words, one per unordered pair in a fixed order, as leaves. Repeat leaves to reach the next power of two and form a balanced binary tree. Every leaf has nonidentity image. Given two children $b,c$ with nonidentity images, set
+\[
+ v=[b,c^g],\qquad p=[v,v^{g'}],
+\]
+and use $p$ as parent. We take $c^g=gcg^{-1}$ and $[b,a]=bab^{-1}a^{-1}$. By Lemma~\ref{lem:10-1-slack}, $\log|T|\Le X<Y$. Apply Lemma~\ref{lem:11-normal-generation} in $T$ first to the images of $b,c$ and then to the image of $v$ paired with itself. Lifting the conjugating words letter by letter gives $g,g'$ of length at most $J=\lceil3Y\rceil$ in $F$, with both $v$ and $p$ nonidentity in the quotient.
+
+If both children have length at most $t$, these expansions have lengths at most $4t+4J$ and $16t+20J$, respectively. Starting at $2l$ and iterating for $O(\log l)$ levels gives length $(lY)^{O(1)}=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack}. Let $w$ be the root. It has nonidentity image.
+
+Enlarge $F$ by the chosen words, all nodes, all $v,g,g'$ and their inverses. For each left difference and each of the two commutators at a node, also include every prefix of its expansion and the inverse of every prefix. Here an input word or a conjugator counts as one factor, so each expansion has at most eight factors. The length bounds just obtained apply to these prefixes as well. This gives $F_1$.
+
+\noindent\emph{Compression and covering.} Assume the commutator bound for $E$ and put $a=\operatorname{rank}E$. Rank zero gives the assertion, so take $1\Le a\Le2r_0$. Use Lemma~\ref{lem:1-1-polar} on $F_1$ with $\eta=P^{-2}$. On the range of $E$ the resulting unitaries $T_x$ differ from the compressions by at most $P^{-4}$. For each expansion above, the unitary of the result differs from the product of the corresponding $T_x$ by at most
+\[
+ \zeta=7(\epsilon+4P^{-4}),
+\]
+by the product rule in Definition~\ref{def:11-model}. Inverses are exact.
+
+Take a maximal $\delta/4$-separated subset of $\mathrm U(a)$ in operator norm. The open balls of radius $\delta/8$ about its points are disjoint in the real normed space of complex $a\times a$ matrices, and are contained in the ball of radius $1+\delta/8$ about zero. Lebesgue volume scales as radius to the power $2a^2$, so the subset has size at most
+\[
+ (1+8/\delta)^{2a^2}
+  \Le (1+8r_0^{10})^{8r_0^2}<l.
+\]
+The strict inequality follows from $1+8r_0^{10}\Le(2r_0)^{10}$. Maximality gives a cover of the unitary group by balls of radius $\delta/4$. Two of the $l$ initial unitaries are therefore within $\delta/2$, and the corresponding leaf has unitary within $\delta/2+\zeta\Le\delta$ of $I$.
+
+\noindent\emph{Propagation to the root.} For unitaries $A,B$, the distance of $ABA^*B^*$ from $I$ is $\norm{AB-BA}$. Subtracting $I$ from one input gives the upper bound $2\min(\norm{A-I},\norm{B-I})$, and subtracting it from both gives $2\norm{A-I}\norm{B-I}$. Unitary conjugation preserves distance from $I$. Thus if either child is within $\delta$ of $I$ after compression and polar correction, then
+\[
+ \norm{T_v-I}\Le 2\delta+\zeta,\qquad
+ \norm{T_p-I}\Le 2(2\delta+\zeta)^2+\zeta<\delta.
+\]
+Indeed $\zeta=o(\delta)$ and $\delta\to0$. Induction along the path from the selected leaf gives $\norm{T_w-I}\Le\delta$. The polar correction and the off-diagonal block of $U_w$ give $\norm{(I-U_w)E}\Le\delta+P^{-4}+P^{-2}\Le2\delta$.
+\end{proof}
+
+% PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::lem::differences
+\begin{lemma}\label{lem:13-4-differences}
+One can choose a symmetric alphabet $F\subseteq F_1\subseteq F^{P^{o(1)}}$, a word $1\ne w\in F_1$ and a probability law $\mu$ on $F_1^{P^{12}}$ with the following properties. Put
+\begin{equation}\label{eq:test-weight}
+ B=\frac{2I-U_w-U_w^*}{2-2\operatorname{Re}\tau(U_w)}.
+\end{equation}
+We have $\tau(B)=1$ and $0\preceq B\preceq C_1I$. If $\omega$ is the law of $z=b^{-1}a$ for independent $a,b\sim\mu$, then
+\[
+ \sup_{\theta}\mathbb E_{z\sim\omega}
+  |\operatorname{tr}(\theta U_z B)|^2\ll r_0^{-1},
+\]
+where $\theta$ runs over all states on $\mathbb C^d$.
+\end{lemma}
+\begin{proof}
+Take $F_1,w$ from Lemma~\ref{lem:13-4-root-word}. All words of $F_1$-length at most $P^{30}$ are in $F^{P^{50}}$. The denominator in \eqref{eq:test-weight} is at least $2\gamma_*$ by the original trace gap. The numerator is $(I-U_w)^*(I-U_w)$ of norm at most four, so the two claims about $B$ follow. For a projection $E$ of rank at most $2r_0$ satisfying the commutator bound in \eqref{eq:test-word}, we get
+\[
+ \norm{EB}=\norm{BE}\Le \frac{2\norm{(I-U_w)E}}{2\gamma_*}
+                \Le C_1\delta.
+\]
+For some integer $0\Le t<P^{12}$ we have $|F_1^{t+1}|\Le (1+P^{-10})|F_1^t|$. Otherwise the logarithmic growth would exceed $P^2/2$, whereas $\log|L|\Le Y=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack}. Let $\mu$ be uniform on $F_1^t$. For $s\in F_1$ the law of $as$ differs from $\mu$ in total variation by at most $P^{-10}$, since the union of the two equal-sized supports lies in $F_1^{t+1}$.
+
+For a unit vector $v$ let $A_v=\mathbb E_a U_a^*vv^*U_a$. It is a state and
+\[
+ \norm{[A_v,U_s]_{\mathrm{add}}}
+ =\norm{U_s^*A_vU_s-A_v}\Le2\epsilon+2P^{-10}.
+\]
+Indeed, replacing $U_aU_s$ by $U_{as}$ costs at most $\epsilon$ in each factor of the conjugation by the local product rule. The change in law costs at most its $\ell^1$ distance.
+
+Choose $\alpha\in[1/(2r_0),1/r_0]$ at distance at least $1/(100r_0^2)$ from the spectrum of $A_v$. There are at most $4r_0$ eigenvalues at least $1/(4r_0)$, whose excluded intervals have total length at most $8/(100r_0)$. Smaller eigenvalues do not interfere.
+
+The projection $E=\mathbf 1_{[\alpha,\infty)}(A_v)$ has rank at most $2r_0$. In an eigenbasis of $A_v$ with eigenvalues $\lambda_i$, an entry across the cut satisfies
+\[
+ |([E,U_s]_{\mathrm{add}})_{ij}|=|(U_s)_{ij}|
+  =\frac{|([A_v,U_s]_{\mathrm{add}})_{ij}|}{|\lambda_i-\lambda_j|}.
+\]
+Entries of the first commutator on the same side vanish. Thus
+\[
+ \norm{[E,U_s]_{\mathrm{add}}}
+ \Le 100d r_0^2 (2\epsilon+2P^{-10})\Le P^{-2},
+\]
+since operator norm is bounded by $d$ times the maximum entry and $d\Le Y^2=P^{o(1)}$. As $A_v\preceq E+I/r_0$, we get
+\[
+ \norm{BA_vB}\Le\norm{EB}^2+C_1^2/r_0\ll r_0^{-1}.
+\]
+For a unit vector $u$ fix $b$ and take $v=U_bu$. The error in replacing $U_{b^{-1}a}$ by $U_b^*U_a$ is at most $\epsilon$. As both scalar coefficients have modulus at most $C_1$ and differ by at most $C_1\epsilon$,
+\[
+ \mathbb E_a |u^*U_{b^{-1}a}Bu|^2
+ \Le u^*B A_v B u +2C_1^2\epsilon \ll r_0^{-1}.
+\]
+Average over $b$. For a general state use its spectral decomposition into a convex combination of $uu^*$ and the convexity of the squared modulus.
+\end{proof}
+
+The estimate for differences tests a state fixed before sampling the difference. To use it with matrices that also depend on the difference, we make successive binary measurements. The commutator bound in the next lemma averages only the first index while the second is fixed.
+
+% PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::lem::sequential
+\begin{lemma}\label{lem:13-4-sequential}
+Let $\omega$ be any finite law, with self-adjoint contractions $A_z,T_z$ on $\mathbb C^d$ indexed by its support. Suppose
+\[
+ \sup_{\theta}\mathbb E_{z\sim\omega}|\operatorname{tr}(\theta T_z)|\Le \xi,\qquad
+ \sup_{z'}\mathbb E_{z\sim\omega}\norm{[A_z,T_{z'}]_{\mathrm{add}}}\Le P^{-4},
+\]
+with the first supremum over states. Then for any positive integer $n_0$,
+\begin{equation}\label{eq:sequential}
+ \mathbb E_z\tau(A_zT_z)
+      \Le \xi+n_0/P+\sqrt{2\log d/n_0}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textup{(1)}\enspace \emph{Effect on a fixed observable.} For $e\in\{-1,1\}$ set
+\[
+ K_{z,e}=\sqrt{(I+e A_z)/2},\qquad
+ \Phi(T)=\mathbb E_z\sum_e K_{z,e}T K_{z,e}.
+\]
+Since $\sum_e K_{z,e}^2=I$, the map $\Phi$ is positive and unital. Applying it to $-\norm{T}I\preceq T\preceq\norm{T}I$ gives contractivity on self-adjoint matrices.
+
+Fix $z'$ and write $T=T_{z'}$. In an eigenbasis of $A_z$ with eigenvalues $a_i$, we have
+\[
+ \begin{aligned}
+   |([K_{z,e},T]_{\mathrm{add}})_{ij}|^2
+      &\Le \tfrac12 |a_i-a_j|\, |T_{ij}|^2\\
+      &\Le \norm{[A_z,T]_{\mathrm{add}}}.
+ \end{aligned}
+\]
+Here $(\sqrt u-\sqrt v)^2\Le |u-v|$ for $u,v\Ge0$ and $|T_{ij}|\Le1$. Use $\Phi(T)-T=\mathbb E_z\sum_e [K_{z,e},T]_{\mathrm{add}} K_{z,e}$ and bound operator norm by $d$ times maximum entry for each commutator. Cauchy--Schwarz gives
+\[
+ \norm{\Phi(T)-T}\Le2d\bigl(\mathbb E_z\norm{[A_z,T]_{\mathrm{add}}}\bigr)^{1/2}
+     \Le2dP^{-2}\Le P^{-1}.
+\]
+The last inequality uses $d\Le Y^2=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack}. Telescoping with contractivity yields $\norm{\Phi^u(T_{z'})-T_{z'}}\Le u/P$ for all integers $u\Ge0$.
+
+\noindent\textup{(2)}\enspace \emph{Histories and states.} Starting with $K_\varnothing=I$, at each step draw a fresh $z\sim\omega$ independently of the history $h$. For a history extended by $(z,e)$ put
+\[
+ K_{h,z,e}=K_{z,e}K_h,\qquad
+ p_h=\operatorname{tr}(K_h^*K_h),\qquad
+ \theta_h=K_h^*K_h/p_h.
+\]
+Given $h,z$, choose $e$ with probability $p_{h,z,e}/p_h$, omitting zero-probability histories. Indeed $\sum_e K_{h,z,e}^*K_{h,z,e}=K_h^*K_h$, so the probabilities sum to one and
+\[
+ \mathbb E_{e\mid h,z}\theta_{h,z,e}=\theta_h.
+\]
+Fix the past $u$ samples and the next sample $z$. The conditional probability of a past sequence of signs is $p_h/d$ by cancellation of successive ratios. Multiply by the new sign probability and substitute the new state. For each past sign sequence, its contribution after summing the new sign is
+\[
+ \begin{aligned}
+   \sum_e\frac{p_{h,z,e}}{d}\,e\,\operatorname{tr}(T_z\theta_{h,z,e})
+     &=\tau\biggl(T_zK_h^*\Bigl(\sum_e e K_{z,e}^2\Bigr)K_h\biggr)\\
+     &=\tau(A_zK_h T_z K_h^*).
+ \end{aligned}
+\]
+Terms of zero weight contribute zero also on the right. In $K_h T_z K_h^*$ the factors from the earliest step flank $T_z$. Summing their sign and averaging their sample applies $\Phi$ to $T_z$. Repeating in chronological order and finally averaging $z$ gives
+\[
+ \mathbb E_{h,z,e}\,e\,\operatorname{tr}(T_z\theta_{h,z,e})
+  =\mathbb E_z\tau(A_z\Phi^u(T_z))
+  \Ge\mathbb E_z\tau(A_zT_z)-u/P.
+\]
+The commutator estimate here averages the independent past samples with the new $z$ fixed. This argument never needs a bound on the diagonal mean $\mathbb E_z\norm{[A_z,T_z]_{\mathrm{add}}}$. Also $\theta_h$ is fixed before the new sample, so
+\[
+ \bigl|\mathbb E_{h,z,e}\,e\,\operatorname{tr}(T_z\theta_h)\bigr|
+   \Le \mathbb E_{h,z}|\operatorname{tr}(T_z\theta_h)|\Le \xi.
+\]
+This uses only $|e|=1$, allowing the sign to depend on $z$.
+
+\noindent\textup{(3)}\enspace \emph{Summing the entropy loss.} For each fixed $h,z$ the conditional states have mean $\theta_h$. Part~1 of Lemma~\ref{lem:13-1-binary}, applied to $T_z$, gives
+\[
+ \mathbb E_{e\mid h,z}
+     |\operatorname{tr}(T_z(\theta_{h,z,e}-\theta_h))|^2
+     \Le 2\bigl(S(\theta_h)-\mathbb E_{e\mid h,z} S(\theta_{h,z,e})\bigr).
+\]
+After averaging and summing over $u=0,\ldots,n_0-1$ the right sides telescope to at most $2\log d$, since $\theta_\varnothing=I/d$ and the final entropy is nonnegative. Choose a step uniformly among these $n_0$ steps and include this choice in the expectation below. Subtracting the old signed term from the new one, then applying Cauchy--Schwarz, gives
+\[
+ \begin{aligned}
+      \mathbb E_z\tau(A_zT_z)-n_0/P-\xi
+         &\Le\mathbb E\, e\,\operatorname{tr}(T_z(\theta_{h,z,e}-\theta_h))\\
+         &\Le\bigl(\mathbb E|\operatorname{tr}(T_z(\theta_{h,z,e}-\theta_h))|^2\bigr)^{1/2}
+            \Le \sqrt{2\log d/n_0}.
+ \end{aligned}\qedhere
+\]
+\end{proof}
+
+We minimize the mean squared norm over a convex hull of matrix families. The common convex coefficients give one distribution of conjugators for all the differences.
+
+% PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::prop::test_words
+\begin{proposition}\label{prop:13-4-test-words}
+One can choose a matrix $0\preceq B\preceq C_1 I$ with $\tau(B)=1$, a probability law $\nu$ on $F^{P^{50}}$, and elements $x_1,\ldots,x_k\in F^{P^{50}}$ as follows. Put
+\begin{equation}\label{eq:test-differences}
+ D'_{ba}=\mathbb E_{y\sim\nu} U_y^*U_{x_b}^*U_{x_a} B U_y.
+\end{equation}
+The choices can be made so that $\sum_{a,b=1}^k\norm{D'_{ba}}_{\mathrm{av}}^2\ll k$. The elements may repeat.
+\end{proposition}
+\begin{proof}
+\emph{A single convex combination.} Use $F_1,w,B,\mu,\omega$ from Lemma~\ref{lem:13-4-differences}. Write $D_z=U_z B/C_1$ for $z$ in the support of $\omega$. These matrices are contractions. On families indexed by this support take the real Hilbert space with
+\[
+ (C,D)_\omega=\operatorname{Re}\mathbb E_{z\sim\omega}
+                   \tau(C_z^*D_z),\qquad
+ \norm{C}_\omega^2=(C,C)_\omega.
+\]
+For each integer $0\Le t\Le P^{25}$ take the compact convex hull
+\[
+ \mathcal K_t=\operatorname{conv}
+   \{(U_y^*D_z U_y)_z:y\in F_1^t\}.
+\]
+All words used here and below of $F_1$-length up to $P^{30}$ have $F$-length at most $P^{50}$. Let $C(t)$ be the point in $\mathcal K_t$ nearest zero. The hulls are increasing by inclusion and all contain $D$. The values $\norm{C(t)}_\omega^2$ form a nonincreasing sequence in $[0,1]$.
+
+Comparing at the $P^{12}+1$ multiples of $q=P^{13}$ from $0$ to $P^{25}$ yields a $t$ with
+\[
+ t+q\Le P^{25},\qquad
+ \norm{C(t)}_\omega^2-\norm{C(t+q)}_\omega^2\Le P^{-12}.
+\]
+Put $C=C(t)$. Membership in the convex hull of the families supplies a single law $\nu$ on $F_1^t$ for which $C_z=\mathbb E_{y\sim\nu}U_y^*D_zU_y$ for every $z$. Each $C_z$ is a contraction. For $F'\in\mathcal K_t$, taking the right derivative of the squared norm on the segment from $C$ to $F'$ gives $(C,F'-C)_\omega\Ge0$. In particular
+\begin{equation}\label{eq:nearest}
+ (C,D)_\omega\Ge \norm{C}_\omega^2.
+\end{equation}
+\noindent\emph{Commutation in mean.} For a fixed $g\in F_1^q$ put $\widetilde C_z=U_g^*C_z U_g$. Replacing $U_yU_g$ by $U_{yg}$ inside this average gives a point $F'$ of $\mathcal K_{t+q}$ with $\norm{\widetilde C-F'}_\omega\Le2\epsilon$, by local multiplication. Write $C_+=C(t+q)$. The segment inequality at $C_+$ gives
+\[
+ \norm{F''-C_+}_\omega^2
+  \Le\norm{F''}_\omega^2-\norm{C_+}_\omega^2
+       \qquad(F''\in\mathcal K_{t+q}).
+\]
+For $F''=C$ the upper bound is at most $P^{-12}$. For $F''=F'$ use $\norm{F'}_\omega\Le\norm{C}_\omega+2\epsilon$ since conjugation preserves this norm. The bound is then at most $P^{-12}+4\epsilon+4\epsilon^2$. Thus $\norm{\widetilde C-C}_\omega\ll P^{-6}$, uniformly in $g$. By Cauchy--Schwarz and $d\Le Y^2=P^{o(1)}$,
+\[
+ \mathbb E_z\norm{[C_z,U_g]_{\mathrm{add}}}
+          \Le\sqrt d\,\norm{\widetilde C-C}_\omega\Le P^{-5}.
+\]
+Taking adjoints and using $g^{-1}$ gives the same conclusion for $C_z^*$. For each fixed $z'$ in the support of $\omega$, we have $z'\in F_1^{2P^{12}}\subseteq F_1^q$. The matrix $B$ is a linear combination of $I,U_w,U_{w^{-1}}$ with bounded coefficients by the trace gap. The product rule $[A,BC]_{\mathrm{add}}=[A,B]_{\mathrm{add}} C+B[A,C]_{\mathrm{add}}$ therefore gives
+\[
+ \mathbb E_z\norm{[C_z,D_{z'}]_{\mathrm{add}}}\ll P^{-5},
+\]
+and the same estimate with either or both matrices replaced by their adjoints. The estimate is uniform in the fixed $z'$.
+
+\noindent\emph{Estimating the family.} For a matrix $A$ put $\operatorname{Re}A=(A+A^*)/2$ and $\operatorname{Im}A=(A-A^*)/(2\mathrm i)$. We have
+\[
+ (C,D)_\omega
+   =\mathbb E_z\tau((\operatorname{Re} C_z)(\operatorname{Re} D_z))
+     +\mathbb E_z\tau((\operatorname{Im} C_z)(\operatorname{Im} D_z)),
+\]
+since the trace of a product of two self-adjoint matrices is real. Select the larger of the two expectations and use its pair of self-adjoint contractions $A_z,T_z$ for all $z$. By \eqref{eq:nearest} and the bounds on commutators,
+\[
+ \tfrac12\norm{C}_\omega^2\Le\mathbb E_z\tau(A_z T_z),\qquad
+ \sup_{z'}\mathbb E_z\norm{[A_z,T_{z'}]_{\mathrm{add}}}\Le P^{-4}.
+\]
+For every state $\theta$, $|\operatorname{tr}(\theta T_z)|\Le|\operatorname{tr}(\theta D_z)|$. By Cauchy--Schwarz and Lemma~\ref{lem:13-4-differences}, the expectation of this last modulus is $O(r_0^{-1/2})$. Apply \eqref{eq:sequential} with $n_0=\lceil P^{1/3}\rceil$. Since $\log d\Le2\log Y=O(W)$ and $W=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack},
+\[
+ \tfrac12\norm{C}_\omega^2
+    \Le O(r_0^{-1/2})+n_0/P+\sqrt{2\log d/n_0}
+    \ll r_0^{-1/2}.
+\]
+By the definition of $C$ this gives
+\[
+ \mathbb E_{z\sim\omega}
+   \bigl\lVert \mathbb E_{y\sim\nu}U_y^* U_z B U_y\bigr\rVert _{\mathrm{av}}^2
+   \ll r_0^{-1/2}.
+\]
+\noindent\emph{Fixing the tests.} With $\nu$ now fixed, sample $x_1,\ldots,x_k$ independently from $\mu$. For $a\ne b$ the difference $x_b^{-1}x_a$ has law $\omega$. Replacing its matrix by $U_{x_b}^*U_{x_a}$ changes the inner average by at most $C_1\epsilon$ in operator norm, hence also in $\norm{\cdot}_{\mathrm{av}}$. The two averages have norm at most $C_1$, so their squared norms differ by at most $2C_1^2\epsilon$. For $a=b$ the bound $\norm{D'_{aa}}_{\mathrm{av}}\Le C_1$ suffices. By linearity of expectation,
+\[
+ \mathbb E_{x_1,\ldots,x_k}\sum_{a,b}\norm{D'_{ba}}_{\mathrm{av}}^2
+  \ll k+k^2(r_0^{-1/2}+\epsilon)\ll k,
+\]
+since $k^2 r_0^{-1/2}=O(1)$. Choose one realization with squared sum at most its expectation. No independence between different pairs was used.
+\end{proof}
+\fi
+
+\section{Commuting subgroups and entropy}\label{sec:pp-13-5}
+\ifoutline\else
+We turn the bound on the averaged differences into an entropy increase. This time we act on $\mathbb C^d$ with an extra register for the tests. The commutation of the lifted subgroups will allow us to use just the second product in \eqref{eq:random-products}.
+
+% PP Pseudo-Proofs/13_charges/5_commuting.md#13_charges/5_commuting::lem::entropy_gain
+\begin{lemma}\label{lem:13-5-entropy-gain}
+Let $L=\mathcal P(L)\ne1$ with symmetric generators $1\in F\subseteq B_{P^{10}}$. With the parameters in \eqref{eq:test-parameters} there are $x_1,\ldots,x_k\in F^{P^{50}}$ with the following property. Let $e_1,\ldots,e_k$ be the standard basis of the label register $\mathbb C^k$. Write $X_a=U_{x_a}$ and set
+\[
+ Vv=\frac1{\sqrt k}\sum_a e_a\otimes X_a v,\qquad
+ \Omega=VV^*/d,\qquad \widehat U=I_k\otimes U.
+\]
+Then $V$ is an isometry, $\Omega$ has marginal $I/d$ on $\mathbb C^d$, and $S(\Omega)=\log d$. For $g$ drawn in $L$ with the law of Lemma~\ref{lem:13-1-translation}, put $\bar\Omega=\mathbb E_g\widehat U_g^*\Omega\widehat U_g$. Then
+\begin{equation}\label{eq:commuting-increase}
+ S(\bar\Omega)-\log d>\eta\log k,\qquad
+ \eta=\frac1{10C_1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the matrix $B$, the law $\nu$ and the tests $x_a$ from Proposition~\ref{prop:13-4-test-words}. Orthogonality of the labels gives $V^*V=k^{-1}\sum_a X_a^*X_a=I$. Thus $\Omega$ is a rank $d$ projection divided by $d$, with entropy $\log d$. The sum of its diagonal blocks is $(kd)^{-1}\sum_a X_a X_a^*=I/d$.
+
+Suppose that $S(\bar\Omega)-\log d\Le\eta\log k$. Since $\Omega\preceq I/d$ and $k\Ge2$ for large indices, apply Lemma~\ref{lem:13-1-cut} in $L$. It gives a matrix $Q'$ on $\mathbb C^k\otimes\mathbb C^d$ with
+\[
+ \begin{gathered}
+  0\preceq Q'\preceq I,\qquad
+  \operatorname{tr}Q'\Le d\sqrt k,\qquad
+  \operatorname{tr}(Q'\Omega)\Ge 1-2\eta,\\
+  \norm{[Q',\widehat U_x]_{\mathrm{add}}}\Le P^{-5}
+              \qquad(x\in L\cap B_{P^{100}}).
+ \end{gathered}
+\]
+In particular this holds for every $x_a$ and every $y$ in the support of $\nu$, since $F^{P^{50}}\subseteq B_{P^{60}}$ by the length bound for $F$.
+
+For each such $y$ define
+\[
+ V_y=\widehat U_y^* V U_y,\qquad
+ A_y=V_y^*Q' V_y,\qquad B_y=U_y^*B U_y.
+\]
+We have $0\preceq A_y\preceq I$ and
+\[
+ \tau(A_y)=\operatorname{tr}(\widehat U_y Q'\widehat U_y^*\Omega)
+        \Ge 1-2\eta-P^{-5}.
+\]
+Here the commutator bound controls the change of $Q'$ in operator norm, and $\Omega$ has trace one. Since $\tau(B_y)=1$ and $B_y\preceq C_1 I$,
+\[
+ \begin{aligned}
+  1-\tau(B_y A_y)
+     &=\tau\bigl((I-A_y)^{1/2} B_y (I-A_y)^{1/2}\bigr)\\
+     &\Le C_1\tau(I-A_y)\Le C_1(2\eta+P^{-5}).
+ \end{aligned}
+\]
+Thus $\tau(B_y A_y)\Ge4/5-C_1P^{-5}$ for each $y$, without any commutation assumption on this pair.
+
+Write $Q'_{ba}$ for the block of $Q'$ in row $b$, column $a$, and put $R_{y,a}=U_y^*X_a U_y$. Each block commutes to within $P^{-5}$ with $X_b,U_y$ and their adjoints, by taking blocks in the commutator bound and its version for inverse unitaries. Consequently $\norm{[Q'_{ba},R_{y,b}^*]_{\mathrm{add}}}\Le3P^{-5}$. Expanding in the label basis and then using cyclicity of trace gives
+\[
+ \begin{aligned}
+  \tau(B_y A_y)
+    &=\frac1k\sum_{a,b}\tau(B_y R_{y,b}^* Q'_{ba} R_{y,a})\\
+    &=\frac1k\sum_{a,b}\tau(Q'_{ba} R_{y,b}^* R_{y,a} B_y)
+                           +O(C_1 kP^{-5}).
+ \end{aligned}
+\]
+Indeed the cost for each summand before division by $k$ is at most $3C_1P^{-5}$. Using the same $y$ in both $B_y$ and $A_y$ gives the identity
+\[
+ R_{y,b}^* R_{y,a} B_y=U_y^* X_b^* X_a B U_y.
+\]
+The matrix $Q'$ is fixed when averaging this equality. With $D'_{ba}$ as in \eqref{eq:test-differences} we obtain
+\[
+ \mathbb E_{y\sim\nu}\tau(B_y A_y)
+       =\frac1k\sum_{a,b}\tau(Q'_{ba}D'_{ba})+O(C_1 kP^{-5}).
+\]
+The blocks satisfy
+\[
+ \sum_{a,b}\norm{Q'_{ba}}_{\mathrm{av}}^2
+    =\frac{\operatorname{tr}(Q'^2)}d
+    \Le \frac{\operatorname{tr} Q'}d\Le\sqrt k.
+\]
+Apply Hilbert--Schmidt Cauchy--Schwarz to the arrays of $(Q'_{ba})^*$ and $D'_{ba}$. The sum divided by $k$ is bounded in modulus by $k^{-1}(\sqrt k)^{1/2} O(\sqrt k)=O(k^{-1/4})$. Since $k\to\infty$ and $kP^{-5}=o(1)$, this contradicts the uniform lower bound $4/5-C_1P^{-5}$.
+\end{proof}
+
+For a subgroup certificate in a quotient we take the residual of a group generated by short lifts. Centralization modulo the kernel lifts to exact centralization because the later residual is perfect.
+
+% PP Pseudo-Proofs/13_charges/5_commuting.md#13_charges/5_commuting::prop::commuting
+\begin{proposition}\label{prop:13-5-commuting}
+Use the fixed original model and fix a constant $C>0$. Consider any finite subchain
+\[
+ G\Ge H_1\Ge H_1'\Ge H_2\Ge H_2'\Ge\cdots
+      \Ge H_s\Ge H_s',\qquad 0\Le s\Le CW.
+\]
+At each selected pair put
+\[
+ D_i=\mathcal P(H_i),\qquad D_i'=\mathcal P(H_i'),\qquad
+ q_i:H_i\longrightarrow Q_i=H_i/C_{H_i}(D_i).
+\]
+Suppose each $Q_i$ contains a subgroup $K_i$ such that
+\[
+ K_i\notin\mathcal C,\qquad [K_i,q_i(D_i')]=1.
+\]
+Suppose each $K_i$ has a generating set whose members have representatives in $H_i\cap B_{P^9}$. Then, uniformly for sufficiently large indices,
+\begin{equation}\label{eq:cert-count}
+ s\ll W/\ell.
+\end{equation}
+The pairs may omit intervening steps. If a step passes through an intermediate full inverse image, we may use that intermediate subgroup as $H_i$, taking $K_i$ in its quotient and the subsequent subgroup as $H_i'$. Such a step contributes one pair.
+
+If positive numbers $f_i,b_i'$ attached to the selected steps satisfy $b_i'\Ge f_i/(4M^3)$, then
+\[
+ \sum_{i=1}^s\max\{0,\log(f_i/b_i')\}\ll W.
+\]
+\end{proposition}
+\begin{proof}
+\emph{Lifting the subgroups.} We may assume $s\Ge1$. Choose the indicated lifts for a generating set of $K_i$ and let $R_i\Le H_i$ be the subgroup they generate. We may include inverses and $1$. Set $L_i=\mathcal P(R_i)$. By Lemma~\ref{lem:11-1-functoriality},
+\[
+ q_i(L_i)=\mathcal P(K_i)\ne1,\qquad
+ L_i=\mathcal P(L_i)\Le D_i,\qquad D_i'\Le D_i.
+\]
+Indeed $K_i/\mathcal P(K_i)\in\mathcal C$, so a trivial residual would contradict $K_i\notin\mathcal C$. Also $D_i'$ is perfect and $q_i(R_i)=K_i$ centralizes $q_i(D_i')$. By Lemma~\ref{lem:11-1-centralizers}, every element of $R_i$ centralizes $D_i'$ in $G$. For $j>i$, monotonicity gives $L_j\Le \mathcal P(H_j)\Le D_i'$, hence
+\[
+ [L_i,L_j]=1.
+\]
+This proof only uses the displayed inclusions of original subgroups. In particular a certificate obtained between two successive quotient maps is used in the layer where it holds. If its successor is replaced by a smaller original subgroup, the successor residual can only decrease.
+
+We have $h(R_i)\Le Y$ by Lemma~\ref{lem:10-1-slack}. By Lemma~\ref{lem:11-1-generation}, $L_i$ has a symmetric generating alphabet $F_i$ containing $1$, whose elements have length at most $Y^{O(1)}$ in the chosen lifts. Their original lengths are at most $P^9Y^{O(1)}\Le P^{10}$. Thus each $L_i,F_i$ satisfies the hypotheses for the test words.
+
+\noindent\emph{A product on the original space.} Use Lemma~\ref{lem:13-5-entropy-gain} separately for each $L_i$. Fix the tests and denote the resulting isometry and state by $V_i,\Omega_i$. All use the same $d$-dimensional model and the same $k=\lfloor W^{1/20}\rfloor$. Draw independent $g_i\in L_i$ according to Lemma~\ref{lem:13-1-translation}, each of length at most $P^{110}$. Form the actual matrix products, in decreasing index order from left to right,
+\[
+ G_i=\pi_*(g_i),\qquad Z_{s+1}=I,\qquad Z_i=Z_{i+1}G_i.
+\]
+Take the other family of choices in Definition~\ref{def:13-1-products} to be trivial. By Lemma~\ref{lem:13-1-increments},
+\[
+ \Delta_{H,i}=S(J(Z_i))-S(J(Z_{i+1}))\Ge0,\qquad
+               \sum_i\Delta_{H,i}\Le 2\log d.
+\]
+\noindent\emph{The action of later factors.} Fix $i$ and write $X_a=\pi_*(x_a)$ for its test matrices. For $j>i$ we have $x_a g_j=g_j x_a$. Their lengths sum to at most $P^{60}+P^{110}$, within the original domain. Applying the product rule in both orders gives $\norm{G_j X_a-X_a G_j}\Le2\epsilon$. Moving $X_a$ through the product $Z=Z_{i+1}$ costs at most $2s\epsilon$. Thus for every unit vector $v$,
+\[
+ \norm{(\widehat Z V_i-V_i Z)v}^2
+    =\frac1k\sum_a\norm{(Z X_a-X_a Z)v}^2
+    \Le (2s\epsilon)^2.
+\]
+The states $\widehat Z\Omega_i\widehat Z^*$ and $\Omega_i$ are the respective averages of the rank-one projections onto corresponding columns of $\widehat Z V_i$ and $V_i Z$. Their trace norm distance is at most $4s\epsilon$ by \eqref{eq:vector-trace}. Conjugating by $\widehat Z^*$ preserves this distance, so for every possible suffix
+\[
+ \norm{\widehat Z^*\Omega_i\widehat Z-\Omega_i}_1
+               \Le4s\epsilon\Le P^{-1}.
+\]
+Here $s\Le CW$ and $\epsilon=P^{-10^7}$, making the bound uniform over the chosen subchains.
+
+\noindent\emph{Summation.} The state $\Omega_i$ has marginal $I/d$ and entropy $\log d$. For $\bar\Omega_i=\mathbb E_{g_i}\widehat G_i^*\Omega_i\widehat G_i$, combine \eqref{eq:commuting-increase} with Lemma~\ref{lem:13-1-suffix} at error $P^{-1}$. This gives
+\[
+ \eta\log k < S(\bar\Omega_i)-\log d
+      \Le \Delta_{H,i}+2kdP^{-1}\log(eP).
+\]
+Here $\eta=\gamma_*/20$ is fixed. By Definition~\ref{def:10-2-mother} and Lemma~\ref{lem:10-1-slack}, $d\Le Y^2=P^{o(1)}$, so the error is $o(1)$. Since $\log k=\ell/20+o(1)$, each increment is at least $(\eta/2)\log k$ for sufficiently large indices. Therefore
+\[
+ s\Le\frac{4\log d}{\eta\log k}\ll \frac W\ell.
+\]
+Finally each positive logarithmic loss is at most $\log(4M^3)=O(\ell)$ by \eqref{eq:chain-length}. This applies to the loss across a whole step even when the certificate is taken at an intermediate subgroup. Summing over the pairs and using \eqref{eq:cert-count} gives the second bound.
+\end{proof}
+\fi
+
+\section{The loss at a centralizer passage}\label{sec:pp-13-6}
+\ifoutline\else
+We return to the states of Chapter~\ref{ch:states}. A nonidentity element of original length at most $P^9$ centralizing the table supplies a strict witness for the passage. When the decrease loses a large fraction of the logarithmic table size we will also use a family of powers. The powers can be chosen after the transition itself has been fixed.
+
+% PP Pseudo-Proofs/13_charges/6_decreases.md#13_charges/6_decreases::def::cost
+\begin{definition}\label{def:13-6-cost}
+Assign a number $\beta\Ge0$ to each transition in a collection on the sequence. We call these numbers loss parameters if the following conditions hold. Every transition carries a strict witness, and its input and output logarithmic table sizes satisfy
+\begin{equation}\label{eq:loss-parameter}
+ \log^+(b/b')=O(1+\beta),
+ \qquad \log^+u=\max(0,\log u).
+\end{equation}
+Along every subsequence of indices with one of these transitions chosen at each index and $\beta\to\infty$, there are eventually families as in Definition~\ref{def:13-3-family} for the actual table $T$ used to form $H'=q^{-1}(\langle T\rangle)$, with
+\begin{equation}\label{eq:power-conditions}
+ \begin{gathered}
+          \log k\gg\beta,\qquad k=P^{o(1)},\qquad w=10\log k,\\
+          w^2+w\Gamma=o(F),\qquad h(V_{w^6})=F+o(F).
+ \end{gathered}
+\end{equation}
+All constants in the bounds with $O$ and $\gg$ are uniform in the collection. The conditions on a subsequence concern the same transitions and the same tables throughout. A bounded loss parameter needs no family.
+\end{definition}
+
+% PP Pseudo-Proofs/13_charges/6_decreases.md#13_charges/6_decreases::lem::centralizer
+\begin{lemma}\label{lem:13-6-centralizer}
+Let the current state satisfy \eqref{eq:query}. Suppose $0<t\Le U_*$ and $T=T^{-1}\ni1$ satisfies
+\[
+ T\subseteq D_t\cap C_Q(x),\qquad 1\ne x\in Q,\qquad |x|\Le P^9.
+\]
+Let $L=\langle T\rangle$. If $h(\rho_L(T))>0$, one can take the state on $H'=H_L$ with $A'=\rho_L(T)$, $r'=rt$ and $\delta'\Le\delta$. It has a strict witness at $H$, namely $x$.
+\end{lemma}
+\begin{proof}
+All elements of $T$ have representatives of length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By Lemma~\ref{lem:12-1-projection} the data on $H_L$ are admissible. Each element of $A'$ has a lift through $T$ and the representative belongs to $H_L$. Apply Lemma~\ref{lem:12-1-transfer} with $w=v$. Since $x$ centralizes all of $L$, it centralizes $q(D_L)$ as required in Definition~\ref{def:12-2-certificate}.
+\end{proof}
+
+To verify \eqref{eq:power-conditions} we can change the unit of length. We only need control of the volume and centralizers on an interval of radii that contains the powers and the conjugators.
+
+% PP Pseudo-Proofs/13_charges/6_decreases.md#13_charges/6_decreases::lem::rescale
+\begin{lemma}\label{lem:13-6-rescale}
+In an admissible quotient, suppose on a subsequence that $T\subseteq C_Q(x)$, $\operatorname{ord}(x)\Ge k\to\infty$, $k$ integral and $k=P^{o(1)}$. Let $(B_s')$ be increasing balls in $Q$ with $x\in B_a'$ for some $a>0$. Write $w=10\log k$. Suppose some $c\Ge10kaw^6$ satisfies, with $F_0=h(B_a')$,
+\[
+ \begin{aligned}
+ B_c'&\subseteq q(\Omega_{P^{100}}),&
+ h(B_c')&=F_0+o(F_0),\\
+ w^2+w\max_{1\ne z\in B_c'}h(C_Q(z)\cap B_c')&=o(F_0).
+ \end{aligned}
+\]
+Then $V_s=B_{10kas}'$ gives a family for $T$ with $k$ labels and with $w^2+w\Gamma=o(F)$ and $h(V_{w^6})=F+o(F)$.
+\end{lemma}
+\begin{proof}
+Use $1,x,\ldots,x^{k-1}$, all distinct and contained in $V_{1/10}$, and apply Definition~\ref{def:13-3-family}. Since $V_{w^6}\subseteq B_c'$, the centralizer maximum $\Gamma$ is bounded by the maximum in the hypothesis. Thus $w^2+w\Gamma=o(F_0)$. In particular $\Gamma+4\log k<F_0\Le h(V_{1/10})$ eventually. Moreover $F_0\Le F\Le h(V_{w^6})\Le h(B_c')$, giving the two estimates.
+\end{proof}
+\fi

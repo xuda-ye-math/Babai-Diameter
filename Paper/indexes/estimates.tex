@@ -1,53 +1,57 @@
 \IndexHeading{Index of estimates}{index:estimates}
 \begin{EstimateList}
-\EstimateBlock{Diameter, displacement and short lifts}
+\EstimateBlock{Diameters and local models}
 \Estimate{Alternating groups}{Every generating set, $n\Ge5$}{$\Delta(A_n)\Le n^c$}{prop:alternating}
-\Estimate{Uniform diameter}{Every generating set of a nonabelian finite simple group}{$\log\Delta(G,S)\Le C(\log X)^{3/2}$ for $X=\lceil\log|G|\rceil$}{thm:uniform}
-\Estimate{Displacement}{Symmetric generators containing $1$}{$\sqrt2 D_0(S)\Le\Delta(G,S)$ and $\Delta(G,S)\Le200X D_0(S)$}{lem:12-comparison}
-\Estimate{Local model}{Local volume bound and conditions on normal subgroups}{Operator error at most $Q^{-9}$ and dimension $O(1+h/\log Q)$}{prop:27-local-model}
-\Estimate{Small support}{Support at most $2^{-16}a$ on $A\subseteq B_s$}{$\log|A|\Le 2+\tfrac34 H(3s+6t_0)$}{prop:32-count}
-\Estimate{Simple section}{Soluble kernel and short lifts in a separated model}{Nontrivial complex representation of degree at most $2d^2$}{prop:46-simple-section}
-\Estimate{Small factors}{Total log order or transitive degree at most $X$}{Polynomial diameter for direct products of small factors and for transitive permutation groups}{lem:61-small}
-\Estimate{Socle generators}{Quotient by the soluble radical}{Lifts of length at most $Q^{1/10}$ generating the socle modulo the radical}{lem:63-base}
-\EstimateBlock{Commutators, ranks and coefficients}
-\Estimate{Trace gap}{Separation and a simultaneous conjugation test}{Absolute trace gap $10^{-36}/4$ in dimension at most $3d$}{prop:72-trace-gap}
-\Estimate{Centralizer chains}{A model with trace gap on a sufficiently large ball}{At most $256\gamma^{-2}\log d$ strict drops}{lem:73-short-chain}
-\Estimate{Commuting set}{Small coefficients on left differences}{Log size at most $O((1+du^2)\log(2d))$}{cor:91-gram}
-\Estimate{Rank compression}{Words at rank distance at most $p$ from $I$}{Rank distance at most $r$ for short products of conjugates of differences in a subset}{lem:105-rank-compression}
-\Estimate{Centralizer section}{$\Gamma\Le C_P(x)$ and a large socle factor of $\Gamma/\operatorname{Rad}\Gamma$}{Natural dimension at most $n-p(x)$}{lem:121-central-dimension}
-\Estimate{Two moments}{Nearly constant log volume, small centralizers and an absolute trace gap}{Small coefficients on nonidentity elements of $V_2$ and a dimension obstruction}{prop:133-detection}
-\Estimate{Projection}{Nearly constant log volume and small centralizers off a small exceptional set}{One coordinate with at least three quarters of the initial log size}{lem:133-projection}
+\Estimate{Uniform diameter}{Nonabelian finite simple $G$, $X=\lceil\log|G|\rceil$}{$\log\Delta(G)\Le C\log X\log\log X$}{thm:uniform}
+\Estimate{Local model}{Local volume and normal closure conditions}{Error at most $Q^{-9}$ and dimension $O(1+h/\log Q)$}{prop:27-local-model}
+\Estimate{Simple section}{Local matrix and volume bounds, short lifts of nonabelian simple $T$, $U_S^{(a_X)}=1$}{Nontrivial representation over $\mathbb C$ of degree at most $2d^2$}{prop:46-simple-section}
+\Estimate{Difference kernel}{Three finite nonempty sets}{$N-\mathbf1\mathbf1^\top\succeq0$}{lem:52-three-sets}
+\Estimate{Simple factors}{Nonabelian finite simple $T$}{$\log\Delta(T)\ll(\log|T|)^{.35}$}{lem:6-1-power}
+\Estimate{Direct product}{$l$ nonabelian simple factors $T_i$}{$\Delta(E)\ll l^3 r\max_i\Delta(T_i)$}{lem:5-1-product}
+\Estimate{Transitive groups}{Permutation degree $n$}{$\Delta(F)\Le n^C$}{lem:5-1-transitive}
+\EstimateBlock{Traces, centralizers and coefficients}
+\Estimate{Trace gap}{Averaging, scalar separation and the simultaneous test}{Absolute trace gap $10^{-36}/4$ in dimension at most $3d$}{prop:72-trace-gap}
+\Estimate{Centralizer chains}{Gap $\gamma$, $100\omega\Le\gamma$, $m$ strict drops and $R\Ge2u+4mv$}{$m\Le256\gamma^{-2}\log d$}{lem:73-short-chain}
+\Estimate{Soluble subgroup}{Local matrix and volume bounds, short $B$, depth at most $a_X$}{$h(B)\ll d$}{lem:7-1-soluble-table}
+\Estimate{Simple factors with short lifts}{Local matrix and volume bounds, $U_S^{(a_X)}=1$, fixed trace gap}{$B(P)\ll_\gamma\log^2(2d)$}{lem:7-2-visible-size}
+\Estimate{Two moments}{Slow growth, vector error bound, initial state with density at most one and a gap, small centralizers on $V_L$}{A state with absolute coefficients at most $2e^{-w}$ on $V_2$ away from $1$}{prop:133-detection}
+\Estimate{Linear groups}{Soluble section $L$ of $\operatorname{GL}_d(q)$}{$\operatorname{dl}L\Le40\log_2(2d)$}{lem:9-1-linear-depth}
 \pagebreak
-\EstimateBlock{Soluble groups, measurements and flags}
-\Estimate{Derived length}{Soluble permutation action with the stated movement and independence bounds}{$\operatorname{dl}G\ll_\kappa W^{2/3}\log^{1/3}(2+W)$}{prop:15-5-depth}
-\Estimate{Normal closure}{Specified perfect $P$, soluble normal $A$ and a model on $V_{rQX^{300}}$}{$A\cap V_{rQX^{29}}\subseteq C_T(P)$}{prop:21-7-centralize}
-\Estimate{Cover by cosets}{Soluble normal $U$ in a group with a local model}{Covers of $gU\cap Y^{\lfloor X^{1000}\rfloor}$ by cosets of one $D$ with $\operatorname{dl}D=o(W)$}{prop:17-1-cover}
-\Estimate{Extraction}{Soluble group, trace gap and a bound on $d/b$}{Commuting set of log size $\gg_\gamma b/\log^2(2+d/b)$}{lem:17-1-abelian}
-\Estimate{Diagonalization}{Commuting family and a projection with small commutators}{One basis diagonalizing all corrected matrices for the family}{lem:18-1-joint}
-\Estimate{Spectral cuts}{Unitary whose tensor action almost commutes with the measurement}{Commutator bounds for $R,Q,E_h$}{lem:22-13-cuts}
-\Estimate{Joint recovery}{A commuting set satisfying the activity bound}{Phase and column data in one basis}{prop:22-20-joint}
-\Estimate{Column differences}{Retained blocks of total rank $r$}{Control of differences at log cost at most $h_*+r e^{C_w\mathcal H}$}{prop:23-2-columns}
-\Estimate{Soluble subsets}{Two models, trivial radical and the automorphism conditions}{$h(Y)< F/K^{.12}$ when $Y\subseteq V_1$ generates a soluble subgroup}{lem:23-3-ordinary}
-\Estimate{Initial scale}{Trivial radical, one model and derived length $o(\log M)$}{The same bound on soluble samples at the initial scale}{prop:23-3-starter}
-\Estimate{Lifting on a flag}{Flag length at most $K^{2/3}$ and control at the stated radius}{A word with nontrivial image and rank at most $144^2$ times the sum on the layers}{prop:24-7-whole-flag}
-\EstimateBlock{Comparison and restriction}
-\Estimate{Section volume}{$D_J\Ge DX^{-c}$ for an eligible section of $P$}{$\log h(V'_r)\Le k-\log(B/b)+L(c+\log r/K)$}{lem:25-1-comparison}
-\Estimate{Support in $P$}{$1\ne x\in V_{DX^{-7\mathscr R}}$}{$p(x)\Ge nK^{-1.01}$}{lem:25-2-windows}
-\Estimate{Quotient volume}{Table at the smaller radius generates the subgroup}{$h(B_N(r'))\Le h(\alpha_\Gamma Y(r'))+O(E)$}{lem:25-8-volume}
-\Estimate{Total rank}{Successive charges larger than $\sigma\rho$}{$O(u/\sigma)$ charges at each rank level}{prop:26-6-sum}
-\Estimate{Change of level}{Reduction and a flat interval}{Sample of log size at least $b/(2\lambda^2)$ and rank control on the return}{prop:27-5-passage}
-\Estimate{Initial volume}{Nonabelian finite simple group of log order at most $X$}{A ball of polynomial radius covers the group or has $\log h\Ge K^{.525}$}{prop:28-9-initial}
+\EstimateBlock{Quotients and the cost of a subgroup}
+\Estimate{Original group}{Sequence with $\lambda\to\infty$, fixed $a,b$}{Model on $B_{P^a}$ of error at most $P^{-b}$ and dimension at most $Y^2$}{prop:10-2-prepayment}
+\Estimate{Quotient model}{Admissible quotient and ambient model}{Dimension within $d^2$ of $d^6$ and absolute trace gap at least $\gamma_*/4$}{prop:11-2-quotient-model}
+\Estimate{Short conjugates}{Admissible quotient, short generators and short $z\ne1$}{$O(W^4\log(2W))$ conjugates of $z$ generate a group outside $\mathcal C$}{prop:11-4-sparse}
+\Estimate{Change of center}{Passages with short lifts and displacement at most $t$ at $w$}{$r'=rt$, $\delta'\Le\delta+r\norm{w-v}$}{lem:12-1-transfer}
+\Estimate{Width}{Any state}{$1\Le\omega(D)<M$}{lem:12-3-range}
+\Estimate{Disjoint elements}{Pair in $A^a$, $a+2b_0\Le U_*$ and the query bound}{$\omega(D')\Le\omega(D)/2$}{lem:12-3-width-drop}
+\Estimate{Entropy sums}{The two random products}{Each sum of entropy increments is at most $2\log d$}{lem:13-1-increments}
+\Estimate{Ordered labels}{Commutation and state bounds for ordered subgroups}{$\sum_i\log k_i\Le80C\log d$}{prop:13-2-labels}
+\Estimate{Powers}{Nested passages and uniform size conditions}{$\sum_i\log k_i=O(W)$}{prop:13-3-powers}
+\Estimate{Subgroup certificates}{Nested pairs, $K_i\notin\mathcal C$ with short generators, $[K_i,q_i(D_i')]=1$}{At most $O(W/\ell)$ pairs in a list of length $O(W)$}{prop:13-5-commuting}
+\EstimateBlock{Orders, derived length and orbits}
+\Estimate{Random difference}{Ball, centralizer, rank and state bounds, $2\Le t\Le K$}{Probability of order $t$ at most $\exp(-cF/t)$}{prop:14-2-pair}
+\Estimate{Two word balls}{Small table, query and volume bounds, no disjoint pair in $A^L$}{A transition with a loss parameter, $r'=rR$ and $\delta'\Le\delta$}{prop:15-4-low-step}
+\Estimate{Derived length}{Large subset with short differences generating a soluble group, under the growth bound}{A subset retaining a fraction $1-(\log P)^{-6}$ of the log size and giving depth at most $10^7\ell$}{prop:16-5-table-depth}
+\Estimate{Permutations}{Distinct permutations of $D$ points with soluble labels and the short relation bounds}{$h(\mathcal B)\ll D$}{prop:17-1-permutations}
+\Estimate{Soluble packing}{Depth and chain bounds, small leakage at rank $d$, gap $\delta$}{$h(E)\ll_{c_0} d(1+\log(1/\delta))$}{prop:17-2-packing}
+\Estimate{Small coefficients}{Growth, projection and density bounds, coefficients at most $W^{-40}$ in modulus on $D_{R^{.01}}\setminus\{1\}$}{$\kappa(T)=o(f/W)$ for $\varnothing\ne T\subseteq D_{R^{.003}}$}{prop:17-4-small-loss}
+\Estimate{Common orbit}{Nontrivial soluble group of log order at most $Z$ with the stated local model}{Some $1\ne z\in\Sigma^{Z^{277}}$ has $h(z^\Sigma)\ll tw^2$}{prop:18-4-common-orbit}
 \pagebreak
-\EstimateBlock{One orbit and the final iteration}
-\Estimate{Orbit model}{Active representative of a support class}{Absolute trace gap $\gamma_+$ with $\log(2+d_+/f)=O(L)$}{lem:29-2-orbit}
-\Estimate{Orbit center}{Active block representative}{An orthogonal action with a Gaussian sum bound and soluble coset covers in $L_i$}{prop:29-4-center}
-\Estimate{Separation}{Projection from the smoothed orbit}{Separation from unit scalars for nonidentity short words}{prop:30-3-separation}
-\Estimate{Commuting families}{Large simple images and one model}{At most $O_\gamma(1)$ mutually commuting tables}{prop:30-4-parallel}
-\Estimate{Short action}{Active representative of a retained block}{Trace gap $1/640$ on a projection of rank at most $5f\exp(K^{.109})$}{prop:30-8-models}
-\Estimate{Soluble cosets}{Passing table, $D_0$ soluble}{$|\Sigma^{e(.492)}\cap xD_0|<\exp(f/K^{.119})$}{prop:30-9-cosets}
-\Estimate{Centralizers}{Nearly constant log volume on an active orbit}{The bounds for $C(y)$ and $q_{\langle C(y)\rangle}C(y)$ cannot both hold uniformly in $y$}{lem:31-1-obstruction}
-\Estimate{One coordinate}{A passing trial}{An admissible high or low step}{prop:33-1-progress}
-\Estimate{Small dimension}{A violating extremal pair with $k>K^{.524}$}{Exclusion of $\log n\Le20a$}{prop:33-2-small}
-\Estimate{Iteration}{Any valid prefix}{The log of the largest quotient radius required, including the next operation, is $o(K/\sqrt{\ell})$}{lem:34-2-prefix}
-\Estimate{Return}{Eligible pair $(T,J)$ at large $Z$}{$\log D_J\Le\Phi(T,h(J))$ by the support bound in $P$}{prop:34-3-impossible}
+\EstimateBlock{Paths and conjugation}
+\Estimate{Segment projection}{Equivariant path under the increment bound}{$\operatorname{rank}\Pi_b\ll J/\log R$ and $\norm{(I-\Pi_b)C_b}_2\Le R^{-87}\sqrt J$}{prop:19-3-paths}
+\Estimate{Random direction}{Subgaussian direction and local derivative estimates}{Linearization error at most $sR^{-95}$ in $L^2$}{prop:19-4-linearization}
+\Estimate{One column}{$\norm{C},\norm{w}\Le1$ and $\norm{C(U_y-I)}_2\Le\varepsilon$ on $B$}{Log size loss at most $1/\tau+\log2$ and diameter at most $4\sqrt{d_0}$}{lem:20-1-column}
+\Estimate{Two segments}{Admissible conjugates, bounded list and $h(Y_0^N)\Le1.001f$ if $f>R^4$}{Log size loss at most $f/R^2$ and displacement at most $sR^{-3}$}{prop:20-2-contract}
+\Estimate{No separation}{Large table, no disjoint pair and no separating segment}{Subgroup certificate or contraction by $R^{1/3-m}$}{prop:20-5-contraction}
+\EstimateBlock{Centralizers on a separating segment}
+\Estimate{Compression}{Separating projection of rank $d$}{$\tfrac14 fR^{-180}<d\ll f/(j\ell)$}{lem:21-1-compression}
+\Estimate{Large intersection}{$\Gamma_{.08}\Ge .1f$}{$b'\Ge .05f$, $r'=rR^{.08}$}{prop:21-2-large}
+\Estimate{Intermediate size}{$\Gamma_{.08}<.1f$ and $\Gamma_{.04}\Ge\eta f$}{$b'\Ge f e^{-\beta}/2$ with $\beta=\log(f/\Gamma(u))$}{prop:21-3-medium}
+\Estimate{Small intersections}{$\Gamma_{.08}<.1f$ and $\Gamma_{.04}<\eta f$}{$b'\gg f/k$ with $\beta=\log k$ and $r'=rR^{.003}$}{prop:21-6-small-step}
+\EstimateBlock{Iteration}
+\Estimate{Number of steps}{Any prefix}{Fewer than $M$ strict steps and at most $\log_2 M$ width reductions}{lem:22-2-counts}
+\Estimate{Total log loss}{Strict steps in any prefix}{$\sum_i\log^+(b_i/b_{i+1})\ll W$ over these steps}{prop:22-2-totals}
+\Estimate{Radius}{Any prefix of length $\nu$}{$\log r_\nu+s_\nu\Lambda\Le C_1 jW\ell$}{lem:22-3-balance}
+\Estimate{Next query}{Final state of any prefix}{$r_\nu U_*+2\delta_\nu\Le P^{o(1)}$}{prop:22-3-legal}
+\Estimate{Finiteness}{Fixed sufficiently large index of the sequence}{$r_\nu\Ge1/|G|$ and a finite bound on prefix length}{lem:22-4-finite}
 \end{EstimateList}
