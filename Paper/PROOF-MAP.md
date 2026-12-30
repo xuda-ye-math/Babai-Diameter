@@ -67,7 +67,7 @@
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
 | [6.1　Diameter estimates](chapters/06-diameter.tex#L6) | [5·1](../Pseudo-Proofs/5_diameter/1_bounds.md) | 5 | 2 |
-| [6.2　Lifts of socle generators](chapters/06-diameter.tex#L69) | [5·2](../Pseudo-Proofs/5_diameter/2_socle.md) | 4 | 2、4 |
+| [6.2　Lifts of socle generators](chapters/06-diameter.tex#L68) | [5·2](../Pseudo-Proofs/5_diameter/2_socle.md) | 4 | 2、4 |
 
 ### [7　Trace estimates and centralizer chains](chapters/07-traces.tex)
 

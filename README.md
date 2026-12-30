@@ -6,7 +6,7 @@
 
 ## English
 
-**28 December 2026.** How many letters from a generating set $S$ and its inverses suffice to express every element of a finite group $G$? The least such bound is the undirected Cayley diameter $\Delta(G,S)$. Write $\Delta(G)$ for its maximum over generating sets. All logarithms are natural.
+**30 December 2026.** How many letters from a generating set $S$ and its inverses suffice to express every element of a finite group $G$? The least such bound is the undirected Cayley diameter $\Delta(G,S)$. Write $\Delta(G)$ for its maximum over generating sets. All logarithms are natural.
 
 **[Proposition 1](Paper/main.pdf#page=11) (Thomas and Eberhard).** There is an absolute constant $c$ such that $\Delta(A_n)\le n^c$ for every $n\ge5$.
 
@@ -28,7 +28,7 @@ The [proof of Theorem 1](Paper/main.pdf#page=239) uses Proposition 1 and the cla
 
 | Result for all nonabelian finite simple groups | Diameter bound |
 | --- | --- |
-| [Eberhard, 26 December 2026](https://github.com/seaneberhard/finitary-gromov-lean/blob/f707bada76d75802e905ea557ca57d7bdc76d298/powergap/PowerGap/Main.lean#L19-L34) | $\exp(O(X^{2511/7511}))$ |
+| [Eberhard, 29 December 2026](https://github.com/seaneberhard/finitary-gromov-lean/blob/611c4f294055034aa5809372280baa459969198e/powergap/PowerGap/UniformIndex.lean#L32-L58) | $\exp(X^{1/4+o(1)})$ |
 | [Lean proof assuming CFSG](Lean/BabaiDiameter/Main.lean#L13-L18) | $X^{O(\log X)}$ |
 | [**Theorem 1, unconditional**](Paper/main.pdf#page=239) | $X^{O(\log\log X)}$ |
 | Babai’s conjecture | $X^{O(1)}$ |
@@ -64,7 +64,7 @@ The [proof reader](Pseudo-Proofs/dependencies.html) includes the [92 proof modul
 
 **有限单群的拟多项式直径界**
 
-**2026 年 12 月 28 日更新。** 给定有限群 $G$ 和生成集 $S$，至少允许用多少个来自 $S\cup S^{-1}$ 的字母，才能写出群中的任意元素？这个数就是无向 Cayley 图的直径 $\Delta(G,S)$。记 $\Delta(G)$ 为它在所有生成集上的最大值。下文均取自然对数。
+**2026 年 12 月 30 日更新。** 给定有限群 $G$ 和生成集 $S$，至少允许用多少个来自 $S\cup S^{-1}$ 的字母，才能写出群中的任意元素？这个数就是无向 Cayley 图的直径 $\Delta(G,S)$。记 $\Delta(G)$ 为它在所有生成集上的最大值。下文均取自然对数。
 
 **[命题 1](Paper/main.pdf#page=11)（Thomas 和 Eberhard）。** 存在绝对常数 $c$，使得对每个 $n\ge5$，都有 $\Delta(A_n)\le n^c$。
 
@@ -86,7 +86,7 @@ $$
 
 | 适用于所有非阿贝尔有限单群的结果 | 直径上界 |
 | --- | --- |
-| [Eberhard，2026 年 12 月 26 日](https://github.com/seaneberhard/finitary-gromov-lean/blob/f707bada76d75802e905ea557ca57d7bdc76d298/powergap/PowerGap/Main.lean#L19-L34) | $\exp(O(X^{2511/7511}))$ |
+| [Eberhard，2026 年 12 月 29 日](https://github.com/seaneberhard/finitary-gromov-lean/blob/611c4f294055034aa5809372280baa459969198e/powergap/PowerGap/UniformIndex.lean#L32-L58) | $\exp(X^{1/4+o(1)})$ |
 | [以 CFSG 为前提的 Lean 证明](Lean/BabaiDiameter/Main.lean#L13-L18) | $X^{O(\log X)}$ |
 | [**定理 1，无条件**](Paper/main.pdf#page=239) | $X^{O(\log\log X)}$ |
 | Babai 猜想 | $X^{O(1)}$ |

@@ -51,12 +51,12 @@ Babai, Kantor and Lubotzky \citep[Theorem 1.1]{BKL} found for each nonabelian fi
 
 For $A_n$, Helfgott and Seress \citep{HelfgottSeress} obtained $\exp(O((\log n)^4\log\log n))$. Eberhard's formalization of an argument of Thomas \citep{ThomasEberhard} gives $O(n^{18})$. Buci\'c, He and Ku\v{c}er\'ak \citep[Theorem 1]{BHK} also state a polynomial bound. In the note to version~2 they say that they have yet to check the new arguments in detail. We use Eberhard's formalization. The alternating row in Table~\ref{tab:comparison} follows from $|A_n|=n!/2$.
 
-Write $B_r$ for the ball of radius $r$ about the identity in the word metric. For arbitrary nonabelian finite simple groups, Eberhard \citep{EberhardGrowth} gives
+Write $B_r$ for the word ball of radius $r$ about the identity. For every fixed $0<\alpha<4$, Eberhard \citep{EberhardGrowth} proves that every nonabelian finite simple group satisfies
 \[
- \log\frac{|B_R|}{|B_r|}\gg \bigl(\log(R/r)\bigr)^{7511/2511}
+ \log\frac{|B_R|}{|B_r|}\gg_\alpha \bigl(\log(R/r)\bigr)^\alpha
  \qquad (1\Le r,\ 2r<R\Le\Delta(G,S)).
 \]
-Take $r=1$ and $R=\Delta(G,S)>2$. Since $B_R=G$, this gives $\log\Delta(G,S)\ll X^{2511/7511}$. The case of diameter at most two is immediate. In the proof we use a weaker exponent, $.35$, from \citep{Eberhard} for simple sections. Theorem~\ref{thm:uniform} concerns the diameter alone.
+Taking $r=1$ and $R=\Delta(G,S)>2$ gives $\log\Delta(G,S)\ll_\alpha X^{1/\alpha}$ since $B_R=G$. Since $\alpha$ can approach four, $\Delta(G)\Le\exp(X^{1/4+o(1)})$. We use $\alpha=3$ for simple sections. Theorem~\ref{thm:uniform} improves the diameter bound.
 \fi
 
 \section{Short representatives in a quotient}\label{sec:strategy}

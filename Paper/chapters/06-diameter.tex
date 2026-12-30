@@ -21,12 +21,11 @@ For every nonabelian finite simple group $T$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-For any symmetric generating set the diameter theorem of Eberhard \citep{Eberhard} bounds the logarithm of the diameter by $(\log |T|/c)^{1/\alpha}$ for an absolute $c>0$, where
+Let $S$ be a generating set with $\Delta(T,S)>2$. Take $\alpha=3$, $r=1$ and $R=\Delta(T,S)$ in Eberhard's two-radius bound \citep{EberhardGrowth}. Since $B_R=T$, we obtain
 \[
- \alpha=1+\frac{3000000}{1578000},\qquad
- \frac1\alpha=\frac{1578000}{4578000}<.35.
+ \bigl(\log\Delta(T,S)\bigr)^3\ll\log\frac{|T|}{|B_1|}\Le\log|T|.
 \]
-Take the maximum over generating sets.
+The case $\Delta(T,S)\Le2$ is immediate. Take the maximum over $S$ and use $1/3<.35$.
 \end{proof}
 
 % PP Pseudo-Proofs/5_diameter/1_bounds.md#5_diameter/1_bounds::lem::bounded
