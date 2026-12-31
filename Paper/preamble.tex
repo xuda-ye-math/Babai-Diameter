@@ -29,12 +29,11 @@
     \null\ifoutline\vspace*{.16\textheight}\else\vspace*{.075\textheight}\fi
     \ifoutline
       {\color{Accent}\large\scshape Manuscript outline\par}
-    \else
-      {\color{Accent}\large\scshape
-       \ifpartialcopy Reading copy\quad \ReadingRange
-       \else Working manuscript\fi\par}
-    \fi
-    \vspace{20pt}
+      \vspace{20pt}
+    \else\ifpartialcopy
+      {\color{Accent}\large\scshape Reading copy\quad \ReadingRange\par}
+      \vspace{20pt}
+    \fi\fi
     {\color{Ink}\fontsize{25}{31}\selectfont\bfseries\@title\par}
     \vspace{21pt}
     {\color{Accent}\rule{4em}{.6pt}\par}
