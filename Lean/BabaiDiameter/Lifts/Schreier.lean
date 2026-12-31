@@ -1,4 +1,4 @@
-import BabaiDiameter.Length.Layers
+import BabaiDiameter.Length.Scale
 
 /-! A kernel has short generators when all quotient elements have short lifts. -/
 set_option autoImplicit false
@@ -16,11 +16,6 @@ theorem Lift.onto (a : Lift B s q) : Function.Surjective q := by
   intro z
   obtain ⟨g,_,e⟩ := a z
   exact ⟨g,e⟩
-
-theorem Lift.mono (a : Lift B s q) {t : ℝ} (le : s ≤ t) : Lift B t q := by
-  intro z
-  obtain ⟨g,h,e⟩ := a z
-  exact ⟨g,B.mono le h,e⟩
 
 theorem Lift.controlled (a : Lift B s q) (gen : Generating B S s X) :
     Controlled B (3*s) q.ker := by

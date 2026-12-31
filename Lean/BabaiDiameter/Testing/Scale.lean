@@ -45,7 +45,6 @@ theorem small_loss : s.ζ*s.n ≤ s.h/1000 := by
 theorem τ_one : 1 ≤ s.τ := one_le_exp (by linarith only [s.slack])
 theorem τ_pos : 0 < s.τ := exp_pos _
 theorem diag_pos : 0 < s.diagonal := exp_pos _
-theorem size_pos : 0 < s.size := exp_pos _
 theorem atom_pos : 0 < s.atom := exp_pos _
 theorem small_pos : 0 < s.small := exp_pos _
 theorem diffuse : s.atom ≤ s.small := exp_le_exp.mpr (by linarith only [s.hpos])
@@ -56,15 +55,6 @@ theorem single : s.size*(exp (-s.h)*s.small) ≤ exp (-(s.h/2)) := by
 theorem double : s.size^2*(exp (-s.h)*(s.atom*s.atom)) ≤ exp (-(s.h/2)) := by
   rw [size,atom,sq,← exp_add,← exp_add,← exp_add,← exp_add,exp_le_exp]
   linarith only [s.hpos]
-theorem commutator : s.atom+s.τ*s.atom ≤ s.small := by
-  have e : 2 ≤ exp (s.h/100) := by
-    linarith only [add_one_le_exp (s.h/100),s.huge]
-  apply le_trans (b := 2*s.τ*s.atom)
-  · linarith only [le_mul_of_one_le_left s.atom_pos.le s.τ_one]
-  apply le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right e s.τ_pos.le)
-    s.atom_pos.le)
-  rw [τ,atom,small,← exp_add,← exp_add,exp_le_exp]
-  linarith only [s.small_loss,s.hpos]
 
 end Scale
 end BabaiDiameter.Testing

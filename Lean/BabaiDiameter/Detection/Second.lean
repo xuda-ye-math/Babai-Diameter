@@ -1,4 +1,4 @@
-import BabaiDiameter.Detection.Dichotomy
+import BabaiDiameter.Lifts.Invisible
 import BabaiDiameter.Detection.Limits
 import BabaiDiameter.Columns.Words
 
@@ -23,25 +23,5 @@ theorem short_fixed (h : Columns.Setting V s Y D M e π χ)
   have b := V.words (h.chart.nn _) (pow_nonneg h.chart.Ypos.le 10) t hx
   exact ⟨V.mono (le_of_eq (by ring)) b,
     (h.word_fixed sub (ball_mono (pow_le_pow_right₀ h.chart.one (by decide : 10 ≤ 40)) hx)).2⟩
-
-variable [Fintype J] [Finite P] [Finite G] [IsSimpleGroup P] [Group.IsSolvable q.ker]
-  (r : Regime k X) (na : ¬ IsMulCommutative P)
-  (h : Columns.Setting V s (Length.stretch X) D M e π χ)
-  (small : log (Nat.card G) ≤ X)
-  (a : ∀ z : P, ∃ x ∈ S, q x = z)
-
-include h r na small a
-
-theorem second (w : Columns.Common V s (Length.stretch X) D χ T R)
-    (sub : ∀ x ∈ S, Fixed V s (Length.stretch X) π 10 x) :
-    Sections.Degree P (2*Fintype.card I^2) ∨
-    ∀ z : P, ∃ x, Fixed V s (Length.stretch X) π 20 x ∧ w.action h x = 1 ∧ q x = z := by
-  have := h.finite_target w.small
-  rcases dichotomy na r small (w.exactOn h sub) a (column_size h w) with ⟨L,f,b⟩|l
-  · exact .inl (Columns.small_degree h w.small f b)
-  · right
-    intro z
-    obtain ⟨x,hx,e,t⟩ := l z
-    exact ⟨x,short_fixed h sub hx,t,e⟩
 
 end BabaiDiameter.Detection

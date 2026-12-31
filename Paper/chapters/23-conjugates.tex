@@ -28,13 +28,13 @@ Write $a=(a_j)_j$ in the orthogonal direct sum of the spaces $E_j$. Choose $m$ m
 \[
  \Phi(m)=\mathbb E_\nu \exp(-\norm{a-m}^2/\tau).
 \]
-This continuous function tends to zero as $\norm{m}\to\infty$ and satisfies $\Phi(0)\Ge e^{-K/\tau}>0$, so it attains its maximum. Set
+This continuous function vanishes as $\norm{m}\to\infty$ and satisfies $\Phi(0)\Ge e^{-K/\tau}>0$, so a maximum exists. Set
 \[
  \mu(y)=\frac{\nu(y)}{\Phi(m)}\exp(-\norm{a(y)-m}^2/\tau).
 \]
 The density bound follows from $\Phi(m)\Ge\Phi(0)$. Summing over $S$ gives $\mu(S)\Le e^{K/\tau}|S|/|\Omega|$, which implies the asserted size bound.
 
-The gradient at $m$ is $2\Phi(m)\mathbb E_\mu(a-m)/\tau$, so $m=\mathbb E_\mu a$. For every vector $v$ in the direct sum, expansion of the square gives
+The gradient at $m$ is $2\Phi(m)\mathbb E_\mu(a-m)/\tau$, so $m=\mathbb E_\mu a$. For $v$ in the direct sum, expansion gives
 \[
  1\Ge\frac{\Phi(m+\tau v/2)}{\Phi(m)}
    =e^{-\tau\norm{v}^2/4}\mathbb E_\mu e^{\langle v,a-m\rangle}.
@@ -175,7 +175,7 @@ by comparing each input to its translate. Since $z$ is at or before both segment
   =\norm{U_{ac}z'-U_{ca}z'}
   =\norm{F_-(U_{ac}z)-F_-(U_{ca}z)}.
 \]
-Both inputs are within $2s$ of $z$ by subadditivity. In their Taylor expansions at $z$, the difference of the linear terms satisfies
+By subadditivity both inputs lie within $2s$ of $z$. For the linear terms in the Taylor expansions at $z$ we have
 \[
  \begin{aligned}
    \norm{C_-(U_{ac}-U_{ca})z}
@@ -278,7 +278,7 @@ Summing the losses from the two applications of Lemma~\ref{lem:20-2-expansion} a
     &\Le 3k(f/R^4+\log2)\Le 6R^{.002} f/R^4\Le f/R^2.
  \end{aligned}
 \]
-All estimates used only the given list $\mathcal F$ and hold uniformly for arbitrarily small $s$. In particular, let $r_i=R^{1/3-i}$ and $s=(1+2b_0)r_i$ for a nonnegative $b_0$ with $1+2b_0\Le R^{.335-1/3}$. Then $s\Le R^{.335}$ at every level, and both cases give
+The estimates use only the list $\mathcal F$ and are uniform for arbitrarily small $s$. Take $r_i=R^{1/3-i}$ and $s=(1+2b_0)r_i$ for a nonnegative $b_0$ with $1+2b_0\Le R^{.335-1/3}$. Then $s\Le R^{.335}$ at every level, and both cases give
 \[
  sR^{-3}=(1+2b_0)R^{-2}r_{i+1}\Le r_{i+1}.\qedhere
 \]
@@ -287,7 +287,7 @@ All estimates used only the given list $\mathcal F$ and hold uniformly for arbit
 
 \section{Lists of conjugators}\label{sec:pp-20-3}
 \ifoutline\else
-For the rest of this chapter take the state and path at the end of Section~\ref{sec:pp-19-5}. In particular \eqref{eq:query} and \eqref{eq:large-balls} hold with $b=f\Ge b_*$ and $A_0=D_1$, and no pair disjoint in $Q$ has $x\in D_{R^{1200}}$ and $|y|\Le P^6$. We impose displacement constraints on several conjugates of each element. Those that persist along the path use lists of words in $A_0$. We will also use a list chosen just for one pair of segments. Recall $b_0=\lceil W^5\rceil$ and $M$ from \eqref{eq:chain-length}.
+For the rest of this chapter take the state and path at the end of Section~\ref{sec:pp-19-5}. In particular \eqref{eq:query} and \eqref{eq:large-balls} hold with $b=f\Ge b_*$ and $A_0=D_1$, and no pair disjoint in $Q$ has $x\in D_{R^{1200}}$ and $|y|\Le P^6$. We impose displacement constraints on several conjugates of each element. Those that persist along the path use lists of words in $A_0$. We will also use a list chosen just for one pair of segments. Recall $b_0=\lceil W^5\rceil$ from Definition~\ref{def:11-4-radii} and $M$ from \eqref{eq:chain-length}.
 
 % PP Pseudo-Proofs/20_conjugates/3_lists.md#20_conjugates/3_lists::def::lists
 \begin{definition}\label{def:20-3-lists}
@@ -352,7 +352,7 @@ We have $L_{y^{-1}}=-U_y^*L_y$ and $L_{xy}=U_x L_y+L_x$. Multiplying on the righ
  \norm{U_g^*\Pi_b-\Pi_b U_g^*}_2\Le R^{-250}\sqrt J\Le\epsilon_0
                        \qquad(2i<b\Le2m).
 \]
-Indeed $z_i$ is at or before the start of every such segment, and $J\Le .001 f$ by the hypothesis on \eqref{eq:increment}. Since $\norm{L_y}\Le2$,
+Each such segment starts at or after $z_i$, and $J\Le .001 f$ by the assumption on \eqref{eq:increment}. Since $\norm{L_y}\Le2$,
 \[
  \norm{L_{y^g}\Pi_b}_2
    =\norm{U_gL_yU_g^*\Pi_b}_2
@@ -449,7 +449,7 @@ This proves $x_*^{a^{-1}u}\in E_0(F)$, hence the inclusion.
 
 Apply Lemma~\ref{lem:11-4-orbit} to $x_*$ on the candidates $A_0^2$ with letters $A_0$. All have lengths at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By the hypothesis on disjoint pairs no nonidentity candidate centralizes $x_*^Q$. Hence there are fewer than $M$ elements $u_\nu\in x_*^{A_0^M}$ whose common centralizer on $A_0^2$ is $\{1\}$.
 
-The record $(u_\nu^a)_\nu$ determines $a\in A_0$ because equality with the record for $a'$ makes $(a')^{-1}a$ centralize all the $u_\nu$. Thus $\sum_\nu h(u_\nu^{A_0})\Ge f>0$. Choose one value set $B=u_\nu^{A_0}$ with $h(B)\Ge f/M$. By the inclusion just proved,
+The record $(u_\nu^a)_\nu$ determines $a\in A_0$ since a matching record for $a'$ makes $(a')^{-1}a$ centralize all the $u_\nu$. Thus $\sum_\nu h(u_\nu^{A_0})\Ge f>0$. Choose a value set $B=u_\nu^{A_0}$ with $h(B)\Ge f/M$. By the inclusion just proved,
 \[
  B^{A_0^{2b_0}}\subseteq T.
 \]
@@ -570,7 +570,6 @@ Then
 \textup{(1)}\enspace \emph{Choosing a list for a given element.} For any $1\ne z\in L$ of original length at most $P^6$, apply Lemma~\ref{lem:11-4-orbit} with letters $A$, seed $z$ and candidates $A^{4M+12}$. The candidates have original lengths at most $(4M+12)2P^5<P^6$ by Definition~\ref{def:11-2-limit} and Lemma~\ref{lem:10-1-slack}. Take the inverses of the fewer than $M$ supplied conjugators and adjoin $1$ to obtain $G_0\subseteq A^M$ with $|G_0|\Le M$.
 
 For $x\in A^{4M+12}$, the conditions $[x^g,z]=1$ for $g\in G_0$ say that $x$ commutes with the selected $z^{g^{-1}}$, hence with all of $z^L$. This implies $[x^L,z]=1$ by conjugating the relations back. Were $x\ne1$, we would have a disjoint pair in $L$ as in Definition~\ref{def:12-3-disjoint}, contrary to the hypothesis. Thus for every $x\in A^{4M+12}$,
-
 % PP Pseudo-Proofs/20_conjugates/4_internal.md#20_conjugates/4_internal::eq::detection
 \begin{equation}\label{eq:detection}
  [x^g,z]=1\ \text{for every }g\in G_0
@@ -586,7 +585,7 @@ Suppose $J_1\in\mathcal C$. Put $J_{\mathrm{rad}}=\operatorname{Rad}J_1$, its so
 \[
  S_1=J_{\mathrm{rad}}\cap T_1^{-1}T_1\ne\{1\}.
 \]
-Apply Lemma~\ref{lem:18-4-freezing} with this $A$ and $T_1$. It gives one $1\ne z\in L$ with $|z|\Le P^6$ and $h(z^{S_1})\ll W^3$. The estimate holds on the entire $S_1$. Choose $G_0$ for this $z$ by step~1 and then choose the corresponding $V$ in the hypothesis.
+Lemma~\ref{lem:18-4-freezing} for $A$ and $T_1$ gives one $1\ne z\in L$ with $|z|\Le P^6$ and $h(z^{S_1})\ll W^3$. The bound holds on all of $S_1$. Choose $G_0$ for this $z$ by step~1 and then choose the corresponding $V$ in the hypothesis.
 
 For $u\in V$ first record all cosets $u^gJ_{\mathrm{rad}}$ for $g\in G_0$. Fix one representative $u_*$ of each record class in $V$. Within each class also record $z^{s_g(u)}$ for all $g\in G_0$, where
 \[
@@ -643,7 +642,7 @@ Otherwise choose a nonidentity $z\in C_Q(\mathcal P(\langle T^+\rangle))$ of ori
  1\in D_z\subseteq A^{O(W^4)},\qquad
  |D_z|\ll W^8\log(2W),\qquad K_z=\langle z^{D_z}\rangle\notin\mathcal C,
 \]
-with the displayed generators of $K_z$ of original lengths at most $P^9$. Form the symmetric table containing $1$ given by
+with displayed generators of $K_z$ of original length at most $P^9$. Define the symmetric table with $1$ by
 \[
  T_1=A^{2M+6}\cap\bigcap_{a\in D_z}(T^+)^a,\qquad J_1=\langle T_1\rangle.
 \]
@@ -698,7 +697,7 @@ In either case every passage uses generators of original length at most $2P^5$ i
 
 \noindent\textup{(2)}\enspace \emph{The final table.} Assume $\mathsf D$ fails. By Lemma~\ref{lem:20-3-start}, $\mathsf T_0$ holds. Given $\mathsf T_i$, Lemma~\ref{lem:20-3-recover} gives $\mathsf S_i$. When $i<m$, Lemma~\ref{lem:20-4-advance} then gives $\mathsf T_{i+1}$. This finite induction yields both assertions at $i=m$.
 
-Take $F=\{1\}$, belonging to both $\mathcal L_0$ and $\mathcal L_1$. The future projections form the empty set, so by \eqref{eq:pair-scales} and \eqref{eq:pair-sets},
+Take $F=\{1\}$, in both $\mathcal L_0$ and $\mathcal L_1$. There are no future projections, so by \eqref{eq:pair-scales} and \eqref{eq:pair-sets},
 \[
  T=E_m(F)=B_m(F)=\{x\in Q:\ell_{z_m}(x)\Le R^{1/3-m}\}.
 \]
@@ -711,6 +710,6 @@ $C_Q(\mathcal P(L))\cap q(\Omega_{P^6})=\{1\}$. By Lemma~\ref{lem:20-3-bounds}, 
  r'=rR^{1/3-m},\qquad
  \delta'\Le\delta+r\norm{z_m-v}\Le\delta+rR^{1153}.
 \]
-This implies the second alternative. The subgroup and kernel inclusions in both cases follow from the same transfer lemma.
+This proves the second case. In each case transfer gives the subgroup and kernel inclusions.
 \end{proof}
 \fi

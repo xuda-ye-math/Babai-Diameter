@@ -42,10 +42,6 @@ theorem positive_part_le {u C M : ℝ} (hc : 0 ≤ C) (hm : 0 ≤ M) (hu : u ≤
 noncomputable def excess (μ : Law G) (v : G → ℝ) (b : ℝ) :=
   μ.ex fun g => max (displacement v g ^ 2 - b) 0
 
-theorem excess_le (μ : Law G) (v : G → ℝ) {b : ℝ} (hb : 0 ≤ b) :
-    excess μ v b ≤ stepEnergy μ v :=
-  μ.ex_mono fun _ => max_le (sub_le_self _ hb) (sq_nonneg _)
-
 theorem excess_orbit (μ : Law G) (x : G) (v z : G → ℝ) (b : ℝ) :
     excess (signedOrbit μ x) (v+z) b = μ.ex fun g => max (quadratic v x z g - b) 0 :=
   signedOrbit_even μ x (fun g => max (displacement (v+z) g ^ 2 - b) 0)
@@ -66,18 +62,6 @@ theorem excess_change (μ : Law G) (v w : G → ℝ) {b c : ℝ} (h : 2*b ≤ c)
   intro g
   refine max_le ?_ (mul_nonneg (by norm_num) (add_nonneg (le_max_right _ _) (sq_nonneg _)))
   linarith only [h,displacement_change v w g,le_max_left (displacement w g^2-b) 0]
-
-theorem energy_on_event (μ : Law G) (v : G → ℝ) (E : G → Prop) [DecidablePred E]
-    (b : ℝ) : (μ.ex fun g => if E g then displacement v g^2 else 0) ≤
-    excess μ v b + b * μ.pr E := by
-  rw [excess,Law.pr_eq,← Law.ex_const_mul,← Law.ex_add]
-  apply μ.ex_mono
-  intro g
-  split
-  · rw [mul_one]
-    exact (sub_le_iff_le_add.mp (le_max_left _ _))
-  · rw [mul_zero,add_zero]
-    exact le_max_right _ _
 
 theorem tail_energy (μ : Law G) (v : G → ℝ) {F : ℝ} (fp : 0 ≤ F) :
     (μ.ex fun g => if 10*√F < displacement v g then displacement v g^2 else 0) ≤

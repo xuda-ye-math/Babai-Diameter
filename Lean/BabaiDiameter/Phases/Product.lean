@@ -18,15 +18,6 @@ omit [DecidableEq J] in
 theorem leakage : (Fintype.card I:ℝ)*tiny Y 90 ≤ tiny Y 85 :=
   absorb h.toChart.one h.size (by decide)
 
-theorem part_close (p : Fixed V s Y π n x) (l : n ≤ 90) (j : J) :
-    (part e j (M x) - corner e j (M x)).opNorm ≤ tiny Y 160 := by
-  have f := h.toChart
-  have t := (small_cross j (p.follows h l) (positive f.one 90).le).cross ()
-  have u := unit_relabel (orderAt e j) (f.unit p.1 (l.trans (by decide)))
-  apply (corner_polar u (t.2.trans (leakage h))).trans
-  rw [tiny_sq]
-  exact tiny_le f.one (by decide)
-
 theorem part_product (p : Fixed V s Y π n x) (q : Fixed V s Y π m y)
     (l : n ≤ 90) (r : m ≤ 90) (j : J) :
     (part e j (M x)*part e j (M y) - corner e j (M (x*y))).opNorm ≤ tiny Y 160 := by

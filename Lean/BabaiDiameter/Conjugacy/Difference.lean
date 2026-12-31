@@ -12,14 +12,6 @@ noncomputable def diffLaw (μ : Law G) : Law G :=
 noncomputable def shifted (μ : Law G) (s : G) : Law G :=
   μ.map fun u => u * s⁻¹
 
-theorem diff_inv (x : G) : (diffLaw μ).mass x⁻¹ = (diffLaw μ).mass x := by
-  rw [diffLaw,Law.mass_map,Law.mass_map,Law.pr_prod,Law.pr_prod']
-  apply μ.ex_congr
-  intro a
-  apply μ.pr_congr
-  intro b
-  simpa using (inv_inj (a := a⁻¹ * b) (b := x⁻¹)).symm
-
 theorem diff_one : (diffLaw μ).mass 1 = μ.ex μ.mass := by
   rw [diffLaw,Law.mass_map,Law.pr_prod]
   apply μ.ex_congr

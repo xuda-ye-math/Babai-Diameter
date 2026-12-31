@@ -33,17 +33,4 @@ theorem conclude {k : ℝ} (r : Regime k X) (ests : Estimates.{u} X Z) :
 
 noncomputable def radius (X Z : ℝ) := price X (twice X Z) Z
 
-theorem radius_ge (big : 1 ≤ X) (l : 6*X ≤ Z) :
-    6*X ≤ radius X Z := price_ge big (twice_ge big l) l
-
-theorem generate {k : ℝ} (r : Regime k X) (ests : Estimates.{u} X Z)
-    {L : Type u} [Group L] [Finite L] {F : BallSystem L} {A : Finset L}
-    {T : ι → Type u} [∀ i, Group (T i)] [Finite ι] [∀ i, Finite (T i)]
-    [∀ i, IsSimpleGroup (T i)] {q : L →* MulAut (∀ i, T i)}
-    (na : ∀ i, ¬ IsMulCommutative (T i)) (h : inn (∀ i, T i) ≤ q.range)
-    (sz : log (Nat.card (∀ i, T i)) ≤ X) (g : Generating F A s X) :
-    closure ((Coordinates.base F q).sets (radius X Z*s) : Set (∀ i, T i)) = ⊤ :=
-  InnerKernel.base na (conclude r ests) h g r.xpos (Socle.number sz) (Socle.number sz)
-    (twice_ge r.xpos ests.large) ests.large (fun i => ests.outer _ (na i) (Socle.each_size sz i))
-
 end BabaiDiameter.Passes

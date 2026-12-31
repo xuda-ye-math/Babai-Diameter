@@ -22,10 +22,6 @@ theorem Hold.weaken (h : Hold V r P A) (u : A ≤ B) : Hold V r P B := by
   obtain ⟨N,n,p,a,c⟩ := h
   exact ⟨N,n,p,a.trans u,c⟩
 
-theorem Hold.core (h : Hold V r P A) : Hold V r P A.normalCore := by
-  obtain ⟨N,n,p,a,c⟩ := h
-  exact ⟨N,n,p,normal_le_normalCore.mpr a,c⟩
-
 theorem restrict_perfect (h : P ≤ D) (p : ⁅P,P⁆ = P) :
     ⁅P.subgroupOf D,P.subgroupOf D⁆ = P.subgroupOf D := by
   apply Subgroup.map_injective D.subtype_injective

@@ -34,5 +34,4 @@ theorem self_centralizing [Group.IsSolvable G] :
   obtain ⟨l,done⟩ := of_soluble (centralizer (D : Set G))
   exact ⟨D,n,a,maximal _ inferInstance le_top le_rfl l done (fun _ _ => trivial)⟩
 
-
 end BabaiDiameter.Layers

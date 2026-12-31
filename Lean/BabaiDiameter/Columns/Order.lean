@@ -37,11 +37,6 @@ theorem order (w : Window V s Y D T) (j : J) : Nat.card (colGroup χ j T) ≤ 2*
   exact (Set.ncard_le_ncard (h.represented w j) (reached_finite V s Y D χ j T _)).trans
     (h.count w j)
 
-theorem lift_column (w : Window V s Y D T) (a : colGroup χ j T) :
-    ∃ x ∈ D, Within V s Y 60 x ∧ column χ j T x = a.val := by
-  obtain ⟨x,p,c⟩ := h.represented w j a.property
-  exact ⟨x,p.1,h.room (j:=j) le_rfl p,c⟩
-
 end Setting
 
 end BabaiDiameter.Columns

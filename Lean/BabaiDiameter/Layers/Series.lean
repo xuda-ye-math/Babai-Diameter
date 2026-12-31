@@ -50,5 +50,4 @@ theorem add (i j : ℕ) : term W (i+j) = term (term W i) j := by
   | zero => rfl
   | succ j ih => rw [← Nat.add_assoc,succ,succ,ih]
 
-
 end BabaiDiameter.Layers

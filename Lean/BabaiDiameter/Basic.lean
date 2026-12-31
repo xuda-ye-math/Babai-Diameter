@@ -1,6 +1,6 @@
 import Reduction.Balls
 
-/-! Undirected word length and the uniform statement of Theorem 1. -/
+/-! Undirected word length, graph diameter and the logarithmic group order. -/
 
 set_option autoImplicit false
 namespace BabaiDiameter
@@ -21,25 +21,5 @@ theorem diam_le_iff_words {G : Type u} [Group G] [Finite G] [Nontrivial G]
 
 /-- The scale uses the natural logarithm and is rounded up before the second logarithm. -/
 noncomputable def scale (N : ℕ) : ℕ := ⌈Real.log (N : ℝ)⌉₊
-
-/-- Theorem 1 in the form exp(C (log X)^2), with C independent of G and S. -/
-def QuasipolynomialDiameter : Prop :=
-  ∃ C : ℝ, 0 < C ∧ ∀ (G : Type u) [Group G] [Finite G] [IsSimpleGroup G],
-    ¬ IsMulCommutative G → ∀ S : Set G, Subgroup.closure S = ⊤ →
-      ((SimpleGraph.mulCayley S).diam : ℝ) ≤
-        Real.exp (C * Real.log (scale (Nat.card G) : ℝ) ^ 2)
-
-/-- The same uniform assertion in terms of words, with no symmetry assumption on S. -/
-theorem quasipolynomial_iff_words : QuasipolynomialDiameter.{u} ↔
-    ∃ C : ℝ, 0 < C ∧ ∀ (G : Type u) [Group G] [Finite G] [IsSimpleGroup G],
-      ¬ IsMulCommutative G → ∀ S : Set G, Subgroup.closure S = ⊤ →
-        WordBound S (Real.exp (C * Real.log (scale (Nat.card G) : ℝ) ^ 2)) := by
-  constructor
-  · rintro ⟨C, hC, h⟩
-    exact ⟨C, hC, fun G _ _ _ hn S hs =>
-      (diam_le_iff_words hs (Real.exp_nonneg _)).mp (h G hn S hs)⟩
-  · rintro ⟨C, hC, h⟩
-    exact ⟨C, hC, fun G _ _ _ hn S hs =>
-      (diam_le_iff_words hs (Real.exp_nonneg _)).mpr (h G hn S hs)⟩
 
 end BabaiDiameter

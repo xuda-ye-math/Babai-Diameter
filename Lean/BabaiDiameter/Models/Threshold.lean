@@ -32,33 +32,4 @@ theorem Regime.rank_bound (h : Regime k X) (yp : 0 ≤ Y) (size : Y ≤ X) :
   apply (rankThreshold_upper h.parameter_positive yp).trans
   nlinarith [h.large]
 
-noncomputable def windowVolume (v : G → ℝ) (Q R : ℝ) : ℝ :=
-  log ((dispBall v (R * Q^250)).card : ℝ)
-
-theorem Critical.window_volume (h : Critical k X S v) (rp : 1 ≤ R) :
-    0 ≤ windowVolume v (radiusScale k X) R ∧ windowVolume v (radiusScale k X) R ≤ X := by
-  have qp : 0 < radiusScale k X := exp_pos _
-  have r : 0 ≤ R := zero_le_one.trans rp
-  have ne : 1 ≤ (dispBall v (R * radiusScale k X^250)).card :=
-    (displacementBalls v).positive (by positivity)
-  have pos : 1 ≤ ((dispBall v (R * radiusScale k X^250)).card : ℝ) := by exact_mod_cast ne
-  refine ⟨log_nonneg pos, (log_le_log (zero_lt_one.trans_le pos) ?_).trans h.size⟩
-  rw [Nat.card_eq_fintype_card]
-  exact Nat.cast_le.mpr (Finset.card_le_univ _)
-
-theorem Critical.excludes_endpoints (h : Critical k X S v) (rp : 1 ≤ R)
-    {A : Finset G} (sub : A ⊆ dispBall v R) (U : BallSystem G) {F : ℝ} (fp : 0 < F) :
-    ¬ ManyEndpoints A U X (radiusScale k X) F
-      (rankThreshold (k * log X) (windowVolume v (radiusScale k X) R)) := by
-  intro many
-  have reg := h.regime
-  have qp : 0 < radiusScale k X := exp_pos _
-  have pack := reg.endpoint_volume U fp many
-  have strict := rankThreshold_strict reg.parameter_positive (Y := windowVolume v (radiusScale k X) R)
-  apply strict.not_ge
-  apply pack.trans
-  apply log_le_log (card_pos _ _) (Nat.cast_le.mpr (Finset.card_le_card _))
-  rw [mul_comm R]
-  exact word_subset_disp (zero_le_one.trans rp) (by positivity) sub
-
 end BabaiDiameter

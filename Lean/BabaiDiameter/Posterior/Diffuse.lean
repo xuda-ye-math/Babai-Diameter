@@ -37,28 +37,6 @@ theorem prod (h : Diffuse μ p) (k : Diffuse ν q) : Diffuse (μ.prod ν) (p*q) 
   rw [Law.mass_prod]
   exact mul_le_mul (h _) (k _) (ν.mass_nonneg _) h.nn
 
-theorem bind {f : α → Law β} (h : ∀ a ∈ μ.support, Diffuse (f a) p) :
-    Diffuse (μ.bind f) p := by
-  intro b
-  rw [Law.mass_bind]
-  exact μ.ex_le_const_support fun a ha => h a ha b
-
-theorem map (h : Diffuse μ p) {f : α → β} (inj : Function.Injective f) :
-    Diffuse (μ.map f) p := by
-  apply of_support
-  intro b hb
-  obtain ⟨a,_,rfl⟩ := Law.mem_support_map.mp hb
-  rw [Law.mass_map_of_injective _ inj]
-  exact h _
-
-theorem difference {ρ : Law G} (h : Diffuse ρ p) : Diffuse (diffLaw ρ) p := by
-  intro g
-  rw [diffLaw,Law.mass_map,Law.pr_prod]
-  apply ρ.ex_le_const
-  intro a
-  exact le_trans (ρ.pr_mono (E' := fun b => b = a*g)
-    (fun b hb => (inv_mul_eq_iff_eq_mul.mp hb))) (h _)
-
 theorem event (h : Diffuse μ p) {E : α → Prop} {S : Finset α}
     (sub : ∀ a ∈ μ.support, E a → a ∈ S) :
     μ.pr E ≤ S.card*p := by

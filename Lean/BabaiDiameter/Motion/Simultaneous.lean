@@ -18,12 +18,4 @@ theorem Simultaneous.mono (sim : Simultaneous V n t) (le : t ≤ r) :
   obtain ⟨l,hl,rest⟩ := sim x nx z nz
   exact ⟨l,V.mono le hl,rest⟩
 
-theorem Simultaneous.single (sim : Simultaneous V n t) (np : (0:ℝ) < n)
-    {x y : G} (nx : x ≠ 1) (ny : y ≠ 1) :
-    ∃ l ∈ V.sets t, ⁅x,l*y*l⁻¹⁆ ≠ 1 := by
-  obtain ⟨l,hl,E,many,good⟩ := sim (fun _ => x) (fun _ => nx) y ny
-  have pos : 0 < (E.card:ℝ) := lt_of_lt_of_le (by positivity) many
-  obtain ⟨i,hi⟩ := card_pos.mp (Nat.cast_pos.mp pos)
-  exact ⟨l,hl,good i hi⟩
-
 end BabaiDiameter.Motion

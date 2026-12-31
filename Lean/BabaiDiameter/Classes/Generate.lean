@@ -1,5 +1,4 @@
 import BabaiDiameter.Classes.Positive
-import BabaiDiameter.Foundations.Conjugates
 
 /-! A sparse set of conjugates suffices to witness noncommutation after every rotation. -/
 set_option autoImplicit false

@@ -33,5 +33,4 @@ theorem later {m : ℕ} (endAt : Subgroup.derivedSeries G n = ⊥) (le : n ≤ m
     Subgroup.derivedSeries G m = ⊥ :=
   bot_unique ((Subgroup.derivedSeries_antitone G le).trans endAt.le)
 
-
 end BabaiDiameter.Length

@@ -20,10 +20,6 @@ omit [Finite ι] in
 theorem at_point {z : T i} : z ∈ (point V δ i).sets s ↔
     ∃ a ∈ V.sets s, Inner δ (Pi.evalMonoidHom T i) a z := mem
 
-theorem projected (p : w ∈ (base V δ).sets s) (i : ι) :
-    w i ∈ (point V δ i).sets s :=
-  project p _
-
 theorem generates (gen : Subgroup.closure ((base V δ).sets s : Set (∀ i, T i)) = ⊤) (i : ι) :
     Subgroup.closure ((point V δ i).sets s : Set (T i)) = ⊤ := by
   classical

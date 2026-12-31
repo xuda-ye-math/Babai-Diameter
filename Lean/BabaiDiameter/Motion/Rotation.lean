@@ -1,5 +1,4 @@
 import BabaiDiameter.Motion.Propagation
-import BabaiDiameter.Balance.Gram
 
 /-! The second conjugate can be chosen after the complete list is known. -/
 set_option autoImplicit false

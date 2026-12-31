@@ -31,14 +31,14 @@ Assume that each position under $\Pi$ has maximum point probability at most $e^{
 <a id="14_orders/2_pair::as::compression"></a>`as::compression` << [as::lists](#14_orders/2_pair::as::lists), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms), [1_foundations/1_notation::def::coefficient](../1_foundations/1_notation.md#1_foundations/1_notation::def::coefficient)
 
 **Assumption (An almost invariant projection and a dominating state).**
-In the setting of [lists](#14_orders/2_pair::as::lists), let $U$ be a finite-dimensional orthogonal or unitary representation of $Q$, with exact multiplication. Assume there are an orthogonal projection $P_0$ of rank $r\ge1$, a state $\rho$ and a parameter $\tau\in\{0,2\}$ such that
+In the setting of [lists](#14_orders/2_pair::as::lists), let $U$ be a finite-dimensional orthogonal or unitary representation of $Q$, with exact multiplication. Assume there are an orthogonal projection $P_0$ of rank $r\ge1$ and a state $\rho$ such that
 
 $$
  \begin{aligned}
-    &r\log K=o(F),\qquad P_0\preceq C K^\tau r\rho,\\
+    &r\log K=o(F),\qquad P_0\preceq C K^2 r\rho,\\
     &\|P_0U_z-U_zP_0\|_2\ll K^{-30}\sqrt r
        &&(z\in\mathcal Z),\\
-    &|\operatorname{tr}(\rho U_{z^{-1}z'})|\ll K^{-40-10\tau}
+    &|\operatorname{tr}(\rho U_{z^{-1}z'})|\ll K^{-60}
        &&(z,z'\in\mathcal Z,\ z\ne z').
  \end{aligned}
 $$
@@ -275,23 +275,23 @@ for an absolute $c_0>0$, uniformly for $2\le t\le K$.
 1. **Real data and regularity.**
    For complex data regard the representation as real orthogonal on the same space over the reals. Realification of a matrix doubles the real part of its trace and doubles its squared Hilbert–Schmidt norm. It preserves products, adjoints and positive order. Use the realified projection, of rank $2r$, and half the realified state. The new coefficients are real parts of the old ones. Thus all the assumptions remain valid. Continue with real data and use $r$ for the resulting rank.
 
-   Let $Z_0$ be one list position. For each possible value $z$ choose a sign $e_z$ making $e_z\operatorname{tr}(P_0U_z)$ nonnegative, and write $D=\mathbb E_\Pi(e_{Z_0}U_{Z_0})$. Cauchy–Schwarz and $P_0\preceq CK^\tau r\rho$ give
+   Let $Z_0$ be one list position. For each possible value $z$ choose a sign $e_z$ making $e_z\operatorname{tr}(P_0U_z)$ nonnegative, and write $D=\mathbb E_\Pi(e_{Z_0}U_{Z_0})$. Cauchy–Schwarz and $P_0\preceq CK^2 r\rho$ give
 
    $$
     \begin{aligned}
     \frac1r\mathbb E_\Pi|\operatorname{tr}(P_0U_{Z_0})|
        &=\frac1r\operatorname{tr}(P_0D)
          \le r^{-1/2}\|DP_0\|_2\\
-       &\le C^{1/2}K^{\tau/2}
+       &\le C^{1/2}K
           \sqrt{\operatorname{tr}(\rho D^*D)}
-        \ll K^{\tau/2}\sqrt{e^{-F/4}+K^{-40-10\tau}}.
+        \ll K\sqrt{e^{-F/4}+K^{-60}}.
     \end{aligned}
    $$
 
-   Indeed, expand the last trace with two independent prior labels. Their values at this position coincide with probability at most $e^{-F/4}$ by [lists](#14_orders/2_pair::as::lists). For distinct values the coefficient bound in [compression](#14_orders/2_pair::as::compression) applies. The resulting expectation is $O(K^{-20-9\tau/2})$ because $F\gg K^{12}$. Markov's inequality at $K^{-10}$ and the union bound over the $2(t-1)$ tested positions in [cycle](#14_orders/2_pair::def::cycle) give
+   Indeed, expand the last trace with two independent prior labels. Their values at this position coincide with probability at most $e^{-F/4}$ by [lists](#14_orders/2_pair::as::lists). For distinct values the coefficient bound in [compression](#14_orders/2_pair::as::compression) applies. The resulting expectation is $O(K^{-29})$ because $F\gg K^{12}$. Markov's inequality at $K^{-10}$ and the union bound over the $2(t-1)$ tested positions in [cycle](#14_orders/2_pair::def::cycle) give
 
    $$
-     \beta=\Pr_\Pi(\Lambda\ \text{is irregular})\ll K^{-9-9\tau/2}.
+     \beta=\Pr_\Pi(\Lambda\ \text{is irregular})\ll K^{-18}.
    $$
 
 2. **Conditionally independent Gaussian samples.**
@@ -328,12 +328,7 @@ for an absolute $c_0>0$, uniformly for $2\le t\le K$.
    eventually. Apply [overlap](1_Gaussian.md#14_orders/1_Gaussian::lem::overlap) with the list of length $2(3t-2)$. For two conditionally independent labels drawn from the posterior given $Z$, the probability $p$ of any common list value satisfies
 
    $$
-    p\ll K^{-9-9\tau/2}+K^2/F+e^{-F/40}+K^2e^{-F/8}
-      \ll
-        \begin{cases}
-          K^{-9}&(\tau=0),\\
-          K^{-10}&(\tau=2).
-        \end{cases}
+    p\ll K^{-18}+K^2/F+e^{-F/40}+K^2e^{-F/8}\ll K^{-10}.
    $$
 
 3. **Conditional means of the covariance blocks.**
@@ -343,8 +338,8 @@ for an absolute $c_0>0$, uniformly for $2\le t\le K$.
     \begin{aligned}
       \mathbb E\|P_0\bar R P_0\|_2^2
          &\le\mathbb E\operatorname{tr}(P_0\bar R^*\bar R)
-          \le CK^\tau r\,\mathbb E\operatorname{tr}(\rho\bar R^*\bar R)\\
-         &\ll K^\tau r m^2\big(K^{-40-10\tau}+p\big).
+          \le CK^2 r\,\mathbb E\operatorname{tr}(\rho\bar R^*\bar R)\\
+         &\ll K^2 r m^2\big(K^{-60}+p\big).
     \end{aligned}
    $$
 
@@ -352,11 +347,11 @@ for an absolute $c_0>0$, uniformly for $2\le t\le K$.
 
    $$
      \mathbb E\|\mathbb E(B_\Lambda\mid Z)\|_2^2
-       \ll nr K^\tau m^2\big(K^{-40-10\tau}+p\big)
+       \ll nr K^2 m^2\big(K^{-60}+p\big)
        \ll F K^{-6}.
    $$
 
-   The direct sum remains block diagonal after conditioning, even though the samples share their label. For $\tau=0$ the power of $K$ above is at most $2-9=-7$, and for $\tau=2$ it is at most $2+2-10=-6$. By [flow](1_Gaussian.md#14_orders/1_Gaussian::lem::flow) with $u$ there equal to $K^{-10}$,
+   The direct sum remains block diagonal after conditioning, even though the samples share their label. Here $K^2m^2p\ll K^{-6}$. By [flow](1_Gaussian.md#14_orders/1_Gaussian::lem::flow) with $u$ there equal to $K^{-10}$,
 
    $$
       D(\mu\Vert\nu)\ll K^{-10} F K^5+F K^{-6}\log(2K^{10})
@@ -378,13 +373,13 @@ for an absolute $c_0>0$, uniformly for $2\le t\le K$.
 <a id="14_orders/2_pair::lem::extraction"></a>`lem::extraction` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms), [1_foundations/1_notation::def::coefficient](../1_foundations/1_notation.md#1_foundations/1_notation::def::coefficient)
 
 **Lemma (A common projection for the difference law).**
-Let $K\to\infty$ through integers, $\tau\in\{0,2\}$, and let $(V_z)$ be increasing balls in a finite group $Q$. Let $U$ be an exact finite-dimensional orthogonal or unitary representation of $Q$. Suppose $E$ is an orthogonal projection of rank $d\ge1$ and $\sigma=E\sigma E$ is a state with $\log(2d\|\sigma\|)\ll K^{\tau/2}$. Assume
+Let $K\to\infty$ through integers and let $(V_z)$ be increasing balls in a finite group $Q$. Let $U$ be an exact finite-dimensional orthogonal or unitary representation of $Q$. Suppose $E$ is an orthogonal projection of rank $d\ge1$ and $\sigma=E\sigma E$ is a state with $\log(2d\|\sigma\|)\ll K$. Assume
 
 $$
  \begin{aligned}
   \|(I-E)U_z\sqrt\sigma\|_2&\ll K^{-1000}
                        &&(z\in V_{K^{300}}),\\
-  |\operatorname{tr}(\sigma U_z)|&\ll K^{-40-10\tau}
+  |\operatorname{tr}(\sigma U_z)|&\ll K^{-60}
                        &&(1\ne z\in V_{K^{300}}).
  \end{aligned}
 $$
@@ -393,10 +388,10 @@ There are a state $\rho=E\rho E$ and a projection $P_0\preceq E$ of rank $1\le r
 
 $$
  \begin{aligned}
-   P_0&\preceq C K^{\tau/2}r\rho,\\
+   P_0&\preceq C Kr\rho,\\
    \|P_0U_z-U_zP_0\|_2&\ll K^{-30}\sqrt r
                        &&(z\in V_{K^2}),\\
-   |\operatorname{tr}(\rho U_z)|&\ll K^{-40-10\tau}
+   |\operatorname{tr}(\rho U_z)|&\ll K^{-60}
                        &&(1\ne z\in V_{K^2}).
  \end{aligned}
 $$
@@ -417,11 +412,11 @@ Here $C$ and the implied constants may depend on the fixed constants in the hypo
    $$
 
 2. **Choosing one threshold.**
-   The eigenvalues of $\rho$ below $1/(2d)$ have total mass at most $1/2$, since at most $d$ are positive. Partition $[1/(2d),2L/d]$ into intervals with successive endpoints doubling, truncating the last one. There are $O(\log(2L))=O(K^{\tau/2})$ intervals. Some $[v,2v]$ therefore carries mass $\gg K^{-\tau/2}$.
+   The eigenvalues of $\rho$ below $1/(2d)$ have total mass at most $1/2$, since at most $d$ are positive. Partition $[1/(2d),2L/d]$ into intervals with successive endpoints doubling, truncating the last one. There are $O(\log(2L))=O(K)$ intervals. Some $[v,2v]$ therefore carries mass $\gg K^{-1}$.
 
    In $[v/2,v]$ choose $\theta$ so that at most $O(K^{-70}/v)$ eigenvalues, counted with multiplicity, lie within $vK^{-70}$ of $\theta$. This follows by averaging, as every possible such eigenvalue is at least $v/3$ for large $K$. There are at most $3/v$ candidates and each is within the band for a fraction at most $4K^{-70}$ of the interval.
 
-   Put $P_0=\mathbf 1_{[\theta,\infty)}(\rho)$, of rank $r$. It is supported on $E$. Since it includes the chosen interval, $2vr\gg K^{-\tau/2}$ and $r\ge1$. The spectral bound $P_0\preceq(2/v)\rho$ proves the asserted domination.
+   Put $P_0=\mathbf 1_{[\theta,\infty)}(\rho)$, of rank $r$. It is supported on $E$. Since it includes the chosen interval, $2vr\gg K^{-1}$ and $r\ge1$. The spectral bound $P_0\preceq(2/v)\rho$ proves the asserted domination.
 
 3. **Crossing the threshold.**
    In an eigenbasis of $\rho$, with eigenvalues $\lambda_i$, the squared commutator norm for $P_0$ is the sum of $|(U_z)_{ij}|^2$ over pairs on different sides of $\theta$, including $\theta$ on the upper side. Terms with a row or column in the band cost $O(K^{-70}/v)$ in total, since every row and column of a unitary has squared norm one. For other crossing pairs,
@@ -438,7 +433,7 @@ Here $C$ and the implied constants may depend on the fixed constants in the hypo
     \begin{aligned}
      \|P_0U_z-U_zP_0\|_2^2
        &\ll v^{-1}\big(K^{-70}+K^{140}\|\sqrt\rho U_z-U_z\sqrt\rho\|_2^2\big)\\
-       &\ll r K^{\tau/2}\big(K^{-70}+K^{-109}\big)\ll rK^{-60}.
+       &\ll r K\big(K^{-70}+K^{-109}\big)\ll rK^{-60}.
     \end{aligned}
    $$
 
@@ -453,26 +448,19 @@ Let $K\to\infty$ through integers and $(V_z)$ be increasing balls in finite grou
 
 $$
   F=h(V_1)\gg K^{12},\qquad
-  h(V_{K^{300}})=F+o(F),\qquad
-  \max_{1\ne x\in V_{K^{300}}}h(C_Q(x)\cap V_{K^{300}})=o(F).
+  h(V_2)=F+o(F),\qquad
+  \max_{1\ne x\in V_{K^2}}h(C_Q(x)\cap V_{K^2})=o(F).
 $$
 
-Let $U$ be an exact finite-dimensional orthogonal or unitary representation, $E$ an orthogonal projection of rank $d\ge1$ with $d\log K=o(F)$ and $\sigma=E\sigma E$ a state. Require
+In an exact finite-dimensional orthogonal or unitary representation $U$ of $Q$, assume an orthogonal projection $P_0$ of rank $r\ge1$ and a state $\rho$ satisfy, for a fixed $C$,
 
 $$
-     \|(I-E)U_z\sqrt\sigma\|_2\ll K^{-1000}
-                         \qquad(z\in V_{K^{300}}).
+ \begin{aligned}
+      r\log K&=o(F),\qquad P_0\preceq C K^2 r\rho,\\
+      \|P_0 U_x-U_xP_0\|_2&\ll K^{-30}\sqrt r &&(x\in V_{K^2}),\\
+      |\operatorname{tr}(\rho U_x)|&\ll K^{-60} &&(1\ne x\in V_{K^2}).
+ \end{aligned}
 $$
-
-For some $\tau\in\{0,2\}$ require
-
-$$
-  \log(2d\|\sigma\|)\ll K^{\tau/2},\qquad
-  |\operatorname{tr}(\sigma U_z)|\ll K^{-40-10\tau}
-                    \qquad(1\ne z\in V_{K^{300}}).
-$$
-
-The density condition for $\tau=0$ is $d\|\sigma\|=O(1)$. For $\tau=2$ it follows already from $\log(2d)=O(K)$.
 
 For independent uniform $A,B$ on $V_1$ there is an absolute $c>0$ such that eventually
 
@@ -502,9 +490,9 @@ $$
 2. **The point probabilities.**
    Check [lists](#14_orders/2_pair::as::lists) by first counting in the original product law, intersecting each event with the order event. For $1\le i<t$, a specified value $z$ of $X^i$ must be nonidentity. At each fixed $A$ the solutions $X=A^{-1}B$ to $X^i=z$ are distinct as $B$ varies, lie in $V_2$ and commute with $z$. The same reasoning for $(HXH^{-1})^i$ uses $HXH^{-1}=BA^{-1}$, also injective in $B$ at fixed $A$.
 
-   The values $z$ of either power lie in $V_{2i}\subseteq V_{K^{300}}$. Hence the number of admissible $B$ for each fixed $A,z$ is at most $|C_Q(z)\cap V_{K^{300}}|\le e^{o(F)}$. The event has probability at most $e^{-F+o(F)}$.
+   The values $z$ of either power lie in $V_{2i}\subseteq V_{K^2}$. Hence the number of admissible $B$ for each fixed $A,z$ is at most $|C_Q(z)\cap V_{K^2}|\le e^{o(F)}$. The event has probability at most $e^{-F+o(F)}$.
 
    A specified value $z=HX^i$ with $0\le i<t$, together with $X$, determines $H=zX^{-i}$ and then both samples. There are at most $|V_2|\le e^{F+o(F)}$ possible $X$, giving the same probability bound after division by $|V_1|^2$. Inversion preserves these bounds. Dividing by $p_t>e^{-F/100}$ proves the required maximum mass $e^{-F/4}$ under $\Pi$, uniformly in the list positions and the choice of $t$.
 
 3. **Projection and conclusion.**
-   Every list value belongs to $V_{2K+2}$ by [balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), so every difference $z^{-1}z'$ of any two list values belongs to $V_{4K+4}\subseteq V_{K^2}$ eventually. Use [extraction](#14_orders/2_pair::lem::extraction). Its projection has $r\log K\le d\log K=o(F)$ and its domination implies the one in [compression](#14_orders/2_pair::as::compression), since $K^{\tau/2}\le K^\tau$. The commutators and nonidentity coefficients have precisely the needed domains. Therefore [rotation](#14_orders/2_pair::prop::rotation) gives $-\log p_t\ge c_0 F/t$. Taking $c=\min(c_0,1/100)$ proves the assertion for the original unconditional probabilities. All estimates were independent of the choice of $t$ in the indicated range. $\blacksquare$
+   Every list value belongs to $V_{2K+2}$ by [balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), so every difference $z^{-1}z'$ of any two list values belongs to $V_{4K+4}\subseteq V_{K^2}$ eventually. The projection and state thus meet [compression](#14_orders/2_pair::as::compression) on every list. Therefore [rotation](#14_orders/2_pair::prop::rotation) gives $-\log p_t\ge c_0 F/t$. Taking $c=\min(c_0,1/100)$ proves the assertion for the original unconditional probabilities. All estimates were independent of the choice of $t$ in the indicated range. $\blacksquare$

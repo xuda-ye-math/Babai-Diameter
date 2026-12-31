@@ -8,7 +8,7 @@ open Real Vtlean.NonVN
 variable {G : Type*} [Group G] [Fintype G] {A : Finset G} {k X a b t : ℝ}
 
 omit [Fintype G] in
-theorem steps_ex_zero (ne : A.Nonempty) (i : ℕ) (φ : G → ℝ) (h : ∀ g ∈ ball A i, φ g = 0) : 
+theorem steps_ex_zero (ne : A.Nonempty) (i : ℕ) (φ : G → ℝ) (h : ∀ g ∈ ball A i, φ g = 0) :
     (steps (unifOn A ne) i).ex φ = 0 := by
   let σ := unifOn A ne
   change (steps σ i).ex φ = 0

@@ -13,7 +13,7 @@ Let $X$ be sufficiently large and let $t$ be an integer with $0\Le t\Le\lceil4\l
 \[
  \phi:Q^{\lfloor X^{15}\rfloor}\longrightarrow F.
 \]
-If $\phi$ preserves products whenever both inputs and the product are in its domain, then $L=\langle\phi(Q)\rangle$ satisfies $L^{(t)}=1$.
+If $\phi$ preserves products when both factors and the product lie in its domain, $L=\langle\phi(Q)\rangle$ satisfies $L^{(t)}=1$.
 \end{lemma}
 \begin{proof}
 Local multiplication at $1$ gives $\phi(1)=1$, and multiplication of inverse pairs gives $\phi(x^{-1})=\phi(x)^{-1}$. Thus $\phi(Q)$ is a symmetric generating set of $L$ containing $1$. Apply part~1 of Lemma~\ref{lem:41-derived-words} with $Z=X^6$ to $L$. From \eqref{eq:derived-radii} we obtain generators of $L^{(t)}$ given by expressions of length at most
@@ -38,7 +38,7 @@ Assume the local matrix hypotheses with $\delta_0=10^{-5}$ and the volume bound 
 Then $h(B)\ll d$ with an absolute constant.
 \end{lemma}
 \begin{proof}
-\textup{(1)}\enspace \emph{Block permutations.} Apply Lemma~\ref{lem:41-central-layers} to $J$ with $U=J$. We get a normal subgroup $D=\langle\mathcal D\rangle$ of $J$ with
+\textup{(1)}\enspace \emph{Block permutations.} Lemma~\ref{lem:41-central-layers} for $J$ with $U=J$ gives a normal subgroup $D=\langle\mathcal D\rangle$ of $J$ with
 \[
  D'\Le C=Z(D),\qquad
  1\in\mathcal D=\mathcal D^{-1}\subseteq V_{sX^{40}},\qquad
@@ -139,7 +139,7 @@ If $a_0=1$, then $W=1$. If $a_0>1$, then $1\ne N^D\triangleleft W^D\Le\operatorn
 Adding the two bounds gives the result.
 \end{proof}
 
-In each of the three actions we shall assign to a simple factor the total dimension of the components on which it is detected. The trace gap gives a lower bound for this dimension. The lift used to test a single factor must act trivially on every component which does not detect it. This is where we use the last assertion of Lemma~\ref{lem:45-three-actions}.
+In each action we assign to a simple factor the total dimension of the components detecting it. The trace gap gives a lower bound for this dimension. The lift used to test a single factor must act trivially on every component which does not detect it. Here we use the last assertion of Lemma~\ref{lem:45-three-actions}.
 
 % PP Pseudo-Proofs/7_soluble/2_visible.md#7_soluble/2_visible::lem::visible_size
 \begin{lemma}\label{lem:7-2-visible-size}
@@ -202,7 +202,7 @@ For each of the first two actions write $L,N$ for the corresponding finite group
 
 For one factor $\widetilde T_\nu\Le L/N$ let $L_\nu$ be its full inverse image in $L$. Every element of $\widetilde T_\nu$ is a commutator in this factor by Nikolov and Segal \citep[Propositions 1.19 and 1.21]{NikolovSegal}. Thus for $1\ne t\in \widetilde T_\nu$ the final assertion of Lemma~\ref{lem:45-three-actions} gives a lift $y\in V_{sX^{20}}$ whose action belongs to $L_\nu^{(a_X)}$ and represents $t$. In the column case $y$ also belongs to $\mathcal W$ in \eqref{eq:column-tests}.
 
-If $\nu\notin\mathcal K_E$, then $L_\nu$ restricts into $N_E$ and the action of $y$ restricts into $N_E^{(a_X)}=1$. The action of $y$ is nontrivial since its class is $t$. A permutation is determined by its restrictions to all orbits, and an element of the product of column action groups by all its coordinates. Hence at least one component detects $\nu$, giving $w_\nu\Ge1$.
+If $\nu\notin\mathcal K_E$, then $L_\nu$ restricts into $N_E$ and the action of $y$ restricts into $N_E^{(a_X)}=1$. The action of $y$ is nontrivial since its class is $t$. The orbit restrictions determine a permutation, and the coordinates determine an element of the product of column action groups. Hence at least one component detects $\nu$, giving $w_\nu\Ge1$.
 
 \noindent\textup{(3)}\enspace \emph{Block permutations.} For a block orbit $E$, the group $L_E$ is transitive on at most $n_E$ blocks, $N_E$ is soluble, and $L_E/N_E$ is a product of the indicated reduced factors. By Lemma~\ref{lem:7-2-orbit-quotient},
 \[
@@ -210,14 +210,14 @@ If $\nu\notin\mathcal K_E$, then $L_\nu$ restricts into $N_E$ and the action of 
 \]
 The lift $y$ above has nonidentity permutation $\sigma(y)$, and the sum of the dimensions of the blocks it moves is at most $w_\nu$. Since $sX^{20}\Le sX^{90}$, Lemma~\ref{lem:42-block-action} gives a nonidentity commutator $x\in V_{sX^{120}}$ with $\norm{\pi(x)-I}_2^2\Le4w_\nu+o(1)$. With a trace gap we obtain $2\gamma d\Le4w_\nu+o(1)$, giving $w_\nu\Ge\gamma d/4$ for sufficiently large $X$ since $\gamma$ is fixed and $d\Ge1$.
 
-\noindent\textup{(4)}\enspace \emph{Column actions.} By Lemma~\ref{lem:43-column-action}, on an individual block $E$ we have $L_E\Le\operatorname{Aut}(F_E)$ with $|F_E|\Le2n_E^2$. Hence
+\noindent\textup{(4)}\enspace \emph{Column actions.} By Lemma~\ref{lem:43-column-action}, on each block $E$ we have $L_E\Le\operatorname{Aut}(F_E)$ with $|F_E|\Le2n_E^2$. Hence
 \[
  \sum_{\nu\in\mathcal K_E}h(\widetilde T_\nu)=h(L_E/N_E)
              \Le h(\operatorname{Aut}(F_E))\ll\log^2(2n_E).
 \]
 Here $\theta(y)\ne1$, and $\theta_E(y)=1$ on every block with $\nu\notin\mathcal K_E$. Part~2 of Lemma~\ref{lem:43-phase-witness} supplies a nonidentity element $x\in V_{sX^{70}}$ with $\norm{\pi(x)-I}_2^2\Le4w_\nu+o(1)$. Again $w_\nu\Ge\gamma d/4$ in the trace gap case.
 
-\noindent\textup{(5)}\enspace \emph{Central cover.} By Lemma~\ref{lem:45-three-actions}, the third product has commuting quasisimple groups $M_\nu$ with $M_\nu/Z(M_\nu)\simeq \widetilde T_\nu$. Their product $M\subseteq V_{sX^{23}}$ carries a faithful unitary representation $\omega$ of dimension $d$ by Lemma~\ref{lem:45-central-cover}.
+\noindent\textup{(5)}\enspace \emph{Central cover.} By Lemma~\ref{lem:45-three-actions}, the third product has commuting quasisimple lifts $M_\nu$ with $M_\nu/Z(M_\nu)\simeq \widetilde T_\nu$. Their product $M\subseteq V_{sX^{23}}$ has a faithful unitary action $\omega$ of degree $d$ by Lemma~\ref{lem:45-central-cover}.
 
 Pull it back along the multiplication map from the external direct product of the $M_\nu$ to $M$. Its orthogonal decomposition into irreducibles exists since orthogonal complements of invariant spaces are invariant. Let $\mathcal K_E$ consist of the $\nu$ for which $M_\nu$ acts nontrivially on $E$.
 

@@ -1,4 +1,4 @@
-import BabaiDiameter.Summands.All
+import BabaiDiameter.Summands.Additivity
 
 /-! The individual perfect components are normal within the short cover. -/
 set_option autoImplicit false

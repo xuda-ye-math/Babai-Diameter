@@ -1,5 +1,7 @@
 import BabaiDiameter.Smoothing.Regular
-import BabaiDiameter.Walk.Tails
+import BabaiDiameter.Walk.Minimizer
+import BabaiDiameter.Walk.Comparison
+import BabaiDiameter.Walk.Excess
 
 /-! Quantitative costs at the auxiliary smoothing scale. -/
 set_option autoImplicit false
@@ -56,52 +58,4 @@ theorem smooth_cost_le :
 
 end Regime
 
-namespace FailedWindow
-variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
-  {R : ℝ} {S A : Finset G} {v : G → ℝ} {r i j m : ℕ} (h : FailedWindow k X S v R A r)
-
-noncomputable def smoothingLaw := geometric h.letters h.critical.regime.smooth_large
-
-theorem smoothing_symmetry : SymmetricLaw h.smoothingLaw :=
-  geometric_symmetric h.symmetry _
-
-theorem smoothing_steps :
-    h.smoothingLaw.ex (displacement v) ≤ smoothingScale k X * R ∧
-      stepEnergy h.smoothingLaw v ≤ 2 * (smoothingScale k X * R)^2 := by
-  refine geometric_displacement _ (zero_le_one.trans h.lower) v ?_
-  intro s hs
-  exact mem_dispBall.mp (h.aux.sub (by simpa only [letters,support_unifOn] using hs))
-
-include h in
-theorem smoothing_fit :
-    smoothingScale k X * R * X^12 * radiusScale k X ^ 4 ≤ l2Norm v := by
-  have qp := h.critical.radius_exceeds
-  have rp := zero_lt_one.trans_le h.lower
-  apply le_trans _ h.scale_margin
-  rw [smoothingScale_eq,show radiusScale k X ^ 196 * R * X^12 * radiusScale k X ^ 4 =
-    R * (radiusScale k X ^ 200 * X^12) by ring]
-  apply mul_le_mul_of_nonneg_left _ rp.le
-  apply le_trans (mul_le_mul_of_nonneg_left (h.critical.regime.dominates_fixed
-    (show 12 ≤ 10^20 by norm_num)) (by positivity : 0 ≤ radiusScale k X ^ 200))
-  rw [← pow_succ]
-  exact pow_le_pow_right₀ qp.le (by decide)
-
-include h in
-theorem smoothing_short : smoothingScale k X * R ≤ l2Norm v := by
-  have xp := h.critical.xpos
-  have qp := h.critical.radius_exceeds
-  have rp := zero_lt_one.trans_le h.lower
-  have sp := zero_lt_one.trans h.critical.regime.smooth_large
-  exact ((le_mul_of_one_le_right (by positivity : 0 ≤ smoothingScale k X * R)
-    (one_le_pow₀ xp (n:=12))).trans (le_mul_of_one_le_right (by positivity)
-      (one_le_pow₀ qp.le (n:=4)))).trans h.smoothing_fit
-
-theorem Selected.conjugation {h : FailedWindow k X S v R A r} (s : h.Selected i j m) :
-    ConjugationBound h.smoothingLaw s.stepLaw (smoothingCost (radiusScale k X)) := by
-  intro f nn
-  have reg := h.critical.regime
-  exact (s.step_conjugation reg.smooth_large reg.smooth_lt _ nn).trans
-    (mul_le_mul_of_nonneg_right reg.smooth_cost_le (Law.ex_nonneg _ _ nn))
-
-end FailedWindow
 end BabaiDiameter

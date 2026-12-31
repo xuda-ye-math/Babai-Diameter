@@ -11,7 +11,7 @@ We choose both radii before selecting the centralizer to which we will pass. The
 \leavevmode\phantomsection\label{hyp:15-1-low}%
 Throughout this chapter fix a state satisfying \eqref{eq:query}, with
 \begin{equation}\label{eq:small-ball}
- \log R\Le b<b_*,\qquad h(A^R)\Le2b.
+ \log R\Le b<b_*,\qquad h(A^R)\Le2b,\qquad h(A^{W^{300}})\Le(1+1/j)b.
 \end{equation}
 For word balls in this chapter use $V_s=A^{\lfloor s\rfloor}$, with $A^0=\{1\}$. They are increasing balls since the sum of floors is at most the floor of the sum. The length in $A$ is distinct from original length in the state.
 
@@ -45,7 +45,7 @@ Assume in addition
 \begin{equation}\label{eq:wide-ball}
  h(A^L)\Le b L^{1/\ell},
 \end{equation}
-and that no two elements of $A^L$ are disjoint in $Q$. We refer to these hypotheses, including \eqref{eq:query} and \eqref{eq:small-ball}, as the two word ball assumptions.
+and that no pair $x,y\in A^L$, including $x=y$, is disjoint in $Q$. We refer to these hypotheses, including \eqref{eq:query} and \eqref{eq:small-ball}, as the two word ball assumptions.
 
 % PP Pseudo-Proofs/15_windows/1_scales.md#15_windows/1_scales::lem::models
 \begin{lemma}\label{lem:15-1-models}
@@ -136,7 +136,7 @@ Apply Proposition~\ref{prop:46-simple-section} to $\langle S_0\rangle\to T$. By 
      &\ll j\ell^2+H_*^{4/5}/\ell^2.
  \end{aligned}
 \]
-For $H_*\Ge1$ the coefficient of $H_*$ from the last term is $O(\ell^{-2})$, so it can be absorbed. The bound holds also for $H_*=0$.
+For $H_*\Ge1$ the last term is $H_*$ times $O(\ell^{-2})$, so we absorb it. The bound is clear for $H_*=0$.
 
 Return to Lemma~\ref{lem:15-2-first-length}, now using $B=O(j\ell^2)$ with the implied constant chosen to bound $H_*$. Since $j^{.35}\ell^{.70}=o(\ell)$, this gives $C$-length $\exp(O(\ell))=W^{O(1)}$. This application starts with the original generators of $F$ coming from $C$, so the length $s$ used to prove the factor bound creates no extra multiplier.
 \end{proof}
@@ -236,7 +236,7 @@ For the simultaneous tests fix $k_0=10^{12}$ and
 \]
 This is a fixed power of $Z_0$. By Lemmas~\ref{lem:15-3-narrow-bounds} and~\ref{lem:15-2-local-parameters}, $R'+2<q_R$, $h(V_{R'})\Le Z_0$ and the error of $\pi_R$ is at most $Z^{-2000}$. Also $3d\Le Z^3$, since $\log(6d)=O(w)=o(\log Z_0)$. The scalar separation is given by Lemma~\ref{lem:15-1-models}. These verify the averaging hypotheses at \eqref{eq:averaging} with parameter $Z^2$, output radius $D_0'$ and input radius $R'$. The output ball contains $A$, so has more than one element.
 
-\noindent\emph{Successful tests.} If the commutator condition \eqref{eq:simultaneous} holds, apply Proposition~\ref{prop:72-trace-gap} and Corollary~\ref{cor:6-2-realization}. By Lemma~\ref{lem:15-1-models} the original projection has commutator norm at most $q_R^{-6}$ on the entire input ball. This gives precisely Definition~\ref{def:15-3-effective}. Also $10 Z^{-2000}\Le Z^{-1000}$ for large $Z$, so we have the stronger case of Lemma~\ref{lem:15-3-loss} at $s=s_0$.
+\noindent\emph{Successful tests.} If the commutator condition \eqref{eq:simultaneous} holds, apply Proposition~\ref{prop:72-trace-gap} and Corollary~\ref{cor:6-2-realization}. By Lemma~\ref{lem:15-1-models} the original projection has commutator norm at most $q_R^{-6}$ on the entire input ball. This gives Definition~\ref{def:15-3-effective}. Also $10 Z^{-2000}\Le Z^{-1000}$ for large $Z$, giving the stronger case of Lemma~\ref{lem:15-3-loss} at $s=s_0$.
 
 \noindent\emph{Failure of a test.} In the remaining case, take nonidentity $x_1,\ldots,x_{k_0},z\in V_{R'}$ violating the tests. In particular for each $g\in A$ fewer than $k_0/24$ of the $x_i$ fail to commute with $z^g$. Averaging over $i$ gives one $x_i$ commuting with $z^g$ for at least $23|A|/24$ values of $g\in A$. Each distinct successful conjugate lies in the first of the following sets, and its multiplicity is bounded by the size of the second,
 \[
@@ -250,36 +250,13 @@ Since $R'=Z_0^{90004+6000k_0}$, the constant $c=90005+6000k_0$ gives $R'+2\Le Z_
 
 \section{A centralizer and powers of its defining element}\label{sec:pp-15-4}
 \ifoutline\else
-For the lemmas in this section assume the data of Definition~\ref{def:15-3-effective}. We choose an interval of radii on which both volume and the largest centralizer intersection change little. We first apply the dimension obstruction to bound the centralizer intersection from below. If the logarithmic loss is large, a second application of the coefficient estimates lets us bound the probability of a given order. We then obtain the distinct powers required in \eqref{eq:power-conditions}.
-
-% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::def::grid
-\begin{definition}\label{def:15-4-grid}
-Use $V_s=A^{\lfloor s\rfloor}$ as above and set, for $s\Ge1$,
-\[
- \Gamma_A(s)=\max_{1\ne x\in V_s}h(C_Q(x)\cap V_s),\qquad
- \Gamma_*(s)=\max\{\Gamma_A(s),b/w^2\},\qquad q_0=\lceil w^{600}\rceil.
-\]
-Take any interval $[a,q_0a]\subseteq[1,Z_0]$ with integral $a\Ge1$ satisfying
-\begin{equation}\label{eq:grid-choice}
- h(V_{q_0a})-h(V_a)\Le b/\sqrt w,\qquad
- \Gamma_*(q_0a)\Le2\Gamma_*(a).
-\end{equation}
-Write $s=a\lceil w^{10}\rceil$ and $g=\Gamma_A(s)$.
-\end{definition}
-
-% PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::interval
-\begin{lemma}\label{lem:15-4-interval}
-At least one such interval exists.
-\end{lemma}
-\begin{proof}
-There are $\lfloor\log Z_0/\log q_0\rfloor\gg j^{3/4}\ell/\log w$ consecutive full intervals on the geometric progression starting at $1$. The total increase in log size is at most $b$, since $Z_0<R$ by Lemma~\ref{lem:15-3-narrow-bounds} and $h(V_R)\Le2b$. Thus at most $\sqrt w$ intervals violate the first inequality. Since $\Gamma_*$ increases from at least $b/w^2$ to at most $2b$, at most $\log_2(2w^2)$ violate the second. By $w\ll\sqrt j\,\ell$ the number of intervals divided by $\sqrt w+\log w$ tends to infinity.
-\end{proof}
+For the next three lemmas assume the two word ball conditions and the additional data in Definition~\ref{def:15-3-effective}. Use $\Gamma_V$ from \eqref{eq:grid-choice} for the word balls $V_s=A^{\lfloor s\rfloor}$. We first apply the moment estimate at $t=1$ to get a lower bound on $\Gamma_V$. We then apply it on a larger ball to test the order of the element chosen by Lemma~\ref{lem:centralizer-interval}.
 
 % PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::application
 \begin{lemma}\label{lem:15-4-application}
-Suppose on a subsequence that $w'\to\infty$, $w'=O(w)$, $a\Le t$ and
+Suppose on a subsequence that $w'\to\infty$, $w'=O(w)$, $t\Ge1$ and
 \[
- t(w')^6\Le q_0a,\qquad w'\Gamma_A(t(w')^6)=o(b).
+ t(w')^6\Le Z_0,\qquad h(V_{t(w')^6})-h(V_t)+w'\Gamma_V(t(w')^6)=o(b).
 \]
 Then $w'\ne\log(2p_1)$ eventually. There is a state $\sigma$ supported on $\Pi$ with
 \[
@@ -289,90 +266,75 @@ Then $w'\ne\log(2p_1)$ eventually. There is a state $\sigma$ supported on $\Pi$ 
 \]
 \end{lemma}
 \begin{proof}
-We check \eqref{eq:slow-volume}, \eqref{eq:vector-error} and \eqref{eq:test-fibres} for the balls $V_{tz}$ indexed by $z$, with width $w'$ and $n=\lceil(w')^2\rceil$ and radius $(w')^6$, and use $a_0=p_1$ in Definition~\ref{def:8-1-density}. The domain is $\Omega=V_{D_0'}$ of Definition~\ref{def:15-3-effective}, containing $V_{q_0a}$. Here $H=h(V_t)\Ge b$, $(w')^2=o(b)$ and the log size increment to $V_{t(w')^6}$ is at most $b/\sqrt w=o(H)$. The hypothesized centralizer bound applies to the entire test ball. By Lemma~\ref{lem:15-3-narrow-bounds}, $w'=o(\log Z_0)$, so the operator error is at most $10 Z^{-2000}\Le e^{-100w'}$.
+We check \eqref{eq:slow-volume}, \eqref{eq:vector-error} and \eqref{eq:test-fibres} for the balls $V_{tz}$ indexed by $z$, with width $w'$ and $n=\lceil(w')^2\rceil$ and radius $(w')^6$, and use $a_0=p_1$ in Definition~\ref{def:8-1-density}. The domain is $\Omega=V_{D_0'}$ of Definition~\ref{def:15-3-effective}, containing $V_{Z_0}$. Here $H=h(V_t)\Ge b$ and $(w')^2=o(b)$ since $w=\log(2b/\log2)$. The hypothesis bounds both the volume increment and the centralizer intersections throughout the test ball. By Lemma~\ref{lem:15-3-narrow-bounds}, $w'=o(\log Z_0)$, so the operator error is at most $10 Z^{-2000}\Le e^{-100w'}$.
 
-The initial state $I/p_1$ has density one and has the required coefficient gap by Definition~\ref{def:15-3-effective}. Both conclusions now follow from Proposition~\ref{prop:133-detection}, restricting to a further subsequence of equalities if the first failed.
+The initial state $I/p_1$ has density one and the required coefficient gap by Definition~\ref{def:15-3-effective}. Both claims follow from Proposition~\ref{prop:133-detection}, restricting to a further subsequence of equalities if the first failed.
 \end{proof}
 
 % PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::intersection
 \begin{lemma}\label{lem:15-4-intersection}
-For every interval as in Definition~\ref{def:15-4-grid},
+We have $\Gamma_V(w^{10})\gg b/w$. In particular Lemma~\ref{lem:centralizer-interval} applies to the word balls with
 \[
- g\gg b/w,\qquad \Gamma_A(q_0a)\Le2g,\qquad
- 0\Le\beta=\log(2b/g)\Le\log w+O(1).
+ h_0=b,\qquad z=w,\qquad a=w^{10},\qquad N=\lceil2\sqrt w\rceil,\qquad u_N\Le Z_0.
 \]
 \end{lemma}
 \begin{proof}
 Put $w_1=\log(2p_1)$. Apply Lemma~\ref{lem:1-1-matrix-packing} to $A$ and $\tau$ with $\alpha=5\cdot10^{-5}$ using Definition~\ref{def:15-3-effective}. This gives $b=O(p_1^2)$. Hence $w_1\to\infty$ and $w_1=O(w)$ by $p_1\Le3d$ and Lemma~\ref{lem:15-3-narrow-bounds}.
 
-If $g=o(b/w)$ on a subsequence then $a w_1^6\Le s$ and $w_1\Gamma_A(a w_1^6)=o(b)$. This contradicts Lemma~\ref{lem:15-4-application} with $t=a$ and $w'=w_1$. Failure of the uniform lower bound would give just such a subsequence. Thus $\Gamma_*(a)\Le g$ for large indices, and \eqref{eq:grid-choice} gives the second bound. The last bounds follow from $g\Le h(A^R)\Le2b$ and the lower bound.
+We have $w_1^6\Le w^{10}\Le W^{300}$ eventually, since $w=O(\sqrt j\,\ell)$. Thus \eqref{eq:small-ball} gives
+\[
+ h(V_{w_1^6})-h(V_1)\Le b/j=o(b).
+\]
+Also $\log u_N=(10+100N)\log w=O(\sqrt w\log w)=o(\log Z_0)$. Failure of the lower bound gives a subsequence with $\Gamma_V(w^{10})=o(b/w)$. Then $w_1\Gamma_V(w_1^6)=o(b)$, contradicting Lemma~\ref{lem:15-4-application} with $t=1$ and $w'=w_1$.
+
+Finally $w^2=o(b)$ and $\log w=o(\log P)$ by Lemma~\ref{lem:10-1-slack}. The log sizes on the grid lie between $b$ and $2b$ since $u_N\Le Z_0<R$. This verifies the interval hypotheses.
 \end{proof}
 
 % PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::lem::order
 \begin{lemma}\label{lem:15-4-order}
-Choose any $1\ne y\in V_s$ attaining $g=h(C_Q(y)\cap V_s)$. With $\beta$ as in Lemma~\ref{lem:15-4-intersection}, along every subsequence where $\beta\to\infty$ we have, eventually,
+Take any interval $[s,s_+]$ supplied by Lemma~\ref{lem:centralizer-interval} with the parameters of Lemma~\ref{lem:15-4-intersection}. Let $1\ne y\in V_s$ attain $g=\Gamma_V(s)$ and put $\beta=\log(2b/g)$. Along any subsequence with $\beta\to\infty$, eventually
 \[
- \operatorname{ord}(y)>k=\lfloor e^{\beta/10}\rfloor.
+ \operatorname{ord}(y)>k=\lfloor e^{\beta/10^5}\rfloor.
 \]
 \end{lemma}
 \begin{proof}
-Write $w'=1000\beta$ and use $B_z=V_{4sz}$. Since $k\ll w^{1/10}$ and $\beta\Le\log w+O(1)$ by Lemma~\ref{lem:15-4-intersection},
+Put $B_z=V_{4sz}$ and use $w_0$ from \eqref{eq:grid-powers}. By \eqref{eq:interval-room},
 \[
- 4s k^{300}(w')^6< q_0a,\qquad
- w'\Gamma_A(q_0a)/b\ll\beta e^{-\beta}=o(1).
+ 4sk^{300}w_0^6\Le s_+\Le Z_0,\qquad
+ h(V_{s_+})-h(V_s)+\Gamma_V(s_+)=o(b/k).
 \]
-Thus Lemma~\ref{lem:15-4-application} with $t=4s k^{300}$ gives a state $\sigma$ supported on $\Pi$ of bounded density $p_1\norm{\sigma}\ll1$. Its coefficients on nonidentity elements of $B_{k^{300}}$ have absolute values at most $2e^{-w'}$ in the local model.
-
-Use the true representation $\widehat U$ from Definition~\ref{def:15-3-effective}. The state has trace one and is supported on the compression space. For $z\in B_{k^{300}}$,
+Thus Lemma~\ref{lem:15-4-application} applies at $t=4sk^{300}$ with $w'=w_0$, since $w_0=O(\log w)$ and $w_0=o(k)$. Its state $\sigma$ has $p_1\norm{\sigma}\ll1$. In the true representation of Definition~\ref{def:15-3-effective}, for $x\in B_{k^{300}}$ we have
 \[
  \begin{aligned}
-   \norm{(I-\Pi)\widehat U_z\sqrt{\sigma}}_2
+   \norm{(I-\Pi)\widehat U_x\sqrt\sigma}_2
         &\Le 2q_R^{-6}+Z^{-1960}\ll k^{-1000},\\
-   |\operatorname{tr}(\sigma\widehat U_z)|
-        &\Le 2e^{-w'}+q_R^{-12}+Z^{-3920}\ll k^{-40}
-                                  \qquad(z\ne1).
+   |\operatorname{tr}(\sigma\widehat U_x)|
+        &\Le 2k^{-2000}+q_R^{-12}+Z^{-3920}\ll k^{-60}
+                                  \qquad(x\ne1).
  \end{aligned}
 \]
-Indeed the first bound uses $\norm{\sqrt\sigma}_2=1$ and the commutator norm. The second uses the operator error in the compression. The powers of $q_R,Z$ suffice since $\log k=O(\log w)$ and $w=o(\log Z_0)$ by Lemma~\ref{lem:15-3-narrow-bounds}.
+The first bound uses $\norm{\sqrt\sigma}_2=1$ and the commutator norm. The second uses the operator error in the compression. The powers suffice since $\log k=O(\log w)=o(\log Z_0)$ and $\log q_R\asymp\log R$ by Lemma~\ref{lem:15-1-models}.
 
-Set $F=h(B_1)$. Then $b\Le F\Le2b$, $k^{12}=o(b)$, $p_1\log k=o(b)$ by Lemma~\ref{lem:15-3-narrow-bounds}, and $h(B_{k^{300}})-F\Le b/\sqrt w$. All centralizer intersections on $B_{k^{300}}$ for its nonidentity elements have log size at most $2g=o(F)$. Apply Proposition~\ref{prop:14-2-pair} with $K=k$, $E=\Pi$ and density parameter zero. For independent uniform $x_1,x_2\in B_1$, \eqref{eq:pair-orders} gives
+Take $K=k$ and $E=\Pi$ in Lemma~\ref{lem:14-2-extraction}. The resulting projection $P_0$ has rank $r_0\Le p_1$. Together with the resulting state $\rho$ it satisfies the domination, commutator and coefficient bounds on $B_{k^2}$. By Lemma~\ref{lem:15-3-narrow-bounds}, $p_1\log k=o(b)$. With $F=h(B_1)\Ge b$ we have $k^{12}=o(F)$, $h(B_2)=F+o(F)$ and the centralizer log sizes on $B_{k^2}$ are at most $\Gamma_V(s_+)=o(F)$. Thus Proposition~\ref{prop:14-2-pair} applies. Since
 \[
- \Pr(\operatorname{ord}(x_1^{-1}x_2)=t_0)
-              \Le e^{-cF/t_0}\qquad(2\Le t_0\Le k),
+ 2(F-h(V_s))+h(C_Q(y)\cap V_{2s})=o(F/k),
 \]
-with an absolute $c>0$.
-
-For a lower bound use $y^{V_s}\subseteq V_{3s}$. Each conjugate has at most $\exp(\Gamma_A(2s))$ preimages in $V_s$, since left differences of two preimages centralize $y$. Every $x_1\in V_s$ and every conjugate $y'$ give a distinct ordered pair $(x_1,x_1y')$ in $B_1^2$. Therefore
-\[
- \begin{aligned}
-  \Pr(x_1^{-1}x_2\in y^{V_s})
-    &\Ge \exp\bigl(-\Gamma_A(2s)-2(h(V_{4s})-h(V_s))\bigr)\\
-    &\Ge \exp\Bigl(-2g-2b/\sqrt w\Bigr)=\exp(-o(F/k)).
- \end{aligned}
-\]
-In the last estimate $kg/b\Le2e^{-.9\beta}$ and $k/\sqrt w=o(1)$. Every conjugate has the same order, so an order at most $k$ contradicts the upper bound.
+Proposition~\ref{prop:14-3-single} gives the result.
 \end{proof}
 
 % PP Pseudo-Proofs/15_windows/4_step.md#15_windows/4_step::prop::low_step
 \begin{proposition}\label{prop:15-4-low-step}
-Under the two word ball assumptions alone there is a transition by one full inverse image with
+The two word ball assumptions alone give a transition by one full inverse image with
 \[
  r'=rR,\qquad \delta'\Le\delta,
 \]
 and a loss parameter as in Definition~\ref{def:13-6-cost}.
 \end{proposition}
 \begin{proof}
-If the second case of Proposition~\ref{prop:15-3-trace-or-step} applies, use its transition with $\beta=0$. Otherwise use the data in its first case. Take an interval by Lemma~\ref{lem:15-4-interval} and choose $y$ as in Lemma~\ref{lem:15-4-order}. Form the table
+In the second case of Proposition~\ref{prop:15-3-trace-or-step} use its transition with $\beta=0$. Otherwise take $[s,s_+]$ and $y$ as in Lemmas~\ref{lem:15-4-intersection} and~\ref{lem:15-4-order}. Form $T=C_Q(y)\cap V_s$ and fix $\beta=\log(2b/h(T))$. By part~1 of Lemma~\ref{lem:centralizer-interval}, $h(T)\gg b/w$. The stronger bound of Lemma~\ref{lem:15-3-loss} with $c=2$ applies since $s\Le Z_0$, and gives
 \[
- T=C_Q(y)\cap V_s.
+ h(\rho_{\langle T\rangle}(T))\Ge h(T)-o(b/w)\Ge h(T)/2.
 \]
-Since $s\Le Z_0<R$, $T$ and $y$ lie in $D_R$. They have original lengths at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By the stronger bound of Lemma~\ref{lem:15-3-loss} with $c=2$ and by Lemma~\ref{lem:15-4-intersection}, the image of $T$ has log size at least $g-o(b/w)\Ge g/2$. Use Lemma~\ref{lem:13-6-centralizer} with $t=R$. We get $b'\Ge g/2$ and $\log^+(b/b')\Le\beta$.
-
-Along a subsequence with $\beta\to\infty$, use $k$ from Lemma~\ref{lem:15-4-order}. Then $\log k\sim\beta/10$ and $k\ll w^{1/10}=P^{o(1)}$. To obtain the family apply Lemma~\ref{lem:13-6-rescale} to the original word balls $V_z$, with lower radius $s$ and upper radius $q_0a$. Indeed
-\[
- 10ks(10\log k)^6<q_0a,\qquad
- (10\log k)^2+(10\log k)\Gamma_A(q_0a)=o(b),
-\]
-by Lemma~\ref{lem:15-4-intersection} and $g/b=2e^{-\beta}$. The volume increment is at most $b/\sqrt w$ by Definition~\ref{def:15-4-grid}, and $V_{q_0a}\subseteq D_R$ has the original length bound by Lemma~\ref{lem:12-1-representatives}. This gives all the conditions in Definition~\ref{def:13-6-cost} for the chosen $T$.
+We have $V_{s_+}\subseteq D_R$, so all its elements have original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. Use Lemma~\ref{lem:13-6-centralizer} with $t=R$ to get the transition and $\log^+(b/b')\Le\beta$. Along any subsequence with $\beta\to\infty$, Lemma~\ref{lem:15-4-order} provides the order bound for this same $y$. Part~3 of Lemma~\ref{lem:centralizer-interval} now gives the family for $T$.
 \end{proof}
 \fi

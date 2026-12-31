@@ -1,4 +1,6 @@
-import BabaiDiameter.Detection.Dichotomy
+import BabaiDiameter.Sections.Simple
+import BabaiDiameter.Phases.Support
+import BabaiDiameter.Lifts.Invisible
 
 /-! Soluble kernels and short generators survive passage to a suitable subgroup. -/
 set_option autoImplicit false
@@ -10,21 +12,6 @@ variable {G P L : Type*} [Group G] [Group P] [Group L]
   {V : BallSystem G} {s X Y k : ℝ} {S : Finset G} {q : G →* P} {ψ : G → L}
 
 attribute [local irreducible] Length.stretch
-
-theorem soluble [Group.IsSolvable q.ker] {H : Subgroup G} (f : H →* L)
-    (inc : ∀ x : H, f x = 1 → q x = 1) : Group.IsSolvable f.ker := by
-  let g := (H.subtype.comp f.ker.subtype).codRestrict q.ker
-    (fun x => MonoidHom.mem_ker.mpr (inc _ (MonoidHom.mem_ker.mp x.2)))
-  have inj : Function.Injective g := fun _ _ e => Subtype.ext (Subtype.ext (congrArg q.ker.subtype e))
-  exact Group.isSolvable_of_isSolvable_injective inj
-
-theorem soluble_restrict [Group.IsSolvable q.ker] (H : Subgroup G) :
-    Group.IsSolvable (q.comp H.subtype).ker :=
-  soluble (q:=q) _ fun _ e => e
-
-theorem soluble_comap [Group.IsSolvable q.ker] (A : Subgroup P) :
-    Group.IsSolvable (q.subgroupComap A).ker :=
-  soluble (q:=q) _ fun _ e => congrArg Subtype.val e
 
 theorem smaller [Finite G] (small : log (Nat.card G) ≤ X) (H : Subgroup G) :
     log (Nat.card H) ≤ X :=
@@ -40,11 +27,5 @@ theorem generates [Finite G] [Fintype (spanBall V s)]
       (spanBall V s).subtype ⁻¹' (V.sets s : Set G) := Set.ext fun _ => V.mem_restrict
   rw [e]
   exact Subgroup.closure_preimage_eq_top _
-
-theorem span_lift [Fintype (spanBall V s)] (a : Lifts.Lift V s q) :
-    Lifts.Lift (V.restrict (spanBall V s)) s (q.comp (spanBall V s).subtype) := by
-  intro z
-  obtain ⟨x,hx,e⟩ := a z
-  exact ⟨⟨x,subset_closure hx⟩,V.mem_restrict.mpr hx,e⟩
 
 end BabaiDiameter.Detection

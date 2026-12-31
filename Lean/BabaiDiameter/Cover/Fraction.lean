@@ -1,4 +1,10 @@
-import BabaiDiameter.Cover.Net
+import BabaiDiameter.Caps.Subset
+import BabaiDiameter.Radial.Hitting
+import BabaiDiameter.HS.Translate
+import BabaiDiameter.HS.Moment
+import BabaiDiameter.Testing.Order
+import BabaiDiameter.Posterior.Reveal
+import BabaiDiameter.Conjugacy.Shift
 
 /-! A coefficient witness provides many conjugates with almost the same magnitude. -/
 set_option autoImplicit false

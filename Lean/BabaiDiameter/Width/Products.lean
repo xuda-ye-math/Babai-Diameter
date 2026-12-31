@@ -28,13 +28,6 @@ theorem commutators (sn : 0 ≤ s) (size : log (Nat.card G) ≤ X)
   rw [Nat.cast_add,Nat.cast_one] at short
   exact fun x => short x (full x)
 
-theorem bounded (e : G →* H) (sn : 0 ≤ s) (size : log (Nat.card G) ≤ X)
-    (a : ∀ x y : G, e ⁅x,y⁆ ∈ V.sets s) (x : G) :
-    e x ∈ V.sets (((⌈2*X⌉₊:ℝ)+1)*(4*s)) := by
-  obtain ⟨z,hz,_,k⟩ := commutators (p:=MonoidHom.id H) (e:=e) (D:=⊤) (V:=V)
-    sn size (fun a' b' => ⟨_,a a' b',Subgroup.mem_top _,rfl⟩) x
-  exact (show z = e x from k) ▸ hz
-
 omit [Finite G] [Group.IsPerfect G] in
 theorem replace {q : H →* P} (c : q.ker ≤ Subgroup.center H) {x y a b : H}
     (hx : q a = q x) (hy : q b = q y) : ⁅x,y⁆ = ⁅a,b⁆ := by

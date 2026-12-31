@@ -64,25 +64,5 @@ theorem score_le {g : G} (hp : 0 < τ.mass g) : T.score g ≤ 2*B - log (τ.mass
   unfold score
   linarith only [le,log_le_iff_le_exp hs |>.mpr (T.potential_le g)]
 
-theorem score_change :
-    τ.ex T.score - T.score 1 ≤ 2*B + log (Fintype.card G) := by
-  let c := (Fintype.card G : ℝ)⁻¹
-  have pc : 0 < c := by unfold c; positivity
-  have u : τ.ex (fun g => T.score g - (2*B + log (Fintype.card G))) ≤
-      ∑ g, (c - τ.mass g) := by
-    rw [Law.ex_eq_sum_mass]
-    refine sum_le_sum fun g _ => ?_
-    rcases (τ.mass_nonneg g).eq_or_lt with z|p
-    · rw [← z,zero_mul,sub_zero]
-      exact pc.le
-    apply le_trans _ (weighted_entropy_bound p.le pc)
-    apply mul_le_mul_of_nonneg_left _ p.le
-    rw [show log c = - log (Fintype.card G) by exact log_inv _]
-    linarith only [T.score_le p]
-  have cn : (Fintype.card G:ℝ) ≠ 0 := by positivity
-  rw [Law.ex_sub,Law.ex_const,sum_sub_distrib,Law.sum_mass,sum_const,card_univ,nsmul_eq_mul,
-    show (Fintype.card G:ℝ) * c = 1 from mul_inv_cancel₀ cn] at u
-  linarith only [T.score_origin,u]
-
 end Tilt
 end BabaiDiameter

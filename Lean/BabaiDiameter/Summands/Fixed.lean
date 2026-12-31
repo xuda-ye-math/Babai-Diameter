@@ -1,4 +1,4 @@
-import BabaiDiameter.Summands.Exponential
+import BabaiDiameter.Summands.Scalar
 
 /-! A normal subgroup in an irreducible representation acts trivially or has no fixed vectors. -/
 set_option autoImplicit false
@@ -33,14 +33,5 @@ theorem no_fixed [A.Normal] (irr : σ.IsIrreducible) {g : G} (m : g ∈ A) (ne :
     have t : v ∈ U := h.symm ▸ Submodule.mem_top
     rw [Matrix.one_mulVec]
     exact t ⟨g,m⟩
-
-theorem count [∀ i, (B i).Normal] [∀ i, Group.IsPerfect (B i)]
-    (irr : σ.IsIrreducible) (comm : ∀ i j, i ≠ j → ⁅B i,B j⁆ = ⊥)
-    (mem : ∀ i, x i ∈ B i) (S : Finset ι) (active : ∀ i ∈ S, σ (x i) ≠ 1) :
-    2^S.card ≤ Fintype.card I := by
-  have := irr.nonempty
-  have t := rank (W:=⊤) comm S (fun i h => no_fixed irr (mem i) (active i h))
-    (by exact top_ne_bot) (fun _ _ _ _ _ _ => Submodule.mem_top)
-  simpa using t
 
 end BabaiDiameter.Summands

@@ -22,9 +22,4 @@ theorem rank {a b : J → I → ℂ} (e : ∀ x y, K x y = ∑ i, a x i * b y i)
   rw [eq,← Sym.card_sym_eq_choose (α:=I)]
   exact (rank_mul_le_left _ _).trans (rank_le_card_width _)
 
-omit [Fintype J] in
-theorem hermitian (h : K.IsHermitian) (n : ℕ) : (power K n).IsHermitian := by
-  ext i j
-  simp only [power,conjTranspose_apply,of_apply,star_pow,h.apply]
-
 end BabaiDiameter.Tensor

@@ -36,37 +36,4 @@ theorem bounded_packing {E I : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [pow_mul]
   exact_mod_cast c
 
-open Matrix
-open scoped Matrix.Norms.L2Operator
-variable {G : Type*} [Group G] {Ω D : Finset G} {d : ℕ} {M : G → Matrix (Fin d) (Fin d) ℂ}
-  {ε : ℝ}
-
-theorem LocalModel.pair_separated (h : LocalModel Ω ε M) (sep : Separated Ω (1/20000) M)
-    (accurate : ε ≤ 1/100000) {x y : G} (hx : x ∈ Ω) (hy : y ∈ Ω)
-    (ne : x ≠ y) (hd : x⁻¹*y ∈ Ω) : 1/100000 ≤ (M x - M y).opNorm := by
-  have h1 := sep _ hd (mt inv_mul_eq_one.mp ne) 1 norm_one
-  rw [one_smul] at h1
-  have h2 := h.diff_approx hx hy hd
-  have h3 := opNorm_sub_le_add_sub (M (x⁻¹*y)) ((M x)ᴴ * M y) 1
-  rw [opNorm_sub_comm (M (x⁻¹*y)) ((M x)ᴴ * M y)] at h3
-  have eq : ((M x)ᴴ * M y - 1).opNorm = (M x - M y).opNorm := by
-    rw [← opNorm_unitary_mul (h.unitary x hx),Matrix.mul_sub,← Matrix.mul_assoc,
-      show M x * (M x)ᴴ = 1 from mem_unitaryGroup_iff.mp (h.unitary x hx),
-      Matrix.one_mul,Matrix.mul_one,opNorm_sub_comm]
-  rw [eq] at h3
-  linarith only [h1,h2,h3,accurate]
-
-theorem LocalModel.capacity (h : LocalModel Ω ε M) (sep : Separated Ω (1/20000) M)
-    (accurate : ε ≤ 1/100000) (sub : D ⊆ Ω)
-    (diff : ∀ x ∈ D, ∀ y ∈ D, x⁻¹*y ∈ Ω) :
-    D.card ≤ 2^(36*d^2) := by
-  have pack := bounded_packing D M (by norm_num : (0:ℝ) < 1/200000)
-    (m:=18) (by norm_num)
-    (fun x hx => by rw [← opNorm_eq_norm]; exact h.norm_le (sub hx))
-    (fun x hx y hy ne => by
-      rw [← opNorm_eq_norm]
-      linarith only [h.pair_separated sep accurate (sub hx) (sub hy) ne (diff x hx y hy)])
-  rw [Module.finrank_matrix,Complex.finrank_real_complex,Fintype.card_fin] at pack
-  exact pack.trans_eq (by congr 1; ring)
-
 end BabaiDiameter

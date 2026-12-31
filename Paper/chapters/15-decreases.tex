@@ -9,7 +9,7 @@ We need a family of tests in one subgroup. A small almost invariant subspace can
 
 % PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::as::test_group
 \leavevmode\phantomsection\label{hyp:13-4-test-group}%
-For the first two sections fix the original model of dimension $d=d_*$ in \eqref{eq:original-data} with $a=b=10^7$ and error at most $\epsilon=P^{-10^7}$. For this section let $1\ne L\Le G$ satisfy $\mathcal P(L)=L$. Let $F=F^{-1}\ni1$ generate $L$, with $F\subseteq B_{P^{10}}$. Put
+For the first two sections fix the original model of dimension $d=d_*$ in \eqref{eq:original-data}, taking $a=b=10^7$ and error at most $\epsilon=P^{-10^7}$. Here let $1\ne L\Le G$ satisfy $\mathcal P(L)=L$. Let $F=F^{-1}\ni1$ generate $L$, with $F\subseteq B_{P^{10}}$. Put
 \begin{equation}\label{eq:test-parameters}
  r_0=\lfloor W^{1/5}\rfloor,\qquad \delta=r_0^{-10},\qquad
  k=\lfloor W^{1/20}\rfloor,\qquad C_1=2/\gamma_*.
@@ -40,7 +40,7 @@ since $r_0^2\log(2r_0)=O(W^{2/5}\log W)$. Put $l=\lceil\exp(1000r_0^2\log(2r_0))
 \[
  v=[b,c^g],\qquad p=[v,v^{g'}],
 \]
-and use $p$ as parent. We take $c^g=gcg^{-1}$ and $[b,a]=bab^{-1}a^{-1}$. By Lemma~\ref{lem:10-1-slack}, $\log|T|\Le X<Y$. Apply Lemma~\ref{lem:11-normal-generation} in $T$ first to the images of $b,c$ and then to the image of $v$ paired with itself. Lifting the conjugating words letter by letter gives $g,g'$ of length at most $J=\lceil3Y\rceil$ in $F$, with both $v$ and $p$ nonidentity in the quotient.
+and use $p$ as parent. Take $c^g=gcg^{-1}$ and $[b,a]=bab^{-1}a^{-1}$. By Lemma~\ref{lem:10-1-slack}, $\log|T|\Le X<Y$. Apply Lemma~\ref{lem:11-normal-generation} in $T$ first to the images of $b,c$ and then to the image of $v$ paired with itself. Lifting the conjugators letter by letter gives $g,g'$ of length at most $J=\lceil3Y\rceil$ in $F$, with both $v$ and $p$ nonidentity in the quotient.
 
 If both children have length at most $t$, these expansions have lengths at most $4t+4J$ and $16t+20J$, respectively. Starting at $2l$ and iterating for $O(\log l)$ levels gives length $(lY)^{O(1)}=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack}. Let $w$ be the root. It has nonidentity image.
 
@@ -81,7 +81,7 @@ We have $\tau(B)=1$ and $0\preceq B\preceq C_1I$. If $\omega$ is the law of $z=b
 where $\theta$ runs over all states on $\mathbb C^d$.
 \end{lemma}
 \begin{proof}
-Take $F_1,w$ from Lemma~\ref{lem:13-4-root-word}. All words of $F_1$-length at most $P^{30}$ are in $F^{P^{50}}$. The denominator in \eqref{eq:test-weight} is at least $2\gamma_*$ by the original trace gap. The numerator is $(I-U_w)^*(I-U_w)$ of norm at most four, so the two claims about $B$ follow. For a projection $E$ of rank at most $2r_0$ satisfying the commutator bound in \eqref{eq:test-word}, we get
+Take $F_1,w$ from Lemma~\ref{lem:13-4-root-word}. Words of $F_1$-length at most $P^{30}$ lie in $F^{P^{50}}$. In \eqref{eq:test-weight} the denominator is at least $2\gamma_*$ by the trace gap. The numerator is $(I-U_w)^*(I-U_w)$ of norm at most four, proving both claims about $B$. For a projection $E$ of rank at most $2r_0$ satisfying the commutator bound in \eqref{eq:test-word}, we get
 \[
  \norm{EB}=\norm{BE}\Le \frac{2\norm{(I-U_w)E}}{2\gamma_*}
                 \Le C_1\delta.
@@ -107,7 +107,7 @@ Entries of the first commutator on the same side vanish. Thus
  \norm{[E,U_s]_{\mathrm{add}}}
  \Le 100d r_0^2 (2\epsilon+2P^{-10})\Le P^{-2},
 \]
-since operator norm is bounded by $d$ times the maximum entry and $d\Le Y^2=P^{o(1)}$. As $A_v\preceq E+I/r_0$, we get
+since $d$ times the largest absolute entry bounds the norm and $d\Le Y^2=P^{o(1)}$. As $A_v\preceq E+I/r_0$, we get
 \[
  \norm{BA_vB}\Le\norm{EB}^2+C_1^2/r_0\ll r_0^{-1}.
 \]
@@ -123,7 +123,7 @@ The estimate for differences tests a state fixed before sampling the difference.
 
 % PP Pseudo-Proofs/13_charges/4_test_words.md#13_charges/4_test_words::lem::sequential
 \begin{lemma}\label{lem:13-4-sequential}
-Let $\omega$ be any finite law, with self-adjoint contractions $A_z,T_z$ on $\mathbb C^d$ indexed by its support. Suppose
+For a finite law $\omega$ take self-adjoint contractions $A_z,T_z$ on $\mathbb C^d$ at each support point. Assume
 \[
  \sup_{\theta}\mathbb E_{z\sim\omega}|\operatorname{tr}(\theta T_z)|\Le \xi,\qquad
  \sup_{z'}\mathbb E_{z\sim\omega}\norm{[A_z,T_{z'}]_{\mathrm{add}}}\Le P^{-4},
@@ -194,7 +194,7 @@ This uses only $|e|=1$, allowing the sign to depend on $z$.
      |\operatorname{tr}(T_z(\theta_{h,z,e}-\theta_h))|^2
      \Le 2\bigl(S(\theta_h)-\mathbb E_{e\mid h,z} S(\theta_{h,z,e})\bigr).
 \]
-After averaging and summing over $u=0,\ldots,n_0-1$ the right sides telescope to at most $2\log d$, since $\theta_\varnothing=I/d$ and the final entropy is nonnegative. Choose a step uniformly among these $n_0$ steps and include this choice in the expectation below. Subtracting the old signed term from the new one, then applying Cauchy--Schwarz, gives
+After averaging and summing over $u=0,\ldots,n_0-1$ the right sides telescope to at most $2\log d$, since $\theta_\varnothing=I/d$ and the final entropy is nonnegative. Average also over a uniform choice among these $n_0$ steps. Subtracting the old signed term from the new one, then applying Cauchy--Schwarz, gives
 \[
  \begin{aligned}
       \mathbb E_z\tau(A_zT_z)-n_0/P-\xi
@@ -216,7 +216,7 @@ One can choose a matrix $0\preceq B\preceq C_1 I$ with $\tau(B)=1$, a probabilit
 The choices can be made so that $\sum_{a,b=1}^k\norm{D'_{ba}}_{\mathrm{av}}^2\ll k$. The elements may repeat.
 \end{proposition}
 \begin{proof}
-\emph{A single convex combination.} Use $F_1,w,B,\mu,\omega$ from Lemma~\ref{lem:13-4-differences}. Write $D_z=U_z B/C_1$ for $z$ in the support of $\omega$. These matrices are contractions. On families indexed by this support take the real Hilbert space with
+\emph{A single convex combination.} Use $F_1,w,B,\mu,\omega$ from Lemma~\ref{lem:13-4-differences}. Write $D_z=U_z B/C_1$ for $z$ in the support of $\omega$. These are contractions. Give families indexed by this support the real inner product
 \[
  (C,D)_\omega=\operatorname{Re}\mathbb E_{z\sim\omega}
                    \tau(C_z^*D_z),\qquad
@@ -253,7 +253,7 @@ Taking adjoints and using $g^{-1}$ gives the same conclusion for $C_z^*$. For ea
 \[
  \mathbb E_z\norm{[C_z,D_{z'}]_{\mathrm{add}}}\ll P^{-5},
 \]
-and the same estimate with either or both matrices replaced by their adjoints. The estimate is uniform in the fixed $z'$.
+also with either or both matrices replaced by their adjoints, uniformly in $z'$.
 
 \noindent\emph{Estimating the family.} For a matrix $A$ put $\operatorname{Re}A=(A+A^*)/2$ and $\operatorname{Im}A=(A-A^*)/(2\mathrm i)$. We have
 \[
@@ -266,7 +266,7 @@ since the trace of a product of two self-adjoint matrices is real. Select the la
  \tfrac12\norm{C}_\omega^2\Le\mathbb E_z\tau(A_z T_z),\qquad
  \sup_{z'}\mathbb E_z\norm{[A_z,T_{z'}]_{\mathrm{add}}}\Le P^{-4}.
 \]
-For every state $\theta$, $|\operatorname{tr}(\theta T_z)|\Le|\operatorname{tr}(\theta D_z)|$. By Cauchy--Schwarz and Lemma~\ref{lem:13-4-differences}, the expectation of this last modulus is $O(r_0^{-1/2})$. Apply \eqref{eq:sequential} with $n_0=\lceil P^{1/3}\rceil$. Since $\log d\Le2\log Y=O(W)$ and $W=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack},
+For any state $\theta$, $|\operatorname{tr}(\theta T_z)|\Le|\operatorname{tr}(\theta D_z)|$. By Cauchy--Schwarz and Lemma~\ref{lem:13-4-differences}, the latter has mean $O(r_0^{-1/2})$. Apply \eqref{eq:sequential} with $n_0=\lceil P^{1/3}\rceil$. Since $\log d\Le2\log Y=O(W)$ and $W=P^{o(1)}$ by Lemma~\ref{lem:10-1-slack},
 \[
  \tfrac12\norm{C}_\omega^2
     \Le O(r_0^{-1/2})+n_0/P+\sqrt{2\log d/n_0}
@@ -317,7 +317,7 @@ Suppose that $S(\bar\Omega)-\log d\Le\eta\log k$. Since $\Omega\preceq I/d$ and 
               \qquad(x\in L\cap B_{P^{100}}).
  \end{gathered}
 \]
-In particular this holds for every $x_a$ and every $y$ in the support of $\nu$, since $F^{P^{50}}\subseteq B_{P^{60}}$ by the length bound for $F$.
+This holds for every $x_a$ and every $y$ in the support of $\nu$, since $F^{P^{50}}\subseteq B_{P^{60}}$ by the length bound for $F$.
 
 For each such $y$ define
 \[
@@ -329,7 +329,7 @@ We have $0\preceq A_y\preceq I$ and
  \tau(A_y)=\operatorname{tr}(\widehat U_y Q'\widehat U_y^*\Omega)
         \Ge 1-2\eta-P^{-5}.
 \]
-Here the commutator bound controls the change of $Q'$ in operator norm, and $\Omega$ has trace one. Since $\tau(B_y)=1$ and $B_y\preceq C_1 I$,
+The commutator controls the change in $Q'$ in norm, and $\Omega$ has trace one. Since $\tau(B_y)=1$ and $B_y\preceq C_1 I$,
 \[
  \begin{aligned}
   1-\tau(B_y A_y)
@@ -339,7 +339,7 @@ Here the commutator bound controls the change of $Q'$ in operator norm, and $\Om
 \]
 Thus $\tau(B_y A_y)\Ge4/5-C_1P^{-5}$ for each $y$, without any commutation assumption on this pair.
 
-Write $Q'_{ba}$ for the block of $Q'$ in row $b$, column $a$, and put $R_{y,a}=U_y^*X_a U_y$. Each block commutes to within $P^{-5}$ with $X_b,U_y$ and their adjoints, by taking blocks in the commutator bound and its version for inverse unitaries. Consequently $\norm{[Q'_{ba},R_{y,b}^*]_{\mathrm{add}}}\Le3P^{-5}$. Expanding in the label basis and then using cyclicity of trace gives
+Let $Q'_{ba}$ denote the block of $Q'$ in row $b$, column $a$, and set $R_{y,a}=U_y^*X_a U_y$. Each block commutes to within $P^{-5}$ with $X_b,U_y$ and their adjoints, by taking blocks in the commutator bound and its version for inverse unitaries. Thus $\norm{[Q'_{ba},R_{y,b}^*]_{\mathrm{add}}}\Le3P^{-5}$. Expansion in the label basis and cyclicity of trace give
 \[
  \begin{aligned}
   \tau(B_y A_y)
@@ -446,7 +446,7 @@ Finally each positive logarithmic loss is at most $\log(4M^3)=O(\ell)$ by \eqref
 
 \section{The loss at a centralizer passage}\label{sec:pp-13-6}
 \ifoutline\else
-We return to the states of Chapter~\ref{ch:states}. A nonidentity element of original length at most $P^9$ centralizing the table supplies a strict witness for the passage. When the decrease loses a large fraction of the logarithmic table size we will also use a family of powers. The powers can be chosen after the transition itself has been fixed.
+We return to the states of Chapter~\ref{ch:states}. A nonidentity element of original length at most $P^9$ centralizing the table supplies a strict witness for the passage. When the decrease loses a large fraction of the logarithmic table size we will also use a family of powers. We can choose the powers after fixing the transition.
 
 % PP Pseudo-Proofs/13_charges/6_decreases.md#13_charges/6_decreases::def::cost
 \begin{definition}\label{def:13-6-cost}
@@ -477,7 +477,7 @@ Let $L=\langle T\rangle$. If $h(\rho_L(T))>0$, one can take the state on $H'=H_L
 All elements of $T$ have representatives of length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. By Lemma~\ref{lem:12-1-projection} the data on $H_L$ are admissible. Each element of $A'$ has a lift through $T$ and the representative belongs to $H_L$. Apply Lemma~\ref{lem:12-1-transfer} with $w=v$. Since $x$ centralizes all of $L$, it centralizes $q(D_L)$ as required in Definition~\ref{def:12-2-certificate}.
 \end{proof}
 
-To verify \eqref{eq:power-conditions} we can change the unit of length. We only need control of the volume and centralizers on an interval of radii that contains the powers and the conjugators.
+Rescaling the radius in \eqref{eq:power-conditions} places the powers and conjugators in the same ball.
 
 % PP Pseudo-Proofs/13_charges/6_decreases.md#13_charges/6_decreases::lem::rescale
 \begin{lemma}\label{lem:13-6-rescale}
@@ -493,5 +493,54 @@ Then $V_s=B_{10kas}'$ gives a family for $T$ with $k$ labels and with $w^2+w\Gam
 \end{lemma}
 \begin{proof}
 Use $1,x,\ldots,x^{k-1}$, all distinct and contained in $V_{1/10}$, and apply Definition~\ref{def:13-3-family}. Since $V_{w^6}\subseteq B_c'$, the centralizer maximum $\Gamma$ is bounded by the maximum in the hypothesis. Thus $w^2+w\Gamma=o(F_0)$. In particular $\Gamma+4\log k<F_0\Le h(V_{1/10})$ eventually. Moreover $F_0\Le F\Le h(V_{w^6})\Le h(B_c')$, giving the two estimates.
+\end{proof}
+
+We use the same interval of radii to test an element for large order and to form a family of its powers.
+
+% PP Pseudo-Proofs/13_charges/6_decreases.md#13_charges/6_decreases::lem::centralizer_interval
+\begin{lemma}\label{lem:centralizer-interval}
+In an admissible quotient let $(V_t)$ be increasing balls. Put
+\begin{equation}\label{eq:grid-choice}
+ \Gamma_V(t)=\max_{1\ne y\in V_t}h(C_Q(y)\cap V_t),
+ \qquad u_i=a z^{100i},\qquad N=\lceil2\sqrt z\rceil,
+\end{equation}
+where $0\Le i\Le N$ and an empty maximum is zero. Suppose $a>0$, $z\to\infty$, $z^2=o(h_0)$, $\log z=o(\log P)$ and
+\[
+ h_0\Le h(V_a)\Le h(V_{u_N})\Le2h_0,\qquad
+ \Gamma_V(a)\gg h_0/z>0.
+\]
+\begin{enumerate}
+\item Eventually some $0\Le i<N$ gives $u=u_i$ and $u_+=u_{i+1}=z^{100}u$ with
+\[
+ g=\Gamma_V(u)\gg h_0/z,\qquad
+ \Gamma_V(u_+)\Le2g,\qquad
+ h(V_{u_+})-h(V_u)\Le h_0/\sqrt z.
+\]
+Fix any $1\ne y\in V_u$ attaining $g$, put $T=C_Q(y)\cap V_u$ and let $\beta=\log(2h_0/g)$. Then $0\Le\beta\Le\log z+O(1)$.
+\item Along any subsequence with $\beta\to\infty$, take
+\begin{equation}\label{eq:grid-powers}
+ k=\lfloor e^{\beta/10^5}\rfloor,\qquad w_0=2000\log k.
+\end{equation}
+Then $\log k\gg\beta$, $k\ll z^{1/10^5}$ and
+\begin{equation}\label{eq:interval-room}
+ \begin{gathered}
+ 4uk^{300}w_0^6\Le u_+,\qquad k^{12}=o(h_0),\\
+ h(V_{u_+})-h(V_u)+\Gamma_V(u_+)=o(h_0/k).
+ \end{gathered}
+\end{equation}
+\item On this subsequence, if $\operatorname{ord}(y)\Ge k$ and $V_{u_+}\subseteq q(\Omega_{P^{100}})$, the powers of $y$ give a family for this $T$ satisfying \eqref{eq:power-conditions}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Across \eqref{eq:grid-choice}, the total increase of $h(V_t)$ is at most $h_0$, so at most $\sqrt z$ intervals have increment greater than $h_0/\sqrt z$. Both the test set and every centralizer intersection increase with the radius. Thus $\Gamma_V$ is nondecreasing and can more than double only $O(\log z)$ times since $\Gamma_V(u_N)/\Gamma_V(a)=O(z)$. These exceptions number less than $N$ together. On any remaining interval, $\Gamma_V(a)\Le g\Le2h_0$ gives the bounds on $\beta$.
+
+Since $\beta/10^5-\log2\Le\log k\Le\beta/10^5$, we have $k^{300}w_0^6\ll z^{.003}(\log z)^6=o(z^{100})$ and $k^{12}=o(h_0)$. The last bound of \eqref{eq:interval-room} follows from part~1 since $k/\sqrt z=o(1)$ and $kg/h_0=2k e^{-\beta}=o(1)$.
+
+For part~3, $k=P^{o(1)}$ since $\log z=o(\log P)$. Put $w=10\log k$. Part~2 and $w\Le w_0$ give
+\[
+ 10kuw^6\Le u_+,\qquad w^2+w\Gamma_V(u_+)=o(h_0),\qquad
+ h(V_{u_+})=h(V_u)+o(h_0).
+\]
+Apply Lemma~\ref{lem:13-6-rescale} at $u,u_+$ to $T\subseteq C_Q(y)$.
 \end{proof}
 \fi

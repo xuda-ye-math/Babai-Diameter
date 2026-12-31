@@ -153,7 +153,7 @@ A bound for centralizers permits us to combine two independent words by a commut
 
 % PP Pseudo-Proofs/21_separation/1_states.md#21_separation/1_states::lem::strong
 \begin{lemma}\label{lem:21-1-strong}
-Suppose $\Gamma_{.08}<.1 f$. For the unitaries of Lemma~\ref{lem:21-1-compression} there exists an admissible matrix state $\omega_0$ satisfying
+Suppose $\Gamma_{.08}<.1 f$. For the unitaries of Lemma~\ref{lem:21-1-compression} some admissible matrix state $\omega_0$ satisfies
 \begin{equation}\label{eq:strong-state}
  \big|\operatorname{tr}(\omega_0\pi(x))\big|\Le1-1/64,\qquad
  \norm{(U_x-I)\sqrt{\omega_0}}_2\Ge1/8
@@ -193,7 +193,7 @@ The parent matrix minus $I$ is $(T_1T_2-T_2T_1)$ times a unitary on the right, s
 \[
  2T_1T_2T_2^*T_1^*+2T_2T_1T_1^*T_2^*,
 \]
-by positivity of $(T_1T_2+T_2T_1)(T_1T_2+T_2T_1)^*$. The two triples are independent. Averaging from the inside out gives
+by positivity of $(T_1T_2+T_2T_1)(T_1T_2+T_2T_1)^*$. The triples are independent. Averaging from inside out gives
 \[
  \begin{aligned}
  \mathbb E T_1T_2T_2^*T_1^*
@@ -202,7 +202,7 @@ by positivity of $(T_1T_2+T_2T_1)(T_1T_2+T_2T_1)^*$. The two triples are indepen
    &\preceq c_i^2 I+c_i Z_i+\mathbb E T_2 Z_i^g T_2^*.
  \end{aligned}
 \]
-The positive terms after the scalar on each line have total trace at most $(c_i+4)\operatorname{tr} Z_i$ since $\norm{T_1},\norm{T_2}\Le2$. Average over uniform $g$ and use the factor $10/9$ from step~2. Since $(10/9)\cdot4<8$ and $(10/9)\cdot4(c_i+4)<32$, we may take
+On each line the positive terms after the scalar have total trace at most $(c_i+4)\operatorname{tr} Z_i$ since $\norm{T_1},\norm{T_2}\Le2$. Average over uniform $g$, using $10/9$ from step~2. Since $(10/9)\cdot4<8$ and $(10/9)\cdot4(c_i+4)<32$, take
 \begin{equation}\label{eq:second-moments}
  c_0=1/16,\qquad c_{i+1}=8c_i^2,\qquad
  Z_{i+1}\succeq0,\qquad
@@ -225,29 +225,25 @@ Indeed $2^{-2^n}\Le R^{-400\log 2}$ and $32^n=O((\log R)^5)$. Some word satisfie
 by the same word comparison. This contradicts \eqref{eq:separates}. Hence the coefficient bound holds for some admissible $\omega_0$. With $\zeta=1$ in step~1 it gives $\norm{(\pi(x)-I)\sqrt{\omega_0}}_2\Ge1/\sqrt{32}$. Transferring by Lemma~\ref{lem:21-1-compression} costs at most $2R^{-149}$, giving the stated displacement bound.
 \end{proof}
 
-The constant gap can now be amplified. The ball of radius $t$ will supply the tests and the ball of radius $s$ will supply the conjugators.
+The constant gap can now be amplified. We take the tests from a ball of variable radius $t$ and average the conjugators over the fixed ball $D_{R^{.05}}$.
 
 % PP Pseudo-Proofs/21_separation/1_states.md#21_separation/1_states::lem::coefficients
 \begin{lemma}\label{lem:21-1-coefficients}
-Assume $\Gamma_{.08}<.1 f$. Along a sequence take $w\to\infty$ with $w=o(\log R)$ and $w^2=o(f)$. Suppose $1\Le t\Le s$, $0<a\Le s$ and
+Assume $\Gamma_{.08}<.1 f$. Let $w\to\infty$ with $w=o(\log R)$ and $w^2=o(f)$. Assume $t\Ge1$ and
 \[
- \begin{aligned}
- tw^6&\Le R^{.05},\qquad 4s\Le R,\\
- h(D_{tw^6})-h(D_t)&=o(f),\qquad w\Gamma(tw^6)=o(f),\\
- h(D_{4s})-h(D_s)+\Gamma(4s)&\Le f/4.
- \end{aligned}
+ tw^6\Le R^{.05},\qquad h(D_{tw^6})-h(D_t)=o(f),\qquad w\Gamma(tw^6)=o(f).
 \]
 Then for all sufficiently large indices there exists a matrix state $\sigma=\Pi\sigma\Pi$, which can be chosen real, such that
 \begin{equation}\label{eq:smooth-state}
  \begin{aligned}
     \nu\norm{\sigma}&=O(1),\\
-    |\operatorname{tr}(\sigma U_z)|&\Le3e^{-w} &&(1\ne z\in D_a),\\
+    |\operatorname{tr}(\sigma U_z)|&\Le3e^{-w} &&(1\ne z\in D_{R^{.05}}),\\
     \norm{(I-\Pi)U_z\sqrt\sigma}_2&\ll R^{-149} &&(z\in D_R).
  \end{aligned}
 \end{equation}
 \end{lemma}
 \begin{proof}
-Take $V_z=D_{tz}$ and $\Omega=D_R$. Use the unitaries from Lemma~\ref{lem:21-1-compression}, density scale $a_0=\nu$ and radius $L=w^6$ with $n=\lceil w^2\rceil$ in \eqref{eq:slow-volume} and \eqref{eq:vector-error}. The balls are increasing by Definition~\ref{def:12-displacement}. Their first logarithmic size is $H_0=h(D_t)\Ge f$, and the stated increment gives $h(V_L)=H_0+o(H_0)$. We have $L\Ge20n^2$ eventually and $V_L\subseteq\Omega$.
+Take $V_z=D_{tz}$ and $\Omega=D_R$. Use the unitaries of Lemma~\ref{lem:21-1-compression}, density scale $a_0=\nu$ and radius $L=w^6$ with $n=\lceil w^2\rceil$ in \eqref{eq:slow-volume} and \eqref{eq:vector-error}. The balls are increasing by Definition~\ref{def:12-displacement}. Their initial log size is $H_0=h(D_t)\Ge f$, and the increment gives $h(V_L)=H_0+o(H_0)$. We have $L\Ge20n^2$ eventually and $V_L\subseteq\Omega$.
 
 For a unit matrix vector $v_0$ and contraction $T$, Definition~\ref{def:8-1-density} bounds the multiplication error on $Tv_0$ by
 \[
@@ -257,13 +253,15 @@ For a unit matrix vector $v_0$ and contraction $T$, Definition~\ref{def:8-1-dens
 \]
 This suffices since $6R^{-149}=o(e^{-100w})$. The hypothesis on $\Gamma(tw^6)$ gives the full ball bound sufficient for \eqref{eq:test-fibres}. By \eqref{eq:strong-state} an initial state of density at most one has absolute coefficient gap $1/64$ on every nonidentity element of $V_2\subseteq D_{R^{.05}}$, hence on all the retained differences from \eqref{eq:test-sets}.
 
-Use the general form of part~1 of Proposition~\ref{prop:133-detection} with parameters $s/t$ and $a/t$. The required larger ball is $D_{2s+a+t}\subseteq D_{4s}\subseteq\Omega$. The corresponding estimate is
+Put $s=R^{.05}$. Then $2t\Le s$ eventually. In part~1 of Proposition~\ref{prop:133-detection} set both averaging and output radii to $s/t$. The required larger ball is $D_{3s+t}\subseteq D_{4s}\subseteq\Omega$. Since $4s\Le R^{.08}$, \eqref{eq:large-balls} and \eqref{eq:gamma} give
 \[
- \log\frac{|D_{2s+a+t}|}{|D_s|}
-   +\max_{1\ne z\in D_a}h(C_Q(z)\cap D_{2s})
- \Le h(D_{4s})-h(D_s)+\Gamma(4s)\Le H_0/4.
+ \begin{aligned}
+ \log\frac{|D_{3s+t}|}{|D_s|}+\max_{1\ne z\in D_s}h(C_Q(z)\cap D_{2s})
+ &\Le h(D_{4s})-h(D_s)+\Gamma(4s)\\
+ &\Le(.001+.1)f<H_0/4.
+ \end{aligned}
 \]
-Thus a single state $\sigma$ on $\mathcal E$ has $\nu\norm{\sigma}=O(1)$ and $|\operatorname{tr}(\sigma\pi(z))|\Le2e^{-w}$ throughout $D_a\setminus\{1\}$. The coefficient error on returning to $U_z$ is at most
+Thus a single state $\sigma$ on $\mathcal E$ has $\nu\norm{\sigma}=O(1)$ and $|\operatorname{tr}(\sigma\pi(z))|\Le2e^{-w}$ throughout $D_s\setminus\{1\}$. The coefficient error on returning to $U_z$ is at most
 \[
  \norm{\sqrt\sigma}_2\norm{(U_z-\pi(z))\sqrt\sigma}_2
          \ll R^{-149}=o(e^{-w}),
@@ -330,123 +328,85 @@ by Definition~\ref{def:21-1-intersections}. Hence the loss is at most $h(T)/2$ f
 
 \section{An interval of radii and the order of a maximizer}\label{sec:pp-21-3}
 \ifoutline\else
-We choose the table at the start of an interval on which a bound for centralizer intersections persists. When its logarithmic size is a vanishing fraction of $f$, two separate volume estimates inside that interval give enough distinct powers of the selected test element to account for the loss.
+We choose the table at the start of an interval on which a bound for centralizer intersections persists. The same interval will also give an order estimate for the element defining the table.
 
 % PP Pseudo-Proofs/21_separation/3_plateau.md#21_separation/3_plateau::lem::plateau
 \begin{lemma}\label{lem:21-3-plateau}
-Suppose $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}\Ge\eta f$. There is a radius $u$ such that, writing $u_+=u\exp(\sqrt\ell)$ and $\beta=\log(f/\Gamma(u))$,
+Suppose $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}\Ge\eta f$. Put $z=1/\eta=\ell\sqrt j$. There are consecutive endpoints $u,u_+$ of the grid \eqref{eq:grid-choice} with $a=R^{.04}$ such that
 \[
  \begin{gathered}
-       R^{.04}\Le u<u_+\Le R^{.041},\qquad
-       \log10<\beta\Le2\log\ell,\\
-       \Gamma(u_+)\Le f e^{-\beta/2}.
+  R^{.04}\Le u<u_+=u z^{100}\Le R^{.041},\qquad
+  f/z\Le g=\Gamma(u)<.1f,\\
+  \Gamma(u_+)\Le2g,\qquad h(D_{u_+})-h(D_u)\Le f/\sqrt z.
  \end{gathered}
 \]
 \end{lemma}
 \begin{proof}
-Let
+By \eqref{eq:radii} and Lemma~\ref{lem:10-1-slack}, $z\to\infty$, $z^2=o(b_*)$, $\log z=o(\log P)$ and
 \[
- n=\lceil\log_2(2\log\ell)\rceil,\qquad
- u_i=R^{.04}\exp(i\sqrt\ell)\quad(0\Le i\Le n).
+ 100\lceil2\sqrt z\rceil\log z=o(\log R).
 \]
-Since $n\sqrt\ell=o(\log R)$ by Lemma~\ref{lem:10-1-slack}, $u_n\Le R^{.041}$ eventually. By monotonicity in Definition~\ref{def:21-1-intersections} and the bound $j\Le\sqrt{\log\ell}$ from \eqref{eq:radii},
-\[
- \log10<\beta_i=\log(f/\Gamma(u_i))\Le\log(\ell\sqrt j)\Le2\log\ell.
-\]
-If $\beta_{i+1}<\beta_i/2$ for every $i<n$, then $\beta_n<2^{-n}\cdot2\log\ell\Le1$, impossible. Take $u=u_i$ at the first $i$ with $\beta_{i+1}\Ge\beta_i/2$.
+Thus the entire grid lies below $R^{.041}$. The balls $D_t$ increase with $t$ and their logarithmic sizes on this grid lie between $f\Ge b_*$ and $1.001f$ by \eqref{eq:large-balls}. Apply part~1 of Lemma~\ref{lem:centralizer-interval} with $V_t=D_t$ and $h_0=f$. The bounds on $g$ follow by monotonicity of $\Gamma$.
 \end{proof}
 
 % PP Pseudo-Proofs/21_separation/3_plateau.md#21_separation/3_plateau::lem::order
 \begin{lemma}\label{lem:21-3-order}
-Assume $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}\Ge\eta f$. Along a subsequence take $u,u_+,\beta$ satisfying the conclusions of Lemma~\ref{lem:21-3-plateau} with $\beta\to\infty$. Put
+Take $z,u,u_+,g$ as in Lemma~\ref{lem:21-3-plateau} and any $1\ne y\in D_u$ attaining $g$. Along every subsequence with $\beta=\log(2f/g)\to\infty$ we have
 \[
- k=\bigl\lfloor e^{\beta/10^5}\bigr\rfloor,\qquad
- w=10\log k.
+ \operatorname{ord}(y)>k,\qquad k=\lfloor e^{\beta/10^5}\rfloor,
 \]
-Eventually every nonidentity $y\in D_u$ has order greater than $k$. Moreover there exist $t,c$ with
-\[
- \begin{gathered}
-      u\Le t,\qquad 10ktw^6\Le c\Le u_+,\\
-      h(D_c)-h(D_t)=o(f),\qquad
-      w^2+w\Gamma(c)=o(f).
- \end{gathered}
-\]
+eventually.
 \end{lemma}
 \begin{proof}
-\textup{(1)}\enspace \emph{The two volume increments.} The choice of $k$ gives
+\textup{(1)}\enspace \emph{A state on the segment.} Take $w_0=2000\log k$ as in \eqref{eq:grid-powers}. By part~2 of Lemma~\ref{lem:centralizer-interval}, $k\to\infty$, $k\ll z^{1/10^5}$ and $k^{12}=o(f)$. In particular \eqref{eq:interval-room} gives
 \[
- k\to\infty,\qquad k\Le\ell^{.00002},\qquad
- \Gamma(u_+)\Le f k^{-50000}.
+ 4uk^{300}w_0^6\Le u_+,\qquad
+ h(D_{u_+})-h(D_u)+\Gamma(u_+)=o(f/k).
 \]
-Indeed $\log k\Le\beta/10^5\Le .00002\log\ell$ and $50000\log k\Le\beta/2$. By \eqref{eq:large-balls}, the increments of $h(D_z)$ over consecutive intervals in $[u,u_+]$ sum to at most $h(D_{R^{1200}})-h(D_1)\Le .001 f$. Also $f\Ge b_*$, so $k^C=o(f)$ for every fixed $C>0$ by Lemma~\ref{lem:10-1-slack}.
-
-Starting at $u$ and multiplying by four until the next endpoint would exceed $u\exp(.1\sqrt\ell)$ gives $\lfloor .1\sqrt\ell/\log4\rfloor$ complete intervals. Some interval $[s,4s]$ satisfies
-\[
- h(D_{4s})-h(D_s)=O(f/\sqrt\ell)=o(f/k).
-\]
-Next put $w_0=2000\log k$ and $B=10k w_0^6$. Starting at $u\exp(.2\sqrt\ell)$ and multiplying by $B$ up to $u\exp(.4\sqrt\ell)$ gives $\lfloor .2\sqrt\ell/\log B\rfloor$ complete intervals. This number tends to infinity because $\log B=O(\log\ell)$. Thus for some interval $[t,c]$ in this second collection,
-\[
- c=Bt,\qquad h(D_c)-h(D_t)=o(f),\qquad
- w_0^2+w_0\Gamma(c)\Le w_0^2+w_0 f k^{-50000}=o(f).
-\]
-Since $w\Le w_0$, these are the asserted bounds for the second interval.
-
-\noindent\textup{(2)}\enspace \emph{Coefficients for the order estimate.} Apply Lemma~\ref{lem:21-1-coefficients} with width $w_0$ and with all three of its radii equal to $t$. Indeed $w_0=O(\log\ell)=o(\log R)$ and both $tw_0^6$ and $4t$ are at most $c\Le R^{.041}$. Step~1 gives
+Hence $w_0=o(\log R)$, $w_0^2=o(f)$ and $w_0\Gamma(uw_0^6)=o(f)$. Apply Lemma~\ref{lem:21-1-coefficients} at $t=u$ with width $w_0$. By \eqref{eq:smooth-state} the resulting state $\sigma=\Pi\sigma\Pi$ satisfies
 \[
  \begin{aligned}
-    h(D_{tw_0^6})-h(D_t)+w_0\Gamma(tw_0^6)&=o(f),\\
-    h(D_{4t})-h(D_t)+\Gamma(4t)&=o(f)\Le f/4,
+  \norm{\sigma}&\ll R^{200}/f,\\
+  |\operatorname{tr}(\sigma U_x)|&\Le3k^{-2000} &&(1\ne x\in D_{R^{.05}}),\\
+  \norm{(I-\Pi)U_x\sqrt\sigma}_2&\ll R^{-149} &&(x\in D_R).
  \end{aligned}
 \]
-eventually. We obtain from \eqref{eq:smooth-state} a state $\sigma=\Pi\sigma\Pi$ with
+
+\noindent\textup{(2)}\enspace \emph{A projection in a direct sum.} Apply Lemma~\ref{lem:14-1-plateau} to $D_t$ with $E=\Pi$ and
+\[
+ a=4uk^2,\qquad J_1=\lceil z^4\rceil,\qquad L=R^{201},\qquad \epsilon=R^{-148}.
+\]
+Indeed $(2J_1+1)a\Le u z^{100}=u_+$ and $d\norm{\sigma}\Le L$ by \eqref{eq:segment-rank}. Since $\log R\sim j\ell$ and $R$ exceeds every fixed power of $z$ by Lemma~\ref{lem:10-1-slack},
+\[
+ \frac{\log L}{J_1}+\epsilon\log(2L/\epsilon)\ll z^{-2}=o(k^{-800}).
+\]
+We obtain a state $\omega$ of rank at most $d$ with $\norm{\sqrt\omega U_x-U_x\sqrt\omega}_2\ll k^{-400}$ on $D_a$ and nonidentity coefficients at most $3k^{-2000}+4\epsilon$ in absolute value there. By Lemma~\ref{lem:14-3-copies} with $N=\lceil d k^{600}\rceil$, there is a projection $P_0$ of rank $r_0\in[N-d,N]$ in $\widehat U=U^{\oplus N}$. Put $\rho=P_0/r_0$. On $D_a$ we have
 \[
  \begin{aligned}
-   \norm{\sigma}&\ll R^{200}/f,\\
-   |\operatorname{tr}(\sigma U_z)|&\Le3k^{-2000}
-                               &&(1\ne z\in D_t),\\
-   \norm{(I-\Pi)U_z\sqrt\sigma}_2&\ll R^{-149}
-                               &&(z\in D_R).
+  \norm{P_0\widehat U_x-\widehat U_xP_0}_2^2&\ll d+Nk^{-400}\ll r_0 k^{-400},\\
+  |\operatorname{tr}(\rho\widehat U_x)|&\Le3k^{-2000}+4\epsilon+2d/N\ll k^{-600}\quad(x\ne1).
  \end{aligned}
 \]
-\noindent\textup{(3)}\enspace \emph{Testing order at the first interval.} Use the increasing balls $D_z$ of Definition~\ref{def:12-displacement} in Proposition~\ref{prop:14-3-single} with $K=k$, $F=f$, $E=\Pi$ and the radius $s$ of step~1. We have $h(D_s)\Ge f\gg k^{12}$. Since $s\Le u\exp(.1\sqrt\ell)$ and $\log k=O(\log\ell)$, both $ks$ and $4s$ lie below $u_+$. Hence
-\[
- \Gamma(ks)\Le f k^{-50000}\Le f/3,\qquad
- h(D_{4s})-h(D_s)+\Gamma(4s)=o(f/k).
-\]
-For the remaining parameters put
-\[
- a=100ks,\qquad J_1=\lceil\ell^4\rceil,\qquad
- L=R^{201},\qquad \epsilon=R^{-148},
-\]
-taking $J_1$ for the integer in the order estimate. Since $s/t\Le\exp(-.1\sqrt\ell)$,
-\[
- (2J_1+1)a/t\Le100(2J_1+1)k\exp(-.1\sqrt\ell)=o(1).
-\]
-Thus $D_{(2J_1+1)a}\subseteq D_t$. On this domain the nonidentity coefficients in step~2 are at most $3k^{-2000}\Le k^{-40}$ and $\norm{(I-\Pi)U_z\sqrt\sigma}_2\Le\epsilon<1/16$ eventually.
+Also $d\ll f/(j\ell)$, so $r_0\log k/f\ll z^{.006}\log z/(j\ell)=o(1)$.
 
-By Lemma~\ref{lem:21-1-compression}, $1\Le d\ll f/(j\ell)$. In particular $d\norm{\sigma}\Le C R^{200}\Le L$ eventually for an absolute constant $C$. Also
+\noindent\textup{(3)}\enspace \emph{The order of $y$.} Apply Proposition~\ref{prop:14-2-pair} with $V_t=D_{4ut}$, $F=h(D_{4u})\asymp f$ and $K=k$. Indeed $V_{k^2}=D_a$, so step~1 gives $h(V_2)-F=o(F)$ and $\Gamma(a)=o(F)$. Step~2 supplies the projection and state with $P_0=r_0\rho$. We thus have \eqref{eq:pair-orders}. Finally
 \[
- \frac{dk^{600}\log k}{f}
-     \ll \frac{\ell^{.012}\log\ell}{j\ell}=o(1).
+ 2(F-h(D_u))+h(C_Q(y)\cap D_{2u})
+ \Le 2\bigl(h(D_{u_+})-h(D_u)\bigr)+\Gamma(u_+)=o(F/k).
 \]
-With this $L$ the logarithm in the entropy estimate is of order $\log R$. Using $k^{800}\Le\ell^{.016}$ and $j\Le\sqrt{\log\ell}$, we obtain
-\[
- \frac{\log(2L)}{J_1}+\epsilon\log(2L/\epsilon)
-  \ll \frac{j}{\ell^3}+R^{-148}\log R=o(k^{-800}).
-\]
-This checks all hypotheses of Proposition~\ref{prop:14-3-single} for the exact action. It gives order greater than $k$ for every nonidentity element of $D_s$, in particular for every such element of $D_u$.
+Proposition~\ref{prop:14-3-single} at $s=u$ now gives the claim.
 \end{proof}
 
 % PP Pseudo-Proofs/21_separation/3_plateau.md#21_separation/3_plateau::prop::medium
 \begin{proposition}\label{prop:21-3-medium}
-Suppose $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}\Ge\eta f$. Choose $u$ as in Lemma~\ref{lem:21-3-plateau} and any $1\ne y\in D_u$ attaining $\Gamma(u)$. Put
+Suppose $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}\Ge\eta f$. Take $u,u_+,g$ as in Lemma~\ref{lem:21-3-plateau} and any $1\ne y\in D_u$ attaining $g$. Put
 \[
  T=C_Q(y)\cap D_u,\qquad L=\langle T\rangle,\qquad
- \beta=\log(f/\Gamma(u)).
+ \beta=\log(2f/g).
 \]
 There is a transition to a state on $H'=H_L$ with strict witness $y$ at $H$ and
 \[
- A'=\rho_L(T),\qquad b'\Ge\tfrac12 f e^{-\beta},\qquad
+ A'=\rho_L(T),\qquad b'\Ge f e^{-\beta},\qquad
  r'=ru\Le rR^{.041},\qquad \delta'\Le\delta.
 \]
 These transitions have loss parameter $\beta$.
@@ -454,69 +414,47 @@ These transitions have loss parameter $\beta$.
 \begin{proof}
 The maximum is attained since the group is finite and $D_u$ contains $D_1$ of positive logarithmic size. The table inherits symmetry and the identity from $D_u$. By Lemma~\ref{lem:21-2-retention},
 \[
- h(\rho_L(T))\Ge\tfrac12\Gamma(u)=\tfrac12 f e^{-\beta}>0.
+ h(\rho_L(T))\Ge g/2=f e^{-\beta}>0.
 \]
-We have $u\Le R^{.041}<U_*$ by Lemmas~\ref{lem:21-3-plateau} and~\ref{lem:10-1-slack}. Thus $|y|\Le2P^5$ by Lemma~\ref{lem:12-1-representatives}. Apply Lemma~\ref{lem:13-6-centralizer} to obtain the asserted transition with witness $y$. As $b=f$ we have $\log^+(b/b')\Le\beta+\log2$.
+We have $u_+\Le R^{.041}<U_*$ by Lemmas~\ref{lem:21-3-plateau} and~\ref{lem:10-1-slack}. All elements of $D_{u_+}$ have length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. Apply Lemma~\ref{lem:13-6-centralizer} at $u$ for the transition with witness $y$. As $b=f$, $\log^+(b/b')\Le\beta$.
 
-It remains to verify the family condition accompanying \eqref{eq:loss-parameter}. Take any subsequence with one such transition at each index and $\beta\to\infty$. Keep the selected $y$ and the actual table $T$. By Lemma~\ref{lem:21-3-order}, the integer $k=\lfloor e^{\beta/10^5}\rfloor$ is eventually less than the order of $y$. It satisfies
-\[
- \log k\Ge\beta/10^5-\log2\gg\beta,\qquad
- k\Le\ell^{.00002}=P^{o(1)}.
-\]
-Here the last estimate uses Lemma~\ref{lem:10-1-slack}. Use the radii $t,c$ given by Lemma~\ref{lem:21-3-order}, write $w=10\log k$, and take $F_0=h(D_t)\Ge f$. Since $c\Le u_+<U_*$, Lemma~\ref{lem:12-1-representatives} gives in the notation of Definition~\ref{def:11-2-quotient}
-\[
- D_c\subseteq q(\Omega_{2P^5})\subseteq q(\Omega_{P^{100}}).
-\]
-Also $y\in D_t$, $c\Ge10ktw^6$, $h(D_c)=F_0+o(F_0)$ and $w^2+w\Gamma(c)=o(F_0)$. Hence Lemma~\ref{lem:13-6-rescale} with $B'_z=D_z$ and $a=t$ gives a family as in Definition~\ref{def:13-3-family} on $V_z=D_{10ktz}$ with the required volume and centralizer bounds. Its distinct labels $1,y,\ldots,y^{k-1}$ centralize $T$ elementwise by the choice of this table. This proves the family condition on every such subsequence.
+Take any subsequence on which $\beta\to\infty$. By Lemma~\ref{lem:21-3-order} the element $y$ defining $T$ has order greater than $\lfloor e^{\beta/10^5}\rfloor$ eventually. Since $D_{u_+}\subseteq q(\Omega_{P^{100}})$, part~3 of Lemma~\ref{lem:centralizer-interval} supplies the family for this very table required by Definition~\ref{def:13-6-cost}.
 \end{proof}
 \fi
 
-\section{A common state for small intersections}\label{sec:pp-21-4}
+\section{The initial ball for small intersections}\label{sec:pp-21-4}
 \ifoutline\else
-We construct a single matrix state for both the projection estimate and the order probability. We shall use a different model to select the element.
+The volume bound at radius $W^{300}$ lets us use $D_1$ itself. A single state on the separating segment controls order probabilities and projection loss. We use the local model on the quotient to select the element.
 
 % PP Pseudo-Proofs/21_separation/4_smoothing.md#21_separation/4_smoothing::as::small
 \leavevmode\phantomsection\label{hyp:21-4-small}%
 For the remainder of this chapter suppose that
 \begin{equation}\label{eq:tiny-intersections}
- \Gamma_{.08}<.1f,\qquad
- \Gamma_{.04}<\eta f,\qquad \eta=\frac1{\ell\sqrt j}.
+ \Gamma_{.08}<.1f,\qquad \Gamma_{.04}<\eta f,\qquad
+ h(D_{W^{300}})\Le(1+1/j)f.
 \end{equation}
-Set $w=\ell j^{1/4}$.
+Recall that $\eta=1/(\ell\sqrt j)$ and put $w=1000\ell$.
 
 % PP Pseudo-Proofs/21_separation/4_smoothing.md#21_separation/4_smoothing::lem::common
 \begin{lemma}\label{lem:21-4-common}
-There exist $u\Ge1$ and a matrix state $\sigma=\Pi\sigma\Pi$ with the following properties. Write $V_z=D_{uz}$, $F=h(V_1)$. Then
+We have $W^{300}\Le R^{.001}$ and $h(D_{W^{300}})=f+o(f)$. There exists a matrix state $\sigma=\Pi\sigma\Pi$ with
 \begin{equation}\label{eq:common-state}
- \begin{gathered}
-       u W^{300}\Le R^{.001},\qquad f\Le F\Le1.001 f,\qquad
-       h(V_{W^{300}})=F+o(F),\\
-       \nu\norm{\sigma}\ll1,\qquad
-       |\operatorname{tr}(\sigma U_x)|\Le 3e^{-w}
-                            \quad(1\ne x\in D_{R^{.01}}),\\
-       \norm{(I-\Pi)U_x\sqrt{\sigma}}_2\ll R^{-149}
-                            \quad(x\in D_R).
- \end{gathered}
+ \begin{aligned}
+  \nu\norm{\sigma}&\ll1,\\
+  |\operatorname{tr}(\sigma U_x)|&\Le 3W^{-1000} &&(1\ne x\in D_{R^{.05}}),\\
+  \norm{(I-\Pi)U_x\sqrt\sigma}_2&\ll R^{-149} &&(x\in D_R).
+ \end{aligned}
 \end{equation}
 \end{lemma}
 \begin{proof}
-By \eqref{eq:radii} the number of full intervals of ratio $W^{300}$ in the geometric progression from $1$ to $R^{.001}$ is
+By Lemma~\ref{lem:10-1-slack} and $f\Ge b_*$, we have $w=o(\log R)$, $w^2=o(f)$ and $w^6\Le W^{300}\Le R^{.001}$. Monotonicity and \eqref{eq:tiny-intersections} give
 \[
- \biggl\lfloor\frac{.001\log R}{300\log W}\biggr\rfloor
-          \sim\frac{.001 j}{300}\longrightarrow\infty.
+ \begin{aligned}
+  0\Le h(D_{w^6})-f&\Le h(D_{W^{300}})-f\Le f/j=o(f),\\
+  w\Gamma(w^6)&\Le 1000f/\sqrt j=o(f).
+ \end{aligned}
 \]
-The total increase of $h(D_t)$ is at most $.001 f$ by \eqref{eq:large-balls}. Choose an interval $[u,uW^{300}]$ of least increment. This gives the first line.
-
-To apply Lemma~\ref{lem:21-1-coefficients}, take $t=u$ and $s=a=R^{.01}$. Indeed $w\to\infty$, $w=o(\log R)$, $w^2=o(f)$ by Lemma~\ref{lem:10-1-slack} and $w^6\Le W^{300}$. Since $tw^6\Le u W^{300}\Le R^{.001}$, the choice of interval and \eqref{eq:tiny-intersections} give
-\[
- h(D_{tw^6})-h(D_t)=o(f),\qquad
- w\Gamma(tw^6)\Le w\eta f=j^{-1/4} f=o(f).
-\]
-Also $t\Le s$, $tw^6\Le R^{.05}$ and $4s\Le R^{.04}$. Thus \eqref{eq:tiny-intersections} and \eqref{eq:large-balls} give the second increment condition,
-\[
- h(D_{4s})-h(D_s)+\Gamma(4s)\Le(.001+\eta)f<f/4.
-\]
-The remaining conclusions follow from \eqref{eq:smooth-state}.
+Apply Lemma~\ref{lem:21-1-coefficients} at $t=1$ and use $e^{-w}=W^{-1000}$.
 \end{proof}
 \fi
 
@@ -526,31 +464,35 @@ For a difference of two uniform elements we first bound the probability of each 
 
 % PP Pseudo-Proofs/21_separation/5_order.md#21_separation/5_order::lem::probabilities
 \begin{lemma}\label{lem:21-5-probabilities}
-Take the ball and state of Lemma~\ref{lem:21-4-common}. For independent uniform $a,b_1\in V_1$ we have, for an absolute $c>0$,
+For independent uniform $a,b_1\in D_1$ we have, for an absolute $c>0$,
 \[
- \Pr(\operatorname{ord}(a^{-1}b_1)=t)\Le e^{-c F/t}
-                                \qquad(2\Le t\Le W).
+ \Pr(\operatorname{ord}(a^{-1}b_1)=t)\Le e^{-c f/t}\qquad(2\Le t\Le W).
 \]
 \end{lemma}
 \begin{proof}
-Use \eqref{eq:pair-orders} of Proposition~\ref{prop:14-2-pair} with $K=W$, the true representation $U$, $E=\Pi$ and the given $\sigma$. We verify its conditions for $\tau=2$. By the lower bound on $f$ and Lemma~\ref{lem:10-1-slack}, $F\Ge f\Ge b_*$ exceeds every fixed power of $W$ eventually. The volume increment is $o(F)$ by Lemma~\ref{lem:21-4-common}. Since $V_{W^{300}}\subseteq D_{R^{.001}}$, all centralizer intersections in that ball for its nonidentity elements have log size at most $\eta f=o(F)$ by \eqref{eq:tiny-intersections}.
+Use Lemma~\ref{lem:14-2-extraction} with $V_t=D_t$, $K=W$, the exact action $U$, $E=\Pi$ and $\sigma$ from Lemma~\ref{lem:21-4-common}. By \eqref{eq:segment-rank} and $f\Le h(Q)<Y$,
+\[
+ d\log W\ll f/j=o(f),\qquad
+ \log(2d\norm{\sigma})\Le\log(2d)=O(W).
+\]
+On $D_{W^{300}}$ the two errors in \eqref{eq:common-state} are bounded by $3W^{-1000}$ for the nonidentity coefficients and $O(R^{-149})=o(W^{-1000})$ for the leakage. We obtain a projection of rank $r_0\Le d$ and a state satisfying the domination, commutator and coefficient bounds of Proposition~\ref{prop:14-2-pair}, since $W r_0\Le W^2 r_0$.
 
-By Lemma~\ref{lem:21-1-compression}, $d\ll f/(j\ell)$, so $d\log W=o(F)$ and $\log(2d)=O(W)$ by $f\Le h(Q)<Y$. The bound on $\log(2d\norm{\sigma})$ follows from $\norm{\sigma}\Le1$. On the whole ball the leakage is $O(R^{-149})=o(W^{-1000})$ and the nonidentity coefficients are at most $3e^{-w}=o(W^{-60})$ by \eqref{eq:common-state} and $w/\ell=j^{1/4}\to\infty$. This proves the stated estimate.
+For the ball conditions, $f\Ge b_*\gg W^{12}$ by \eqref{eq:radii}, $h(D_2)=f+o(f)$ by Lemma~\ref{lem:21-4-common} and $\Gamma(W^2)\Le\Gamma_{.04}<\eta f=o(f)$ by \eqref{eq:tiny-intersections}. The result follows from \eqref{eq:pair-orders}.
 \end{proof}
 
 % PP Pseudo-Proofs/21_separation/5_order.md#21_separation/5_order::lem::label
 \begin{lemma}\label{lem:21-5-label}
-For $V_z,F$ from Lemma~\ref{lem:21-4-common} there is $1\ne x\in V_2$ such that for
+There is $1\ne x\in D_2$ such that for
 \[
  k=\min(W,\operatorname{ord}x),\qquad
- T=C_Q(x)\cap V_{W^9},
+ T=C_Q(x)\cap D_{W^9},
 \]
-we have $h(T)\gg F/k$ and $k\gg1/\eta$.
+we have $h(T)\gg f/k$ and $k\gg1/\eta$.
 \end{lemma}
 \begin{proof}
-We now use the model on the quotient to select a difference. The ball $V_{W^{22}}\subseteq D_{R^{.001}}$ has representatives of original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. Restrict the model of Corollary~\ref{cor:11-2-amplification} to this ball and let its dimension be $d_1$. Then $w_1=\log(2d_1)=O(W)$ and the operator error $P^{-10000}$ is less than $e^{-100w_1}$ by Lemma~\ref{lem:10-1-slack}. This gives the same bound on the normalized Hilbert--Schmidt error. The absolute trace gap is at least $1/2$. By Lemma~\ref{lem:1-1-matrix-packing} with $B=V_1$ and $\alpha=1$ we have $F\ll d_1^2$. Thus $w_1\to\infty$.
+We now use the model on the quotient to select a difference. By Lemmas~\ref{lem:21-4-common} and~\ref{lem:12-1-representatives}, the ball $D_{W^{22}}\subseteq D_{R^{.001}}$ has representatives of original length at most $2P^5$. Restrict the model of Corollary~\ref{cor:11-2-amplification} to this ball and let its dimension be $d_1$. Then $w_1=\log(2d_1)=O(W)$ and the operator error $P^{-10000}$ is less than $e^{-100w_1}$ by Lemma~\ref{lem:10-1-slack}. This gives the same bound on the normalized Hilbert--Schmidt error. The absolute trace gap is at least $1/2$. By Lemma~\ref{lem:1-1-matrix-packing} with $B=D_1$ and $\alpha=1$ we have $f\ll d_1^2$. Thus $w_1\to\infty$.
 
-All the remaining volume and size hypotheses of Proposition~\ref{prop:14-4-retained} follow from Lemma~\ref{lem:21-4-common} and $F\Ge f\Ge b_*$. Its last assertion, with the probabilities from Lemma~\ref{lem:21-5-probabilities}, gives a single retained $x$ with $h(T)\gg F/k$. Here $\lceil W^9\rceil=W^9$. As $V_{W^9}\subseteq D_{R^{.04}}$, we have $h(T)\Le\Gamma_{.04}<\eta f\Le\eta F$ by \eqref{eq:tiny-intersections}. This forces $k\gg1/\eta$.
+All the remaining volume and size hypotheses of Proposition~\ref{prop:14-4-retained} follow from Lemma~\ref{lem:21-4-common} and $f\Ge b_*\gg W^{12}$. Its last assertion, with the probabilities from Lemma~\ref{lem:21-5-probabilities}, gives a single retained $x$ with $h(T)\gg f/k$. As $D_{W^9}\subseteq D_{R^{.04}}$, we have $h(T)\Le\Gamma_{.04}<\eta f$ by \eqref{eq:tiny-intersections}. This forces $k\gg1/\eta$.
 \end{proof}
 \fi
 
@@ -567,27 +509,27 @@ Under \eqref{eq:tiny-intersections} there is a transition by one full inverse im
 More precisely, one can take $\beta=\log k$ for $k$ in Lemma~\ref{lem:21-5-label} and keep $b'\gg f/k$.
 \end{proposition}
 \begin{proof}
-Take $u,V_z,F,\sigma$ from Lemma~\ref{lem:21-4-common} and $x,k,T$ from Lemma~\ref{lem:21-5-label}. Use the original projection in Lemma~\ref{lem:21-2-window}. The state $\sigma$ satisfies
+Take $\sigma$ from Lemma~\ref{lem:21-4-common} and $x,k,T$ from Lemma~\ref{lem:21-5-label}. Use the original projection in Lemma~\ref{lem:21-2-window}. The state $\sigma$ satisfies
 \[
  \sigma\preceq C R^{200}\Pi/f,\qquad
- |\operatorname{tr}(\sigma U_z)|\Le3e^{-w}\Le W^{-40}
+ |\operatorname{tr}(\sigma U_z)|\Le3W^{-1000}\Le W^{-40}
                              \quad(1\ne z\in D_{R^{.01}}),
 \]
-by $\nu=fR^{-200}$ and $w/\ell\to\infty$. Also $T\subseteq V_{W^9}\subseteq D_{R^{.003}}$. Thus Proposition~\ref{prop:17-4-small-loss} gives
+by \eqref{eq:common-state} and $\nu=fR^{-200}$. Also $T\subseteq D_{W^9}\subseteq D_{R^{.003}}$. Thus Proposition~\ref{prop:17-4-small-loss} gives
 \[
  h(\rho_{\langle T\rangle}(T))\Ge h(T)-o(f/W)\gg f/k,
 \]
-since $h(T)\gg F/k$, $F\Ge f$ and $k\Le W$. The element $x\in V_2$ has original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. The table $T$ is symmetric and contains $1$. Use Lemma~\ref{lem:13-6-centralizer} with $t=R^{.003}$. This gives the state, strict witness and size bound, hence $\log^+(b/b')=O(1+\log k)$.
+since $h(T)\gg f/k$ and $k\Le W$. The element $x\in D_2$ has original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. The table $T$ is symmetric and contains $1$. Use Lemma~\ref{lem:13-6-centralizer} with $t=R^{.003}$. This gives the state, strict witness and size bound, hence $\log^+(b/b')=O(1+\log k)$.
 
-Apply Lemma~\ref{lem:13-6-rescale} to $V_z$ with lower radius $W^9$ and upper radius $W^{300}$. Indeed $k\gg1/\eta\to\infty$ and $k\Le W=P^{o(1)}$, and for $w_H=10\log k$,
+Apply Lemma~\ref{lem:13-6-rescale} to $D_z$ with lower radius $W^9$ and upper radius $W^{300}$. Indeed $k\gg1/\eta\to\infty$ and $k\Le W=P^{o(1)}$, and for $w_H=10\log k$,
 \[
  10 k W^9 w_H^6\Le W^{300}.
 \]
-The upper ball is contained in $D_{R^{.001}}$ and so has short representatives by Lemma~\ref{lem:12-1-representatives}. Its log size differs from that of the lower ball by $o(F)$ by Lemma~\ref{lem:21-4-common}. The maximum log size of a centralizer intersection in the upper ball, allowing every nonidentity element of that ball as a test, is at most $\Gamma_{.04}$. Thus
+The upper ball is contained in $D_{R^{.001}}$ and so has short representatives by Lemma~\ref{lem:12-1-representatives}. Its log size differs from that of the lower ball by $o(f)$ by Lemma~\ref{lem:21-4-common}. The maximum log size of a centralizer intersection in the upper ball, allowing every nonidentity element of that ball as a test, is at most $\Gamma_{.04}$. Thus
 \[
- w_H^2+w_H\Gamma_{.04}
-      \Le100\ell^2+10\ell\eta f=o(F).
+ w_H^2+w_H\Gamma(W^{300})
+      \Le100\ell^2+10\ell\eta f=o(f).
 \]
-Here $\ell\eta=1/\sqrt j$ and $f\Ge b_*$ by \eqref{eq:gamma} and the standing lower bound on $f$. The powers $1,x,\ldots,x^{k-1}$ are distinct and centralize the actual table $T$. They give the required family and verify Definition~\ref{def:13-6-cost}.
+Here $\ell\eta=1/\sqrt j$ and $f\Ge b_*$ by \eqref{eq:gamma} and the lower bound on $f$. Since $\operatorname{ord}(x)\Ge k$, the powers $1,x,\ldots,x^{k-1}$ are distinct and centralize the actual table $T$. This family verifies Definition~\ref{def:13-6-cost}.
 \end{proof}
 \fi

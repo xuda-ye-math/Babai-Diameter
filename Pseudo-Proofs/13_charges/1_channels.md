@@ -124,28 +124,6 @@ The same comparison holds conditionally when the channel may depend on the given
 
 ---
 
-<a id="13_charges/1_channels::lem::binary"></a>`lem::binary` << [def::channel](#13_charges/1_channels::def::channel), [1_foundations/4_spectral::def::information](../1_foundations/4_spectral.md#1_foundations/4_spectral::def::information)
-
-**Lemma (Binary tests).**
-Let $\theta=\mathbb E_z\theta_z$ and $\chi=\chi(z\mapsto\theta_z)$.
-
-1. Every self-adjoint contraction $T$ satisfies
-
-   $$
-       \mathbb E_z\left|\operatorname{tr}\big(T(\theta_z-\theta)\big)\right|^2
-                    \le 2\chi .
-   $$
-
-2. For a fair choice of states $\theta_C,\theta_D$ let $p_C,p_D$ be the probabilities of one fixed event in a common measurement. Then $p_D\le8\chi+4p_C$.
-
-**Proof.**
-
-1. **Quadratic bound.** For binary laws with first probabilities $p,q$ write their relative entropy as $D_2(p\Vert q)$. For $0<q<1$ it vanishes with its first derivative at $p=q$ and has second derivative $1/p+1/(1-p)\ge4$ in $0<p<1$. Thus $D_2(p\Vert q)\ge2(p-q)^2$, including endpoints by continuity or the support rule. Apply [processing](#13_charges/1_channels::lem::processing) to the effects $(I\pm T)/2$. The first probabilities differ by $\operatorname{tr}(T(\theta_z-\theta))/2$, giving the result on averaging.
-
-2. **A rare event.** Set $q=(p_C+p_D)/2$. Combining the effects in the event gives a binary test. Apply the relative entropy estimate in the proof of [square_roots](../1_foundations/4_spectral.md#1_foundations/4_spectral::lem::square_roots) to the binary law with first probability $p_C$ and the mean law. Keeping the term for the event gives $D_2(p_C\Vert q)\ge(\sqrt{p_C}-\sqrt q)^2$. By [processing](#13_charges/1_channels::lem::processing) this relative entropy is at most $2\chi$. Hence $q\le2p_C+2(\sqrt q-\sqrt{p_C})^2\le2p_C+4\chi$, so $p_D\le2q$ has the asserted bound. $\blacksquare$
-
----
-
 <a id="13_charges/1_channels::lem::continuity"></a>`lem::continuity` << [1_foundations/4_spectral::def::information](../1_foundations/4_spectral.md#1_foundations/4_spectral::def::information), [def::channel](#13_charges/1_channels::def::channel)
 
 **Lemma (Entropy continuity with a density bound).**

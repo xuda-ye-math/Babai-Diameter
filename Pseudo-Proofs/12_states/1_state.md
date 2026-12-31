@@ -60,6 +60,46 @@ The definition of the output state will require a separate check of this inequal
 
 ---
 
+<a id="12_states/1_state::def::slow"></a>`def::slow` << [def::state](#12_states/1_state::def::state), [10_scales/1_parameters::as::scales](../10_scales/1_parameters.md#10_scales/1_parameters::as::scales)
+
+**Definition (Growth test).**
+Set $L_g=10^8\log R$. A state has slow growth if
+
+$$
+       L_g\log\frac{h(D_t)}{b}<1+\log t
+                         \qquad(1\le t\le U_*).
+$$
+
+All the logarithms are defined since $h(D_t)\ge b\ge\log 2$. The test includes $t=1$.
+
+---
+
+<a id="12_states/1_state::lem::volume_bounds"></a>`lem::volume_bounds` << [def::slow](#12_states/1_state::def::slow), [def::state](#12_states/1_state::def::state), [10_scales/1_parameters::as::scales](../10_scales/1_parameters.md#10_scales/1_parameters::as::scales)
+
+**Lemma (Volume bounds from slow growth).**
+In a state with slow growth we have, for all sufficiently large indices,
+
+$$
+ \begin{aligned}
+    h(A^R)&\le2b, &
+    h(D_t)&\le b\,t^{1/\ell} &&(R\le t\le U_*),\\
+    h(D_{R^{1200}})&\le1.001f, &
+    h(A^{W^{300}})&\le h(D_{W^{300}})\le(1+1/j)b .
+ \end{aligned}
+$$
+
+**Proof.**
+By subadditivity of displacement<sup>[displacement](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::displacement)</sup> and $A\subseteq D_1$,
+
+$$
+     h(A^t)\le h(D_t)<b\exp\big((1+\log t)/L_g\big)
+                      \qquad(1\le t\le U_*).
+$$
+
+The radii $W^{300}$ and $R^{1200}$ are in range by [slack](../10_scales/1_parameters.md#10_scales/1_parameters::lem::slack). For $t\ge R$ the exponent is at most $2\log t/L_g\le(\log t)/\ell$. For $t\le R^{1200}$ it is at most $1201/10^8$, giving the two fixed bounds since $b\le f$. At $W^{300}$ it is at most $301/(10^8j)$ because $\log R\ge j\ell$. Use $e^x\le1+2x$ for $0\le x\le1$. $\blacksquare$
+
+---
+
 <a id="12_states/1_state::lem::representatives"></a>`lem::representatives` << [def::state](#12_states/1_state::def::state), [as::ready](#12_states/1_state::as::ready), [10_scales/2_mother::def::mother](../10_scales/2_mother.md#10_scales/2_mother::def::mother)
 
 **Lemma (Recovery in the correct subgroup).**

@@ -1,5 +1,4 @@
 import BabaiDiameter.Sections.Singleton
-import BabaiDiameter.Escape.Quotient
 
 /-! A faithful representation on a cover gives a quadratic degree bound for the central quotient. -/
 set_option autoImplicit false

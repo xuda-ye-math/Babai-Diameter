@@ -27,7 +27,7 @@ We need a radius $P$ whose fixed powers are smaller than the diameter. At the sa
   b_*&=(\log 2) W^{\sqrt j}.
  \end{aligned}
 \end{equation}
-The parameter $R$ gives the basic change of radius. We use $U_*$ as an upper bound on the factor by which we inspect a larger ball in one step and $b_*$ as a threshold for the logarithm of the size of a generating set. All assertions made for sufficiently large indices are uniform over the groups, subsets and choices specified at that index.
+The parameter $R$ gives the basic change of radius. In one step we inspect balls of radius at most $U_*$ times the current radius. The threshold $b_*$ applies to the logarithm of the size of the generating set. All assertions made for sufficiently large indices are uniform over the groups, subsets and choices specified at that index.
 
 % PP Pseudo-Proofs/10_scales/1_parameters.md#10_scales/1_parameters::lem::slack
 \begin{lemma}\label{lem:10-1-slack}
@@ -51,7 +51,8 @@ Both entries in the minimum defining $j$ tend to infinity. By \eqref{eq:countere
  \frac{\log P}{\log\Delta(G,S)}
  \sim\frac{j^3}{\lambda}\Le\lambda^{-2/5},\qquad
  \frac{j^2W\ell}{\log P}\sim\frac1j.
-\] In particular $n<P$ and $\Delta(G,S)>P^c$ eventually. Taking another logarithm gives $\ell+3\log j+\log\ell+o(1)\sim\ell$, since $j\Le\sqrt{\log \ell}$.
+\]
+In particular $n<P$ and $\Delta(G,S)>P^c$ eventually. Also $\log\log P=\ell+3\log j+\log\ell+o(1)\sim\ell$, since $j\Le\sqrt{\log \ell}$.
 
 We have $\log(YU_*)=O(W\ell)$ and $\log b_*=\sqrt j\,\ell+O(1)$. Finally $\log R\sim j\ell=o(W\ell)$ and $m+\ell=o(j\ell)$, which give the last two estimates.
 \end{proof}
@@ -97,7 +98,7 @@ For the vector apply Lemma~\ref{lem:1-2-cutoff} with $L=Y$ and block size $4P^3$
 
 \section{Derived length from local volume}\label{sec:pp-10-3}
 \ifoutline\else
-We work in sections of the original classical group. A small ball controls the number of generators in the first part of a derived series. To control the rest we use the natural linear cover, first for groups of prime power order and then for the common kernel of the actions on chief factors.
+We work in sections of the original classical group. A small ball controls the number of generators in the first part of a derived series. To control the rest we use the natural linear cover, first for groups of prime power order and then for the common kernel of the actions on chief factors. For a finite group $D$ write $\exp D$ for the least common multiple of its element orders.
 
 % PP Pseudo-Proofs/10_scales/3_soluble_depth.md#10_scales/3_soluble_depth::lem::prime_groups
 \begin{lemma}\label{lem:10-3-prime-groups}
@@ -107,7 +108,7 @@ Let $V$ be a finite $p$-group that is a section of $\operatorname{GL}_n(q)$, whe
 \]
 \end{lemma}
 \begin{proof}
-Take a subgroup mapping onto $V$. Its Sylow $p$-subgroup $U$ still maps onto $V$, since the index of its image divides the index of $U$ and is a power of $p$. An abelian normal subgroup of $U$ maps to one of $V$, and the exponent of the resulting quotient divides the corresponding exponent for $U$.
+A Sylow $p$-subgroup $U$ of a subgroup mapping onto $V$ still maps onto $V$, since its image has index prime to $p$. It suffices to prove the assertion for $U$ and take images.
 
 \noindent\emph{In characteristic $p$.} The action of $U$ on the nonzero vectors has a fixed point since the size of this set is prime to $p$. Repeating the argument on successive quotients gives a basis in which every element is upper unitriangular. For $s=\lceil\log_p n\rceil$ and $T$ strictly upper triangular,
 \[
@@ -115,18 +116,16 @@ Take a subgroup mapping onto $V$. Its Sylow $p$-subgroup $U$ still maps onto $V$
 \]
 since $p^s\Ge n$. Take $V_0=1$.
 
-\noindent\emph{In any other characteristic.} Extend scalars to an algebraic closure. We show by induction on dimension that every finite-dimensional representation of a finite $p$-group over this field has a basis in which the action is monomial. This means that every group element permutes the basis lines. This is immediate in dimension one. The group order is invertible in the field. Averaging a projection onto an invariant subspace over the group gives an equivariant projection whose kernel is an invariant complement, so in the reducible case the bases on two smaller summands suffice.
+\noindent\emph{In any other characteristic.} Over the algebraic closure we prove by induction that $U$ permutes the lines of a basis. Dimension one is clear. In the reducible case average a projection onto a proper nonzero invariant space over $U$, dividing by $|U|$. Its kernel is an invariant complement. Induct on both summands.
 
-In the irreducible case let $B$ be the image. An abelian image is simultaneously diagonalizable because the orders are prime to the characteristic. Otherwise $B/Z(B)$ is a nontrivial $p$-group, so its center is nontrivial by the class equation. Lift a nonidentity element of that center to $x\in B$. The group $C=\langle x,Z(B)\rangle$ is abelian and normal, since each conjugate of $x$ differs from it by an element of $Z(B)$.
+Assume the action irreducible. An abelian $U$ is simultaneously diagonalizable since its order is prime to the characteristic. Otherwise lift a nonidentity central element of the nontrivial $p$-group $U/Z(U)$ to $x\in U$. Then $\langle x,Z(U)\rangle$ is abelian and normal. Its eigenspaces are permuted transitively by irreducibility, and there are at least two since $x$ is not scalar.
 
-The simultaneous eigenspaces of $C$ are permuted by $B$, and there are at least two, since $x$ is not scalar. The permutation action is transitive by irreducibility. Choose one space $E$, and let $B_E$ be its stabilizer. The action of $B_E$ on $E$ is irreducible, since a proper nonzero invariant subspace would transport to a proper nonzero invariant direct sum in the original space.
+Fix one eigenspace $E$ and apply induction to the image of its stabilizer on $E$. Transport the resulting basis by representatives $g_i$ with $g_iE$ running over the eigenspaces. If $g$ sends $g_iE$ onto $g_jE$, then $g_j^{-1}gg_i$ stabilizes $E$ and permutes its basis lines. This proves the induction.
 
-Apply induction to the action of $B_E$ and transport the basis by representatives $g_i$ with $g_iE$ running over the spaces. If $g$ sends $g_i E$ onto $g_j E$, then $g_j^{-1}gg_i\in B_E$ acts monomially on $E$. Thus the union of the transported bases has the required property.
-
-The kernel of the permutation action on the $n$ basis lines is diagonal and abelian. Every cycle of a $p$-element has length a power of $p$ at most $n$, hence dividing $p^{\lceil\log_p n\rceil}$. Taking the image of the diagonal kernel as $V_0$ proves the result.
+The kernel of the action on the $n$ basis lines is diagonal and abelian. Each cycle of a $p$-element has length a power of $p$ at most $n$, hence dividing $p^{\lceil\log_p n\rceil}$. Take the image of this kernel as $V_0$.
 \end{proof}
 
-A bound on the order of a ball need not bound the order of a subgroup generated in that ball. We first truncate the derived series. The volume bound then controls the number of generators of all the abelian layers of the truncated group.
+Truncating the derived series lets us bound the number of generators of its abelian layers using only the volume of a ball.
 
 % PP Pseudo-Proofs/10_scales/3_soluble_depth.md#10_scales/3_soluble_depth::lem::local_depth
 \begin{lemma}\label{lem:10-3-local-depth}
@@ -146,36 +145,26 @@ Let $\pi:H\to J$ be a surjective homomorphism from $H\Le Q$ to a soluble group $
 \begin{proof}
 \textup{(1)}\enspace \emph{Generators through a fixed depth.} Set $j_0=\lceil1000u\rceil$, $L=2Z$ and $B=J/J^{(j_0)}$. Use the composite map $\theta:H\to B$ to define balls $V'_t=\theta(H\cap V_t)$ in $B$. They satisfy the same volume bound. The symmetric set $T=V'_{Z^a}$ contains $1$ and generates $B$.
 
-Starting with $T$, we construct generating sets for $B^{(i)}$ in balls of radii
-\begin{equation}\label{eq:generator-radii}
- t_0=Z^a,\qquad t_{i+1}=4t_i+2L Z^a,\qquad
- t_i=Z^a\biggl(4^i+\frac{2L}{3}(4^i-1)\biggr).
-\end{equation}
-At depth $i$, the pairwise commutators of the current generators normally generate $B^{(i+1)}$ in $B$. Indeed, their normal closure is contained in $B^{(i+1)}$, and the image of $B^{(i)}$ in the quotient by this closure is abelian. The commutators belong to $V'_{4t_i}$, and conjugating by words in $T$ of length at most $L$ gives elements of $V'_{t_{i+1}}$.
-
-To check that these conjugators suffice in \eqref{eq:generator-radii}, note that $4^{j_0}\Le4 Z^{2000}$. In particular
+Use the word radii $r_i$ from \eqref{eq:derived-radii} for the generating set $T$ of $B$. Since $4^{j_0}\Le4Z^{2000}$, we have for $0\Le i\Le j_0$
 \[
- L t_i=O(Z^{a+2002})\Le Z^{a+2010}
-            \qquad (0\Le i\Le j_0).
+ T^{Lr_i}\subseteq V'_{Z^a Lr_i},\qquad
+ Z^a Lr_i=Z^a L\biggl(4^i+\frac{2L}{3}(4^i-1)\biggr)
+       =O(Z^{a+2002})\Le Z^{a+2010}.
 \]
-Hence $h(V'_{L t_i})\Le Z<L\log 2$. Apply part~2 of Lemma~\ref{lem:1-1-short-closure} at each construction step using $L(4t_i+2LZ^a)=L t_{i+1}$. Part~1 of the same lemma then allows fewer than $L$ generators for each $B^{(i)}$. The conjugating alphabet remains the original $T$ throughout. Since $B^{(j_0)}=1$, this bounds the number of generators in every abelian factor $B^{(i)}/B^{(i+1)}$.
+Hence $h(T^{Lr_i})\Le Z<L\log2$. Part~2 of Lemma~\ref{lem:41-derived-words} supplies generators for $B^{(i)}$ in $T^{r_i}$. Part~1 of Lemma~\ref{lem:1-1-short-closure} reduces their number to fewer than $L$. Since $B^{(j_0)}=1$, the derived series has at most $j_0$ abelian factors, each generated by at most $L$ elements.
 
-\noindent\textup{(2)}\enspace \emph{Action on chief factors.} Intersect the derived series of $B$ with an arbitrary subgroup. The resulting factors embed in the corresponding abelian factors, so each is generated by at most $L$ elements. Indeed a subgroup of an abelian group generated by $L$ elements is a quotient of a subgroup of $\mathbb Z^L$, of rank at most $L$. Lifting generators through the series gives at most $L j_0\Le Z^2$ generators for each subgroup and hence for each section of $B$.
+\noindent\textup{(2)}\enspace \emph{Action on chief factors.} Intersect the derived series of $B$ with any subgroup. The resulting factors embed in the corresponding abelian factors, so each needs at most $L$ generators. Indeed a subgroup of an abelian group generated by $L$ elements is a quotient of a subgroup of $\mathbb Z^L$, of rank at most $L$. Lifting generators through the series gives at most $L j_0\Le Z^2$ generators for each subgroup and hence for each section of $B$.
 
-Choose a chief series $1=B_0<\cdots<B_k=B$, with each $B_i/B_{i-1}$ minimal nontrivial normal in $B/B_{i-1}$. Each factor is abelian by solubility and minimality, then elementary abelian by considering its subgroup killed by a prime dividing its order. Its dimension over the prime field is at most $Z^2$. Let $C$ be the common kernel of conjugation on these factors. The group $B/C$ embeds in the product of the soluble linear images. Consequently Lemma~\ref{lem:9-1-linear-depth} gives
-\[
- \operatorname{dl}(B/C)\Le40\log_2(2Z^2).
-\]
+Take a chief series $1=B_0<\cdots<B_k=B$. Each $B_i/B_{i-1}$ is minimal normal in $B/B_{i-1}$, hence abelian by solubility and elementary abelian by considering the subgroup killed by a prime dividing its order. Its dimension is at most $Z^2$. If $C$ is the common kernel on these factors, $B/C$ embeds in the product of the soluble linear images. Thus $\operatorname{dl}(B/C)\Le40\log_2(2Z^2)$ by Lemma~\ref{lem:9-1-linear-depth}.
+
 We have $[C,C\cap B_i]\Le C\cap B_{i-1}$, so the intersection series is central and $C$ is nilpotent. Every proper subgroup $A<C$ is strictly contained in its normalizer in $C$. Indeed choose the first $i$ with $C\cap B_i$ not contained in $A$. Then $[A,C\cap B_i]\Le C\cap B_{i-1}\Le A$, so $C\cap B_i$ normalizes $A$.
 
 For a Sylow subgroup $V$ of $C$, the normalizer $N_C(V)$ is self-normalizing, because $V$ is its unique Sylow subgroup for that prime. Thus $N_C(V)=C$, and $C$ is the direct product of its Sylow subgroups.
 
 \noindent\textup{(3)}\enspace \emph{Size modulo an abelian subgroup.} Fix such a Sylow $p$-subgroup $V$. By taking inverse images through the successive quotient maps and the natural cover of Definition~\ref{def:1-3-classical}, $V$ is a section of a linear group of dimension $n$. By Lemma~\ref{lem:10-3-prime-groups} and $n<P$ from Lemma~\ref{lem:10-1-slack}, there is an abelian normal subgroup $V_0$ of $V$ such that $\exp(V/V_0)$ divides $p^K$.
 
-Intersect $B^{(i)}$ with $V$ and take images in $V/V_0$. The resulting series has at most $j_0$ abelian layers, each generated by at most $L$ elements by the argument in step~2. Each layer has exponent dividing $p^K$, so its order is at most $p^{KL}$. It follows that
-\[
- \log_p |V/V_0|\Le K L j_0.
-\]
+Intersect $B^{(i)}$ with $V$ and take images in $V/V_0$. The resulting series has at most $j_0$ abelian layers, each generated by at most $L$ elements by the argument in step~2. Each layer has exponent dividing $p^K$ and order at most $p^{KL}$, so $\log_p |V/V_0|\Le K L j_0$.
+
 \noindent\textup{(4)}\enspace \emph{Converting the order to depth.} For $D=V/V_0$ put $\gamma_1=D$ and $\gamma_{i+1}=[\gamma_i,D]$. The class equation gives a nontrivial center in each nontrivial quotient of $D$. Factoring out successive centers therefore gives a central series of length at most $\log_p|D|$, so $\gamma_{1+K L j_0}=1$.
 
 We recall why $[\gamma_r,\gamma_s]\Le\gamma_{r+s}$. Induct on $r$ for all $s\Ge1$, starting with the definition for $r=1$. For $r>1$ work modulo $\gamma_{r+s}$.
@@ -216,11 +205,7 @@ Put $p_0=\log f$. If $p_0\Ge W/10$, use $h(J)\Le X<Y$ from Lemma~\ref{lem:10-1-s
 
 Suppose $p_0<W/10$ and set $u=4p_0$, $Z=2^{\lceil u\rceil}$. Then $u<W$. Since $p_0\Ge\sqrt{j}\ell+\log\log 2$ and $j\to\infty$, we have $\ell=o(p_0)$. Thus $K=\lceil\log_2(2P)\rceil\Le Z$ eventually, since $\log K\sim\ell$ by Lemma~\ref{lem:10-1-slack}.
 
-Apply the growth assumption at
-\[
- v=\max\{R^{1200},R^{1170}Z^{2010}\}.
-\]
-Indeed $\log v=O(j\ell+p_0)=O(W)$, so $v\Le U_*$ eventually. As $j\Le\sqrt{\log\ell}$, we obtain
+For $v=\max\{R^{1200},R^{1170}Z^{2010}\}$, $\log v=O(j\ell+p_0)=O(W)$, so $v\Le U_*$ eventually. As $j\Le\sqrt{\log\ell}$,
 \[
  \log h(D_v)\Le p_0+\frac{\log v}{\ell}
       \Le p_0+O(j+p_0/\ell)=p_0+o(p_0)

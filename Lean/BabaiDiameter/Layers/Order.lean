@@ -33,5 +33,4 @@ theorem automorphisms : log (Nat.card (MulAut G)) ≤ 2 * log (Nat.card G)^2 := 
   rw [Nat.cast_pow,log_pow] at k
   linarith only [k,mul_le_mul_of_nonneg_right small (card_log G)]
 
-
 end BabaiDiameter.Layers

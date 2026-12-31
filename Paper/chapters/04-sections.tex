@@ -48,7 +48,7 @@ Choose $w_t\in S$ with $q(w_t)=t$ for every $t\in P$, using $w_1=1$. For a word 
  a_1\cdots a_k=\prod_{i=1}^{k}
         \bigl(w_{t_{i-1}}a_iw_{t_i}^{-1}\bigr).
 \]
-Each factor belongs to $U_S\cap S^3$. The equality $q(S)=P$ gives $q(S_B)=B$. The map to $B$ on $\langle S_B\rangle$ is the restriction of $q$, so its kernel is contained in $U_S$. The inclusions of the successive derived groups follow by induction.
+Each factor belongs to $U_S\cap S^3$. The equality $q(S)=P$ gives $q(S_B)=B$. The map to $B$ on $\langle S_B\rangle$ is the restriction of $q$, so its kernel is contained in $U_S$. The derived group inclusions follow by induction.
 \end{proof}
 
 % PP Pseudo-Proofs/3_sections/1_setup.md#3_sections/1_setup::lem::derived_words
@@ -203,7 +203,7 @@ Use the partition and unitaries of Lemma~\ref{lem:42-block-action}. For an eleme
 
 % PP Pseudo-Proofs/3_sections/2_blocks.md#3_sections/2_blocks::lem::phase_rules
 \begin{lemma}\label{lem:42-phase-rules}
-The phases exist uniquely. They multiply separately in each variable, are inverted by interchanging the two inputs, and are unchanged by simultaneous conjugation by any $z\in J\cap V_{sX^{80}}$ fixing each block. Each assertion applies when all the pairs in it satisfy the phase conditions. For example, the first rule reads
+The phases exist uniquely. They multiply separately in each variable, invert when the inputs are exchanged, and are unchanged by simultaneous conjugation by any $z\in J\cap V_{sX^{80}}$ fixing each block. Each assertion applies when all the pairs in it satisfy the phase conditions. For example, the first rule reads
 \[
  \chi_E(uv,w)=\chi_E(u,w)\chi_E(v,w),
 \]
@@ -229,9 +229,9 @@ Set $A=U_E(u)$, $B=U_E(v)$ and $F=U_E(w)$. We can replace $AB$ by $U_E(uv)$ at c
 
 Interchanging the inputs inverts the matrix commutator and hence the phase, giving the rule in the second variable as well. The phase with identity input is one since $\pi(1)=I$ and $\norm{U(1)-I}\Le X^{-80}$. In particular an inverse input inverts the phase when both pairs are admissible.
 
-For simultaneous conjugation by $z$ use $U(zuz^{-1})=U(z)U(u)U(z)^*+O(X^{-80})$ in operator norm for the relevant elements and their conjugates. This follows by comparison with $\pi$ on the three-letter expression. The conjugating block unitary fixes the scalar on its block, so comparison of the two roots at error $O(X^{-70})$ gives equality. All intermediate products here have radius at most a fixed multiple of $sX^{80}$, inside the block action domain.
+For simultaneous conjugation by $z$ use $U(zuz^{-1})=U(z)U(u)U(z)^*+O(X^{-80})$ in operator norm for the relevant elements and their conjugates. Compare with $\pi$ on the three-letter word. The conjugating block unitary fixes the scalar on its block, so comparison of the two roots at error $O(X^{-70})$ gives equality. All intermediate products have radius at most a fixed multiple of $sX^{80}$, inside the block action domain.
 
-If all phases are trivial, $\pi([u,v])$ is within $O(X^{-70})$ of $I$, forcing $[u,v]=1$ since the error is smaller than $\delta_0$. Conversely, if $[u,v]=1$, the matrix commutator is within $O(X^{-80})$ of $I$, so the unique phase on each block is one.
+If all phases are trivial, $\pi([u,v])$ is within $O(X^{-70})$ of $I$, forcing $[u,v]=1$ since the error is below $\delta_0$. Conversely, if $[u,v]=1$, the matrix commutator is within $O(X^{-80})$ of $I$, so each block has phase one.
 
 If $u\in C\cap V_{sX^{80}}$ and $v\in J\cap V_{sX^{80}}$ fixes all blocks, then $u$ also fixes the blocks since it centralizes $C$, and $[u,v]\in C$ by normality. The unitary $Z_u$ commutes with $U(v)$, so $\pi([u,v])$ lies within $O(X^{-75})$ of $I$. Separation proves the last assertion.
 \end{proof}
@@ -266,11 +266,11 @@ This also bounds the number of columns of an empty family.
 
 \section{Commutators on a fixed block}\label{sec:43}
 \ifoutline\else
-The blocks from Lemma~\ref{lem:42-block-action} also give local group actions on small finite abelian groups. We construct these actions using the same tests on every block. When a short element acts nontrivially on the columns, the dimensions of the affected blocks bound the squared Hilbert--Schmidt displacement of a nonidentity commutator.
+The blocks from Lemma~\ref{lem:42-block-action} also give local group actions on small finite abelian groups. We use the same tests on every block. When a short element acts nontrivially on the columns, the dimensions of the affected blocks bound the squared Hilbert--Schmidt displacement of a nonidentity commutator.
 
 % PP Pseudo-Proofs/3_sections/3_columns.md#3_sections/3_columns::def::test_domain
 \leavevmode\phantomsection\label{def:43-test-domain}%
-Use $J,D,C$ and the block partition above, with $\mathcal D$ a symmetric generating set for $D$ in $V_{sX^{40}}$ containing $1$. Write
+Keep $J,D,C$ and the partition, with $\mathcal D$ a symmetric generating set of $D$ in $V_{sX^{40}}$ containing $1$. Write
 \begin{equation}\label{eq:column-tests}
  \begin{aligned}
     \mathcal W&=\{y\in J\cap V_{sX^{50}}:\sigma(y)=1\},\\
@@ -278,7 +278,7 @@ Use $J,D,C$ and the block partition above, with $\mathcal D$ a symmetric generat
                         &&0\Le j\Le\lceil X^5\rceil.
  \end{aligned}
 \end{equation}
-Here $\mathcal W^0=\{1\}$. By Lemma~\ref{lem:42-block-action}, $\mathcal W$ is symmetric and contains $1$. Hence the test sets $\mathcal A_j$ are nested, are symmetric and contain $\mathcal D$. They lie in $D$ by normality. The conjugation words, including all prefixes, have radius at most
+Here $\mathcal W^0=\{1\}$. By Lemma~\ref{lem:42-block-action}, $\mathcal W$ is symmetric and contains $1$. Thus the sets $\mathcal A_j$ are nested, symmetric and contain $\mathcal D$. Normality puts them in $D$. The conjugation words and their prefixes have radius at most
 \[
  sX^{40}+2\lceil X^5\rceil sX^{50}<sX^{56}.
 \]
@@ -286,7 +286,7 @@ Every element of $D\cap V_{sX^{80}}$ fixes all blocks because it centralizes $C$
 
 % PP Pseudo-Proofs/3_sections/3_columns.md#3_sections/3_columns::lem::column_action
 \begin{lemma}\label{lem:43-column-action}
-There is a single $\mathcal A=\mathcal A_j$ and, for each block $E$, a finite abelian group $F_E$ generated by the columns
+One choice of $\mathcal A=\mathcal A_j$ gives each block $E$ a finite abelian group $F_E$ generated by the columns
 \[
  v_E(c)=(\chi_E(c,a))_{a\in\mathcal A}
          \qquad (c\in\mathcal A),
@@ -312,7 +312,7 @@ Each element in this ball is a product of columns from $\mathcal A_j$. The corre
 \]
 The phases of each prefix against every test are therefore defined. Successive multiplication in the first variable identifies the column of the product with the product of columns. This contradicts Lemma~\ref{lem:42-column-bound} with test set $\mathcal A_j$, proving $|F_j|\Le2n_E^2$.
 
-Restrict the columns of $F_{j+1}$ to $\mathcal A_j$, taking values initially in the full product of root groups on $\mathcal A_j$. The image contains $F_j$, since every old generator $v_j(c)$ is the restriction of $v_{j+1}(c)$. Consequently $|F_j|$ divides $|F_{j+1}|$. Each strict increase at least doubles the order, so a given block admits only $O(\log(2n_E))$ strict increases.
+Restrict the columns of $F_{j+1}$ to $\mathcal A_j$, taking values initially in the full product of root groups on $\mathcal A_j$. The image contains $F_j$, since every old generator $v_j(c)$ is the restriction of $v_{j+1}(c)$. Thus $|F_j|$ divides $|F_{j+1}|$. Each strict increase at least doubles the order, so each block admits only $O(\log(2n_E))$ strict increases.
 
 There are at most $d\Le X^3$ blocks. The union of the exceptional positions has size $O(X^3\log X)<\lceil X^5\rceil$. Choose $j<\lceil X^5\rceil$ with equality of orders on every block. At this transition the image of restriction contains $F_j$ and has order at most $|F_j|$, so restriction is an isomorphism from $F_{j+1}$ onto $F_j$.
 
@@ -359,13 +359,13 @@ Use the actions of Lemma~\ref{lem:43-column-action}.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Suppose first that $\theta(y)=1$. For $c,a\in\mathcal D\subseteq\mathcal A$, the action formula gives $\chi_E(ycy^{-1},a)=\chi_E(c,a)$ on every block. Both $ycy^{-1}$ and $[y,c]$ belong to $D$ by normality and have radius at most $2sX^{50}+2sX^{40}<sX^{56}$. By Lemma~\ref{lem:42-phase-rules},
+First suppose $\theta(y)=1$. For $c,a\in\mathcal D\subseteq\mathcal A$, the action gives $\chi_E(ycy^{-1},a)=\chi_E(c,a)$ on every block. By normality $ycy^{-1}$ and $[y,c]$ lie in $D$ with radius at most $2sX^{50}+2sX^{40}<sX^{56}$. By Lemma~\ref{lem:42-phase-rules},
 \[
  \chi_E([y,c],a)=\chi_E(ycy^{-1},a)\chi_E(c,a)^{-1}=1.
 \]
 Thus $[y,c]$ commutes with every generator of $D$, so belongs to $C$. Its radius permits the last assertion of Lemma~\ref{lem:42-phase-rules}, giving commutation with all of $\mathcal W$.
 
-Now suppose $\theta(y)\ne1$. Choose a block on which the action changes a generating column, and choose a test distinguishing the changed column. This gives $c,a\in\mathcal A$ with different phases for $ycy^{-1}$ and $c$ against $a$. Put
+Now suppose $\theta(y)\ne1$. Choose a block where the action changes a generating column and a test detecting the change. This gives $c,a\in\mathcal A$ with different phases for $ycy^{-1}$ and $c$ against $a$. Put
 \[
  w=[ycy^{-1}c^{-1},a].
 \]
@@ -373,7 +373,7 @@ The full expression and all its prefixes have radius at most $10sX^{56}\Le sX^{7
 \[
  \chi_E([y,c],a)=\frac{\chi_E(ycy^{-1},a)}{\chi_E(c,a)}.
 \]
-The right hand side differs from one on the chosen block, so $w\ne1$. On every block with $\theta_E(y)=1$ it equals one. By the phase approximation and Lemma~\ref{lem:42-block-action}, the direct sum of the scalar matrices $\chi_E([y,c],a) I_E$ differs from $\pi(w)$ by $O(X^{-70})$ in operator norm. On the remaining blocks each scalar is at distance at most two from one. The squared displacement changes by $O(d X^{-70})=o(1)$ under this approximation, proving the estimate.
+On the chosen block the right hand side differs from one, so $w\ne1$. On every block with $\theta_E(y)=1$ it equals one. By the phase approximation and Lemma~\ref{lem:42-block-action}, the direct sum of the scalar matrices $\chi_E([y,c],a) I_E$ differs from $\pi(w)$ by $O(X^{-70})$ in operator norm. Each remaining scalar is at distance at most two from one. The squared displacement changes by $O(d X^{-70})=o(1)$ under this approximation, proving the estimate.
 \end{proof}
 \fi
 
@@ -392,7 +392,7 @@ In the transitive imprimitive case use an invariant partition into $b>1$ blocks 
 
 In the remaining primitive case choose a minimal nontrivial normal subgroup $N$ of $H$. Its derived subgroup is proper by solubility and normal in $H$, so $N$ is abelian. For a prime $p$ dividing $|N|$ the subgroup killed by $p$ is characteristic and nontrivial, hence equals $N$. Thus $N$ is elementary abelian. Its orbits form an invariant partition. Since the action is faithful and primitive, $N$ must be transitive. An element of $N$ fixing one point fixes the whole $N$-orbit by commutativity, so $N$ acts regularly.
 
-Put $n=|N|=p^k$. A point stabilizer in $H$ acts faithfully by conjugation on $N$, since an element fixing one point and centralizing $N$ fixes all points. This embeds the stabilizer into $\mathrm{GL}_k(\mathbb F_p)$, of order at most $p^{k^2}$. Hence
+Put $n=|N|=p^k$. A point stabilizer in $H$ acts faithfully by conjugation on $N$, since an element fixing one point and centralizing $N$ fixes all points. Thus the stabilizer embeds in $\mathrm{GL}_k(\mathbb F_p)$, of order at most $p^{k^2}$. Hence
 \[
  \log |H|\Le\log n+k^2\log p
       \Le\log n+\frac{(\log n)^2}{\log 2}\Le4(n-1).
@@ -432,7 +432,7 @@ Choose $w_t\in S$ with $q(w_t)=t$ for each $t\in P$, taking $w_1=1$. In the fini
  u_{t,b}=w_t b w_{tq(b)}^{-1}\in U_S\cap S^3
                 \qquad(t\in P,\ b\in S).
 \]
-Local multiplication gives $\psi(w_t)\psi(b)N=\psi(w_{tq(b)})N$. With $b=w_v$ this proves that $\beta(t)=\psi(w_t)N$ is a homomorphism. With $t=1$ it gives compatibility on $S$, hence surjectivity and compatibility on every word in the domain.
+Local multiplication gives $\psi(w_t)\psi(b)N=\psi(w_{tq(b)})N$. For $b=w_v$ this shows $\beta(t)=\psi(w_t)N$ is a homomorphism. At $t=1$ we get agreement on $S$, hence surjectivity and agreement throughout the domain.
 
 We now control the derived length of $N$. By Lemma~\ref{lem:11-normal-generation} in $L$, conjugation by words of length at most $L_0=\lceil2X^{10}\rceil$ in $\psi(S)$ suffices to generate $N$ from these images. Include the identity and inverses. Each resulting generator has an expression in the original letters of length at most $3+2L_0$ whose value belongs to $U_S$, by normality in $\langle S\rangle$.
 
@@ -447,7 +447,7 @@ At round $i$ the expanded words have values in $U_S^{(i)}$. The generators at ro
 
 Finally begin with $S\cap q^{-1}(B)$ and replace the current set by all pairwise commutators for $a_X$ rounds. Each set maps onto $B$ by the commutator hypothesis and is symmetric with $1$ included. The final length is at most $4^{a_X}<X^{10}$. The initial images lie in $L_B$, so exact multiplication puts the final ones in $L_B^{(a_X)}$.
 
-By Lemma~\ref{lem:41-coordinate-kernels}, $\ker\beta$ is a coordinate product. Each element is a commutator by Nikolov and Segal \citep[Propositions 1.19 and 1.21]{NikolovSegal} in each coordinate. For this choice of $B$ one has $L_B=N$, giving the final assertion.
+By Lemma~\ref{lem:41-coordinate-kernels}, $\ker\beta$ is a coordinate product. Each element is a commutator by Nikolov and Segal \citep[Propositions 1.19 and 1.21]{NikolovSegal} in each coordinate. For this $B$ we have $L_B=N$, as required.
 \end{proof}
 
 When a whole subgroup lies in the domain of the model, averaging replaces its matrices by an exact representation of the same dimension.
@@ -468,7 +468,7 @@ Let $\Pi$ be the spectral projection of $T$ above $1/2$. It commutes with the tr
 \[
  B=\Pi A(A^*\Pi A)^{-1/2}.
 \]
-Then $B$ is an isometry onto the image of $\Pi$ and $\norm{A-B}=O(\epsilon)$. Indeed $\norm{\Pi A-A}\Le4\epsilon$ and the inverse square root is within $O(\epsilon)$ of the identity. Since the image is invariant, $\omega(g)=B^*L_gB$ is a unitary representation. We obtain
+Thus $B$ maps isometrically onto the image of $\Pi$ and $\norm{A-B}=O(\epsilon)$. Indeed $\norm{\Pi A-A}\Le4\epsilon$ and the inverse square root lies within $O(\epsilon)$ of the identity. Invariance makes $\omega(g)=B^*L_gB$ a unitary representation. Thus
 \[
  \norm{\omega(g)-\pi(g)}
  \Le 2\norm{B-A}+\norm{A^*L_g A-\pi(g)}
@@ -488,7 +488,7 @@ It has a faithful $d$-dimensional unitary representation approximating $\pi$ as 
 \begin{proof}
 Write $K=\ker q$. Perfectness of $T_i$ gives $q(M_i)=T_i$ and $E_i=M_i K$. Since $K$ is central, $M_i=E_i'=M_i'$. Its center equals $M_i\cap K$ because $T_i$ is centerless. Thus $M_i$ is quasisimple, meaning that it is perfect with nonabelian simple quotient by its center.
 
-For $i\ne j$ the commutators of $E_i$ and $E_j$ lie in $K$. For fixed $y\in E_j$ the identity $[xz,y]=x[z,y]x^{-1}[x,y]$ then makes $x\mapsto[x,y]$ a homomorphism from $E_i$ into the abelian group $K$. It vanishes on $M_i$, so $M_i$ commutes with $M_j$.
+For $i\ne j$ the commutators of $E_i$ and $E_j$ lie in $K$. For $y\in E_j$ the identity $[xz,y]=x[z,y]x^{-1}[x,y]$ makes $x\mapsto[x,y]$ a homomorphism from $E_i$ to the abelian group $K$. It vanishes on $M_i$, so $M_i$ commutes with $M_j$.
 
 The product $M$ of all the $M_i$ maps onto $P$, and $Z(M)=M\cap K$ again follows from centrality of $K$ and triviality of $Z(P)$.
 
@@ -505,7 +505,7 @@ We can now separate the factors. We first use the block action. For the factors 
 
 % PP Pseudo-Proofs/3_sections/5_lifting.md#3_sections/5_lifting::lem::three_actions
 \begin{lemma}\label{lem:45-three-actions}
-Assume the local matrix hypotheses with $\delta_0=10^{-5}$ and the volume bound \eqref{eq:local-volume}. Let $q:J\to P=\prod_{i\in I}T_i$ be a surjection onto a product of nonabelian simple groups. Suppose $S\subseteq J\cap V_s$ gives lifts of $P$, with
+Assume the local matrix hypotheses with $\delta_0=10^{-5}$ and the volume bound \eqref{eq:local-volume}. Let $q:J\to P=\prod_{i\in I}T_i$ be onto, with nonabelian simple factors. Suppose $S\subseteq J\cap V_s$ gives lifts of $P$, with
 \[
  J_S=\langle S\rangle,\qquad U_S=J_S\cap\ker q,\qquad
  U_S^{(a_X)}=1,\qquad a_X=\lceil4\log_2 X\rceil.
@@ -550,9 +550,9 @@ For any allowed $B\Le P_2$ the derived lifts given by Lemma~\ref{lem:45-local-qu
 \]
 Induction on word length now shows that $[y,c]$ lies in this group for all $y\in\langle S_2\rangle$, and the map $y\mapsto[y,c]$ is a homomorphism into it. Thus every commutator in $\langle S_2\rangle$ centralizes every $c\in\mathcal D$, hence centralizes $D$.
 
-In particular the symmetric set $Y=\{[y,z]:y,z\in S_2\}$ contains $1$ and lies in $J_*\cap V_{4sX^{20}}$. By Nikolov and Segal \citep[Propositions 1.19 and 1.21]{NikolovSegal}, every element of $P_3$ is a commutator in $P_3$ coordinate by coordinate, so $q(Y)=P_3$.
+Thus the symmetric set $Y=\{[y,z]:y,z\in S_2\}$ contains $1$ and lies in $J_*\cap V_{4sX^{20}}$. By Nikolov and Segal \citep[Propositions 1.19 and 1.21]{NikolovSegal} applied coordinatewise, commutators in $P_3$ exhaust $P_3$, so $q(Y)=P_3$.
 
-Restrict $q$ to $\langle Y\rangle$ with target $P_3$. Its kernel $U_Y$ is generated by $U_Y\cap Y^3$ by Lemma~\ref{lem:3-1-lift-kernel}. Since $\langle Y\rangle\Le J_*\Le J_S$ we have
+Restrict $q$ to $\langle Y\rangle$ with target $P_3$. Its kernel $U_Y$ is generated by $U_Y\cap Y^3$ by Lemma~\ref{lem:3-1-lift-kernel}. Since $\langle Y\rangle\Le J_*\Le J_S$,
 \[
  U_Y\cap Y^3\subseteq J_*\cap U_S\cap V_{12sX^{20}}
                  \subseteq J_*\cap U_S\cap V_{sX^{30}}\subseteq Z(J_*).
@@ -567,10 +567,10 @@ To bound a single nonalternating factor we use a permutation action or the conju
 
 % PP Pseudo-Proofs/3_sections/6_simple.md#3_sections/6_simple::lem::permutation_quotient
 \begin{lemma}\label{lem:46-permutation-quotient}
-If a subgroup of the symmetric group on $n$ points maps onto a nontrivial finite group $T$, then $T$ has a nontrivial permutation representation on at most $n$ points. For simple $T$ this representation is faithful.
+If a permutation group on $n$ points maps onto a nontrivial finite group $T$, then $T$ has a nontrivial permutation representation on at most $n$ points. For simple $T$ this representation is faithful.
 \end{lemma}
 \begin{proof}
-Fix the given surjection. Among the subgroups of its domain mapping onto $T$, choose one of least order, say $H$, and write $\alpha:H\to T$ for the restriction. Since $H$ is nontrivial it moves a point $x$. By minimality $\alpha(H_x)$ is a proper subgroup of $T$, where $H_x$ is the stabilizer of $x$. The map on left cosets induced by $\alpha$ is surjective, so
+Fix the given surjection. Among subgroups mapping onto $T$, choose one of least order, say $H$, and write $\alpha:H\to T$ for the restriction. Since $H$ is nontrivial it moves a point $x$. By minimality $\alpha(H_x)$ is a proper subgroup of $T$, where $H_x$ is the stabilizer of $x$. The map on left cosets induced by $\alpha$ is surjective, so
 \[
  1<[T:\alpha(H_x)]\Le[H:H_x]=|Hx|\Le n.
 \]
@@ -584,7 +584,7 @@ Assume the local matrix hypotheses with $\delta_0=10^{-5}$ and the volume bound 
  U_S^{(a_X)}=1,\qquad U_S=\langle S\rangle\cap\ker q,
  \qquad a_X=\lceil4\log_2 X\rceil.
 \]
-Then $T$ has a nontrivial complex representation of degree at most $2d^2$. If $T$ is not isomorphic to an alternating group, then
+Then $T$ has a nontrivial complex representation of degree at most $2d^2$. If $T$ is nonalternating, then
 \[
  \log |T|\ll\log^2(2d),\qquad
  \log |T|\Le C_* (\log X)^2,
@@ -604,8 +604,8 @@ In either case Lemma~\ref{lem:46-permutation-quotient} gives a nontrivial permut
 
 In the third case Lemma~\ref{lem:45-central-cover} supplies a quasisimple group $M$ with $M/Z(M)\simeq T$ and a faithful unitary representation of degree $d$. Orthogonal complements of invariant subspaces are invariant, so the representation has an irreducible summand $W$ on which $M$ acts nontrivially. Every central element acts by a scalar since its eigenspaces are invariant under $M$.
 
-The conjugation action on $\operatorname{End}(W)$ therefore factors through $T$. If this action were trivial, the matrices on $W$ would commute with every endomorphism, hence would all be scalar. A perfect group has trivial image in an abelian group, contradicting the choice of $W$. This gives a nontrivial representation of degree $(\dim W)^2\Le d^2$.
+Thus conjugation on $\operatorname{End}(W)$ factors through $T$. If it were trivial, the matrices on $W$ would commute with every endomorphism, hence be scalar. A perfect group has trivial image in an abelian group, contradicting the choice of $W$. This gives a nontrivial representation of degree $(\dim W)^2\Le d^2$.
 
-For a nonalternating $T$, apply Lemma~\ref{lem:13-degree} using $\log(4d^2)=2\log(2d)$ and $2d^2\Le2X^6\Le X^{10}$ for large $X$.
+For nonalternating $T$, use Lemma~\ref{lem:13-degree} with $\log(4d^2)=2\log(2d)$ and $2d^2\Le2X^6\Le X^{10}$ for large $X$.
 \end{proof}
 \fi

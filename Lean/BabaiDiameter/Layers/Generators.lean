@@ -32,5 +32,4 @@ theorem normal_pairs {S : Set G} {W : Subgroup G} [W.Normal] (h : closure S = W)
   · rw [← h]
     exact test fun x hx y hy => subset_normalClosure ⟨x,hx,y,hy,rfl⟩
 
-
 end BabaiDiameter.Layers

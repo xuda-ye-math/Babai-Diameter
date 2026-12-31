@@ -1,5 +1,4 @@
 import BabaiDiameter.Socle.Representation
-import BabaiDiameter.Primitive.Records
 
 /-! A maximal subgroup induces a faithful primitive action of the quotient by its core. -/
 set_option autoImplicit false

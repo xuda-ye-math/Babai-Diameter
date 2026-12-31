@@ -34,5 +34,4 @@ theorem image_kernel (f : G →* H) {i : ℕ} (h : Subgroup.derivedSeries f.rang
   rw [← f.ker_rangeRestrict,← Subgroup.map_eq_bot_iff,
     Subgroup.map_derivedSeries_eq f.rangeRestrict_surjective,h]
 
-
 end BabaiDiameter.Length

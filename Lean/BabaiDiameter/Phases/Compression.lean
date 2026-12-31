@@ -24,22 +24,6 @@ theorem corner_bound (e : I → J) (j : J) (A B : Matrix I I ℂ) :
     (corner e j A - corner e j B).opNorm ≤ (A-B).opNorm :=
   opNorm_submatrix_le (A-B) Subtype.val_injective Subtype.val_injective
 
-omit [Fintype I] [DecidableEq J] in
-theorem entry {w : J → ℂ} (j : J) (i k : Fiber e j) :
-    diagonal (w ∘ e) i.val k.val = if i = k then w j else 0 := by
-  by_cases h : i = k
-  · subst k
-    rw [diagonal_apply_eq,Function.comp_apply,i.property,ite_eq_left rfl]
-  · rw [diagonal_apply_ne _ (fun t => h (Subtype.ext t)),ite_eq_right h]
-
-omit [Fintype I] [DecidableEq J] in
-theorem project_scalar {w : J → ℂ} (j : J) :
-    corner e j (diagonal (w ∘ e)) = w j • (1 : Matrix (Fiber e j) (Fiber e j) ℂ) := by
-  rw [smul_one_eq_diagonal]
-  ext i k
-  rw [diagonal_apply]
-  exact entry j i k
-
 abbrev orderAt (e : I → J) (j : J) := Equiv.sumCompl (fun i => e i = j)
 
 omit [DecidableEq I] in

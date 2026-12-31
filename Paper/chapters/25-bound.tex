@@ -1,16 +1,19 @@
 \chapter{The diameter bound}\label{ch:diameter}
 \ifoutline\else
-Through the bound on prefix length, assume \eqref{eq:counterexample} and fix the original data \eqref{eq:original-data} with both exponents equal to $10^7$. We start with the generating set $S$. Each step changes the radius and the generating table, and may also change the quotient. We shall bound the radius and the displacement of the center for every finite sequence of steps. In particular, the argument will apply to a sequence ending at the first state where the query bound might fail.
+Assume \eqref{eq:counterexample} and fix the original data \eqref{eq:original-data} with both exponents equal to $10^7$. Starting with the generating set $S$, we bound the radius and the displacement of the center along every finite sequence of steps. We require the query bound only at the inputs of the steps. The estimates will show that it holds also at the last state.
 \fi
 
-\section{Six transitions}\label{sec:pp-22-1}
+\section{Five transitions}\label{sec:pp-22-1}
 \ifoutline\else
 % PP Pseudo-Proofs/22_diameter/1_steps.md#22_diameter/1_steps::def::steps
 \begin{definition}\label{def:22-1-steps}
 Let a state as in Definition~\ref{def:12-1-state} satisfy \eqref{eq:query}. We use $b,f,\delta$ as in \eqref{eq:state-data} and primes for the next state. All steps satisfy $H'\Le H$. We have $\delta'\Le\delta$ except where a separate bound is given. Write $t=r'/r$.
 \begin{enumerate}
-\item \emph{Enlargement.} If $b<\log R$, keep the group data and $p$, put $t=R$ and take $A'=A^R$. We require $b'\Ge\log R$.
-\item \emph{Growth.} When $b\Ge\log R$, keep the group data and $p$. Either $1<t\Le R^{1201}$ and $b'\Ge1.001 b$, or $R\Le t\Le U_*$ and $b'\Ge b\,t^{1/\ell}$.
+\item \emph{Growth.} Keep the group data and $p$. With $L_{\mathrm{gr}}=10^8\log R$ from Definition~\ref{def:slow-growth}, take
+\[
+ 1\Le t\Le U_*,\qquad A'=D_t,\qquad
+ 1+\log t\Le L_{\mathrm{gr}}\log(b'/b).
+\]
 \item \emph{Width reduction.} For $\log R\Le b<b_*$, decrease the width to at most half, with $\log t\Le2 W^{.95}$.
 \item \emph{Subgroup certificate.} Obtain a subgroup certificate at the input or at an intermediate layer, with $t\Le R^{1201}$ and $b'\Ge b/(4M^3)$.
 \item \emph{Centralizer.} Use a transition with a loss parameter as in Definition~\ref{def:13-6-cost}, with $t\Le R^{1201}$.
@@ -20,12 +23,12 @@ Let a state as in Definition~\ref{def:12-1-state} satisfy \eqref{eq:query}. We u
  \delta'\Le\delta+r R^{1155}.
 \end{equation}
 \end{enumerate}
-We call types 4 and 5 strict steps. Each comes with a strict witness. For every type the output is required to be a state, with $b'\Ge\log 2$. Only transitions constructed below are used. Thus type 5 ranges over a fixed finite list of collections with the stated loss property.
+The subgroup certificate and centralizer steps are called \emph{strict}. Each carries a strict witness. Every output must be a state, in particular with $b'\Ge\log 2$. We use only the constructions below, so the centralizer steps belong to a fixed finite list of collections with the stated loss property.
 \end{definition}
 
 % PP Pseudo-Proofs/22_diameter/1_steps.md#22_diameter/1_steps::lem::first
 \begin{lemma}\label{lem:22-1-first}
-There is a state with $H=U=G$, $Q=G$, $p=v_*$, $r=1$, $A=S$ and $\delta=0$, satisfying the query bound.
+Some state with $H=U=G$, $Q=G$, $p=v_*$, $r=1$, $A=S$ and $\delta=0$ meets the query bound.
 \end{lemma}
 \begin{proof}
 By Lemma~\ref{lem:11-1-functoriality} the residual is $G$, with trivial centralizer by simplicity. The generators $S$ have original length at most one. The cutoff is nonnegative with generator displacements at most one by Definition~\ref{def:10-2-mother}. For the trivial kernel we have $\mathcal R_{1,1}v_*=v_*$, so these data form a \hyperref[def:12-1-state]{state}. Use $U_*=P^{o(1)}$ from Lemma~\ref{lem:10-1-slack} for the query bound.
@@ -33,43 +36,49 @@ By Lemma~\ref{lem:11-1-functoriality} the residual is $G$, with trivial centrali
 
 % PP Pseudo-Proofs/22_diameter/1_steps.md#22_diameter/1_steps::lem::elementary
 \begin{lemma}\label{lem:22-1-elementary}
-Every state satisfying \eqref{eq:query} with $b<\log R$ admits type 1. For any $1\Le t\Le U_*$ one may keep the group data and $p$, use radius $rt$ and take $A'=D_t$, or $A'=A^t$. These give type 2 whenever its numerical conditions hold.
+Under \eqref{eq:query}, either a growth step exists or the state has slow growth and $b\Ge\log R$.
 \end{lemma}
 \begin{proof}
-Both tables generate $Q$ and have displacement at most $rt$ at $p$, since $A\subseteq D_1$ and displacement is \hyperref[def:12-displacement]{subadditive}. They are symmetric and contain $1$. For enlargement, if $A^R=Q$ then $Q=D_R$ and Lemma~\ref{lem:12-1-representatives} bounds all its original lengths by $2P^5$. This contradicts Proposition~\ref{prop:11-3-exclusion}. A shortest path in the generators $A$ to an element outside $A^R$ has at least $R+1$ distinct vertices in $A^R$, giving $h(A^R)\Ge\log R$.
+If \eqref{eq:slow-growth} fails, take a witnessing $t$. At radius $rt$ the new unit ball is $D_t$. It is symmetric, contains $1$ and contains the generating set $A$. Thus it gives a growth step even when $t=1$.
+
+If $b<\log R$, take $t=R^2\Le U_*$ by Lemma~\ref{lem:10-1-slack}. Every element of $D_t$ has original length at most $2P^5$ by Lemma~\ref{lem:12-1-representatives}. Thus $D_t\ne Q$ by Proposition~\ref{prop:11-3-exclusion} applied to $Q$ as a nontrivial normal subgroup of itself. Subadditivity of displacement gives $A^t\subseteq D_t$. The first $t+1$ vertices of a shortest path from $1$ to a point outside $A^t$ are distinct and lie in $A^t$. Hence
+\[
+ h(D_t)\Ge 2\log R>2b,\qquad
+ 1+\log t=1+2\log R\Le L_{\mathrm{gr}}\log 2.
+\]
+This gives a growth step.
 \end{proof}
 
 % PP Pseudo-Proofs/22_diameter/1_steps.md#22_diameter/1_steps::prop::successor
 \begin{proposition}\label{prop:22-1-successor}
-For all sufficiently large indices, every state satisfying the query bound has a successor of one of the six types.
+For all sufficiently large indices, every state satisfying the query bound has a successor of one of the five types.
 \end{proposition}
 \begin{proof}
-Use Lemma~\ref{lem:22-1-elementary} if $b<\log R$. Henceforth $b\Ge\log R$.
+By Lemma~\ref{lem:22-1-elementary} we may assume slow growth and $b\Ge\log R$. We use \eqref{eq:slow-volumes} throughout. In particular,
+\[
+ h(A^{W^{300}})\Le(1+1/j)b,\qquad h(D_{W^{300}})\Le(1+1/j)f.
+\]
 
-\emph{Small tables.} Suppose $b<b_*$. If $h(A^R)>2b$, take growth with $t=R$. Otherwise \eqref{eq:small-ball} holds. Choose $L$ by \eqref{eq:wide-radius}. By Lemma~\ref{lem:15-1-room} we have $R<L<L+2b_0\Le U_*$ and $\log(L+2b_0)\Le2 W^{.95}$. If $h(A^L)>bL^{1/\ell}$, take growth with $t=L$ and $A'=A^L$.
+\emph{Small tables.} Suppose $b<b_*$. Since $h(A^R)\Le2b$, we have \eqref{eq:small-ball}. Choose $L$ by \eqref{eq:wide-radius}. By Lemma~\ref{lem:15-1-room} we have $R<L<L+2b_0\Le U_*$ and $\log(L+2b_0)\Le2 W^{.95}$. Thus $h(A^L)\Le h(D_L)\Le bL^{1/\ell}$. If $A^L$ contains a disjoint pair in $Q$, apply Lemma~\ref{lem:12-3-width-drop} with $a=L$ to reduce the width. Otherwise \eqref{eq:wide-ball} holds and Proposition~\ref{prop:15-4-low-step} gives a centralizer step.
 
-If $A^L$ contains a disjoint pair in $Q$, apply Lemma~\ref{lem:12-3-width-drop} with $a=L$, giving type 3. Otherwise we have \eqref{eq:small-ball} and \eqref{eq:wide-ball} with the required absence of disjoint pairs, so Proposition~\ref{prop:15-4-low-step} gives type 5.
-
-\emph{Large tables.} Suppose $b\Ge b_*$. Use $A_0=D_1$ as the generating table for all tests at this input. This is allowed by Lemma~\ref{lem:22-1-elementary} with $t=1$. It is part of the construction of a single step. Replacing $b$ in a lower bound by $f=h(A_0)\Ge b$ only strengthens that bound. Likewise a loss parameter controlling $\log^+(f/b')$ controls $\log^+(b/b')$, with the same family, since we leave all quotient data unchanged.
-
-If $h(D_{R^{1200}})>1.001 f$, take growth to that ball. If $h(D_t)>ft^{1/\ell}$ for any $R^{1200}\Le t\Le U_*$, take growth to one such ball. These tests are within range by Lemma~\ref{lem:10-1-slack}. Otherwise the table $A_0$ satisfies the two volume bounds in \eqref{eq:large-balls}.
+\emph{Large tables.} Suppose $b\Ge b_*$. For the construction of this step use $A_0=D_1$ in place of $A$. This table contains $A$ and generates $Q$. The vector $p$, the radius $r$ and all balls $D_t$ are unchanged, so the temporary state has logarithmic table size $f\Ge b$ and satisfies \eqref{eq:large-balls}. Any lower bound on $b'$ proportional to $f$ gives the required bound in terms of $b$. Also $\log^+(b/b')\Le\log^+(f/b')$ and any family for the table used to form the new subgroup is unchanged.
 
 Suppose there are disjoint elements $x,y$ in $Q$ with $x\in D_{R^{1200}}$ and $|y|\Le P^6$. Apply Proposition~\ref{prop:12-3-one-near} to $A_0,x,y$, using Lemma~\ref{lem:12-1-representatives} for $A_0,x$. Each entry of the resulting table $T$ has displacement at $v$ at most
 \[
  R^{1200}+2M+2+4b_0\Le R^{1201}\Le U_*,
 \]
-since $M=O(W)$ by \eqref{eq:chain-length} and $b_0=\lceil W^5\rceil$ by Definition~\ref{def:11-4-radii}. This calculation uses only $x$ and $A_0$. Thus $T$ has representatives of original length at most $2P^5$. The image of $T$ has log size at least $f/(2M)$, so Lemmas~\ref{lem:12-1-projection} and~\ref{lem:12-1-transfer} with $w=v$ and $t=R^{1201}$ give a state. The subgroup certificate gives type 4.
+since $M=O(W)$ by \eqref{eq:chain-length} and $b_0=\lceil W^5\rceil$ by Definition~\ref{def:11-4-radii}. This calculation uses only $x$ and $A_0$. Thus $T$ has representatives of original length at most $2P^5$. The image of $T$ has log size at least $f/(2M)$, so Lemmas~\ref{lem:12-1-projection} and~\ref{lem:12-1-transfer} with $w=v$ and $t=R^{1201}$ give a state. This is a subgroup certificate step.
 
-In the absence of such a pair, the path from Lemma~\ref{lem:19-5-unsaturated} satisfies all the conditions at the end of Section~\ref{sec:pp-19-5}. If no segment satisfies \eqref{eq:separates}, apply Proposition~\ref{prop:20-5-contraction} to obtain type 4 or 6.
+Without such a pair, the path from Lemma~\ref{lem:19-5-unsaturated} meets the conditions at the end of Section~\ref{sec:pp-19-5}. If no segment satisfies \eqref{eq:separates}, apply Proposition~\ref{prop:20-5-contraction} to obtain a subgroup certificate step or a contraction.
 
 Otherwise fix a separating segment. Let $\Gamma_a$ be the maximum log size of a centralizer intersection on $D_{R^a}$, testing nonidentity elements of that ball, and let $\eta=1/(\ell\sqrt j)$ as in \eqref{eq:gamma}.
 
 \begin{itemize}[leftmargin=1.65em,itemsep=2pt,topsep=4pt]
 \item For $\Gamma_{.08}\Ge .1 f$ use Proposition~\ref{prop:21-2-large}.
 \item For $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}\Ge\eta f$ use Proposition~\ref{prop:21-3-medium}.
-\item For $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}<\eta f$ use Proposition~\ref{prop:21-6-small-step}.
+\item For $\Gamma_{.08}<.1 f$ and $\Gamma_{.04}<\eta f$, the bound on $h(D_{W^{300}})$ above gives the last hypothesis of \eqref{eq:tiny-intersections}. Apply Proposition~\ref{prop:21-6-small-step}.
 \end{itemize}
-All three give type 5. Together with the construction for $b<b_*$, they give four collections of centralizer steps. The constructions use the query bound only for the input.
+These three cases and the small table construction give the four collections of centralizer steps. The constructions use the query bound only for the input.
 \end{proof}
 \fi
 
@@ -77,133 +86,148 @@ All three give type 5. Together with the construction for $b<b_*$, they give fou
 \ifoutline\else
 % PP Pseudo-Proofs/22_diameter/2_totals.md#22_diameter/2_totals::def::prefix
 \begin{definition}\label{def:22-2-prefix}
-Start at the state of Lemma~\ref{lem:22-1-first}. A prefix of length $\nu\Ge0$ consists of states indexed by $0,\ldots,\nu$ with the transitions of Proposition~\ref{prop:22-1-successor}, using the same original model and cutoff throughout. We impose \eqref{eq:query} at indices $0,\ldots,\nu -1$. At index $\nu$ we require only the state conditions. Write $b_i,r_i,\delta_i,H_i$ for the log size, radius, distance to the projected cutoff, and subgroup at index $i$. In the rest of the chapter $b_0=h(S)$ denotes the initial log size.
+Start at the state of Lemma~\ref{lem:22-1-first}. A prefix of length $\nu\Ge0$ consists of states indexed by $0,\ldots,\nu$ with the transitions of Proposition~\ref{prop:22-1-successor}, using the same original model and cutoff throughout. We impose \eqref{eq:query} at indices $0,\ldots,\nu -1$. At index $\nu$ we require only the state conditions. Write $b_i,r_i,\delta_i,H_i$ for the log size, radius, distance to the projected cutoff, and subgroup at index $i$. In this notation $b_0=h(S)$.
 \end{definition}
 
 % PP Pseudo-Proofs/22_diameter/2_totals.md#22_diameter/2_totals::lem::counts
 \begin{lemma}\label{lem:22-2-counts}
-There are fewer than $M$ strict steps and at most $\log_2 M$ width reductions in any prefix. The number of enlargements is at most one plus the sum of these two counts.
+Every prefix contains fewer than $M$ strict steps.
 \end{lemma}
 \begin{proof}
-At each strict step there is a strict witness by Definitions~\ref{def:12-2-certificate} and~\ref{def:13-6-cost}. Since the $H_i$ are nested, Lemma~\ref{lem:12-2-strict} gives the first bound. The width never increases and stays in $[1,M)$ by Lemma~\ref{lem:12-3-range}, so each halving contributes to the second bound.
-
-By Definition~\ref{def:22-1-steps}, an enlargement outputs $b'\Ge\log R$ and growth cannot reduce $b$. A contraction outputs $b'\Ge b_* /(2M)>\log R$ by Lemma~\ref{lem:10-1-slack}. Thus an enlargement must occur initially or immediately after a strict step or width reduction.
+At each strict step there is a strict witness by Definitions~\ref{def:12-2-certificate} and~\ref{def:13-6-cost}. The subgroups $H_i$ are nested by Definition~\ref{def:22-1-steps}, so Lemma~\ref{lem:12-2-strict} applies.
 \end{proof}
 
-Charging $\log(4M^3)$ at each of $O(W)$ steps of type~4 would allow a loss of order $W\ell$ in $\log b$. For type~4, Proposition~\ref{prop:13-5-commuting} gives a stronger count. For type~5 we use families of powers when the loss parameters are large. The next argument makes their asymptotic estimates uniform even when a prefix contains many such steps.
+A logarithmic loss of order $\ell$ at each of $O(W)$ strict steps would give only an $O(W\ell)$ upper bound. For subgroup certificates we have a sharper count. For centralizer steps we bound the total by choosing families of powers simultaneously for all steps with a large loss parameter.
 
 % PP Pseudo-Proofs/22_diameter/2_totals.md#22_diameter/2_totals::lem::uniform
 \begin{lemma}\label{lem:22-2-uniform}
 For one fixed collection of centralizer steps from Proposition~\ref{prop:22-1-successor}, the sum of the parameters $\beta$ over the steps in this collection in any prefix is $O(W)$, uniformly over all such prefixes.
 \end{lemma}
 \begin{proof}
-Suppose on a subsequence we can choose prefixes with
+For a family as in Definition~\ref{def:13-3-family}, with $w=10\log k$ and $F=h(V_1)>0$, put
+\begin{equation}\label{eq:family-error}
+ \epsilon=\frac{\log k}{\log P}
+    +\frac{w^2+w\Gamma+h(V_{w^6})-F}{F}.
+\end{equation}
+Both terms are nonnegative. We first fix an integer $a_*\Ge2$ such that eventually every list of fewer than $M$ families satisfying \eqref{eq:family-order} and using our common original model satisfies
 \[
- E=\frac1W\sum\beta\longrightarrow\infty.
+ \bigl(\log k_i\Ge a_*,\ \epsilon_i\Le1/a_*\ \text{for every }i\bigr)
+ \quad\Longrightarrow\quad \sum_i\log k_i\Le a_* W.
 \]
-There are $O(W)$ selected steps by Lemma~\ref{lem:22-2-counts}. Drop those with $\beta<\sqrt E$. Their sum is $O(W\sqrt E)$, leaving a nonempty list of total at least $EW/2$ eventually.
+Indeed, if no such $a_*$ existed, for successive integers $a\to\infty$ we could choose strictly increasing indices and lists violating the implication with $a_*=a$. Their lengths are $O(W)$ by \eqref{eq:chain-length}. The lower bound on $\log k_i$ and the upper bound on \eqref{eq:family-error} give all the uniform limits in Proposition~\ref{prop:13-3-powers}, contradicting $\sum_i\log k_i>aW$.
 
-Choose an absolute $c>0$ for the lower bound $\log k\Ge c\beta$ in \eqref{eq:power-conditions} for this collection. For each remaining step consider all families for its actual table satisfying this bound. With the notation of Definition~\ref{def:13-3-family} measure each by
+Take the uniform constant $c>0$ in $\log k\Ge c\beta$ from \eqref{eq:power-conditions}. For some fixed $\beta_*$, eventually every step of the collection with $\beta\Ge\beta_*$ admits a family for its actual table $T$ with
 \[
- \frac{\log k}{\log P}
-   +\frac{w^2+w\Gamma+h(V_{w^6})-F}{F}.
+ \log k\Ge\max\{a_*,c\beta\},\qquad \epsilon\Le1/a_*.
 \]
-These numbers are nonnegative, with $F>0$ by the family conditions. The maximum, over the remaining steps, of the infimum for that step tends to zero. Indeed take the infimum to be infinity if the set is empty. If the assertion failed, a further subsequence with one step chosen at each index would have its infimum bounded below by a positive constant. Since $\beta\Ge\sqrt E$ this would contradict the existence assertion in Definition~\ref{def:13-6-cost}.
+Failure gives a subsequence of counterexamples with $\beta\to\infty$, contrary to Definition~\ref{def:13-6-cost}.
 
-Choose a family within $1/W$ of the infimum at each remaining step. This gives uniform little-oh estimates for the list, including $\max k=P^{o(1)}$, and $\min\log k\Ge c\sqrt E\to\infty$. As the subgroups are nested, the input to each later chosen step lies in the full inverse image of the subgroup generated by the preceding chosen table. The original model is fixed. Thus Proposition~\ref{prop:13-3-powers} applies to this ordered list and gives
+In any prefix choose such a family for each of these steps, keeping their order. Even when we skip steps, the next selected input group lies in the preceding selected output group $q^{-1}(\langle T\rangle)$. Thus \eqref{eq:family-order} holds. There are fewer than $M$ entries by Lemma~\ref{lem:22-2-counts}. All remaining steps of this collection have $\beta<\beta_*$. Hence
 \[
- c EW/2\Le\sum\log k\ll W,
+ \sum\beta\Le \beta_* M+c^{-1} a_* W=O(W).\qedhere
 \]
-a contradiction.
 \end{proof}
 
 % PP Pseudo-Proofs/22_diameter/2_totals.md#22_diameter/2_totals::prop::totals
 \begin{proposition}\label{prop:22-2-totals}
-Uniformly over all prefixes, the number of steps of type~4 is $O(W/\ell)$ and
+Uniformly over all prefixes, the number of subgroup certificate steps is $O(W/\ell)$ and
 \begin{equation}\label{eq:total-loss}
- \sum_{i\ \mathrm{strict}}\log^+(b_i/b_{i+1})\ll W.
+ \sum_{i\ \mathrm{strict}}\bigl(1+\log^+(b_i/b_{i+1})\bigr)\ll W.
 \end{equation}
 \end{proposition}
 \begin{proof}
-Take the steps of type 4 in order. For each of them use the pair consisting of the group at the layer of its certificate and the output group. These pairs are nested in the required order because each intermediate group is contained in the input group and contains the output group. There are $O(W)$ pairs by Lemma~\ref{lem:22-2-counts}. By Definition~\ref{def:12-2-certificate}, the conditions on the subgroup and its generators in Proposition~\ref{prop:13-5-commuting} hold, including for certificates in an intermediate quotient. By Definition~\ref{def:22-1-steps} the ratio of output to input log size is at least $1/(4M^3)$. Thus Proposition~\ref{prop:13-5-commuting} gives both the count and a sum $O(W)$ on this part.
+The unit terms total $O(W)$ by Lemma~\ref{lem:22-2-counts} and \eqref{eq:chain-length}. Take the subgroup certificate steps in order. For each of them use the pair consisting of the group at the layer of its certificate and the output group. These pairs are nested in the required order because each intermediate group is contained in the input group and contains the output group. There are $O(W)$ pairs by Lemma~\ref{lem:22-2-counts}. By Definition~\ref{def:12-2-certificate}, the conditions on the subgroup and its generators in Proposition~\ref{prop:13-5-commuting} hold, including for certificates in an intermediate quotient. By Definition~\ref{def:22-1-steps} the ratio of output to input log size is at least $1/(4M^3)$. Thus Proposition~\ref{prop:13-5-commuting} gives both the count and a sum $O(W)$ on this part.
 
-For steps of type 5, use the bound $\log^+(b_i/b_{i+1})\ll1+\beta_i$ from \eqref{eq:loss-parameter}. Sum over the fixed finite list of collections using Lemmas~\ref{lem:22-2-uniform} and~\ref{lem:22-2-counts}. This gives the same bound for the second part.
+For the centralizer steps, use the bound $\log^+(b_i/b_{i+1})\ll1+\beta_i$ from \eqref{eq:loss-parameter}. Sum over the fixed finite list of collections using Lemmas~\ref{lem:22-2-uniform} and~\ref{lem:22-2-counts}. This gives the same bound for the second part.
 \end{proof}
 \fi
 
-\section{Radius and center along a prefix}\label{sec:pp-22-3}
+\section{Radius, length and center of a prefix}\label{sec:pp-22-3}
 \ifoutline\else
-Consecutive growth steps may repeatedly increase the radius. Weighting $\log b$ by a multiple of $\log R$ offsets these increases. By \eqref{eq:total-loss}, the resulting cost of all strict steps together is $O(W\log R)$.
+One potential combines the radius, the log size of the generating table and the width. It drops by at least one at every step except a strict step. The total cost of the strict steps is controlled by \eqref{eq:total-loss}.
 
 % PP Pseudo-Proofs/22_diameter/3_prefix.md#22_diameter/3_prefix::def::potential
 \begin{definition}\label{def:22-3-potential}
-Let $s_i$ be the number of contractions before state $i$, and put
+Put $\omega_i=\omega(\mathcal P(H_i))$, the width of the residual at state $i$. With $L_{\mathrm{gr}}=10^8\log R$ define
 \begin{equation}\label{eq:potential}
- C_0=10^8,\qquad
- \Psi_i=\log r_i-C_0 j\ell\log b_i,\qquad
- \Lambda=\tfrac12 m\log R.
+ \begin{aligned}
+ \Phi_i&=\log r_i-L_{\mathrm{gr}}\log\frac{b_i}{\log 2}
+                       +10W^{.95}\log\omega_i,\\
+ c_i&=
+ \begin{cases}
+  1+\log^+(b_i/b_{i+1})&\text{at a strict step},\\
+  0&\text{otherwise}.
+ \end{cases}
+ \end{aligned}
 \end{equation}
-The logarithm of $b_i$ is defined since $b_i\Ge\log 2$.
+The potential is defined at every state, including the last, since $b_i\Ge\log 2$ and $\omega_i\Ge1$ by the state conditions and Lemma~\ref{lem:12-3-range}. The cost $c_i$ is defined only for $i<\nu$.
 \end{definition}
 
 % PP Pseudo-Proofs/22_diameter/3_prefix.md#22_diameter/3_prefix::lem::balance
 \begin{lemma}\label{lem:22-3-balance}
-For some $C_1$ uniform over all prefixes and all sufficiently large indices of the chosen sequence, every prefix of length $\nu$ satisfies
+For some constant $C_1$ and all sufficiently large indices, every prefix of length $\nu$ satisfies
 \begin{equation}\label{eq:balance}
- \log r_\nu+s_\nu\Lambda\Le C_1 jW\ell.
+ \log r_\nu+\nu\Le C_1 jW\ell.
 \end{equation}
 \end{lemma}
 \begin{proof}
-Write $t=r_{i+1}/r_i$ for a single step. By \eqref{eq:potential},
+For each step we claim that
+\begin{equation}\label{eq:potential-step}
+ \Phi_{i+1}-\Phi_i+1\Le L_{\mathrm{gr}}c_i.
+\end{equation}
+Write $t=r_{i+1}/r_i$. By \eqref{eq:potential} the left side is
 \[
- \Psi_{i+1}-\Psi_i=\log t-C_0j\ell\log(b_{i+1}/b_i).
+ 1+\log t+L_{\mathrm{gr}}\log\frac{b_i}{b_{i+1}}
+       +10W^{.95}\log\frac{\omega_{i+1}}{\omega_i}.
 \]
-We use the bounds of Definition~\ref{def:22-1-steps} in turn.
+The last term is nonpositive by Lemma~\ref{lem:12-3-range}. We check the steps of Definition~\ref{def:22-1-steps}.
 
-\noindent\emph{Enlargements.} Each increases the potential by at most $\log R$. There are $O(W)$ in all by Lemma~\ref{lem:22-2-counts}, contributing $O(jW\ell)$.
+\noindent\emph{Growth.} The growth test bounds the first three terms together by zero, including at $t=1$.
 
-\noindent\emph{Growth.} In the first case the change is at most $1201\log R-C_0 j\ell\log(1.001)<0$, since $\log R\sim j\ell$. In the second case the change is at most $(1-C_0 j)\log t<0$.
-
-\noindent\emph{Width reductions.} These occur only with $b_i<b_*$ and have $b_{i+1}\Ge\log 2$. Thus $\log(b_i/b_{i+1})\Le\sqrt j\,\ell$. By Lemma~\ref{lem:22-2-counts} they occur at most $O(\ell)$ times. Their total contribution is at most
+\noindent\emph{Width reduction.} Since $b_i<b_*=(\log 2)W^{\sqrt j}$, $b_{i+1}\Ge\log 2$ and $\omega_{i+1}\Le\omega_i/2$, the expression is at most
 \[
- O\bigl(\ell(W^{.95}+C_0j\ell\sqrt j\,\ell)\bigr)=o(W\ell),
+ 1+2W^{.95}+L_{\mathrm{gr}}\sqrt j\,\ell-10(\log 2)W^{.95}<0.
 \]
-since $j\Le\sqrt{\log\ell}$.
+Indeed $L_{\mathrm{gr}}\asymp j\ell$ and $j\Le\sqrt{\log\ell}$ by \eqref{eq:radii}.
 
-\noindent\emph{Strict steps of both kinds.} Their number is $O(W)$ by Lemma~\ref{lem:22-2-counts}. Each incurs $\log t\Le1201\log R$. By Proposition~\ref{prop:22-2-totals} their total contribution is at most $O(W\log R+C_0j\ell W)=O(jW\ell)$.
+\noindent\emph{Strict steps.} For either kind we have $1+\log t\Le1+1201\log R\Le L_{\mathrm{gr}}$. Taking the positive part of the logarithmic loss gives the claim.
 
-\noindent\emph{Contractions.} Each gives
+\noindent\emph{Contraction.} By \eqref{eq:contraction} the expression is at most
 \[
- \Psi_{i+1}-\Psi_i
- \Le -(m-1/3)\log R+C_0j\ell\log(2M)\Le-\Lambda.
+ 1-(m-1/3)\log R+L_{\mathrm{gr}}\log(2M)<0.
 \]
-Indeed $\log(2M)=O(\ell)$ by \eqref{eq:chain-length}, whereas $m/\ell\sim\sqrt j\to\infty$.
+Here $\log(2M)=O(\ell)$ by \eqref{eq:chain-length}, while $m/\ell\sim\sqrt j\to\infty$.
 
-At the initial state of Lemma~\ref{lem:22-1-first}, $r_0=1$ and $h(S)\Ge\log 2$, so $\Psi_0\Le C_0 j\ell|\log(\log 2)|$. The final state satisfies $b_\nu\Le h(Q_\nu)\Le h(G)<Y$ by Lemma~\ref{lem:10-1-slack}, with $Q_\nu$ its quotient. Consequently
+Sum \eqref{eq:potential-step} over the prefix. We have $r_0=1$ and $b_0=h(S)\Ge\log 2$ by Lemma~\ref{lem:22-1-first}. Also $1\Le\omega_\nu\Le\omega_0<M$ and $b_\nu\Le h(G)<Y$ by Lemmas~\ref{lem:12-3-range} and~\ref{lem:10-1-slack}. Thus
 \[
- \log r_\nu+s_\nu\Lambda
-      \Le \Psi_0+O(jW\ell)+C_0 j\ell\log Y\ll jW\ell.
+ \begin{aligned}
+  \log r_\nu+\nu
+  &\Le L_{\mathrm{gr}}\biggl(\sum_{i<\nu}c_i+\log\frac{Y}{\log 2}\biggr)
+                   +10W^{.95}\log M\\
+  &\ll jW\ell,
+ \end{aligned}
 \]
-This argument never uses the query bound at the final state.
+since \eqref{eq:total-loss} gives $\sum_{i<\nu}c_i=O(W)$ and $\log Y=W\log 2$. This needs no query bound at the last state.
 \end{proof}
 
 % PP Pseudo-Proofs/22_diameter/3_prefix.md#22_diameter/3_prefix::prop::legal
 \begin{proposition}\label{prop:22-3-legal}
-Every prefix of length $\nu$ satisfies, uniformly,
+Put $H_{\mathrm{bd}}=C_1jW\ell$ with the constant of Lemma~\ref{lem:22-3-balance}. Every prefix of length $\nu$ satisfies
 \begin{equation}\label{eq:control}
- \delta_\nu\Le 2R^{1155}\exp(C_1 jW\ell),\qquad
-              \max(r_\nu U_*,1)+2\delta_\nu\Le P^{o(1)}<P^2,
+ \begin{aligned}
+  \delta_\nu&\Le 2R^{1155}e^{H_{\mathrm{bd}}},\\
+  \max\{r_\nu U_*,1\}+2\delta_\nu&\Le5U_*e^{H_{\mathrm{bd}}}=P^{o(1)}<P^2.
+ \end{aligned}
 \end{equation}
-with $C_1$ as in Lemma~\ref{lem:22-3-balance}. Thus every final state satisfies the query bound.
+In particular the last state satisfies the query bound.
 \end{proposition}
 \begin{proof}
-We have $\delta_0=0$ by Lemma~\ref{lem:22-1-first}. Only contractions can increase $\delta_i$. By \eqref{eq:contraction} each increase is at most $r_i R^{1155}$. Immediately before the contraction numbered $a+1$, the initial part ending at that input is itself a prefix with $a$ contractions. By \eqref{eq:balance} at that point, $r_i\Le\exp(C_1 jW\ell-a\Lambda)$. Hence
+Every initial part of a prefix is a prefix. Thus \eqref{eq:balance} gives $r_i\Le e^{H_{\mathrm{bd}}-i}$ for $0\Le i\Le\nu$. We have $\delta_0=0$ by Lemma~\ref{lem:22-1-first}, and every step in Definition~\ref{def:22-1-steps} satisfies $\delta_{i+1}\Le\delta_i+r_iR^{1155}$. Consequently
 \[
- \delta_\nu\Le
-      R^{1155}\exp(C_1 jW\ell)\sum_{a=0}^{s_\nu -1} e^{-a\Lambda}
-      \Le 2R^{1155}\exp(C_1 jW\ell).
+ \delta_\nu\Le R^{1155}e^{H_{\mathrm{bd}}}\sum_{i<\nu}e^{-i}
+       \Le2R^{1155}e^{H_{\mathrm{bd}}}.
 \]
-Apply Lemma~\ref{lem:22-3-balance} also to $r_\nu$. Now $\log U_*\sim W\ell$, $\log R\sim j\ell$ and $jW\ell=o(\log P)$ by Lemma~\ref{lem:10-1-slack}. The combined estimate follows.
+Use $R^{1155}\Le U_*$, $\log U_*\sim W\ell$ and $H_{\mathrm{bd}}=o(\log P)$ from Lemma~\ref{lem:10-1-slack} to conclude.
 \end{proof}
 \fi
 
@@ -213,24 +237,18 @@ The lower bound on the radius in this section depends on the individual finite g
 
 % PP Pseudo-Proofs/22_diameter/4_termination.md#22_diameter/4_termination::lem::finite
 \begin{lemma}\label{lem:22-4-finite}
-Fix a sufficiently large index of the sequence. Every prefix ending at a state of radius $r_\nu$ has $r_\nu\Ge1/|G|$. In particular the number of contractions satisfies
+Fix a sufficiently large index of the sequence. Every prefix of length $\nu$ satisfies
 \[
- s_\nu\Le\frac{C_1 j W\ell+\log |G|}{\Lambda}.
+ r_\nu\Ge |G|^{-1},\qquad \nu\Le C_1jW\ell+\log |G|,
 \]
-All prefixes at this index have bounded length.
+with $C_1$ from Lemma~\ref{lem:22-3-balance}.
 \end{lemma}
 \begin{proof}
 Suppose $r_\nu <1/|G|$. In the final state write $Q,p,A,\delta$ for the quotient, vector, generating table and distance to the projected cutoff. Every element of $Q$ is represented by a word of length at most $|Q|-1$ in $A$, since a shortest path has no repeated vertices. As each letter moves $p$ by at most $r_\nu$, subadditivity in Definition~\ref{def:12-displacement} gives
 \[
  \ell_p(x)\Le(|Q|-1)r_\nu <1\qquad(x\in Q).
 \]
-By \eqref{eq:control}, $1+2\delta<P^2$. Hence Lemma~\ref{lem:12-1-representatives} supplies a lift of original length at most $2P^5$ for every $x\in Q$. This contradicts Proposition~\ref{prop:11-3-exclusion} applied to the nontrivial group $Q$ as a normal subgroup of itself. The radius bound and Lemma~\ref{lem:22-3-balance} give the stated contraction bound.
-
-By Lemma~\ref{lem:22-2-counts}, all steps other than growth and contractions have bounded total count. There are thus boundedly many consecutive runs of growth. On a growth step, Definition~\ref{def:22-1-steps} gives $b_{i+1}\Ge1.001 b_i$, since in the second case $R^{1/\ell}\to\infty$. Every state satisfies $\log 2\Le b_i\Le\log|G|$. Each run therefore has length at most
-\[
- \frac{\log(\log|G|/\log2)}{\log(1.001)}.
-\]
-This bounds the length of the whole prefix.
+By \eqref{eq:control}, $1+2\delta<P^2$. Hence Lemma~\ref{lem:12-1-representatives} supplies a lift of original length at most $2P^5$ for every $x\in Q$. This contradicts Proposition~\ref{prop:11-3-exclusion} applied to the nontrivial group $Q$ as a normal subgroup of itself. Hence $\log r_\nu\Ge-\log|G|$. Substitution in \eqref{eq:balance} proves the bound on $\nu$.
 \end{proof}
 
 % PP Pseudo-Proofs/22_diameter/4_termination.md#22_diameter/4_termination::thm::classical
@@ -247,7 +265,7 @@ If there were no such constants, for each integer $i$ we could choose a group of
 \]
 We may include inverses and the identity as in Section~\ref{sec:11}. The order bound in Definition~\ref{def:1-3-classical} gives $X\to\infty$. Then $W=\lceil\log_2(2X)\rceil\asymp\log X$ and $\ell=\log W\sim\log\log X$, which gives \eqref{eq:counterexample}.
 
-Choose the data in \eqref{eq:original-data} with both exponents equal to $10^7$ by Proposition~\ref{prop:10-2-prepayment}. Fix one index sufficiently large for the uniform prefix estimates and the step constructions. A prefix of length zero exists by Lemma~\ref{lem:22-1-first}. By Lemma~\ref{lem:22-4-finite} there is a prefix of maximum length. Its last state satisfies the query bound by Proposition~\ref{prop:22-3-legal}, so Proposition~\ref{prop:22-1-successor} extends the prefix by one step. This contradicts maximality.
+Choose the data in \eqref{eq:original-data} with both exponents $10^7$ by Proposition~\ref{prop:10-2-prepayment}. Fix one index large enough for the uniform prefix estimates and step constructions. A prefix of length zero exists by Lemma~\ref{lem:22-1-first}. Every finite prefix ends at a state satisfying the query bound by Proposition~\ref{prop:22-3-legal}, so Proposition~\ref{prop:22-1-successor} extends it by one step. Induction gives prefixes of every finite length at this same index, contradicting Lemma~\ref{lem:22-4-finite}.
 \end{proof}
 \fi
 
@@ -258,10 +276,10 @@ Choose the data in \eqref{eq:original-data} with both exponents equal to $10^7$ 
 \begin{proof}[Proof of Theorem~\ref{thm:uniform}]
 By the classification as stated in Wilson \citep[Chapters 1 and 3]{Wilson}, the nonabelian finite simple groups consist of the alternating groups of degree at least five, the groups of Lie type and a finite remainder. The order is at least $60$, hence $X\Ge5$ and $\log\log X\Ge\log\log5>0$.
 
-For $G=A_n$ we have $|G|=n!/2\Ge2^{n-2}$, so $n\ll X$. By Proposition~\ref{prop:alternating} this gives a bound by a fixed power of $X$.
+For $G=A_n$, $|G|=n!/2\Ge2^{n-2}$, so $n\ll X$. Proposition~\ref{prop:alternating} gives a bound by a fixed power of $X$.
 
 For classical groups of sufficiently large natural dimension, Proposition~\ref{prop:22-4-classical} gives the asserted estimate with a single absolute constant. By the description of the classical and exceptional families in Wilson \citep[Chapters 3 and 4]{Wilson}, the remaining groups of Lie type have bounded Lie rank. The bound depends only on the absolute dimension threshold, so Lemma~\ref{lem:5-1-bounded} gives another fixed power of $X$.
 
-Increase $C$ to absorb these powers, their absolute constants and the finitely many remaining diameters. Since $\Delta(G,S)\Le\Delta(G)$, taking logarithms gives \eqref{eq:target} for every generating set.
+Increase $C$ to absorb these powers, their absolute constants and the finitely many remaining diameters. The inequality $\Delta(G,S)\Le\Delta(G)$ follows from the definition. Taking logarithms gives \eqref{eq:target}. Conversely, exponentiate and take the maximum over generating sets.
 \end{proof}
 \fi

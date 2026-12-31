@@ -39,9 +39,6 @@ theorem empty : block T ∅ = ⊥ := by
   intro x hx
   exact Subgroup.mem_bot.mpr (funext fun i => mem_block.mp hx i (Set.notMem_empty _))
 
-theorem all : block T Set.univ = ⊤ :=
-  top_unique fun _ _ => mem_block.mpr fun _ hi => (hi (Set.mem_univ _)).elim
-
 variable [DecidableEq I]
 theorem inject_mem {i : I} (hi : i ∈ J) (x : T i) : Pi.mulSingle i x ∈ block T J :=
   mem_block.mpr fun j hn => Pi.mulSingle_eq_of_ne (show j ≠ i from fun e => hn (e.symm ▸ hi)) x

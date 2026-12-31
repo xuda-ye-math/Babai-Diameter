@@ -42,12 +42,12 @@ Write $n_y=\dim y$, $\nu(y)=n_y/d_0$, $T=\sigma(\Sigma)$ and $\Theta=\langle T\r
 
 % PP Pseudo-Proofs/16_depth/1_images.md#16_depth/1_images::lem::graph_image
 \begin{lemma}\label{lem:16-1-graph-image}
-For all sufficiently large indices every normalized table admits the permutation data just defined.
+For all sufficiently large indices every normalized table admits these permutation data.
 \end{lemma}
 \begin{proof}
 \textup{(1)}\enspace \emph{Choosing the blocks.} By Corollary~\ref{cor:11-2-amplification} take a separate quotient model of dimension $d_0\Le Y^{C_d}$, error at most $P^{-10000}$ and normalized absolute trace at most $1/2$ on nonidentity elements. Its original length domain extends to $P^{100000}$. Every word of length at most $P^{300}$ in $\Sigma$ has original length at most $P^{306}$ by multiplying representatives. Restrict the model to this word ball.
 
-By Lemma~\ref{lem:10-1-slack}, $d_0\Le P$ and $h(L)\Le X<Y<P$ eventually. Part~1 of Lemma~\ref{lem:41-derived-words} with order parameter $Y=2^W$ gives $\operatorname{dl}L\Le4W=o(k)$. We have the local matrix hypotheses of \eqref{eq:local-parameters} with local parameter $P$, balls $V_t=\Sigma^t$, base radius one, domain radius $P^{300}$ and separation $10^{-5}$, since the amplified model has separation at least one.
+By Lemma~\ref{lem:10-1-slack}, $d_0\Le P$ and $h(L)\Le X<Y<P$ eventually. Part~1 of Lemma~\ref{lem:41-derived-words} with order parameter $Y=2^W$ gives $\operatorname{dl}L\Le4W=o(k)$. The local matrix hypotheses of \eqref{eq:local-parameters} hold with parameter $P$, balls $V_t=\Sigma^t$, base radius one, domain radius $P^{300}$ and separation $10^{-5}$, as the amplified model has separation at least one.
 
 With both the group and its soluble normal subgroup equal to $L$, the volume and depth bounds for Lemma~\ref{lem:41-central-layers} now hold. Obtain
 \[
@@ -87,7 +87,7 @@ We will use part~1 of Lemma~\ref{lem:41-derived-words} with order parameter $P$ 
 \[
  4^i+\frac{4P}{3}(4^i-1)\Le P^{1+o(1)},
 \]
-since $W=o(k)$. Apply this first at depth $j_0$ to $J_Z$. Obtain a symmetric generating set $\Sigma_1$ containing $1$ for $J_Z^{(j_0)}$ of $\Sigma$-length at most $P^3$. Every generator maps to $1$ under $\sigma$. Indeed, evaluate the same expressions in the image of the alphabet. Each round of taking commutators and conjugating gives values in the next derived group of $\Phi_Z$, and all expanded prefixes in $\Sigma$ have length at most $P^3$. This also works at depth zero if $\Phi_Z=1$.
+since $W=o(k)$. Apply this at depth $j_0$ to $J_Z$ to obtain a symmetric generating set $\Sigma_1$ containing $1$ for $J_Z^{(j_0)}$ of $\Sigma$-length at most $P^3$. Every generator maps to $1$ under $\sigma$. Evaluate the same expressions in the image alphabet. Each round of taking commutators and conjugating gives values in the next derived group of $\Phi_Z$, and all expanded prefixes in $\Sigma$ have length at most $P^3$. This also works at depth zero if $\Phi_Z=1$.
 
 Local multiplication again gives
 \[
@@ -112,7 +112,7 @@ Induction on word length now shows that every $[x,c]$ for $x\in\langle\Sigma_2\r
 \[
  J_Z^{(j_0+j_1+1)}\Le L_*.
 \]
-The depth-one construction of Lemma~\ref{lem:41-derived-words} in $\Sigma_2$, again at parameter $P$, gives generators of this group of $\Sigma$-length at most $P^7$. They lie in $Z(L_*)$ by Lemma~\ref{lem:41-central-layers}. Thus the next derived group is trivial. This proves \eqref{eq:depth-return}.
+At depth one in Lemma~\ref{lem:41-derived-words}, using $\Sigma_2$ and parameter $P$ gives generators of this group of $\Sigma$-length at most $P^7$. These lie in $Z(L_*)$ by Lemma~\ref{lem:41-central-layers}. The next derived group is trivial, proving \eqref{eq:depth-return}.
 \end{proof}
 \fi
 
@@ -217,7 +217,7 @@ using commutation of $B_{h_0}$ with the representation. Its norm is $\delta_{h_0
 
 \noindent\emph{Total information.} For a fixed prefix the first outcome thus has probability at least $\alpha 2^{-h_0}/8$ and determines the bit. The other outcome has conditional bit entropy at most $\log2$. Given the prefix, the bit still has entropy $\log 2$. Subtracting its mean entropy after measurement gives mutual information at least $\alpha 2^{-h_0}(\log2)/8$. Either variable may be used for this entropy difference by expanding it as the sum of the marginal entropies minus the joint entropy.
 
-For each bit prefix $p$, let $A_p$ be the average over all completions of the rank-one orthogonal projections onto $\mathbb C M_\varepsilon$ in $\operatorname{End}(V_{h_0})$. Given $p$ of length $i-1$, the measurement is fixed. By Lemma~\ref{lem:20-1-measurement} the information is at most
+For each bit prefix $p$, let $A_p$ be the mean over completions of the rank-one orthogonal projections onto $\mathbb C M_\varepsilon$ in $\operatorname{End}(V_{h_0})$. Each $p$ of length $i-1$ fixes the measurement. By Lemma~\ref{lem:20-1-measurement} the information is at most
 \[
  S(A_p)-\tfrac12\bigl(S(A_{p0})+S(A_{p1})\bigr).
 \]
@@ -250,7 +250,7 @@ For normal subgroups $A,B$ the pairwise commutators of their generators normally
 
 \noindent\textup{(2)}\enspace \emph{Replacing one leaf.} Fix a leaf at depth $h_0$ and let $L_1,\ldots,L_{h_0}$ be the sibling subgroups along its path, in order from the root downwards. Use the $C_a$ from Lemma~\ref{lem:16-2-central-tests}. For any replacement of the leaf by a subgroup $A$, the root is trivial exactly when $A\Le C_{h_0}$. At each step a commutator subgroup lies in $C_{a-1}$ exactly when the child on the path centralizes $L_a$ modulo $C_{a-1}$. The order of the two children does not affect this test.
 
-Suppose the leaf is $N_{i+1}$ and the root is trivial. Put $C=C_{h_0}$. In the candidate set $T^{P^{15}}$, form the nested sets
+Suppose the leaf is $N_{i+1}$ and the root is trivial. Put $C=C_{h_0}$. In $T^{P^{15}}$ form the nested sets
 \[
  E_b=\{x\in T^{P^{15}}:[x,y]\in C
                       \text{ for every }y\in\Xi_i^{T^b}\},
@@ -298,7 +298,7 @@ For nonempty $E$ put
 
 % PP Pseudo-Proofs/16_depth/3_records.md#16_depth/3_records::lem::selection
 \begin{lemma}\label{lem:16-3-selection}
-For all sufficiently large indices there is a nonempty $E\subseteq\mathcal B$ permitting extension of records and satisfying
+For all large indices some nonempty $E\subseteq\mathcal B$ permits extension of records and satisfies
 \[
  h(E)\Ge\beta-2\beta k^{-10}\log d_0-\log 2.
 \]
@@ -326,12 +326,12 @@ For each block $y$ let $P_y$ be its orthogonal projection. Measure the pair $(y,
 
 The actual vector $v_x$ is within $P^{-80}$ of this vector because the Hilbert--Schmidt norm of their unscaled difference is at most $\sqrt{d_0}$ times the operator norm. By Lemma~\ref{lem:20-1-measurement} the variation error is at most $P^{-80}$, also after taking either mixture.
 
-Write $F_g(C)y=\{F_g(x)y:x\in C\}$. Use the event $z\notin F_1(C)y$ and denote its two probabilities by $p_C,p_{C'}$. We have
+Write $F_g(C)y=\{F_g(x)y:x\in C\}$. Let the event $z\notin F_1(C)y$ have probabilities $p_C,p_{C'}$. Then
 \[
  p_C\Le P^{-80},\qquad
  p_{C'}\Ge\nu\{y:F_1(C)y\cap F_1(C')y=\varnothing\}-P^{-80}.
 \]
-Applying part~2 of Lemma~\ref{lem:13-1-binary} gives $p_{C'}\Le8\chi+4p_C$. Conjugating both permutation families by $\sigma(g)$ preserves the mass of the inputs where the two image sets are disjoint, since $\sigma(g)$ preserves $\nu$. Thus for every $g\in\Sigma^P$,
+Part~2 of Lemma~\ref{lem:13-1-binary} gives $p_{C'}\Le8\chi+4p_C$. Conjugating both permutation families by $\sigma(g)$ preserves the mass of inputs with disjoint image sets, since $\sigma(g)$ preserves $\nu$. Thus for every $g\in\Sigma^P$,
 \begin{equation}\label{eq:disjoint-images}
  \nu\{y:F_g(C)y\cap F_g(C')y=\varnothing\}
    \Le\frac{4}{\mu}
@@ -468,7 +468,7 @@ The inclusion also holds for $h\Le0$.
 \]
 with $w_0|_q$ the first $q$ bits of $w_0$. At $q=r$ this is positive exactly within the ball of radius $t-1$. There the subtree value lies in $(\Phi_y)^{(i)}$ by the leaf hypothesis and the definition of the derived series. Elsewhere it lies in $\Phi$. Thus each node of depth $r$ has value in $K_{h(w)}$.
 
-A node of index $h$ above depth $r$ has two children of indices $h,h-a$ in some order. By \eqref{eq:orbit-commutator} and induction towards the root its value lies in $K_h$. The root belongs to $K_{\tau}$ and hence fixes $y$, since $\Phi^{(\tau)}=1$ has singleton orbits.
+A node of index $h$ above depth $r$ has children of indices $h,h-a$ in some order. By \eqref{eq:orbit-commutator} and induction towards the root its value lies in $K_h$. The root lies in $K_{\tau}$ and fixes $y$, since $\Phi^{(\tau)}=1$ has singleton orbits.
 \end{proof}
 
 The records already prescribe one point moved by the root. We now prescribe many fixed points, choosing each to exclude a positive fraction of the remaining root values. To keep the records short we use a different collection of subtrees for each group of fixed points.
@@ -522,7 +522,7 @@ We use a bound for the sizes of balls at large radii to rule out many short root
 
 % PP Pseudo-Proofs/16_depth/5_depth.md#16_depth/5_depth::lem::round
 \begin{lemma}\label{lem:16-5-round}
-Use a normalized table with notation as in \eqref{eq:normalized-set}. Let $(D_v)$ be increasing balls in $Q$ such that
+Use a normalized table as in \eqref{eq:normalized-set}. Let $(D_v)$ be increasing balls in $Q$ with
 \[
  \begin{gathered}
          f=h(D_1)\Ge b_*,\qquad
@@ -641,7 +641,7 @@ The loss of logarithmic size in \eqref{eq:shorter-series} is small enough to mak
 
 % PP Pseudo-Proofs/16_depth/5_depth.md#16_depth/5_depth::prop::table_depth
 \begin{proposition}\label{prop:16-5-table-depth}
-Use the fixed original data and an admissible quotient $Q$. Let $(D_v)$ be increasing balls in $Q$ with
+Fix original data and an admissible quotient $Q$. Let $(D_v)$ be increasing balls in $Q$ with
 \[
  f=h(D_1)\Ge b_*,\qquad
  h(D_v)\Le f v^{1/\ell}\quad(R^{1200}\Le v\Le U_*).
@@ -662,7 +662,7 @@ Put $p_0=\log f$, $k=\log P$, $b=h(B)$ and $C_1=10^7$. Apply Corollary~\ref{cor:
  \operatorname{dl}\langle B^{-1}B\rangle
             \Le10^4p_0\Le C_1p_0.
 \]
-Start at $A_0=p_0$ and while $A_l>\ell$ put $A_{l+1}=\max(\ell,A_l^{3/5})$. By Lemma~\ref{lem:10-1-slack} we have $\ell=o(p_0)$ and $p_0\Le W\log2$. Hence the first index $l_*$ with $A_{l_*}=\ell$ is $O(\log\ell)$. Indeed before that index $\log A_l=(3/5)^l\log p_0$ and $\log p_0\Le\ell$.
+Start at $A_0=p_0$. While $A_l>\ell$ put $A_{l+1}=\max(\ell,A_l^{3/5})$. By Lemma~\ref{lem:10-1-slack}, $\ell=o(p_0)$ and $p_0\Le W\log2$. Hence the first index $l_*$ with $A_{l_*}=\ell$ is $O(\log\ell)$. Indeed until then $\log A_l=(3/5)^l\log p_0$ and $\log p_0\Le\ell$.
 
 Take $B_0=B$. Suppose $B_l\subseteq B$ has been obtained with $h(B_l)\Ge b/2$ and left differences generating a group of derived length at most $C_1 A_l$, where $l<l_*$. Choose $x_l\in B_l$ and take the normalized table
 \[

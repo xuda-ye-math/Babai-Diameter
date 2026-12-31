@@ -43,5 +43,4 @@ theorem Generating.closure_cost (a : Generating B S s X) (hr : 0 ≤ r)
   have e := B.words a.pos (Nat.cast_nonneg _) a.short hg
   exact B.conjugate (mul_nonneg (Nat.cast_nonneg _) a.pos) hr e (sub hx)
 
-
 end BabaiDiameter.Layers

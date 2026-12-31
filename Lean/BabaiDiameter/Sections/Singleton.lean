@@ -29,9 +29,4 @@ theorem eval_injective (i : I) :
   · subst j; exact e
   · exact (mem_block.mp hx _ h).trans (mem_block.mp hy _ h).symm
 
-variable {V : BallSystem G} {q : G →* (∀ i, T i)} {r : ℝ} {W : Subgroup G}
-
-def toFactor (q : G →* (∀ i, T i)) (W : Subgroup G) (i : I) :
-    W →* T i := (Pi.evalMonoidHom T i).comp (q.comp W.subtype)
-
 end BabaiDiameter.Sections

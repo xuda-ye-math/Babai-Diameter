@@ -1,6 +1,6 @@
 \chapter{Element orders and random differences}\label{ch:orders}
 \ifoutline\else
-Let $H,Y$ be random group elements. If $Y^{-1}H$ has prescribed order $t$, then the alternating use of $H$ and $Y^{-1}$ returns to the starting point after $2t$ multiplications. We use this cycle to bound the mutual information of $H$ and $Y$. For independent uniform samples from a ball, conditioning on the order costs the negative logarithm of its probability. This gives an upper bound for the probability of each small order. With a different law for the two elements, we can exclude small orders altogether on a smaller ball.
+Let $H,Y$ be random group elements. If $Y^{-1}H$ has prescribed order $t$, then the alternating use of $H$ and $Y^{-1}$ returns to the starting point after $2t$ multiplications. We use this cycle to bound the mutual information of $H$ and $Y$. For independent uniform samples from a ball, conditioning on the order costs the negative logarithm of its probability. This gives an upper bound for the probability of each small order. Conversely, each conjugate of a fixed element gives pairs whose difference has its order. Counting these pairs excludes small orders on a smaller ball.
 \fi
 
 \section{Gaussian mixtures and averages of states}\label{sec:pp-14-1}
@@ -63,7 +63,7 @@ The entropy chain rule, obtained by factoring the joint probabilities and also v
  \mathsf I((H,Y);Z)-\mathsf I(Y;Z\mid H)-\mathsf I(H;Z\mid Y)
    =\mathsf I(H;Y)-\mathsf I(H;Y\mid Z).
 \]
-The last conditional information is nonnegative because for each observation it is the relative entropy of the joint posterior with respect to the product of its two marginals. Combining these formulas proves the bound.
+The last term is nonnegative. For each observation the integrand is the relative entropy of the joint posterior with respect to the product of its two marginals. This proves the bound.
 \end{proof}
 
 % PP Pseudo-Proofs/14_orders/1_Gaussian.md#14_orders/1_Gaussian::lem::normal
@@ -111,10 +111,10 @@ For any fixed first label $\lambda_1$, the set $\mathcal I(\lambda_1)$ of labels
    \Le q_z(\mathcal B_z)+e^{F/8}\Pi(\mathcal I(\lambda_1))
    \Le q_z(\mathcal B_z)+M^2e^{-F/8}.
 \]
-Average over the full posterior of $\lambda_1$ and then over $z$ with law $\mu$, bounding the contribution from small $L$ by its probability.
+Average over the full posterior of $\lambda_1$, then over $z$ with law $\mu$. Small $L$ contributes at most its probability.
 \end{proof}
 
-We compare the mixture with a standard Gaussian of the same dimension. Adding independent Gaussian noise gives two bounds for the relative Fisher information. The bound involving the conditional mean of the component covariance will be used only after a positive time.
+Rotate the observation and an independent standard Gaussian through a right angle. Two conditional expectations give complementary estimates on the derivative of relative entropy along this rotation.
 
 % PP Pseudo-Proofs/14_orders/1_Gaussian.md#14_orders/1_Gaussian::lem::flow
 \begin{lemma}\label{lem:14-1-flow}
@@ -131,62 +131,46 @@ For $0<u<1$ one has
 with an absolute constant $C$, independent of the dimension.
 \end{lemma}
 \begin{proof}
-\emph{Two integration identities.} Write $T(Z)=\mathbb E(\Sigma_\Lambda\mid Z)$ for this conditional mean and set $s_0(z)=\nabla\log L(z)$. Differentiating the finite sum defining $L$ gives
+Take $N$ with law $\nu$, independent of $(\Lambda,Z)$. For $0\Le\theta\Le\pi/2$ write $s=\sin\theta$, $c=\cos\theta$ and set
 \[
- s_0(Z)=\mathbb E\bigl((I-\Sigma_\Lambda^{-1})Z\mid Z\bigr).
+ X=sZ+cN,\qquad V=\frac{\D X}{\D\theta}=cZ-sN,\qquad
+ A_\lambda=\operatorname{Cov}(X\mid\Lambda=\lambda)=I+s^2 B_\lambda.
 \]
-Since the mean squared norm of $(I-\Sigma_\lambda^{-1})Z$ under $\gamma_\lambda$ is $\operatorname{tr}(B_\lambda^2\Sigma_\lambda^{-1})$, Jensen gives $\mathbb E\norm{s_0(Z)}^2\Le\mathcal F$. For any smooth compactly supported vector field $\phi$, write $(\nabla\phi)_{ij}=\partial_j\phi_i$ and $\langle A,B\rangle_2=\operatorname{tr}(A^\top B)$ for real matrices. Integration by parts in the mixture density and in its individual Gaussian densities gives, respectively,
+Let $R_\theta$ be the density of $X$ relative to $\nu$. Put $g=\nabla\log R_\theta$, $I_\theta=\mathbb E\norm{g(X)}^2$ and $D_\theta=\mathbb E\log R_\theta(X)$. Differentiating along this rotation gives
+\[
+ D'_\theta=\mathbb E\langle g(X),V\rangle,
+\]
+because the term from differentiating at fixed $x$ integrates to $\int\partial_\theta R_\theta\,\D\nu=0$. For this finite mixture, all the spectra of $A_\lambda$ stay in a compact subinterval of $(0,\infty)$. The component Lebesgue densities and their angle derivatives are bounded by a polynomial times a decaying Gaussian. The angle and space derivatives of the log density ratio are posterior averages of the corresponding derivatives of the component log density ratios, of at most quadratic and linear growth respectively. Along the rotation the derivative is thus bounded by a constant times $1+\norm{Z}^2+\norm{N}^2$. These bounds justify both differentiations.
+
+\noindent\emph{Conditioning on the rotated observation.} For $sc>0$, given $\lambda$ the spatial gradient of the component log density ratio at $X$ equals $s^2B_\lambda A_\lambda^{-1}X$. Also $V$ has conditional cross covariance $scB_\lambda$ with $X$. Subtracting $scB_\lambda A_\lambda^{-1}X$ from $V$ leaves a centered Gaussian independent of $X$ given $\lambda$. Averaging over the posterior gives
+\begin{equation}\label{eq:fisher}
+ \mathbb E(V\mid X)=(c/s)g(X),\qquad D'_\theta=(c/s)I_\theta.
+\end{equation}
+By Jensen's inequality and $A_\lambda\succeq s^2\Sigma_\lambda$,
+\[
+ I_\theta\Le s^4\mathbb E\operatorname{tr}(B_\Lambda^2 A_\Lambda^{-1})
+     \Le s^2\mathcal F,\qquad D'_\theta\Le sc\mathcal F.
+\]
+\noindent\emph{Conditioning on the original observation.} Given $\lambda$, the vector $V-sB_\lambda N=cZ-s\Sigma_\lambda N$ is centered and jointly Gaussian with $X$, with cross covariance zero. Hence
 \[
  \begin{aligned}
-  \mathbb E\langle s_0(Z),\phi(Z)\rangle
-     &=\mathbb E\bigl[\langle Z,\phi(Z)\rangle-\operatorname{div}\phi(Z)\bigr],\\
-  \mathbb E\langle Z,\phi(Z)\rangle
-     &=\mathbb E\langle T(Z),\nabla\phi(Z)\rangle_2.
+  D'_\theta
+   &=s\mathbb E\langle g(X),B_\Lambda N\rangle\\
+   &=s\mathbb E\langle g(X),\mathbb E(B_\Lambda\mid Z)N\rangle
+     \Le s\sqrt{I_\theta}\,\mathcal S.
  \end{aligned}
 \]
-Indeed the Lebesgue density of the mixture has logarithmic gradient $s_0(z)-z$, and for each component that gradient is $-\Sigma_\lambda^{-1}z$.
+The second equality conditions on $(Z,N)$. The inequality uses Cauchy--Schwarz and the identity covariance of the independent $N$. Combining this with \eqref{eq:fisher} yields $D'_\theta\Le s^3\mathcal S^2/c$, also when $I_\theta=0$.
 
-\noindent\emph{Bounds along the flow.} For $t>0$ let $a=e^{-t}$, $b=\sqrt{1-a^2}$ and $Z_t=aZ+bN$ with $N$ an independent standard normal. Denote its density relative to $\nu$ by $L_t$ and put $s_t=\nabla\log L_t$. Applying the first integration identity to $Z_t$ and integrating the $N$ term by parts gives
+Integrate this last bound where $c^2\Ge u$ and $sc\mathcal F$ where $c^2\Le u$. Since $D_0=0$, the substitution $v=c^2$ gives
 \[
- \mathbb E\langle s_t(Z_t),\phi(Z_t)\rangle
-   =a\mathbb E\langle Z,\phi(Z_t)\rangle-a^2\mathbb E\operatorname{div}\phi(Z_t).
+ \begin{aligned}
+   D(\mu\Vert\nu)=D_{\pi/2}
+     &\Le \frac{\mathcal S^2}{2}\int_u^1\frac{1-v}{v}\,\D v+\frac{u\mathcal F}2\\
+     &=\frac{\mathcal S^2}{2}\bigl(\log(1/u)-1+u\bigr)+\frac{u\mathcal F}2.
+ \end{aligned}
 \]
-Apply the first identity to $Z$ with test field $z\mapsto\phi(az+bN)$ for fixed $N$. The right side becomes $a\mathbb E\langle s_0(Z),\phi(Z_t)\rangle$. Applying the second identity to $Z$ instead gives
-\[
- a^2\mathbb E\langle T(Z)-I,\nabla\phi(Z_t)\rangle_2
-    =\frac{a^2}{b}\mathbb E\langle (T(Z)-I)N,\phi(Z_t)\rangle,
-\]
-by another integration by parts in $N$ with $Z$ fixed. Since this holds for all such fields, testing each coordinate identifies the conditional expectations
-\[
- s_t(Z_t)=a\mathbb E(s_0(Z)\mid Z_t)
-    =\frac{a^2}{b}\mathbb E((T(Z)-I)N\mid Z_t).
-\]
-Independence gives $\mathbb E(\norm{(T(Z)-I)N}^2\mid Z)=\norm{T(Z)-I}_2^2$. Thus the relative Fisher information satisfies
-\begin{equation}\label{eq:fisher}
- \mathcal F_t=\mathbb E\norm{s_t(Z_t)}^2
-   \Le\min\{a^2\mathcal F,\ a^4\mathcal S^2/(1-a^2)\}.
-\end{equation}
-\noindent\emph{Entropy dissipation.} Each component at time $t$ has covariance $A=I+e^{-2t}B_\lambda$ and $A'=-2(A-I)$. Its density ratio is
-\[
- l(z)=(\det A)^{-1/2}\exp\bigl(\tfrac12 z^\top(I-A^{-1})z\bigr).
-\]
-With $G=I-A^{-1}$ we have $G'=A^{-1}A'A^{-1}=2(G^2-G)$. Since $A$ is diagonal in a fixed eigenbasis of $B_\lambda$, $(\log\det A)'=\operatorname{tr}(A^{-1}A')=-2\operatorname{tr}G$. Consequently
-\[
- \partial_t\log l
-    =\operatorname{tr}G+z^\top(G^2-G)z,\qquad
- \nabla l=lGz,\qquad
- \Delta l=l(\operatorname{tr}G+z^\top G^2z).
-\]
-Summing over the components yields $\partial_t L_t=\Delta L_t-z\cdot\nabla L_t$. Integration by parts against $\nu$ now gives
-\[
- \frac{\D}{\D t}\int L_t\log L_t\,\D\nu
-    =\int (1+\log L_t)(\Delta L_t-z\cdot\nabla L_t)\,\D\nu
-    =-\int\frac{\norm{\nabla L_t}^2}{L_t}\,\D\nu
-    =-\mathcal F_t.
-\]
-For each fixed finite mixture all covariance eigenvalues stay in a compact subinterval of $(0,\infty)$ for $t\Ge0$. The absolute value of $\log L_t$ grows at most quadratically and the logarithmic gradient at most linearly, the latter by the posterior formula from the first step. Each density ratio and its derivatives used here, after multiplication by the standard Gaussian density, are bounded by a polynomial times a decaying Gaussian. These bounds justify differentiation under the integral and integration by parts by truncating to large balls. They also give continuity at $t=0$.
-
-As $t\to\infty$ each component entropy relative to $\nu$ tends to zero by Lemma~\ref{lem:14-1-normal}. Convexity gives the same conclusion for the mixture. Hence $D(\mu\Vert\nu)=\int_0^\infty\mathcal F_t\,\D t$. Integrate the first bound in \eqref{eq:fisher} up to $u$ and the second beyond $u$. On $[u,1]$ the factor $a^4/(1-a^2)$ is $O(1/t)$ and on $[1,\infty)$ it is $O(e^{-4t})$. This proves the stated inequality.
+This implies \eqref{eq:mixture-entropy}.
 \end{proof}
 
 To find an almost invariant projection, we first maximize entropy on the convex hull of normalized compressions of conjugate states. Here $L$ bounds the density of a state.
@@ -222,7 +206,7 @@ The trace norm bound $\norm{AB^*}_1\Le\norm{A}_2\norm{B}_2$ follows by testing a
     \Le(\norm{B_g}_2+\norm{A_g}_2)\norm{B_g-A_g}_2\Le4\epsilon,\qquad
  \norm{\sigma_g}\Le\norm{\sigma}/(1-\epsilon^2)\Le 2L/d.
 \]
-For $1\ne x\in V_a$ one has $1\ne g^{-1}xg\in V_{(2J+1)a}$ by the ball product rule. As $U_g^*U_xU_g=U_{g^{-1}xg}$, trace norm duality gives
+For $1\ne x\in V_a$ the ball rule gives $1\ne g^{-1}xg\in V_{(2J+1)a}$. As $U_g^*U_xU_g=U_{g^{-1}xg}$, trace norm duality gives
 \[
  |\operatorname{tr}(\sigma_g U_x)|
   \Le |\operatorname{tr}(\sigma U_{g^{-1}xg})|+4\epsilon\Le\delta+4\epsilon.
@@ -235,7 +219,7 @@ The same bound holds for all convex combinations.
 \]
 Choose $0\Le i<J$ with $s_{i+1}-s_i\Le(\log L)/J$, and fix a maximizing state $\rho$ at index $i$ together with one convex representation. At index zero use the single term $g=1$.
 
-\noindent\emph{Common control of translations.} Given any $x\in V_a$, change $g$ to $xg$ in that representation with the same weights. This gives a state $\rho_x\in\mathcal H_{i+1}$. The two trace norm bounds for each pair $g,xg$ give $\norm{\rho_x-U_x\rho U_x^*}_1\Le8\epsilon$. Set
+\noindent\emph{Common control of translations.} For $x\in V_a$, replace $g$ by $xg$ in that representation, keeping the weights. This gives a state $\rho_x\in\mathcal H_{i+1}$. The two trace norm bounds for each pair $g,xg$ give $\norm{\rho_x-U_x\rho U_x^*}_1\Le8\epsilon$. Set
 \[
  M_x=\tfrac12(\rho+U_x\rho U_x^*),\qquad
  M'_x=\tfrac12(\rho+\rho_x)\in\mathcal H_{i+1}.
@@ -272,13 +256,13 @@ Assume that each position under $\Pi$ has maximum point probability at most $e^{
 
 % PP Pseudo-Proofs/14_orders/2_pair.md#14_orders/2_pair::as::compression
 \leavevmode\phantomsection\label{hyp:14-2-compression}%
-For this law and these lists, let $U$ be a finite-dimensional orthogonal or unitary representation of $Q$, with exact multiplication. Assume there are an orthogonal projection $P_0$ of rank $r\Ge1$, a state $\rho$ and a parameter $\tau\in\{0,2\}$ such that
+For this law and these lists, let $U$ be a finite-dimensional orthogonal or unitary representation of $Q$, with exact multiplication. Assume there are an orthogonal projection $P_0$ of rank $r\Ge1$ and a state $\rho$ such that
 \begin{equation}\label{eq:order-projection}
  \begin{aligned}
-    &r\log K=o(F),\qquad P_0\preceq C K^\tau r\rho,\\
+    &r\log K=o(F),\qquad P_0\preceq C K^2 r\rho,\\
     &\norm{P_0U_z-U_zP_0}_2\ll K^{-30}\sqrt r
        &&(z\in\mathcal Z),\\
-    &|\operatorname{tr}(\rho U_{z^{-1}z'})|\ll K^{-40-10\tau}
+    &|\operatorname{tr}(\rho U_{z^{-1}z'})|\ll K^{-60}
        &&(z,z'\in\mathcal Z,\ z\ne z').
  \end{aligned}
 \end{equation}
@@ -337,7 +321,7 @@ This is positive. For $j=m-1,m$ one has $j(1-u)u^{j-1}\Le1-u^j\Le j(1-u)$, with 
 \[
  1-\alpha=\frac{(1-u)(1-u^{m-1})}{1+u^m}\asymp m^{-3}.
 \]
-This proves the bounds for $T_z$ as well. Restrictions of the quadratic forms to a subspace retain the same bounds.
+This proves the bounds for $T_z$ too. Restricting the forms to a subspace preserves the bounds.
 
 The average of $l$ over all $m$th roots is $q_0=1$. Thus $b\Ge0$ by concavity of the logarithm. We have $0<\alpha<1$ and hence $b_1\Ge0$. Both upper bounds follow from the spectral estimates above. Multiplying $1-u\zeta$ over all roots gives $1-u^m$, whence
 \[
@@ -432,13 +416,13 @@ The difference $(T_z^{-1}C)^\circ-(T_z^{-1})^\circ C^\circ$ is the compression o
  \sqrt{2r}\,\norm{T_z^{-1}}\,\norm{(I-P_2)CP_2}_2
      \ll rm^4K^{-30}.
 \]
-Finally, replacing $(T_z^{-1})^\circ$ by $(T_z^\circ)^{-1}$ inside the trace costs at most $O(m^7K^{-30}\sqrt r)\norm{C^\circ}_2=O(rm^8K^{-30})$. Thus
+Replacing $(T_z^{-1})^\circ$ by $(T_z^\circ)^{-1}$ in the trace costs at most $O(m^7K^{-30}\sqrt r)\norm{C^\circ}_2=O(rm^8K^{-30})$. Thus
 \[
  \operatorname{tr}((T_z^\circ)^{-1} C^\circ)=2r+O(rK^{-6}),
 \]
 since $m\Le2K$.
 
-\noindent\emph{Relative entropies.} The determinant and trace estimates give both assertions for regular labels by \eqref{eq:normal-cost}. Without regularity, Lemma~\ref{lem:14-2-spectrum} bounds the trace of the inverse product by $O(rm^4)$ and each absolute log determinant by $O(r\log m)$. With the identity as reference the trace is at most $O(rm)$. This proves the bound for all labels.
+\noindent\emph{Relative entropies.} For regular labels the determinant and trace estimates give both claims by \eqref{eq:normal-cost}. Without regularity, Lemma~\ref{lem:14-2-spectrum} bounds the trace of the inverse product by $O(rm^4)$ and each absolute log determinant by $O(r\log m)$. With the identity as reference the trace is at most $O(rm)$. This covers all labels.
 \end{proof}
 
 The two costs at $h$ and $hx^{-1}$ use the same covariance $C_\lambda^\circ$. We take enough independent samples conditional on the label that their combined gain in \eqref{eq:cycle-gain} is of order at least $F/t$. The posterior overlap estimate controls what we lose by forgetting the label.
@@ -454,20 +438,20 @@ for an absolute $c_0>0$, uniformly for $2\Le t\Le K$.
 \begin{proof}
 \emph{Real data and regularity.} For complex data regard the representation as real orthogonal on the same space over the reals. Realification of a matrix doubles the real part of its trace and doubles its squared Hilbert--Schmidt norm. It preserves products, adjoints and positive order. Use the realified projection, of rank $2r$, and half the realified state. The new coefficients are real parts of the old ones. Thus all the assumptions remain valid. Continue with real data and use $r$ for the resulting rank.
 
-Let $Z_0$ be one list position. For each possible value $z$ choose a sign $e_z$ making $e_z\operatorname{tr}(P_0U_z)$ nonnegative, and write $D=\mathbb E_\Pi(e_{Z_0}U_{Z_0})$. Cauchy--Schwarz and $P_0\preceq CK^\tau r\rho$ give
+Let $Z_0$ be one list position. For each possible value $z$ choose a sign $e_z$ making $e_z\operatorname{tr}(P_0U_z)$ nonnegative, and write $D=\mathbb E_\Pi(e_{Z_0}U_{Z_0})$. Cauchy--Schwarz and $P_0\preceq CK^2 r\rho$ give
 \[
  \begin{aligned}
  \frac1r\mathbb E_\Pi|\operatorname{tr}(P_0U_{Z_0})|
     &=\frac1r\operatorname{tr}(P_0D)
       \Le r^{-1/2}\norm{DP_0}_2\\
-    &\Le C^{1/2}K^{\tau/2}
+    &\Le C^{1/2}K
        \sqrt{\operatorname{tr}(\rho D^*D)}
-     \ll K^{\tau/2}\sqrt{e^{-F/4}+K^{-40-10\tau}}.
+     \ll K\sqrt{e^{-F/4}+K^{-60}}.
  \end{aligned}
 \]
-Indeed, expand the last trace with two independent prior labels. Their values at this position coincide with probability at most $e^{-F/4}$ by the point probability hypothesis on \eqref{eq:order-list}. For distinct values the coefficient bound in \eqref{eq:order-projection} applies. The resulting expectation is $O(K^{-20-9\tau/2})$ because $F\gg K^{12}$. Markov's inequality at $K^{-10}$ and the union bound over the $2(t-1)$ tested positions in Definition~\ref{def:14-2-cycle} give
+Indeed, expand the last trace with two independent prior labels. Their values at this position coincide with probability at most $e^{-F/4}$ by the point probability hypothesis on \eqref{eq:order-list}. For distinct values the coefficient bound in \eqref{eq:order-projection} applies. The resulting expectation is $O(K^{-29})$ because $F\gg K^{12}$. Markov's inequality at $K^{-10}$ and the union bound over the $2(t-1)$ tested positions in Definition~\ref{def:14-2-cycle} give
 \[
- \beta=\Pr_\Pi(\Lambda\ \text{is irregular})\ll K^{-9-9\tau/2}.
+ \beta=\Pr_\Pi(\Lambda\ \text{is irregular})\ll K^{-18}.
 \]
 \noindent\emph{Conditionally independent Gaussian samples.} With $C_2$ from Lemma~\ref{lem:14-2-spectrum} choose an absolute $c_3>0$ such that $c_3C_2\Le1/64$. Put
 \[
@@ -485,7 +469,7 @@ Let $\mu$ denote the law of $Z$. By Lemma~\ref{lem:14-2-spectrum},
  \operatorname{tr}(B_\lambda^2\Sigma_\lambda^{-1})
       \ll nr m^5\ll F K^5.
 \]
-Relative entropy adds over these product laws by adding log density ratios. For a regular label, Lemma~\ref{lem:14-2-costs} gives
+Relative entropy adds for product laws since log density ratios add. For a regular label, Lemma~\ref{lem:14-2-costs} gives
 \[
  D(\gamma_\lambda^{\otimes n}\Vert\nu)
    =nr(b+O(K^{-6}))
@@ -493,34 +477,29 @@ Relative entropy adds over these product laws by adding log density ratios. For 
 \]
 eventually. Apply Lemma~\ref{lem:14-1-overlap} with the list of length $2(3t-2)$. For two conditionally independent labels drawn from the posterior given $Z$, the probability $p$ of any common list value satisfies
 \[
- p\ll K^{-9-9\tau/2}+K^2/F+e^{-F/40}+K^2e^{-F/8}
-   \ll
-     \begin{cases}
-       K^{-9}&(\tau=0),\\
-       K^{-10}&(\tau=2)
-     \end{cases}.
+ p\ll K^{-18}+K^2/F+e^{-F/40}+K^2e^{-F/8}\ll K^{-10}.
 \]
 \noindent\emph{Conditional means of the covariance blocks.} Let $R_\lambda$ denote any fixed one of the four blocks of $C_\lambda-I$. The power formulas in Lemma~\ref{lem:14-2-costs} express each such block as a linear combination of $U_z$ for list values $z$. The sum of the absolute values of its coefficients is at most $m$. Write $\bar R=\mathbb E(R_\Lambda\mid Z)$. Then
 \[
  \begin{aligned}
    \mathbb E\norm{P_0\bar R P_0}_2^2
       &\Le\mathbb E\operatorname{tr}(P_0\bar R^*\bar R)
-       \Le CK^\tau r\,\mathbb E\operatorname{tr}(\rho\bar R^*\bar R)\\
-      &\ll K^\tau r m^2\bigl(K^{-40-10\tau}+p\bigr).
+       \Le CK^2 r\,\mathbb E\operatorname{tr}(\rho\bar R^*\bar R)\\
+      &\ll K^2 r m^2\bigl(K^{-60}+p\bigr).
  \end{aligned}
 \]
 For the last bound, expand using two labels independent given $Z$. On disjoint lists every term uses a coefficient at a nonidentity difference $z^{-1}z'$ by exact multiplication. On overlapping lists bound all coefficients by one. These two bounds are averaged with the original observation law. Summing over the four blocks and using the $n$ identical blocks of the direct sum gives
 \[
  \mathbb E\norm{\mathbb E(B_\Lambda\mid Z)}_2^2
-   \ll nr K^\tau m^2\bigl(K^{-40-10\tau}+p\bigr)
+   \ll nr K^2 m^2\bigl(K^{-60}+p\bigr)
    \ll F K^{-6}.
 \]
-The direct sum remains block diagonal after conditioning, even though the samples share their label. For $\tau=0$ the power of $K$ above is at most $2-9=-7$, and for $\tau=2$ it is at most $2+2-10=-6$. By \eqref{eq:mixture-entropy} with $u$ there equal to $K^{-10}$,
+The direct sum remains block diagonal after conditioning, even though the samples share their label. Here $K^2m^2p\ll K^{-6}$. By \eqref{eq:mixture-entropy} with $u=K^{-10}$,
 \[
  D(\mu\Vert\nu)\ll K^{-10} F K^5+F K^{-6}\log(2K^{10})
     \ll F K^{-5}.
 \]
-\noindent\emph{Combining the two edges.} The pair $(H,Y)$ determines $X=Y^{-1}H$, so the two reference laws $\xi_H^{\otimes n},\xi_Y^{\otimes n}$ of Lemma~\ref{lem:14-2-costs} can be used in Lemma~\ref{lem:14-1-references}. For regular labels the joint cost minus the two edge costs equals $nr(2b_1-b)+O(nrK^{-6})$. For irregular labels its deviation from the same main term is $O(nr K^4)$ by Lemmas~\ref{lem:14-2-costs} and~\ref{lem:14-2-spectrum}. Since $\beta K^4\ll K^{-5}$ and $nr\ll F$, averaging and subtracting the mixture cost gives
+\noindent\emph{Combining the two edges.} The pair $(H,Y)$ determines $X=Y^{-1}H$, so the two reference laws $\xi_H^{\otimes n},\xi_Y^{\otimes n}$ of Lemma~\ref{lem:14-2-costs} can be used in Lemma~\ref{lem:14-1-references}. For regular labels the joint cost minus the two edge costs equals $nr(2b_1-b)+O(nrK^{-6})$. For irregular labels its deviation from the same main term is $O(nr K^4)$ by Lemmas~\ref{lem:14-2-costs} and~\ref{lem:14-2-spectrum}. Since $\beta K^4\ll K^{-14}$ and $nr\ll F$, averaging and subtracting the mixture cost gives
 \[
  \mathsf I(H;Y)\Ge nr(2b_1-b)-O(F K^{-5})
     \Ge \frac{c_3 F}{m}-O(F K^{-5}).
@@ -528,33 +507,33 @@ The direct sum remains block diagonal after conditioning, even though the sample
 The last bound uses \eqref{eq:cycle-gain}. Since $m=2t\Le2K$, the stated estimate follows with $c_0=c_3/4$.
 \end{proof}
 
-To apply this bound to a ball we start with a state which has small coefficients on the ball and moves little outside a given subspace. We extract a spectral projection with the commutator and domination bounds of \eqref{eq:order-projection}.
+One way to obtain a projection for \eqref{eq:order-projection} starts with a state that has small coefficients and moves little outside a fixed subspace. We choose one spectral threshold for the whole ball.
 
 % PP Pseudo-Proofs/14_orders/2_pair.md#14_orders/2_pair::lem::extraction
 \begin{lemma}\label{lem:14-2-extraction}
-Let $K\to\infty$ through integers, $\tau\in\{0,2\}$, and let $(V_z)$ be increasing balls in a finite group $Q$. Let $U$ be an exact finite-dimensional orthogonal or unitary representation of $Q$. Suppose $E$ is an orthogonal projection of rank $d\Ge1$ and $\sigma=E\sigma E$ is a state with $\log(2d\norm{\sigma})\ll K^{\tau/2}$. Assume
+Let $K\to\infty$ through integers and let $(V_z)$ be increasing balls in a finite group $Q$. Let $U$ be an exact finite-dimensional orthogonal or unitary representation of $Q$. Suppose $E$ is an orthogonal projection of rank $d\Ge1$ and $\sigma=E\sigma E$ is a state with $\log(2d\norm{\sigma})\ll K$. Assume
 \[
  \begin{aligned}
   \norm{(I-E)U_z\sqrt\sigma}_2&\ll K^{-1000}
                        &&(z\in V_{K^{300}}),\\
-  |\operatorname{tr}(\sigma U_z)|&\ll K^{-40-10\tau}
+  |\operatorname{tr}(\sigma U_z)|&\ll K^{-60}
                        &&(1\ne z\in V_{K^{300}}).
  \end{aligned}
 \]
 There are a state $\rho=E\rho E$ and a projection $P_0\preceq E$ of rank $1\Le r\Le d$ such that
 \[
  \begin{aligned}
-   P_0&\preceq C K^{\tau/2}r\rho,\\
+   P_0&\preceq C K r\rho,\\
    \norm{P_0U_z-U_zP_0}_2&\ll K^{-30}\sqrt r
                        &&(z\in V_{K^2}),\\
-   |\operatorname{tr}(\rho U_z)|&\ll K^{-40-10\tau}
+   |\operatorname{tr}(\rho U_z)|&\ll K^{-60}
                        &&(1\ne z\in V_{K^2}).
  \end{aligned}
 \]
 Here $C$ and the implied constants may depend on the fixed constants in the hypotheses.
 \end{lemma}
 \begin{proof}
-Apply Lemma~\ref{lem:14-1-plateau} with $L=d\norm{\sigma}\Ge1$, $a=K^2$, $J=K^{250}$ and $\epsilon=C'K^{-1000}$ for a suitable fixed $C'>0$. Indeed $(2J+1)a\Le K^{300}$ eventually. The resulting state $\rho$ has the specified coefficient bound and satisfies
+Apply Lemma~\ref{lem:14-1-plateau} with $L=d\norm{\sigma}\Ge1$, $a=K^2$, $J=K^{250}$ and $\epsilon=C'K^{-1000}$ for a suitable fixed $C'>0$. Indeed $(2J+1)a\Le K^{300}$ eventually. The state $\rho$ has the required coefficient bound and satisfies
 \[
  d\norm{\rho}\Le 2L,\qquad
  \norm{\sqrt\rho U_z-U_z\sqrt\rho}_2^2
@@ -562,11 +541,11 @@ Apply Lemma~\ref{lem:14-1-plateau} with $L=d\norm{\sigma}\Ge1$, $a=K^2$, $J=K^{2
      \ll K^{-249}
     \qquad(z\in V_{K^2}).
 \]
-The eigenvalues of $\rho$ below $1/(2d)$ have total mass at most $1/2$, since at most $d$ are positive. Partition $[1/(2d),2L/d]$ into intervals with successive endpoints doubling, truncating the last one. There are $O(\log(2L))=O(K^{\tau/2})$ intervals. Some $[v,2v]$ therefore carries mass $\gg K^{-\tau/2}$.
+The eigenvalues of $\rho$ below $1/(2d)$ have total mass at most $1/2$, since at most $d$ are positive. Partition $[1/(2d),2L/d]$ into intervals with successive endpoints doubling, truncating the last one. There are $O(\log(2L))=O(K)$ intervals. Some $[v,2v]$ therefore carries mass $\gg K^{-1}$.
 
 In $[v/2,v]$ choose $\theta$ so that at most $O(K^{-70}/v)$ eigenvalues, counted with multiplicity, lie within $vK^{-70}$ of $\theta$. This follows by averaging, as every possible such eigenvalue is at least $v/3$ for large $K$. There are at most $3/v$ candidates and each is within the band for a fraction at most $4K^{-70}$ of the interval.
 
-Put $P_0=\mathbf 1_{[\theta,\infty)}(\rho)$, of rank $r$. It is supported on $E$. Since it includes the chosen interval, $2vr\gg K^{-\tau/2}$ and $r\Ge1$. The spectral bound $P_0\preceq(2/v)\rho$ proves the asserted domination.
+Put $P_0=\mathbf 1_{[\theta,\infty)}(\rho)$, of rank $r$. It is supported on $E$. Since it includes the chosen interval, $2vr\gg K^{-1}$ and $r\Ge1$. The spectral bound $P_0\preceq(2/v)\rho$ proves the asserted domination.
 
 In an eigenbasis of $\rho$, with eigenvalues $\lambda_i$, the squared commutator norm for $P_0$ is the sum of $|(U_z)_{ij}|^2$ over pairs on different sides of $\theta$, including $\theta$ on the upper side. Terms with a row or column in the band cost $O(K^{-70}/v)$ in total, since every row and column of a unitary has squared norm one. For other crossing pairs,
 \[
@@ -579,7 +558,7 @@ Comparing with the commutator of $\sqrt\rho$ gives, simultaneously for all $z\in
  \begin{aligned}
   \norm{P_0U_z-U_zP_0}_2^2
     &\ll v^{-1}\bigl(K^{-70}+K^{140}\norm{\sqrt\rho U_z-U_z\sqrt\rho}_2^2\bigr)\\
-    &\ll r K^{\tau/2}\bigl(K^{-70}+K^{-109}\bigr)\ll rK^{-60}.
+    &\ll r K\bigl(K^{-70}+K^{-109}\bigr)\ll rK^{-60}.
  \end{aligned}
 \]
 This proves the assertion.
@@ -592,22 +571,17 @@ We can now take the two endpoints to be uniform samples from a ball, conditioned
 Let $K\to\infty$ through integers and $(V_z)$ be increasing balls in finite groups $Q$. Suppose
 \[
  F=h(V_1)\gg K^{12},\qquad
- h(V_{K^{300}})=F+o(F),\qquad
- \max_{1\ne x\in V_{K^{300}}}h(C_Q(x)\cap V_{K^{300}})=o(F).
+ h(V_2)=F+o(F),\qquad
+ \max_{1\ne x\in V_{K^2}}h(C_Q(x)\cap V_{K^2})=o(F).
 \]
-Let $U$ be an exact finite-dimensional orthogonal or unitary representation, $E$ an orthogonal projection of rank $d\Ge1$ with $d\log K=o(F)$ and $\sigma=E\sigma E$ a state. Require
+In an exact finite-dimensional orthogonal or unitary representation $U$ of $Q$, assume an orthogonal projection $P_0$ of rank $r\Ge1$ and a state $\rho$ satisfy, for a fixed $C$,
 \[
- \norm{(I-E)U_z\sqrt\sigma}_2\ll K^{-1000}
-                     \qquad(z\in V_{K^{300}}).
+ \begin{aligned}
+      r\log K&=o(F),\qquad P_0\preceq C K^2 r\rho,\\
+      \norm{P_0 U_x-U_xP_0}_2&\ll K^{-30}\sqrt r &&(x\in V_{K^2}),\\
+      |\operatorname{tr}(\rho U_x)|&\ll K^{-60} &&(1\ne x\in V_{K^2}).
+ \end{aligned}
 \]
-For some $\tau\in\{0,2\}$ require
-\[
- \log(2d\norm{\sigma})\ll K^{\tau/2},\qquad
- |\operatorname{tr}(\sigma U_z)|\ll K^{-40-10\tau}
-                   \qquad(1\ne z\in V_{K^{300}}).
-\]
-The density condition for $\tau=0$ is $d\norm{\sigma}=O(1)$. For $\tau=2$ the condition holds whenever $\log(2d)=O(K)$, since $\norm{\sigma}\Le1$.
-
 For independent uniform $A,B$ on $V_1$ there is an absolute $c>0$ such that eventually
 \begin{equation}\label{eq:pair-orders}
  p_t=\Pr(\operatorname{ord}(A^{-1}B)=t)\Le \exp(-cF/t)
@@ -628,17 +602,17 @@ Indeed the density on the event is $1/p_t$. Splitting its logarithm at the produ
 
 We verify the point probability bound for \eqref{eq:order-list} by first counting in the original product law, intersecting each event with the order event. For $1\Le i<t$, a specified value $z$ of $X^i$ must be nonidentity. At each fixed $A$ the solutions $X=A^{-1}B$ to $X^i=z$ are distinct as $B$ varies, lie in $V_2$ and commute with $z$. The same reasoning for $(HXH^{-1})^i$ uses $HXH^{-1}=BA^{-1}$, also injective in $B$ at fixed $A$.
 
-The values $z$ of either power lie in $V_{2i}\subseteq V_{K^{300}}$. Hence the number of admissible $B$ for each fixed $A,z$ is at most $|C_Q(z)\cap V_{K^{300}}|\Le e^{o(F)}$. The event has probability at most $e^{-F+o(F)}$.
+The values $z$ of either power lie in $V_{2i}\subseteq V_{K^2}$. Hence the number of admissible $B$ for each fixed $A,z$ is at most $|C_Q(z)\cap V_{K^2}|\Le e^{o(F)}$. The event has probability at most $e^{-F+o(F)}$.
 
 A specified value $z=HX^i$ with $0\Le i<t$, together with $X$, determines $H=zX^{-i}$ and then both samples. There are at most $|V_2|\Le e^{F+o(F)}$ possible $X$, giving the same probability bound after division by $|V_1|^2$. Inversion preserves these bounds. Dividing by $p_t>e^{-F/100}$ proves the required maximum mass $e^{-F/4}$ under $\Pi$, uniformly in the list positions and the choice of $t$.
 
-Every list value belongs to $V_{2K+2}$ by the ball product rule, so every difference $z^{-1}z'$ of any two list values belongs to $V_{4K+4}\subseteq V_{K^2}$ eventually. Use Lemma~\ref{lem:14-2-extraction}. Its projection has $r\log K\Le d\log K=o(F)$ and its domination implies the one in \eqref{eq:order-projection}, since $K^{\tau/2}\Le K^\tau$. The commutators and nonidentity coefficients have precisely the needed domains. Therefore Proposition~\ref{prop:14-2-rotation} gives $-\log p_t\Ge c_0 F/t$. Taking $c=\min(c_0,1/100)$ proves the assertion for the original unconditional probabilities. All estimates were independent of the choice of $t$ in the indicated range.
+Every list value belongs to $V_{2K+2}$ by the ball product rule, so each difference $z^{-1}z'$ of list values lies in $V_{4K+4}\subseteq V_{K^2}$ eventually. Thus the given projection and state satisfy \eqref{eq:order-projection} on the lists. The bound \eqref{eq:rotation-information} of Proposition~\ref{prop:14-2-rotation} gives $-\log p_t\Ge c_0 F/t$. Taking $c=\min(c_0,1/100)$ proves the assertion for the original unconditional probabilities. All estimates are uniform in $t$ in this range.
 \end{proof}
 \fi
 
 \section{Excluding small orders on a ball}\label{sec:pp-14-3}
 \ifoutline\else
-We now give extra hypotheses under which a small order is impossible even for a single element. The element is fixed before sampling. We randomize it by conjugation and compare the resulting information bound with an upper bound using only a smaller ball.
+To apply \eqref{eq:pair-orders} we may need a projection even when the state fails the density bound of Lemma~\ref{lem:14-2-extraction}. Allowing a larger rank, we can pass to a direct sum.
 
 % PP Pseudo-Proofs/14_orders/3_single.md#14_orders/3_single::lem::copies
 \begin{lemma}\label{lem:14-3-copies}
@@ -681,71 +655,28 @@ Indeed the excess from rounding is at most one per pair and vanishes for two zer
 The second factor is at most two since its square is bounded by $2\sum_{i,j}|u_{ij}|^2(\lambda_i+\lambda_j)=4$.
 \end{proof}
 
+One element in a smaller ball gives a lower bound for the probability of its order.
+
 % PP Pseudo-Proofs/14_orders/3_single.md#14_orders/3_single::prop::single
 \begin{proposition}\label{prop:14-3-single}
-Let $(D_z)$ be increasing balls in finite groups $Q$. Let $K\to\infty$ through integers, $F\gg K^{12}$, and $s>0$. Put
+Let $(D_a)$ be increasing balls in a finite group $Q$. For $s>0$ put $F=h(D_{4s})$ and take independent uniform samples $A,B$ in $D_{4s}$. Write $p_t=\Pr(\operatorname{ord}(A^{-1}B)=t)$. For every $1\ne y\in D_s$,
+\begin{equation}\label{eq:order-lower}
+ p_{\operatorname{ord}(y)}
+  \Ge\exp\bigl(-2(F-h(D_s))-h(C_Q(y)\cap D_{2s})\bigr).
+\end{equation}
+Suppose along a sequence with $K\to\infty$ and $F>0$ that \eqref{eq:pair-orders} holds for the balls $V_a=D_{4sa}$ and that
 \[
- \Gamma(z)=\max_{1\ne x\in D_z} h(C_Q(x)\cap D_z),
+ 2(F-h(D_s))+h(C_Q(y)\cap D_{2s})=o(F/K).
 \]
-with empty maximum zero. Suppose
-\[
- h(D_s)\Ge F,\qquad \Gamma(Ks)\Le F/3,\qquad
- h(D_{4s})-h(D_s)+\Gamma(4s)=o(F/K).
-\]
-Let $U$ be an exact finite-dimensional orthogonal or unitary representation, $E$ an orthogonal projection of rank $d\Ge1$, and $\sigma=E\sigma E$ a state with $d\norm{\sigma}\Le L$. Set $a=100Ks$. Suppose for some integer $J\Ge1$ and $0<\epsilon<1/16$ one has
-\[
- \begin{aligned}
-  dK^{600}\log K&=o(F),\\
-  \frac{\log(2L)}J+\epsilon\log(2L/\epsilon)&\ll K^{-800},\\
-  \norm{(I-E)U_z\sqrt\sigma}_2&\Le\epsilon
-                         &&(z\in D_{(2J+1)a}),\\
-  |\operatorname{tr}(\sigma U_z)|&\ll K^{-40}
-                         &&(1\ne z\in D_{(2J+1)a}).
- \end{aligned}
-\]
-Then for all sufficiently large indices every $1\ne y\in D_s$ has order greater than $K$.
+Then $\operatorname{ord}(y)>K$ eventually.
 \end{proposition}
 \begin{proof}
-\emph{Projection for the common domain.} Use Lemma~\ref{lem:14-1-plateau} with the given $a,J,L,\epsilon$. As $L\Ge1$, the numerical hypothesis also gives $\epsilon\ll K^{-800}$. The resulting state $\rho$ has rank at most $d$ and satisfies
+Map $g\in D_s$ to $gyg^{-1}\in D_{3s}$. Fixing $g_0$ in a fibre, the map $g\mapsto g_0^{-1}g$ injects that fibre into $C_Q(y)\cap D_{2s}$. For each distinct image $y'$ and each $a\in D_s$, the ordered pair $(a,ay')$ lies in $D_{4s}\times D_{4s}$ and determines both $a$ and $y'$. The difference has order $\operatorname{ord}(y)$, so
 \[
- \norm{\sqrt\rho U_z-U_z\sqrt\rho}_2\ll K^{-400}\quad(z\in D_a),\qquad
- |\operatorname{tr}(\rho U_z)|\ll K^{-40}\quad(1\ne z\in D_a).
+ p_{\operatorname{ord}(y)}
+   \Ge\frac{|D_s|^2}{|D_{4s}|^2\,|C_Q(y)\cap D_{2s}|}.
 \]
-Apply Lemma~\ref{lem:14-3-copies} with $N=\lceil d K^{600}\rceil$. It gives $r\asymp N$ and $r\log K=o(F)$. For the resulting projection $P_0$ and the state $\widehat\rho=P_0/r$ in $\widehat U$,
-\[
- \begin{aligned}
-   \norm{P_0\widehat U_z-\widehat U_zP_0}_2^2
-      &\ll N(K^{-600}+K^{-400})\ll rK^{-400}
-                                     &&(z\in D_a),\\
-   |\operatorname{tr}(\widehat\rho\widehat U_z)|
-      &\ll K^{-40}+K^{-600}\ll K^{-40}
-                                     &&(1\ne z\in D_a).
- \end{aligned}
-\]
-In particular the domination in \eqref{eq:order-projection} holds with $\tau=0$ and $P_0=r\widehat\rho$.
-
-\noindent\emph{A random conjugate of the given element.} Suppose on a subsequence that some $1\ne y\in D_s$ has order $2\Le t\Le K$. Fix such a $y$ in each instance. Choose $g,H$ independently and uniformly from $D_s$ and set
-\[
- X=gyg^{-1},\qquad Y=HX^{-1}.
-\]
-For any $1\Le i<t$, two choices $g,g'$ giving the same $X^i$ have $(g')^{-1}g\in C_Q(y^i)\cap D_{2s}$. Here $y^i$ is nonidentity and belongs to $D_{Ks}$ by the ball product rule. Fixing one choice $g'$ in a nonempty fibre therefore bounds the size of that fibre by $e^{\Gamma(Ks)}$, since $2s\Le Ks$. Thus each point probability of $X^i$ is at most
-\[
- \exp(\Gamma(Ks)-h(D_s))\Le e^{-2F/3}.
-\]
-Conditioning on $H$ leaves $X$ unchanged in law, so $HX^iH^{-1}$ has the same bound on point probabilities. Conditioning on $X$ instead, each $HX^i$ with $0\Le i<t$ has maximum point probability $e^{-h(D_s)}$. The same estimates hold for inverses. This verifies the point probability hypothesis on \eqref{eq:order-list} for $(X,H)$, including any occurrences of $HX^i=1$.
-
-Since $X^i=gy^ig^{-1}$, each list value belongs to $D_{(K+4)s}$ and every difference of two list values belongs to $D_{2(K+4)s}\subseteq D_a$. The preceding projection bounds now verify all of \eqref{eq:order-projection}. By \eqref{eq:rotation-information},
-\[
- \mathsf I(H;Y)\Ge c_0 F/t\Ge c_0 F/K.
-\]
-\noindent\emph{Information from the smaller ball.} For $X$ itself the same fibre argument only needs $y\in D_s$ and $(g')^{-1}g\in D_{2s}$. Thus its maximum point probability is at most $\exp(\Gamma(4s)-h(D_s))$. Since entropy is the mean of the negative log probability, $\mathsf H(X)\Ge h(D_s)-\Gamma(4s)$. Also $Y\in D_{4s}$, so $\mathsf H(Y)\Le h(D_{4s})$ by nonnegativity of relative entropy against the uniform law.
-
-For fixed $H$ the map $X\mapsto HX^{-1}$ is bijective, and $X$ is independent of $H$. Thus $\mathsf H(Y\mid H)=\mathsf H(X)$, and by Definition~\ref{def:20-1-information},
-\[
- \mathsf I(H;Y)=\mathsf H(Y)-\mathsf H(X)
-     \Le h(D_{4s})-h(D_s)+\Gamma(4s)=o(F/K).
-\]
-This contradicts the lower bound for the law constructed from $y$.
+This gives \eqref{eq:order-lower} on taking logarithms. An order $2\Le t\Le K$ would force $-\log p_t\Ge cF/t\Ge cF/K$, contradicting the assumed error bound.
 \end{proof}
 \fi
 
@@ -755,7 +686,7 @@ Suppose we have an upper bound such as \eqref{eq:pair-orders}. We seek a single 
 
 % PP Pseudo-Proofs/14_orders/4_retained.md#14_orders/4_retained::prop::retained
 \begin{proposition}\label{prop:14-4-retained}
-Let $W\to\infty$ through integers. Let $(V_s)$ be increasing balls in a finite group $Q$, and suppose
+Let $W\to\infty$ through integers. For increasing balls $(V_s)$ in a finite group $Q$, suppose
 \[
  A=V_1,\qquad F=\log |A|,\qquad W^2=o(F),\qquad
  \log|V_{W^{300}}|=F+o(F).
@@ -769,7 +700,7 @@ Let $\pi:V_{W^{22}}\to\mathrm U(d_1)$ preserve the identity and inversion. Suppo
                   &&(1\ne z\in V_2).
  \end{aligned}
 \]
-Let $\nu$ be the law of $U^{-1}U'$ for independent uniform $U,U'$ on $A$. For each integer $t\Ge1$ and each $1\ne x\in V_2$ put
+Let $\nu$ be the law of $U^{-1}U'$ for independent uniform $U,U'$ on $A$. For any integer $t\Ge1$ and $1\ne x\in V_2$ put
 \[
  p_t=\Pr(\operatorname{ord}(U^{-1}U')=t),\qquad
  \Gamma(x)=\log|C_Q(x)\cap V_{\lceil W^9\rceil}|.
@@ -789,21 +720,14 @@ In particular, if $p_t\Le\exp(-cF/t)$ throughout $2\Le t\Le W$ for a fixed $c>0$
 \]
 \end{proposition}
 \begin{proof}
-\textup{(1)}\enspace \emph{Choice of sets and error scale.} We verify \eqref{eq:slow-volume} and \eqref{eq:vector-error} with $w=w_1$, $H=F$, $L=W^{22}$, $a_0=d_1$ and the stated $n$. Indeed $w_1^2=o(F)$, $n\Ge\lceil w_1^2\rceil$ and $20n^2\Le W^{22}$ eventually, and the volume estimate at $W^{300}$ implies the one at $L$ by monotonicity. The normalized error bound applies to vectors of bounded density by Definition~\ref{def:8-1-density}.
+\textup{(1)}\enspace \emph{The test sets.} In \eqref{eq:slow-volume} and \eqref{eq:vector-error} take $w=w_1$, $H=F$, $L=W^{22}$, $a_0=d_1$ and the stated $n$. Indeed $w_1^2=o(F)$, $n\Ge\lceil w_1^2\rceil$ and $20n^2\Le L\Le W^{300}$ eventually. The volume bound follows by monotonicity and the vector bound by Definition~\ref{def:8-1-density}.
 
-With the chosen $b$ take $r$ and $D=V_r$ by the second minimization defining \eqref{eq:test-sets}. The kernel and retained set $\mathcal X$ are exactly those of the statement, since \eqref{eq:difference-kernel} and \eqref{eq:retained-differences} are independent of $D$. The estimate in Lemma~\ref{lem:8-1-kernel-bounds} gives
+Choose $D=V_r$ by the second minimization in \eqref{eq:test-sets}. Neither the kernel \eqref{eq:difference-kernel} nor the retained set $\mathcal X$ in \eqref{eq:retained-differences} depends on $D$. By Lemma~\ref{lem:8-1-kernel-bounds},
 \[
- 0\Le\log M_1\Le\log(M_1 M_2)=o(F/n)=o(F/W^7),
+ 0\Le\log M_1\Le\log(M_1 M_2)=o(F/n)=o(F/W^7).
 \]
-without using any centralizer bound.
 
-\noindent\textup{(2)}\enspace \emph{Dimension obstruction for the retained set.} We have $2b\Le 4n-2\Le\lceil W^9\rceil$ eventually. Thus $BB^{-1}\subseteq V_{\lceil W^9\rceil}$ and $\log c_B(x)\Le\Gamma(x)$ for every $x\in\mathcal X$. If along a subsequence the maximum of $\Gamma$ over $\mathcal X$, taken as zero for an empty set, were $o(F/W)$, we would have
-\[
- \max_{x\in\mathcal X}\log c_B(x)=o(F/w_1),
-\]
-since $w_1/W\Le C$. This gives \eqref{eq:test-fibres} on that subsequence. The state $I/d_1$ has density one and the fixed coefficient gap on $\mathcal X\subseteq V_2\setminus\{1\}$. Part~2 of Proposition~\ref{prop:133-detection} contradicts $w_1=\log(2d_1)$. This uses no bound on the centralizers of the discarded differences.
-
-Hence the maximum is bounded below by a positive multiple of $F/W$. The multiple can depend just on $\alpha,C$. Indeed, otherwise one could choose instances with the ratio of the maximum to $F/W$ tending to zero while $W,w_1\to\infty$ and both $W^2/F$ and $\log(|V_{W^{300}}|/|V_1|)/F$ tend to zero. This would give the same contradiction. In particular the retained set is eventually nonempty.
+\noindent\textup{(2)}\enspace \emph{The retained set.} Since $2b\Le4n-2\Le W^9$, we have $BB^{-1}\subseteq V_{W^9}$ and $\log c_B(x)\Le\Gamma(x)$ for every retained $x$. We claim that $\max_{x\in\mathcal X}\Gamma(x)\gg_{\alpha,C}F/W$, taking an empty maximum to be zero. Otherwise we could choose instances with $W,w_1\to\infty$, $W^2/F\to0$ and $h(V_{W^{300}})/F\to1$ for which this maximum is $o(F/W)$. Since $w_1\Le CW$, this gives \eqref{eq:test-fibres} on $\mathcal X$. The state $I/d_1$ has density one and the required coefficient gap on $\mathcal X\subseteq V_2\setminus\{1\}$. Part~2 of Proposition~\ref{prop:133-detection} contradicts $w_1=\log(2d_1)$. In particular $\mathcal X$ is eventually nonempty.
 
 \noindent\textup{(3)}\enspace \emph{Returning to the original probability.} Fix a maximizing $x$ and let $t=\operatorname{ord}x$. Every conjugate has order $t$. Part~2 of Lemma~\ref{lem:52-three-sets} applied to the set of all elements of order $t$ yields
 \[
@@ -811,7 +735,7 @@ Hence the maximum is bounded below by a positive multiple of $F/W$. The multiple
      = M_1\sum_{g\in B}\nu(g^{-1}xg)
      \Le M_1 c_B(x)p_t\Le M_1 e^{\Gamma(x)}p_t.
 \]
-This proves the claimed probability bound with the unconditional law $\nu$. Under the additional order hypothesis, if $2\Le t\Le W$ then
+This proves the bound for the original law $\nu$. Under the additional hypothesis, for $2\Le t\Le W$ we get
 \[
  \Gamma(x)\Ge cF/t-\log(2M_1)\Ge cF/(2t),
 \]

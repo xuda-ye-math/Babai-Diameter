@@ -50,7 +50,7 @@ For an ensemble on an $n$-dimensional space and a fixed channel,
 The same comparison holds conditionally when the channel may depend on the given label and is fixed on each conditional ensemble.
 \end{lemma}
 \begin{proof}
-\emph{Measurements and trace norm.} In two copies of the outcome space with orthonormal bases $e_j$ use the isometry
+\emph{Measurements and trace norm.} With orthonormal basis $e_j$ in both outcome spaces, use the isometry
 \[
  v\longmapsto\sum_j e_j\otimes e_j\otimes E_j^{1/2}v.
 \]
@@ -92,29 +92,6 @@ Relative entropy is unchanged by simultaneous isometric embeddings, by evaluatin
 \noindent\emph{Ensembles.} Each positive-weight $\theta_z$ has support in the support of $\theta$. Expanding \eqref{eq:information} and using linearity of the second trace term gives the identity in \eqref{eq:processing}, so averaging the channel inequality gives data processing. The spectral entropy of any state lies between zero and $\log n$, the upper bound following also from $D(\theta\Vert I/n)\Ge0$. Applying the argument at each value of the given label and averaging proves the conditional assertion.
 \end{proof}
 
-% PP Pseudo-Proofs/13_charges/1_channels.md#13_charges/1_channels::lem::binary
-\begin{lemma}\label{lem:13-1-binary}
-Let $\theta=\mathbb E_z\theta_z$ and $\chi=\chi(z\mapsto\theta_z)$.
-\begin{enumerate}
-\item Every self-adjoint contraction $T$ satisfies
-\[
- \mathbb E_z\bigl|\operatorname{tr}\bigl(T(\theta_z-\theta)\bigr)\bigr|^2
-              \Le 2\chi.
-\]
-\item For a fair choice of states $\theta_C,\theta_D$ let $p_C,p_D$ be the probabilities of one fixed event in a common measurement. Then $p_D\Le8\chi+4p_C$.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-\emph{Quadratic bound.} For binary laws with first probabilities $p,q$ write their relative entropy as $D_2(p\Vert q)$. For $0<q<1$ it vanishes with its first derivative at $p=q$ and has second derivative $1/p+1/(1-p)\Ge4$ in $0<p<1$. Thus $D_2(p\Vert q)\Ge2(p-q)^2$, including endpoints by continuity or the support rule. Apply \eqref{eq:processing} to the effects $(I\pm T)/2$. The first probabilities differ by $\operatorname{tr}(T(\theta_z-\theta))/2$, giving the result on averaging.
-
-\noindent\emph{A rare event.} Set $q=(p_C+p_D)/2$. Combine the effects into a binary test. Each conditional binary law is supported on the support of their mean. By \eqref{eq:8-entropy-root} and \eqref{eq:processing},
-\[
- (\sqrt{p_C}-\sqrt q)^2\Le D_2(p_C\Vert q)
- \Le D_2(p_C\Vert q)+D_2(p_D\Vert q)\Le2\chi.
-\]
-Hence $q\Le2p_C+4\chi$, giving $p_D\Le2q\Le4p_C+8\chi$.
-\end{proof}
-
 % PP Pseudo-Proofs/13_charges/1_channels.md#13_charges/1_channels::lem::continuity
 \begin{lemma}\label{lem:13-1-continuity}
 Let $A,B$ be states supported in a common space of dimension $n$, with $\norm{A},\norm{B}\Le M$ and $\norm{A-B}_1\Le\delta\Le1$. Then
@@ -140,7 +117,7 @@ Write $a_j,b_j$ for the diagonals of $A,B$ in an eigenbasis of $A$. The diagonal
 The penultimate inequality uses concavity and the last uses $u\Le\delta\Le1\Le nM$. Interchange the states to obtain the absolute bound. Taking $M=1$ gives the coarser estimate since $\log n\Le n-1$. Mean states also differ by at most $\delta$ in trace norm by convexity. Apply the coarser estimate to them and to every corresponding pair, then use the definition of \hyperref[def:13-1-channel]{information}.
 \end{proof}
 
-There are two different orders in which we shall reveal the random choices. In each order we want to remove all the known factors by a single multiplication on the left. This accounts for the adjoint in the second ensemble below.
+We reveal the random choices in two orders. In each we remove all known factors by one left multiplication. This explains the adjoint in the second ensemble.
 
 % PP Pseudo-Proofs/13_charges/1_channels.md#13_charges/1_channels::def::products
 \begin{definition}\label{def:13-1-products}
@@ -191,7 +168,7 @@ The vectorization in Definition~\ref{def:13-1-products} gives
  |XU\rangle=(X\otimes I)|U\rangle,\qquad
  |UX\rangle=(I\otimes X^{\mathsf T})|U\rangle.
 \]
-Independence implies that at fixed $\alpha_i=a$ the conditional state $J(X_{ia}M_i)$ is a unitary conjugate of $J(M_i)$, and at fixed $g_i=g$ the state $J(Z_{i+1}G_i(g))$ is a unitary conjugate of $J(Z_{i+1})$. Their averages are $J(M_{i+1})$ and $J(Z_i)$.
+By independence, at fixed $\alpha_i=a$ the state $J(X_{ia}M_i)$ is a unitary conjugate of $J(M_i)$, and at fixed $g_i=g$ the state $J(Z_{i+1}G_i(g))$ is a unitary conjugate of $J(Z_{i+1})$. Their averages are $J(M_{i+1})$ and $J(Z_i)$.
 
 Conjugating a matrix entrywise conjugates its vector coordinates, and taking its adjoint also interchanges the two indices. These transformations preserve the spectra of the conditional states and of the averages. We use the transformed vectors as input states throughout. Thus the two information quantities are exactly the displayed entropy differences. By Lemma~\ref{lem:13-1-processing} they are nonnegative. The sums telescope from pure states to states on spaces of dimension $d^2$, giving the two bounds.
 
@@ -204,7 +181,7 @@ Their inverses act by known unitaries on the first factors of the matrix vectors
 \[
  J(\overline{X_{ia}M_i})\otimes J((Z_{i+1}G_i(g))^*).
 \]
-The average over $a,g$ is also a tensor product, by their independence. Entropy adds on tensor products by multiplying eigenvalues. The conditional information is therefore the sum of the increments for every value of the given choices. The sums above use the two telescoping identities even though the given choices vary with $i$.
+By independence the average over $a,g$ is also a tensor product. Entropy adds on tensor products by multiplying eigenvalues. Thus the conditional information is the sum of the increments for every value of the given choices. The sums above use the two telescoping identities even though the given choices vary with $i$.
 \end{proof}
 
 % PP Pseudo-Proofs/13_charges/1_channels.md#13_charges/1_channels::lem::marginal
@@ -220,7 +197,7 @@ Diagonalize $\Xi=\sum_j p_j v_j v_j^*$ with orthonormal $v_j$. Adjoin a register
 
 The map $\bar e_l\mapsto w_l$ is an isometry from $B$ to $F\otimes E$. Applying it on the second register of the vector $|U\rangle=d^{-1/2}\sum_l Ue_l\otimes\bar e_l$ gives $(U\otimes I_{F\otimes E})\xi$. Tracing out $E$ gives the required channel, independent of $U$.
 
-For the last assertion, write the vector in product bases as a coefficient matrix $C$. The two marginals are $CC^*$ and the transpose of $C^*C$. Their nonzero eigenvalues are precisely the squares of the nonzero singular values of $C$.
+For the last assertion, represent the vector in product bases by a matrix $C$. The two marginals are $CC^*$ and the transpose of $C^*C$. Their nonzero eigenvalues are the squared nonzero singular values of $C$.
 \end{proof}
 
 % PP Pseudo-Proofs/13_charges/1_channels.md#13_charges/1_channels::lem::suffix
@@ -327,7 +304,7 @@ The final trivial group just encodes an empty suffix. At position $i$ fix $k_i\G
   \max_i k_i=P^{o(1)}.
  \end{gathered}
 \end{equation}
-The first commutator condition means that each commutator with an element of $H_{i+1}$ lies in $N_i$. At each position take a law on $u\in D_i\cap B_{P^{600000}}$ giving the following state on $A\otimes B$ and bound, with $A=\mathbb C^d$ and $B=\overline A$.
+By the first commutator condition, each commutator with an element of $H_{i+1}$ lies in $N_i$. At each position choose a law on $u\in D_i\cap B_{P^{600000}}$ giving the following state on $A\otimes B$ and bound, with $A=\mathbb C^d$ and $B=\overline A$.
 \begin{equation}\label{eq:ordered-state}
  \rho_i=\mathbb E_u|\pi_*(u)\rangle\langle\pi_*(u)|,\qquad
  \norm{L_h\rho_i L_h^*-\rho_i}_1\Le P^{-50}
@@ -340,7 +317,7 @@ With these data fixed, use the two random products in \eqref{eq:random-products}
 
 When discussing position $i$, omit its subscript on $k,\rho,x_a,y_e,X_a$. Take $Y_e=\pi_*(y_e)$ and use Definition~\ref{def:13-2-coherent} with $G_0=G_i$. The independent classical index $\alpha_i$ selects a matrix in the random product. All $k$ indices occur together in $V$ in \eqref{eq:coherent-maps}.
 
-We first bound the excess of $S(\Omega)$ over $\log d$ in \eqref{eq:coherent-state}. Its comparison with the first product uses exact commutation in the original group. The comparison for the second product will only require commutation modulo $N_i$.
+We first bound the excess of $S(\Omega)$ over $\log d$ in \eqref{eq:coherent-state}. Comparison with the first product uses exact commutation in the original group. For the second product we need only commutation modulo $N_i$.
 
 % PP Pseudo-Proofs/13_charges/2_labels.md#13_charges/2_labels::lem::prefix
 \begin{lemma}\label{lem:13-2-prefix}
@@ -386,7 +363,7 @@ since the two orders have length at most $P^{100}+P^{600000}$. Commuting through
      &\Le4s^2\epsilon^2.
  \end{aligned}
 \]
-Here $d^{-1}\norm{T}_2^2\Le\norm{T}^2$. Taking pure state projections costs at most twice the vector difference by \eqref{eq:vector-trace}. Taking the partial trace over $A$ contracts trace norm by Lemma~\ref{lem:13-1-processing}, and removes the conjugation on $A$. We obtain
+Here $d^{-1}\norm{T}_2^2\Le\norm{T}^2$. Taking pure state projections costs at most twice the vector difference by \eqref{eq:vector-trace}. Partial trace over $A$ contracts trace norm by Lemma~\ref{lem:13-1-processing} and removes the conjugation on $A$. Thus
 \[
  \norm{(\bar M_i\otimes I_F)\Theta(\bar M_i^*\otimes I_F)-\Theta}_1
             \Le4s\epsilon.
@@ -420,7 +397,7 @@ Use the original group word $h=g_s\cdots g_{i+1}$, with $h=1$ for the empty suff
  h\in H_{i+1},\qquad |h|\Le s P^{110}\Le P^{112},\qquad
  \norm{Z_{i+1}-U}\Le s\epsilon,\qquad U=\pi_*(h).
 \]
-Indeed $s=O(W)$ satisfies the length bound by Lemma~\ref{lem:10-1-slack}, and the product rule for $\pi_*$ applies at each prefix.
+Here $s=O(W)$ meets the length bound by Lemma~\ref{lem:10-1-slack}, and the product rule for $\pi_*$ holds at each prefix.
 
 By the first commutator condition in \eqref{eq:ordered-commutation}, for every $a$ the elements $hx_a,x_a h$ agree modulo $N_i$, the kernel of the conjugation action of $H_i$ on $D_i$. They therefore act identically on each $u$ in the support of the law defining $\rho$. Consider the two words
 \[
@@ -455,7 +432,7 @@ The preceding estimates give upper bounds for the two entropy increases. For a l
 
 % PP Pseudo-Proofs/13_charges/2_labels.md#13_charges/2_labels::lem::weighted
 \begin{lemma}\label{lem:13-2-weighted}
-At a position suppose that a single state $\sigma$ on $A\otimes B$ and a positive semidefinite $E$ satisfy, for $C\Ge1$,
+At a fixed position let one state $\sigma$ on $A\otimes B$ and a positive semidefinite $E$ satisfy, for $C\Ge1$,
 \[
  \sigma\preceq C\rho+E,\qquad
  |\operatorname{tr}(\sigma W_{e,ba}^* W_{e',ba})|
@@ -468,7 +445,7 @@ If $S(\bar\Omega)-\log d\Le\eta\log k$ for $\eta\Ge0$, then
 \]
 \end{lemma}
 \begin{proof}
-\emph{Mass above the spectral cut.} By Lemma~\ref{lem:13-2-prefix} we have $\Omega\preceq I/d$. Apply Lemma~\ref{lem:13-1-cut} to $H_i$ with the law of $g_i$ chosen by Lemma~\ref{lem:13-1-translation}, so $G_0=\pi_*(g_i)$ in Definition~\ref{def:13-2-coherent}. The resulting positive contraction $Q'$ on $L\otimes A$ satisfies
+\emph{Mass above the spectral cut.} Lemma~\ref{lem:13-2-prefix} gives $\Omega\preceq I/d$. Apply Lemma~\ref{lem:13-1-cut} to $H_i$ with the law of $g_i$ from Lemma~\ref{lem:13-1-translation}, so $G_0=\pi_*(g_i)$ in Definition~\ref{def:13-2-coherent}. The positive contraction $Q'$ on $L\otimes A$ satisfies
 \[
  \operatorname{tr}Q'\Le d\sqrt k,\qquad
  \operatorname{tr}(Q'\Omega)\Ge1-2\eta,\qquad
@@ -482,7 +459,7 @@ Put $T=Q'\otimes I_B$ and $A_e=V_e^*TV_e$. Each $A_e$ is a positive contraction.
 \]
 These identities follow from the action on matrix vectors and the partial trace. Since $T$ acts trivially on $B$, conjugation by $I_L\otimes B_e$ changes $T$ in norm by at most $P^{-5}$. Conjugation by $B_e$ changes $\rho$ in trace norm by at most $P^{-50}$ by \eqref{eq:ordered-state}, since $|y_e|\Le P^{100}$.
 
-A trace against a state has modulus at most the operator norm of the test. Testing a difference of states against a contraction costs at most its trace norm, by \hyperref[lem:20-1-measurement]{duality}. Since $V$ is isometric, the two changes together give
+The operator norm bounds the modulus of any state expectation. Testing a difference of states against a contraction costs at most its trace norm, by \hyperref[lem:20-1-measurement]{duality}. Since $V$ is isometric, the two changes give
 \[
  \begin{aligned}
  \operatorname{tr}(\rho A_e)
@@ -586,7 +563,7 @@ An empty maximum is zero. A family consists of $k$ distinct elements $\bar x_a\i
  V_{w^6}\subseteq q(H\cap B_{P^{100}}),\qquad
  h(V_{1/10})>\Gamma+4\log k.
 \end{equation}
-In particular the element conditions hold for $1,x,\ldots,x^{k-1}$ if $x\in V_{1/(10k)}$, $\operatorname{ord}(x)\Ge k$ and $T\subseteq C_Q(x)$. Indeed products of at most $k$ copies lie in $V_{1/10}$, and no positive difference of two exponents reaches the order. This allows $\operatorname{ord}(x)=k$. One may also check membership of the powers in $V_{1/10}$ directly. The inclusion and size conditions on the balls are still required.
+If $x\in V_{1/(10k)}$, $\operatorname{ord}(x)\Ge k$ and $T\subseteq C_Q(x)$, then $1,x,\ldots,x^{k-1}$ are distinct elements of $V_{1/10}$ centralizing $T$, even when $\operatorname{ord}(x)=k$. The two conditions on the balls remain to be checked.
 \end{definition}
 
 % PP Pseudo-Proofs/13_charges/3_powers.md#13_charges/3_powers::lem::supply
@@ -666,29 +643,22 @@ On indices with nonempty lists suppose
                        \quad\text{uniformly for }i\Le s.
  \end{gathered}
 \]
-Then for all sufficiently large indices,
-\[
- \sum_{i=1}^s\log k_i=O(W).
-\]
-This includes families of powers of a single element at each position. The containment of the next subgroup allows intermediate subgroups to be skipped.
+Then $\sum_{i=1}^s\log k_i=O(W)$. The nesting condition allows us to skip intermediate subgroups.
 \end{proposition}
 \begin{proof}
-\emph{The two commutation conditions.} Discard empty lists, for which the assertion is immediate. Fix the entire list before any products are sampled. Choose representatives $x_{ia}\in H_i\cap B_{P^{100}}$ as allowed by Definition~\ref{def:13-3-family}. For each $i<s$ every element of the actual table $T_i$ commutes with every $\bar x_{ia}$, hence so does its generated subgroup. Pulling back and using \eqref{eq:family-order} gives
+\emph{The two commutation conditions.} Fix a nonempty list before sampling. Take representatives $x_{ia}\in H_i\cap B_{P^{100}}$ as in Definition~\ref{def:13-3-family}. Since $\bar x_{ia}$ centralizes $T_i$, \eqref{eq:family-order} gives
 \[
- [x_{ia},q_i^{-1}(\langle T_i\rangle)]\subseteq N_i,\qquad
- [x_{ia},H_{i+1}]\subseteq N_i.
+ [x_{ia},H_{i+1}]\subseteq [x_{ia},q_i^{-1}(\langle T_i\rangle)]\subseteq N_i,
 \]
-For the last position set $H_{s+1}=1$ for this comparison only. The groups are nested, so for $j<i$ we have $H_i\Le H_{j+1}$ and $D_i\Le D_j$ by Lemma~\ref{lem:11-1-functoriality}. We know $[x_{ja},D_i]\subseteq N_j$. The group $D_i$ is perfect, so Lemma~\ref{lem:11-1-centralizers} in $H_j$ gives $[x_{ja},D_i]=1$. Thus the earlier labels commute with the later residuals in the original group. The suffix comparison also has the full relation modulo $N_i$ with $H_{i+1}$.
+where we put $H_{s+1}=1$. For $j<i$ we have $H_i\Le H_{j+1}$ and $D_i\Le D_j$ by Lemma~\ref{lem:11-1-functoriality}. Thus $[x_{ja},D_i]\subseteq N_j$. Since $D_i$ is perfect, Lemma~\ref{lem:11-1-centralizers} in $H_j$ gives $[x_{ja},D_i]=1$ in the original group.
 
 \noindent\emph{States and uniform estimates.} At each position Lemma~\ref{lem:11-2-ensemble} supplies $\rho_i$ from elements of $D_i$ of original length at most $P^{600000}$. Its conjugation error at lengths up to $P^{112}$ in $H_i$ is at most $P^{-300000}\Le P^{-50}$, since $P^{112}<3u_0$. Choose the conjugators and $\sigma_i$ by Lemma~\ref{lem:13-3-supply} using this same $\rho_i$.
 
-These conclusions hold simultaneously for all positions eventually. Indeed, if the assertion failed on a sequence of lists, one could select a failing position on each of those lists. The uniform hypotheses would then give a sequence satisfying every limit in Lemma~\ref{lem:13-3-supply}, a contradiction. The constant $C$ depends only on the common absolute gap and $\max_i\operatorname{tr}E_i\Le Cd^{-4}=o(1)$ since $d\Ge W^{10}$.
+These choices work simultaneously for all positions eventually. Otherwise a failing position on each of a subsequence of lists would satisfy every limit in Lemma~\ref{lem:13-3-supply}, a contradiction. The constant $C$ depends only on the common absolute gap, and $\max_i\operatorname{tr}E_i\Le Cd^{-4}=o(1)$ since $d\Ge W^{10}$.
 
-\noindent\emph{Summation.} The data satisfy \eqref{eq:ordered-subgroups}--\eqref{eq:ordered-state}. The independent products use the same original $d$-dimensional space even though the dimensions of the quotient models may vary. By \eqref{eq:label-sum},
+\noindent\emph{Summation.} The two products act on the same original space, regardless of the quotient dimensions. Thus \eqref{eq:ordered-subgroups}--\eqref{eq:ordered-state} hold. By \eqref{eq:label-sum} and $d\Le Y^2=2^{2W}$ from \eqref{eq:original-data} and \eqref{eq:sizes},
 \[
- \sum_{i=1}^s\log k_i\Le80C\log d
-     \Le160C W\log 2,
+ \sum_{i=1}^s\log k_i\Le80C\log d\Le160C W\log 2.\qedhere
 \]
-using $d\Le Y^2$ and $Y=2^W$ from \eqref{eq:original-data} and \eqref{eq:sizes}. This proves the assertion.
 \end{proof}
 \fi

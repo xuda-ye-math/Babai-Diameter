@@ -89,33 +89,4 @@ theorem alphabet_subset (unit : 1 ∈ B) (inv : ∀ b ∈ B, b⁻¹ ∈ B) (sub 
   · exact sub h
   · exact inv_inv x ▸ inv _ (sub h)
 
-structure Auxiliary (V : BallSystem G) (S : Finset G) (R X : ℝ) (A : Finset G) : Prop where
-  sub : A ⊆ V.sets R
-  admissible : Admissible A
-  core : ∃ B : Finset G, B ⊆ S ∧ B ⊆ A ∧ Admissible B
-  small : (A.card : ℝ) ≤ 20 * X
-  covers : V.sets R ⊆ ball A (⌈4 * X⌉₊ : ℝ)
-
-theorem auxiliary_exists [Finite G] (V : BallSystem G) (size : log (Nat.card G) ≤ X)
-    (xp : 1 ≤ X) (adm : Admissible S) (steps : S ⊆ V.sets 1) {R : ℝ} (rp : 1 ≤ R) :
-    ∃ A : Finset G, Auxiliary V S R X A := by
-  classical
-  obtain ⟨B,bs,bn,bc⟩ := sparse_cover size S
-  obtain ⟨C,cs,cn,cc⟩ := sparse_cover size (V.sets R)
-  have gen := closure_of_cover (by linarith : 0 ≤ 4*X) bc adm.generates
-  have sub : (B ∪ C) ⊆ V.sets R := union_subset (bs.trans (steps.trans (V.mono rp))) cs
-  have ad (T : Finset G) (inc : B ⊆ T) : Admissible (alphabet T) := by
-    refine ⟨one_alphabet _, fun _ ht => inv_alphabet.mpr ht, top_unique ?_⟩
-    rw [← gen]
-    exact Subgroup.closure_mono (Finset.coe_subset.mpr (fun _ h => letters (inc h)))
-  refine ⟨alphabet (B ∪ C), alphabet_subset (V.one (by linarith)) (fun _ => V.inv) sub,
-    ad _ subset_union_left, ⟨alphabet B, alphabet_subset adm.unit adm.inv bs,
-      alphabet_mono subset_union_left, ad B (Subset.refl _)⟩, ?_, ?_⟩
-  · have upper : ((alphabet (B ∪ C)).card : ℝ) ≤ 1 + 2 * ((B.card : ℝ) + C.card) := by
-      exact_mod_cast (alphabet_card (B ∪ C)).trans
-        (Nat.add_le_add_left (Nat.mul_le_mul_left 2 (card_union_le _ _)) _)
-    linarith
-  · exact cc.trans ((ball_mono_set (show C ⊆ alphabet (B ∪ C) from
-      fun _ h => letters (mem_union_right _ h))).trans (ball_mono (Nat.le_ceil _)))
-
 end BabaiDiameter

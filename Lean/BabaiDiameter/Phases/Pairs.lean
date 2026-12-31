@@ -42,11 +42,6 @@ theorem mul_left (h : Action V s Y L M e π) (q : Pair V s Y L π z y) :
     ⁅x*z,y⁆ = ⁅z,y⁆ * ⁅x,y⁆ := by
   rw [commutatorElement_mul_left_eq_conj_mul,q.central h p.left,mul_inv_cancel_right]
 
-theorem mul_right (h : Action V s Y L M e π) (q : Pair V s Y L π x z) :
-    ⁅x,y*z⁆ = ⁅x,y⁆ * ⁅x,z⁆ := by
-  rw [commutatorElement_mul_right_eq_mul_conj,mul_assoc ⁅x,y⁆ y,q.central h p.right,
-    ← mul_assoc,mul_inv_cancel_right]
-
 theorem inv_left (h : Action V s Y L M e π) : ⁅x⁻¹,y⁆ = ⁅y,x⁆ := by
   rw [commutatorElement_inv_left,mul_assoc,← p.swap.central h p.left,inv_mul_cancel_left]
 

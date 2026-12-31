@@ -14,9 +14,10 @@ cache = math/out
 target = 'Verification.GlobalAudit'
 expected = dict(Cli=3, batteries=187, Qq=14, aesop=132, proofwidgets=16, plausible=13,
                 importGraph=38, LeanSearchClient=4, growthgap=247, powergap=2180,
-                diameter=333, MarotiOrdersOfPrimitiveGroups=18, cfsg=1854, **{'tau-ceti':1181}, BabaiDiameter=875, Verification=1)
+                diameter=333, MarotiOrdersOfPrimitiveGroups=18, cfsg=1854, **{'tau-ceti':1181}, BabaiDiameter=1777, Verification=1)
 math_count = 8713
-audit_count = 11
+audit_count = 40
+required_results = 20
 inventory = P('.lake/build/inventory.json')
 def package_dir(key):
     return 'tau-ceti' if key == 'TauCeti' else key
@@ -24,7 +25,7 @@ def package_dir(key):
 total = sum(expected.values())
 mathrev = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
 leanrev = '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
-sources_sha = 'be602a18360af9d4595b2928a351bed7aebcf9d10050031bc14185f833fd8276'
+sources_sha = '407404aa730a3737554e1b1c8770b32d4629db7789ccc422286342f0257e5589'
 cache_sha = 'e1ea14ab587cb7433f965c330cda5e69ba97a214a73d5f1c55c1e1b051691a6c'
 gib = 1024**3
 env = {k:v for k,v in os.environ.items() if not k.startswith(('LEAN','ELAN_','LAKE','LD_'))}
@@ -57,7 +58,9 @@ def files(path):
     for f in path.rglob('*'):
         require(not f.is_symlink() and (f.is_file() or f.is_dir()),f'Bad path {f}')
         require(f.name != '.git',f'Nested checkout {f}')
-        if f.is_file(): result.add(f)
+        if f.is_file():
+            require(f.stat().st_nlink==1, f'Linked input or product {f}')
+            result.add(f)
     return result
 
 def closure(graph,heads):
@@ -111,9 +114,18 @@ def check(clean):
     require(not any(p.is_symlink() for p in math.parents),'Linked cache parent')
     visible = {P(p) for p in run('git','ls-files','-z','--cached','--others',
                '--exclude-standard','--','.').split('\0') if p}
+    # An unstaged removal appears in --cached. Audit the files in this working tree.
+    removed = {P(p) for p in run('git','ls-files','-z','--deleted','--','.').split('\0') if p}
+    visible -= removed
     metadata = {P(p) for p in ('lean-toolchain','lakefile.toml','lake-manifest.json','.gitignore')}
     for d in ('External','BabaiDiameter','Verification'): metadata |= files(P(d))
     require(metadata <= visible, f'Files missing from Git: {list(metadata-visible)[:3]}')
+    require(visible <= metadata|{log},'Unexpected Git inputs')
+    ignores=sp.run(['git','check-ignore','--no-index','-z','--stdin'],env=env,text=True,
+                   input=''.join(str(p)+'\0' for p in sorted(metadata|{log})),stdout=sp.PIPE)
+    require(ignores.returncode==1 and not ignores.stdout, f'Ignored input: {ignores.stdout[:300]}')
+    require(all(p.is_file() and not p.is_symlink() and p.stat().st_nlink==1
+                for p in metadata | ({log} if log.exists() else set())), 'Invalid file type or link')
     require(all(not p.is_symlink() and not any(s.startswith('.') for s in p.parts)
                 for p in metadata-{P('.gitignore')}),'Hidden or linked source file')
     require({p for p in visible if p.suffix=='.lean'}=={p for p in metadata if p.suffix=='.lean'},
@@ -194,7 +206,9 @@ def check(clean):
     for k in expected:
         path = P('External')/k/'lakefile.toml'
         print('Source',k,counts[k],path.read_text().splitlines()[0] if path.exists() else 'local')
-    print('Compiler',run(lean,'--version'))
+    print('Compiler',run(lean,'--version'), 'revision',leanrev)
+    print('Compiled source closure',total,'modules including',len(prereqs),'Mathlib prerequisites.')
+    print('Classification input TauCeti.ClassificationStatement.{0} is a hypothesis. No classification proof or GI import.')
     print('PowerGap: -s262144 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000. PowerGap proof sources unchanged.')
     print('Pinned Mathlib cache:',mathrev,counts['mathlib'],'modules. The classification is an explicit proposition.')
     print('Checked both import graphs. Cli is checked with the other prerequisites and stays outside the theorem imports.',flush=True)
@@ -288,22 +302,37 @@ def seal_products(products,keys):
     return hashlib.sha256(inventory.read_bytes()).hexdigest()
 
 def audit_message(t):
+    """Match the exact theorem names, not only the number of messages."""
     local = expected['BabaiDiameter']
     external = total-local-1
-    require(f'Global dependency audit passed for {audit_count} named theorems.' in t and
-            t.count('depends on axioms')==audit_count and
-            f'Module coverage {local} local {external} external {math_count} Mathlib' in t and
-            'Logical declarations ' in t and
-            'BabaiDiameter.main depends on axioms' in t and
-            'BabaiDiameter.diameter depends on axioms' in t and
-            'BabaiDiameter.words depends on axioms' in t and
-            'BabaiDiameter.explicit_diameter depends on axioms' in t,
-            'Incomplete axiom or module audit')
+    script = P('Verification/GlobalAudit.lean').read_text()
+    focus = re.findall(r'``([\w.]+)',script[script.index('let endpoints :='):script.index('let focus :=')])
+    entries = re.findall(r'^(\S+) depends on axioms \[([^\]\n]*)\]$',t,re.M)
+    must = {'BabaiDiameter.LogLog.'+s for s in (
+        'main','diameter','words','log_diameter','power','max_diameter','theorem_one',
+        'proposition_one','explicit_diameter','explicit_witnesses','classification_literal_iff',
+        'literal_target','diameter_iff_indexed','uniform_iff_maximum')}
+    require(len(focus)==len(set(focus))==audit_count and must<=set(focus) and
+            [n for n,_ in entries]==focus and t.count('depends on axioms')==audit_count,
+            'Incorrect theorem inventory in audit')
+    for n,axs in entries:
+        require(all(x in ('propext','Classical.choice','Quot.sound')
+                    for x in axs.split(', ') if x), 'Unexpected axiom in '+n)
+    require(t.count(f'Global dependency audit passed for {audit_count} named theorems.')==1 and
+            t.count(f'Module coverage {local} local {external} external {math_count} Mathlib')==1 and
+            t.count(f'Main proof uses all {required_results} required results across ')==1 and
+            t.count(f'Checked imported module names against sources and all {local} local modules against public proof terms')==1 and
+            len(re.findall(r'^Verified [0-9]+ proof bodies for [0-9]+ theorem names shared across modules$',t,re.M))==1 and
+            t.count('Logical declarations ')==1 and
+            t.count('Executable declarations outside the proof language ')==1,
+            'Incomplete axiom, proof or module audit')
 
 def worker(jobs,seal):
     leaf = P('/sys/fs/cgroup')/P('/proc/self/cgroup').read_text().strip().split('::')[1].lstrip('/')
     cg = leaf.parent
     require(leaf.name=='driver' and (cg/'memory.max').is_file(),'No memory control')
+    require(14*gib<=int((cg/'memory.max').read_text())<=22*gib and
+            (cg/'memory.swap.max').read_text().strip()=='0','Memory budget mismatch')
     (cg/'cgroup.subtree_control').write_text('+memory')
     (leaf/'memory.max').write_text(str(12*gib))
     for i in range(jobs):
@@ -311,6 +340,7 @@ def worker(jobs,seal):
         d.mkdir()
         (d/'memory.max').write_text(str(12*gib))
         (d/'memory.high').write_text(str(10*gib))
+        require(int((d/'memory.max').read_text())==12*gib,'Worker memory limit')
     stamp = digest([driver])
     print('Driver SHA-256',stamp,flush=True)
     info=check(not seal)
@@ -342,12 +372,17 @@ def worker(jobs,seal):
                '-o',arts[0],'-i',arts[1],src[n]]
         r = sp.run(cmd,env=env,text=True,errors='replace',stdout=sp.PIPE,stderr=sp.STDOUT)
         t = r.stdout.rstrip()
-        require(not r.returncode and not re.search(r'declaration uses .sorry.|sorryAx|: error:|\x1b',t),
+        require(not r.returncode and not re.search(
+                r'declaration uses .sorry.|\bsorryAx\b|: error(?:\([^)]*\))?:|\x1b|\r',t),
                 f'{n} exited {r.returncode}\n{t}')
         require(all(f.is_file() and f.stat().st_size for f in arts),'Missing product '+n)
         require(readinfo(arts[1],n)==graph[n],f'Compiled imports differ for {n}')
         if n==target:
-            audit_message(t)
+            try:
+                audit_message(t)
+            except Exception:
+                print(t,flush=True)
+                raise
         return t,arts,digest(arts),time.monotonic()-start
     def stage(group):
         dag = graphlib.TopologicalSorter({n:(graph[n]&names)-done for n in group})
@@ -416,7 +451,7 @@ def worker(jobs,seal):
 
 def launch(seal):
     jobs = 6
-    cap = min(26,available()//gib-13)
+    cap = min(22,available()//gib-14)
     require(cap>=14,'Memory reserve')
     unit = 'babai-diameter-'+str(os.getpid())
     cmd = ['systemd-run','--user','--quiet','--wait','--pipe','--collect','--unit='+unit,
@@ -433,14 +468,15 @@ def launch(seal):
         started = time.monotonic()
         proc = None
         code = 1
-        with log.open('x',buffering=1) as f:
+        with log.open('x',buffering=1,encoding='utf-8') as f:
+            fcntl.fcntl(f,fcntl.F_SETFL,fcntl.fcntl(f,fcntl.F_GETFL)|os.O_APPEND)
             print(now(),f'[0/{total}] START', 'incremental development' if seal else 'clean build',
                   ' '.join(f'{k}={v}' for k,v in expected.items()),file=f)
-            print('Systemd unit',unit,'limits',jobs,'slots, 12 GiB each,',cap,'GiB total, 12 GiB host reserve.',file=f)
+            print('Systemd unit',unit,'limits',jobs,'slots, 12 GiB each,',cap,'GiB total, 12 GiB host reserve, 13 GiB stop threshold.',file=f)
             try:
                 proc = sp.Popen(cmd,stdout=f,stderr=sp.STDOUT)
                 while proc.poll() is None:
-                    require(available()>=12*gib,'Host memory reserve at risk')
+                    require(available()>=13*gib,'Host memory reserve at risk')
                     time.sleep(.4)
                 code = proc.returncode
             except BaseException as e:
@@ -492,7 +528,8 @@ def verify_record():
         rows = re.findall(r'^(\S+) \[(\d+)/(\d+)\] (OK|REUSED) (\S+)', t, re.M)
         _,_,src,graph,modular,names,prereqs,order = info
         first, last = t.splitlines()[0], t.splitlines()[-1]
-        require(f'[0/{total}] START ' in first and not re.search(
+        require(first.endswith(' '.join(f'{k}={v}' for k,v in expected.items())) and
+                f'[0/{total}] START ' in first and not re.search(
             r'(?m)(: error(?:\([^)]*\))?:|^Traceback |^Stopped:|\bsorryAx\b)', t),'Invalid record')
         warnings = [line for line in t.splitlines() if ': warning:' in line]
         require(all(line.startswith('External/') for line in warnings),'Unexpected local warning')
@@ -514,6 +551,11 @@ def verify_record():
                 re.fullmatch(r'\S+ Exit code: 0 elapsed seconds: [0-9]+\.[0-9]+',last),
                 'Unsuccessful or incomplete result')
         audit_message(t)
+        require(t.count('revision '+leanrev)==2 and t.count('Pinned Mathlib cache: '+mathrev)==2 and
+                t.count('Compiled source closure '+str(total)+' modules including '+
+                        str(len(prereqs))+' Mathlib prerequisites.')==2,'Missing input identities')
+        for name,count in expected.items():
+            require(t.count('Source '+name+' '+str(count)+' ')==2,'Missing package identity '+name)
         require('Driver SHA-256 '+digest([driver]) in t and
                 'Sources and configuration SHA-256 '+sources_sha+' Mathlib SHA-256 '+cache_sha in t,
                 'Source identity differs from recorded build')

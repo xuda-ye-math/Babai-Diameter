@@ -1,5 +1,4 @@
 import BabaiDiameter.Transfer.Trace
-import BabaiDiameter.Models.Action
 
 /-! Trace of a unitary on a projection and its movement on that range. -/
 set_option autoImplicit false

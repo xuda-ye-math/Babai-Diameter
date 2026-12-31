@@ -41,5 +41,4 @@ theorem backward {l : ℕ} (endAt : term W l ≤ D)
       exact ih (by omega)
   simpa using h l le_rfl
 
-
 end BabaiDiameter.Layers

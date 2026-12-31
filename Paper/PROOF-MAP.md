@@ -2,14 +2,14 @@
 
 [结构与审读记录](WRITING-PLAN.md) · [论文入口](main.tex) · [证明源](../Pseudo-Proofs/README.md)
 
-从 [PP 22·5](../Pseudo-Proofs/22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main) 回溯，92 个编号文件中用到 92 个，395 个数学条目中用到 395 个。文献与证明内的公式不单列。
+从 [PP 22·5](../Pseudo-Proofs/22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main) 回溯，92 个编号文件中用到 92 个，394 个数学条目中用到 394 个。文献与证明内的公式不单列。
 
 | 结果 | 陈述位置 | 证明位置 | PP |
 | --- | --- | --- | --- |
 | 交错群命题 | [陈述](chapters/01-introduction.tex#L15) | [证明](chapters/06-diameter.tex#L9) | [5·1](../Pseudo-Proofs/5_diameter/1_bounds.md#5_diameter/1_bounds::prop::alternating) |
-| 主定理 | [陈述](chapters/01-introduction.tex#L20) | [证明](chapters/25-bound.tex#L257) | [22·5](../Pseudo-Proofs/22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main) |
+| 主定理 | [陈述](chapters/01-introduction.tex#L20) | [证明](chapters/25-bound.tex#L275) | [22·5](../Pseudo-Proofs/22_diameter/5_uniform.md#22_diameter/5_uniform::thm::main) |
 
-第 1 章先列 Thomas 和 Eberhard 的交错群命题，再陈述无条件的主定理。两项结果各在证明所在节计一次。交错群命题的推导见 §6.1，主定理的证明在 §25.5 结束。
+第 1 章先列 Thomas 和 Eberhard 的交错群命题，再陈述主定理。正文将有限单群分类作为已知定理使用，[Lean 声明](verification.tex)保留分类前提。两项结果各在证明所在节计一次。交错群命题的推导见 §6.1，主定理的证明在 §25.5 结束。
 
 第 2–25 章的每一节对应一个编号文件。章节链接定位 TeX 源码。末列列出该节条目在证明源中直接引用的其他论文章号，同章引用从略。
 
@@ -26,7 +26,7 @@
 | [2.1　Word balls and local unitary models](chapters/02-preliminaries.tex#L6) | [1·1](../Pseudo-Proofs/1_foundations/1_notation.md) | 10 | – |
 | [2.2　Displacement and diameter](chapters/02-preliminaries.tex#L129) | [1·2](../Pseudo-Proofs/1_foundations/2_displacement.md) | 3 | – |
 | [2.3　Classical groups and representation degrees](chapters/02-preliminaries.tex#L177) | [1·3](../Pseudo-Proofs/1_foundations/3_classical.md) | 3 | – |
-| [2.4　Entropy and square roots of states](chapters/02-preliminaries.tex#L213) | [1·4](../Pseudo-Proofs/1_foundations/4_spectral.md) | 3 | – |
+| [2.4　Entropy and binary measurements](chapters/02-preliminaries.tex#L213) | [1·4](../Pseudo-Proofs/1_foundations/4_spectral.md) | 4 | – |
 
 ### [3　Local unitary models on a word ball](chapters/03-models.tex)
 
@@ -67,7 +67,7 @@
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
 | [6.1　Diameter estimates](chapters/06-diameter.tex#L6) | [5·1](../Pseudo-Proofs/5_diameter/1_bounds.md) | 5 | 2 |
-| [6.2　Lifts of socle generators](chapters/06-diameter.tex#L68) | [5·2](../Pseudo-Proofs/5_diameter/2_socle.md) | 4 | 2、4 |
+| [6.2　Lifts of socle generators](chapters/06-diameter.tex#L69) | [5·2](../Pseudo-Proofs/5_diameter/2_socle.md) | 4 | 2、4 |
 
 ### [7　Trace estimates and centralizer chains](chapters/07-traces.tex)
 
@@ -100,10 +100,10 @@
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
-| [10.1　Soluble permutation and linear groups](chapters/10-shifts.tex#L6) | [9·1](../Pseudo-Proofs/9_shifts/1_soluble.md) | 4 | 4 |
-| [10.2　Small characters on a set of translates](chapters/10-shifts.tex#L114) | [9·2](../Pseudo-Proofs/9_shifts/2_fourier.md) | 4 | – |
-| [10.3　Frequencies of a rational shift](chapters/10-shifts.tex#L215) | [9·3](../Pseudo-Proofs/9_shifts/3_frequencies.md) | 7 | – |
-| [10.4　Polynomials on the generalized eigenspaces](chapters/10-shifts.tex#L356) | [9·4](../Pseudo-Proofs/9_shifts/4_cyclotomic.md) | 3 | – |
+| [10.1　Soluble permutation and linear groups](chapters/10-shifts.tex#L6) | [9·1](../Pseudo-Proofs/9_shifts/1_soluble.md) | 2 | 4 |
+| [10.2　Small characters on a set of translates](chapters/10-shifts.tex#L68) | [9·2](../Pseudo-Proofs/9_shifts/2_fourier.md) | 4 | – |
+| [10.3　Frequencies of a rational shift](chapters/10-shifts.tex#L169) | [9·3](../Pseudo-Proofs/9_shifts/3_frequencies.md) | 7 | – |
+| [10.4　Polynomials on the generalized eigenspaces](chapters/10-shifts.tex#L310) | [9·4](../Pseudo-Proofs/9_shifts/4_cyclotomic.md) | 3 | – |
 
 <a id="part-4"></a>
 
@@ -114,8 +114,8 @@
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
 | [11.1　Scales on a sequence of classical groups](chapters/11-scales.tex#L6) | [10·1](../Pseudo-Proofs/10_scales/1_parameters.md) | 2 | 2 |
-| [11.2　The model and the cutoff](chapters/11-scales.tex#L61) | [10·2](../Pseudo-Proofs/10_scales/2_mother.md) | 2 | 2、3、7 |
-| [11.3　Derived length from local volume](chapters/11-scales.tex#L98) | [10·3](../Pseudo-Proofs/10_scales/3_soluble_depth.md) | 3 | 2、4、10 |
+| [11.2　The model and the cutoff](chapters/11-scales.tex#L62) | [10·2](../Pseudo-Proofs/10_scales/2_mother.md) | 2 | 2、3、7 |
+| [11.3　Derived length from local volume](chapters/11-scales.tex#L99) | [10·3](../Pseudo-Proofs/10_scales/3_soluble_depth.md) | 3 | 2、4、10 |
 
 ### [12　Residual subgroups and their centralizers](chapters/12-residuals.tex)
 
@@ -130,10 +130,10 @@
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
-| [13.1　States on coset spaces](chapters/13-states.tex#L6) | [12·1](../Pseudo-Proofs/12_states/1_state.md) | 6 | 2、11、12 |
-| [13.2　Fibres and strict decreases](chapters/13-states.tex#L108) | [12·2](../Pseudo-Proofs/12_states/2_fibres.md) | 3 | 2、11、12 |
-| [13.3　Commuting normal closures](chapters/13-states.tex#L150) | [12·3](../Pseudo-Proofs/12_states/3_disjoint.md) | 6 | 2、11、12 |
-| [13.4　Conjugation by words in a subgroup](chapters/13-states.tex#L236) | [12·4](../Pseudo-Proofs/12_states/4_sparse.md) | 1 | 2、12 |
+| [13.1　States on coset spaces](chapters/13-states.tex#L6) | [12·1](../Pseudo-Proofs/12_states/1_state.md) | 8 | 2、11、12 |
+| [13.2　Fibres and strict decreases](chapters/13-states.tex#L140) | [12·2](../Pseudo-Proofs/12_states/2_fibres.md) | 3 | 2、11、12 |
+| [13.3　Commuting normal closures](chapters/13-states.tex#L182) | [12·3](../Pseudo-Proofs/12_states/3_disjoint.md) | 6 | 2、11、12 |
+| [13.4　Conjugation by words in a subgroup](chapters/13-states.tex#L268) | [12·4](../Pseudo-Proofs/12_states/4_sparse.md) | 1 | 2、12 |
 
 <a id="part-5"></a>
 
@@ -143,26 +143,26 @@
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
-| [14.1　Entropy increments and channels](chapters/14-entropy.tex#L6) | [13·1](../Pseudo-Proofs/13_charges/1_channels.md) | 10 | 2、11、12 |
-| [14.2　Conjugation with a label register](chapters/14-entropy.tex#L288) | [13·2](../Pseudo-Proofs/13_charges/2_labels.md) | 6 | 2、11、12 |
-| [14.3　Families centralizing a table](chapters/14-entropy.tex#L572) | [13·3](../Pseudo-Proofs/13_charges/3_powers.md) | 3 | 2、9、11、12 |
+| [14.1　Entropy increments and channels](chapters/14-entropy.tex#L6) | [13·1](../Pseudo-Proofs/13_charges/1_channels.md) | 9 | 2、11、12 |
+| [14.2　Conjugation with a label register](chapters/14-entropy.tex#L265) | [13·2](../Pseudo-Proofs/13_charges/2_labels.md) | 6 | 2、11、12 |
+| [14.3　Families centralizing a table](chapters/14-entropy.tex#L549) | [13·3](../Pseudo-Proofs/13_charges/3_powers.md) | 3 | 2、9、11、12 |
 
 ### [15　The cost of passing to a subgroup](chapters/15-decreases.tex)
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
-| [15.1　Test words in a residual subgroup](chapters/15-decreases.tex#L6) | [13·4](../Pseudo-Proofs/13_charges/4_test_words.md) | 5 | 2、11、12、14 |
+| [15.1　Test words in a residual subgroup](chapters/15-decreases.tex#L6) | [13·4](../Pseudo-Proofs/13_charges/4_test_words.md) | 5 | 2、11、12 |
 | [15.2　Commuting subgroups and entropy](chapters/15-decreases.tex#L290) | [13·5](../Pseudo-Proofs/13_charges/5_commuting.md) | 2 | 2、11、12、14 |
-| [15.3　The loss at a centralizer passage](chapters/15-decreases.tex#L447) | [13·6](../Pseudo-Proofs/13_charges/6_decreases.md) | 3 | 2、12、13、14 |
+| [15.3　The loss at a centralizer passage](chapters/15-decreases.tex#L447) | [13·6](../Pseudo-Proofs/13_charges/6_decreases.md) | 4 | 2、11、12、13、14 |
 
 ### [16　Element orders and random differences](chapters/16-orders.tex)
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
 | [16.1　Gaussian mixtures and averages of states](chapters/16-orders.tex#L6) | [14·1](../Pseudo-Proofs/14_orders/1_Gaussian.md) | 6 | 2、14 |
-| [16.2　A cycle of length twice the order](chapters/16-orders.tex#L258) | [14·2](../Pseudo-Proofs/14_orders/2_pair.md) | 8 | 2 |
-| [16.3　Excluding small orders on a ball](chapters/16-orders.tex#L639) | [14·3](../Pseudo-Proofs/14_orders/3_single.md) | 2 | 2 |
-| [16.4　The centralizer of a difference](chapters/16-orders.tex#L752) | [14·4](../Pseudo-Proofs/14_orders/4_retained.md) | 1 | 2、5、9 |
+| [16.2　A cycle of length twice the order](chapters/16-orders.tex#L242) | [14·2](../Pseudo-Proofs/14_orders/2_pair.md) | 8 | 2 |
+| [16.3　Excluding small orders on a ball](chapters/16-orders.tex#L613) | [14·3](../Pseudo-Proofs/14_orders/3_single.md) | 2 | 2 |
+| [16.4　The centralizer of a difference](chapters/16-orders.tex#L683) | [14·4](../Pseudo-Proofs/14_orders/4_retained.md) | 1 | 2、5、9 |
 
 ### [17　Two word balls for a small generating set](chapters/17-windows.tex)
 
@@ -171,7 +171,7 @@
 | [17.1　Radii and dimensions](chapters/17-windows.tex#L6) | [15·1](../Pseudo-Proofs/15_windows/1_scales.md) | 5 | 2、3、6、11、12、13 |
 | [17.2　Short lifts of the socle](chapters/17-windows.tex#L73) | [15·2](../Pseudo-Proofs/15_windows/2_lifts.md) | 3 | 4、6、11 |
 | [17.3　Projection on the smaller ball](chapters/17-windows.tex#L145) | [15·3](../Pseudo-Proofs/15_windows/3_narrow.md) | 5 | 2、4、6、7、8、11、12、13、15 |
-| [17.4　A centralizer and powers of its defining element](chapters/17-windows.tex#L251) | [15·4](../Pseudo-Proofs/15_windows/4_step.md) | 6 | 2、9、13、15、16 |
+| [17.4　A centralizer and powers of its defining element](chapters/17-windows.tex#L251) | [15·4](../Pseudo-Proofs/15_windows/4_step.md) | 4 | 2、9、11、13、15、16 |
 
 <a id="part-6"></a>
 
@@ -208,7 +208,7 @@
 | [21.1　Two actions of the differences within classes](chapters/21-common-orbit.tex#L8) | [18·1](../Pseudo-Proofs/18_freezing/1_actions.md) | 6 | 2、4、6 |
 | [21.2　Short elements and a rational representation](chapters/21-common-orbit.tex#L165) | [18·2](../Pseudo-Proofs/18_freezing/2_translations.md) | 6 | 2、4、10 |
 | [21.3　A fixed element from the joint characters](chapters/21-common-orbit.tex#L297) | [18·3](../Pseudo-Proofs/18_freezing/3_frequencies.md) | 2 | 10 |
-| [21.4　An orbit bound on the whole set](chapters/21-common-orbit.tex#L435) | [18·4](../Pseudo-Proofs/18_freezing/4_records.md) | 2 | 2、4、6、11、12 |
+| [21.4　An orbit bound on the whole set](chapters/21-common-orbit.tex#L434) | [18·4](../Pseudo-Proofs/18_freezing/4_records.md) | 2 | 2、4、6、11、12 |
 
 <a id="part-7"></a>
 
@@ -232,25 +232,25 @@
 | [23.2　Contraction over two segments](chapters/23-conjugates.tex#L106) | [20·2](../Pseudo-Proofs/20_conjugates/2_pairs.md) | 2 | 2、22 |
 | [23.3　Lists of conjugators](chapters/23-conjugates.tex#L288) | [20·3](../Pseudo-Proofs/20_conjugates/3_lists.md) | 7 | 2、11、12、13、22 |
 | [23.4　Testing inside a subgroup](chapters/23-conjugates.tex#L552) | [20·4](../Pseudo-Proofs/20_conjugates/4_internal.md) | 2 | 6、11、12、13、21、22 |
-| [23.5　Passage at the last center](chapters/23-conjugates.tex#L676) | [20·5](../Pseudo-Proofs/20_conjugates/5_contraction.md) | 1 | 12、13、22 |
+| [23.5　Passage at the last center](chapters/23-conjugates.tex#L675) | [20·5](../Pseudo-Proofs/20_conjugates/5_contraction.md) | 1 | 12、13、22 |
 
 ### [24　Centralizers on a separating segment](chapters/24-separation.tex)
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
 | [24.1　Displacement on the projected space](chapters/24-separation.tex#L8) | [21·1](../Pseudo-Proofs/21_separation/1_states.md) | 7 | 2、9、11、12、13、22 |
-| [24.2　Large intersections](chapters/24-separation.tex#L275) | [21·2](../Pseudo-Proofs/21_separation/2_large.md) | 3 | 2、11、13、15、20、22 |
-| [24.3　An interval of radii and the order of a maximizer](chapters/24-separation.tex#L331) | [21·3](../Pseudo-Proofs/21_separation/3_plateau.md) | 3 | 2、11、12、13、14、15、16、22 |
-| [24.4　A common state for small intersections](chapters/24-separation.tex#L474) | [21·4](../Pseudo-Proofs/21_separation/4_smoothing.md) | 2 | 2、11、22 |
-| [24.5　The order of a difference](chapters/24-separation.tex#L523) | [21·5](../Pseudo-Proofs/21_separation/5_order.md) | 2 | 2、11、12、13、16、22 |
-| [24.6　Passage to a small centralizer](chapters/24-separation.tex#L557) | [21·6](../Pseudo-Proofs/21_separation/6_small.md) | 1 | 13、15、20、22 |
+| [24.2　Large intersections](chapters/24-separation.tex#L273) | [21·2](../Pseudo-Proofs/21_separation/2_large.md) | 3 | 2、11、13、15、20、22 |
+| [24.3　An interval of radii and the order of a maximizer](chapters/24-separation.tex#L329) | [21·3](../Pseudo-Proofs/21_separation/3_plateau.md) | 3 | 2、11、13、15、16、22 |
+| [24.4　The initial ball for small intersections](chapters/24-separation.tex#L425) | [21·4](../Pseudo-Proofs/21_separation/4_smoothing.md) | 2 | 2、11、22 |
+| [24.5　The order of a difference](chapters/24-separation.tex#L461) | [21·5](../Pseudo-Proofs/21_separation/5_order.md) | 2 | 2、11、12、13、16、22 |
+| [24.6　Passage to a small centralizer](chapters/24-separation.tex#L499) | [21·6](../Pseudo-Proofs/21_separation/6_small.md) | 1 | 11、13、15、20、22 |
 
 ### [25　The diameter bound](chapters/25-bound.tex)
 
 | 论文章节 | PP | 条目数 | 直接引用的前章 |
 | --- | --- | ---: | --- |
-| [25.1　Six transitions](chapters/25-bound.tex#L6) | [22·1](../Pseudo-Proofs/22_diameter/1_steps.md) | 4 | 2、11、12、13、15、17、22、23、24 |
-| [25.2　Total loss at strict steps](chapters/25-bound.tex#L76) | [22·2](../Pseudo-Proofs/22_diameter/2_totals.md) | 4 | 11、12、13、14、15 |
-| [25.3　Radius and center along a prefix](chapters/25-bound.tex#L134) | [22·3](../Pseudo-Proofs/22_diameter/3_prefix.md) | 3 | 11、12、13 |
-| [25.4　Termination for classical groups](chapters/25-bound.tex#L210) | [22·4](../Pseudo-Proofs/22_diameter/4_termination.md) | 2 | 2、11、12、13 |
-| [25.5　Proof for all nonabelian finite simple groups](chapters/25-bound.tex#L254) | [22·5](../Pseudo-Proofs/22_diameter/5_uniform.md) | 1 | 2、6 |
+| [25.1　Five transitions](chapters/25-bound.tex#L6) | [22·1](../Pseudo-Proofs/22_diameter/1_steps.md) | 4 | 2、11、12、13、15、17、22、23、24 |
+| [25.2　Total loss at strict steps](chapters/25-bound.tex#L85) | [22·2](../Pseudo-Proofs/22_diameter/2_totals.md) | 4 | 12、13、14、15 |
+| [25.3　Radius, length and center of a prefix](chapters/25-bound.tex#L145) | [22·3](../Pseudo-Proofs/22_diameter/3_prefix.md) | 3 | 11、12、13、15 |
+| [25.4　Termination for classical groups](chapters/25-bound.tex#L234) | [22·4](../Pseudo-Proofs/22_diameter/4_termination.md) | 2 | 2、11、12、13 |
+| [25.5　Proof for all nonabelian finite simple groups](chapters/25-bound.tex#L272) | [22·5](../Pseudo-Proofs/22_diameter/5_uniform.md) | 1 | 2、6 |

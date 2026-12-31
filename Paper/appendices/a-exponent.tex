@@ -1,6 +1,6 @@
 \chapter{Scales in the iteration}\label{app:exponent}
 \ifoutline\else
-We give the comparisons that allow the word metric on the original group to be used at every step of Chapter~\ref{ch:diameter}. The bound $2P^5$ on the original word length of representatives stays fixed. The displacement radius $r$ can change at each step.
+We give the comparisons that allow the word metric on the original group to be used at every step of Chapter~\ref{ch:diameter}. Under \eqref{eq:query}, every element of $D_{U_*}$ has a representative of original word length at most $2P^5$. The displacement radius $r$ can change at each step.
 \fi
 
 \section{The two length scales}\label{sec:two-scales}
@@ -26,51 +26,54 @@ $P$ & $j^3W\ell+o(1)$ & Word length in the original group\\
 \end{tabular}
 \end{center}
 
-A fixed power of $W$ is $R^{o(1)}$. This permits the rescaling of displacement balls in Chapter~\ref{ch:packing}. A fixed power of $Y$ is $P^{o(1)}$. In particular multiplying the length of a lift by $Y^{O(1)}$ in Lemma~\ref{lem:11-1-generation} costs less than a factor $P$.
+A fixed power of $W$ is $R^{o(1)}$. This lets us rescale displacement balls in Chapter~\ref{ch:packing}. A fixed power of $Y$ is $P^{o(1)}$. Thus multiplying a lift's length by $Y^{O(1)}$ in Lemma~\ref{lem:11-1-generation} costs less than a factor $P$.
 
-At an input satisfying \eqref{eq:query}, write $b=h(A)$. For $\log R\Le b<b_*$ we first test the word ball $A^R$. If \eqref{eq:small-ball} holds, take $L$ from \eqref{eq:wide-radius}. Lemma~\ref{lem:15-1-room} gives $R<L\Le U_*$ and
+At an input satisfying \eqref{eq:query}, suppose no $t$ with $1\Le t\Le U_*$ gives a growth step. Then \eqref{eq:slow-growth} holds and $b=h(A)\Ge\log R$ by Lemma~\ref{lem:22-1-elementary}. In particular \eqref{eq:slow-volumes} gives
+\[
+ h(A^{W^{300}})\Le h(D_{W^{300}})\Le(1+1/j)b.
+\]
+For $b<b_*$ we have \eqref{eq:small-ball}. Take $L$ from \eqref{eq:wide-radius}. Lemma~\ref{lem:15-1-room} gives $R<L\Le U_*$ and
 \[
  j\ell=o(\ell^2),\qquad
  \ell^2\Le\log L\Le2 W^{.95}=o(W\ell).
 \]
-If \eqref{eq:wide-ball} also holds and $A^L$ contains no disjoint pair in $Q$, then \eqref{eq:two-dimensions} gives $d_R\ll b/(j\ell)$.
+Thus \eqref{eq:slow-volumes} gives \eqref{eq:wide-ball}. If $A^L$ contains no disjoint pair in $Q$, then \eqref{eq:two-dimensions} gives $d_R\ll b/(j\ell)$.
 
-For $b\Ge b_*$ we take $D_1$ as the generating table, with $f=h(D_1)\Ge b$. Under \eqref{eq:large-balls} the segment ranks in \eqref{eq:path-rank} are $O(f/(j\ell))$. With $\eta$ from \eqref{eq:gamma}, their ratios to $\eta f$ are $O(1/\sqrt j)$. In the absence of a disjoint pair as specified at the end of Section~\ref{sec:pp-19-5}, suppose the path separates. Under \eqref{eq:tiny-intersections} we use the common state in \eqref{eq:common-state} with $w=\ell j^{1/4}$. Then
+For $b\Ge b_*$ take $D_1$ as the generating table during this step. The bounds in \eqref{eq:large-balls} follow from \eqref{eq:slow-volumes} since $f=h(D_1)\Ge b$. In the absence of a disjoint pair as specified in Section~\ref{sec:pp-19-5}, suppose the path separates. The segment ranks in \eqref{eq:path-rank} are $O(f/(j\ell))$. Their ratios to $\eta f$ are $O(1/\sqrt j)$ by \eqref{eq:gamma}.
+
+In the intermediate range the common interval of Lemma~\ref{lem:21-3-plateau} has ratio $z^{100}$ with $z=\ell\sqrt j$. The entire grid has logarithmic length $100\lceil2\sqrt z\rceil\log z=o(\log R)$. Thus it fits between $R^{.04}$ and $R^{.041}$. In the small intersection range the preceding volume estimate gives the last condition of \eqref{eq:tiny-intersections} already at the initial scale. We use $w=1000\ell$ in Lemma~\ref{lem:21-4-common}. Then
 \[
- w=o(\log R),\qquad w\eta=j^{-1/4},\qquad
- e^{-w}=W^{-j^{1/4}}.
+ w=o(\log R),\qquad w\eta=1000/\sqrt j,\qquad
+ 3e^{-w}=3W^{-1000}\Le W^{-60}\Le W^{-40}.
 \]
-The middle identity controls the centralizer term in the coefficient estimate. For every fixed $c>0$ the last identity gives $|\operatorname{tr}(\sigma U_x)|\Le3e^{-w}=o(W^{-c})$ uniformly for $1\ne x\in D_{R^{.01}}$.
+The middle identity gives $w\Gamma(w^6)=o(f)$. The last bound allows the same state in \eqref{eq:common-state} to be used for both the order estimate and the projection loss.
 \par\Needspace{12\baselineskip}
 \fi
 
 \section{Total changes in radius and center}\label{sec:reverse-cost}
 \ifoutline\else
-Use the potential $\Psi$ and the saving $\Lambda$ in \eqref{eq:potential}. Here is the contribution of each type of step to the upper bound for the change in $\Psi$ over a prefix. The counts follow from Lemma~\ref{lem:22-2-counts} and Proposition~\ref{prop:22-2-totals}. We write $s$ for the number of contractions.
+For each step write $\Delta\Phi_i=\Phi_{i+1}-\Phi_i$ with the potential of \eqref{eq:potential}. The following bounds in the proof of Lemma~\ref{lem:22-3-balance} give \eqref{eq:potential-step}. In the table $t=r_{i+1}/r_i$.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Step} & \textbf{Number} & \textbf{Upper bound for total change}\\
+\textbf{Step} & \textbf{Bound used} & \textbf{Upper bound on $1+\Delta\Phi_i$}\\
 \midrule
-Enlargement & $O(W)$ & $O(W\log R)$\\
-Growth & no count needed & $0$\\
-Width reduction & $O(\ell)$ & $O(\ell W^{.95}+j^{3/2}\ell^3)$\\
-Subgroup certificate & $O(W/\ell)$ & $O(jW\ell)$\\
-Centralizer & $O(W)$ & $O(jW\ell)$\\
-Contraction & $s$ & $-s\Lambda$\\
+Growth & $1+\log t\Le L_{\mathrm{gr}}\log(b_{i+1}/b_i)$ & $0$\\
+Width reduction & $\omega_{i+1}\Le\omega_i/2$ & $0$\\
+Subgroup certificate & $t\Le R^{1201}$ & $L_{\mathrm{gr}}c_i$\\
+Centralizer & $t\Le R^{1201}$ & $L_{\mathrm{gr}}c_i$\\
+Contraction & $t=R^{1/3-m}$ & $0$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-For the two strict types the contribution from changes in $b$ is at most
-\[
- 10^8 j\ell\sum_{i\ \mathrm{strict}}\log^+(b_i/b_{i+1})=O(jW\ell),
-\]
-by \eqref{eq:total-loss}. The certificate count \eqref{eq:cert-count} suffices for a loss of $O(\ell)$ at each such certificate. The centralizer estimate uses the sum of the parameters in \eqref{eq:loss-parameter}. Only the large parameters need the families of powers. Lemma~\ref{lem:22-2-uniform} selects these families simultaneously for the steps retained from a prefix.
+At a width reduction, $10W^{.95}\log 2$ exceeds the cost $1+2W^{.95}+L_{\mathrm{gr}}\sqrt j\,\ell$. At a contraction, $(m-1/3)\log R$ exceeds $1+L_{\mathrm{gr}}\log(2M)$ since $m/\ell\to\infty$. Both comparisons hold for all sufficiently large indices.
 
-For a contraction, $m\sim\ell\sqrt j$ and $\log(2M)=O(\ell)$, so the saving $\Lambda$ has order $j^{3/2}\ell^2$. Before contraction $a+1$, \eqref{eq:balance} gives $r_i\Le\exp(C_1jW\ell-a\Lambda)$. Summing the possible increases of $\delta$ gives \eqref{eq:control} without any prior bound on $s$. Finally
+By \eqref{eq:cert-count}, there are $O(W/\ell)$ subgroup certificates, each with cost $O(\ell)$. For centralizer steps, Lemma~\ref{lem:22-2-uniform} bounds the sum of the loss parameters by choosing families for the actual tables at all steps with large parameters. With the strict step count of Lemma~\ref{lem:22-2-counts}, this gives \eqref{eq:total-loss}. Hence $L_{\mathrm{gr}}\sum_{i<\nu}c_i=O(jW\ell)$.
+
+At every state $i$ of a prefix, \eqref{eq:balance} gives $r_i\Le\exp(C_1jW\ell-i)$. The increases of $\delta$ therefore sum to at most $2R^{1155}\exp(C_1jW\ell)$ as in \eqref{eq:control}. Finally
 \[
  \frac{jW\ell+\log U_*+1155\log R}{\log P}
       =O(j^{-2})=o(1).

@@ -1,5 +1,5 @@
 import BabaiDiameter.Partitions.Bound
-import BabaiDiameter.Lifts.Soluble
+import BabaiDiameter.Primitive.Permutations
 import BabaiDiameter.Detection.Limits
 
 /-! Costs of permutations, automorphisms and columns for a soluble group. -/
@@ -9,11 +9,11 @@ open Finset
 open Real (log log_le_log log_mul log_pow log_nonneg log_le_sub_one_of_pos)
 variable {G α β K : Type*} [Group G] {A B : Finset G} {s Y τ U : ℝ}
   {V : BallSystem G} {f : G → α} {P : G → Prop}
-open TestingRows Selection Columns Phases Blocks
+open TestingRows Columns Phases Blocks
 open scoped commutatorElement
 variable {I J : Type*} [Fintype I] [DecidableEq I]
   {M : G → Matrix I I ℂ} {e : I → J} {π : G → Equiv.Perm J}
-  {D L : Subgroup G} {χ : J → G → ℂˣ} {T R : Set G} {b : Fin (depth Y) → G}
+  {D L : Subgroup G} {χ : J → G → ℂˣ} {T R : Set G}
 variable [DecidableEq J] (h : Setting V s Y D M e π χ)
   (w : Common V s Y D χ T R)
 
@@ -48,19 +48,5 @@ theorem target (a : A.Nonempty) :
     cost A (w.action h) ≤ 64*Fintype.card I := by
   have := h.finite_target w.small
   exact (restrict a (fun x => w.action h x) (fun _ _ p => p)).trans (h.target_size w.small)
-
-theorem permutation [Finite G] [Group.IsSolvable G] {X : ℝ}
-    (a : A.Nonempty) (sub : A ⊆ V.sets s) (size : log (Nat.card G) ≤ X)
-    (big : 16 ≤ Y) (le : X ≤ Y) (pay : (4:ℝ)^Length.total X ≤ Y) :
-    cost A π ≤ 4*Fintype.card I := by
-  have : Nonempty J := h.model.dimension.map e
-  let L := Subgroup.closure (π '' (A : Set G))
-  let f : A → L := fun x => ⟨π x,Subgroup.subset_closure ⟨x,x.2,rfl⟩⟩
-  apply (restrict a f (fun _ _ p => congrArg Subtype.val p)).trans
-  apply ((h.toSystem.toAction.exactOn sub).permutation_count size
-    (Detection.perm_size h) big le pay).trans
-  rw [Nat.card_eq_fintype_card]
-  linarith only [(Nat.cast_le.mpr (Detection.card h) :
-    (Fintype.card J:ℝ) ≤ Fintype.card I)]
 
 end BabaiDiameter.Partitions

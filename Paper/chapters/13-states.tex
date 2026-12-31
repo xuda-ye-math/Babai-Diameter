@@ -5,6 +5,8 @@ A set of generators for a quotient may come from very different words in the ori
 
 \section{States on coset spaces}\label{sec:pp-12-1}
 \ifoutline\else
+Throughout this chapter keep the original data \eqref{eq:original-data} with both exponents equal to $10^7$, as in Section~\ref{sec:pp-11-2}. We work at sufficiently large indices, uniformly over the indicated states.
+
 % PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::def::state
 \begin{definition}\label{def:12-1-state}
 A state of the iteration starts with an admissible quotient as in Definition~\ref{def:11-2-quotient}, with $U=\langle H\cap B_{2P^5}\rangle$. On the space of real functions on right cosets $Ng$ use the orthogonal action of $Q$ on $\ell^2(N\backslash G;\mathbb R)$ induced by
@@ -37,6 +39,36 @@ Before taking a step we impose the bound
 \end{equation}
 We call this the query bound. It is an input condition for a step. At the output it has to be proved anew.
 
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::def::slow
+\begin{definition}\label{def:slow-growth}
+Put $L_{\mathrm{gr}}=10^8\log R$. A state has \emph{slow growth} if
+\begin{equation}\label{eq:slow-growth}
+ L_{\mathrm{gr}}\log\frac{h(D_t)}{b}<1+\log t
+                         \qquad(1\Le t\Le U_*).
+\end{equation}
+The logarithm is defined since $h(D_t)\Ge b\Ge\log2$. The test includes $t=1$.
+\end{definition}
+
+% PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::lem::volume_bounds
+\begin{lemma}\label{lem:slow-volumes}
+For all sufficiently large indices, every state with slow growth satisfies
+\begin{equation}\label{eq:slow-volumes}
+ \begin{aligned}
+    h(A^R)&\Le2b, & h(D_t)&\Le b\,t^{1/\ell}\quad (R\Le t\Le U_*),\\
+    h(D_{R^{1200}})&\Le1.001f, &
+    h(A^{W^{300}})&\Le h(D_{W^{300}})\Le(1+1/j)b.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By subadditivity of displacement, $A^t\subseteq D_t$ for $t\Ge1$. Hence \eqref{eq:slow-growth} gives
+\[
+ h(A^t)\Le h(D_t)< b\exp\bigl((1+\log t)/L_{\mathrm{gr}}\bigr)
+                        \qquad(1\Le t\Le U_*).
+\]
+The radii $W^{300}$ and $R^{1200}$ lie in this range by Lemma~\ref{lem:10-1-slack}. For $t\Ge R$ the exponent is at most $2\log t/L_{\mathrm{gr}}\Le(\log t)/\ell$. For $t\Le R^{1200}$ it is at most $1201/10^8$, which gives the two fixed bounds since $b\Le f$. At $t=W^{300}$ the exponent is at most $301/(10^8j)$ by $\log R\Ge j\ell$. Use $e^x\Le1+2x$ for $0\Le x\Le1$.
+\end{proof}
+
 % PP Pseudo-Proofs/12_states/1_state.md#12_states/1_state::lem::representatives
 \begin{lemma}\label{lem:12-1-representatives}
 For $x\in Q$, if $\ell_p(x)+2\delta\Le P^2$ then $|x|\Le 2P^5$. In particular this holds throughout $D_{U_*}$ under the query bound \eqref{eq:query}.
@@ -62,7 +94,7 @@ For any $L\Le Q$ we have
  q(D_L)=\mathcal P(L),\qquad
  \ker\rho_L=C_L(\mathcal P(L))=N_L/N\in\mathcal C.
 \]
-If $z\in Q$ centralizes $\mathcal P(L)$ then every lift of $z$ in $H$ centralizes $D_L$. If $L$ has generators of original length at most $2P^5$ then
+If $z\in Q$ centralizes $\mathcal P(L)$, all lifts of $z$ to $H$ centralize $D_L$. If $L$ is generated in original length at most $2P^5$,
 \[
  U_L=\langle H_L\cap B_{2P^5}\rangle,\qquad
  H_L=U_LN=U_LN_L,\qquad D_L=\mathcal P(U_L).
@@ -70,7 +102,7 @@ If $z\in Q$ centralizes $\mathcal P(L)$ then every lift of $z$ in $H$ centralize
 Under this generation hypothesis, $H_L,U_L$ give an admissible quotient whenever $\rho_L(L)\ne1$.
 \end{lemma}
 \begin{proof}
-The image assertion follows by Lemma~\ref{lem:11-1-functoriality}. Since $D_L\Le D$ is perfect, Lemma~\ref{lem:11-1-centralizers} applies to every lift in $H$, including lifts outside $H_L$. On $H_L$ this proves the formula for the kernel. The same lemma for $H_L$ gives $N_L\in\mathcal C$.
+Lemma~\ref{lem:11-1-functoriality} gives the image. Since $D_L\Le D$ is perfect, Lemma~\ref{lem:11-1-centralizers} applies to every lift in $H$, even outside $H_L$. On $H_L$ this gives the kernel formula. The same lemma for $H_L$ gives $N_L\in\mathcal C$.
 
 The short representatives of the given generators lie in $H_L$ by the full inverse image property. Thus $U_L$ maps onto $L$, giving the asserted products. By Lemma~\ref{lem:11-1-functoriality}, $\mathcal P(U_L)\Le D_L$ and it is normalized by $U_L$. It is centralized by $N$, hence normal in $H_L$.
 
@@ -229,13 +261,13 @@ For the two elements $x,y$ use, for $z=x,y$, the table
 \]
 By Lemma~\ref{lem:12-1-representatives} all entries and the two elements are of original length at most $2P^5$. By Proposition~\ref{prop:11-4-sparse} the group $L_z$ contains a subgroup outside $\mathcal C$, since $O(W^4)<b_0$. Thus $L_z\notin\mathcal C$ by Lemma~\ref{lem:11-1-functoriality}. Since $\ker\rho_{L_z}\in\mathcal C$ by Lemma~\ref{lem:12-1-projection}, we have $\rho_{L_z}(L_z)\ne1$. Use Lemma~\ref{lem:12-1-transfer} with $w=v$ and $t=a+2b_0$ to obtain both states, with respective tables $\rho_{L_z}(T_z)$.
 
-By Definition~\ref{def:12-3-disjoint} the two groups $L_x,L_y$ commute elementwise in $Q$. As $D_{L_x},D_{L_y}\Le D$ and $q(D_{L_z})\Le L_z$, the lifting assertion in Lemma~\ref{lem:12-1-projection} shows that the two new residuals commute elementwise. Families attaining their widths can be combined inside $D$. A common subgroup would have to commute with itself, contrary to nontrivial perfectness. Their widths therefore sum to at most $\omega(D)$, giving the conclusion for the smaller one.
+By Definition~\ref{def:12-3-disjoint} the groups $L_x,L_y$ commute elementwise in $Q$. As $D_{L_x},D_{L_y}\Le D$ and $q(D_{L_z})\Le L_z$, the lifting assertion of Lemma~\ref{lem:12-1-projection} shows that the new residuals commute elementwise. Families attaining their widths can be combined inside $D$. A common subgroup would commute with itself, contrary to nontrivial perfectness. Their widths therefore sum to at most $\omega(D)$, giving the conclusion for the smaller one.
 \end{proof}
 \fi
 
 \section{Conjugation by words in a subgroup}\label{sec:pp-12-4}
 \ifoutline\else
-The element used to detect a failure of centralization can be outside the subgroup generated by the current list. We first include this element in an auxiliary alphabet. At the end only conjugators from the original list are needed.
+An element witnessing failure of centralization may lie outside the subgroup generated by the current list. We first include it in an auxiliary alphabet. Ultimately we need only conjugators from the original list.
 
 % PP Pseudo-Proofs/12_states/4_sparse.md#12_states/4_sparse::lem::external
 \begin{lemma}\label{lem:12-4-external}
@@ -250,14 +282,14 @@ In particular the displayed generating set of $K_z$ has original lengths at most
 \begin{proof}
 Lift $A\cup\{z,z^{-1}\}$ to a symmetric set in $H$ with the indicated length bound, using both choices of inverse lifts if needed. Include $1$. Let $H_1$ be the group it generates and $L_1=q(H_1)=\langle L,z\rangle$. By Lemma~\ref{lem:11-1-functoriality},
 \[
- D_1'=\mathcal P(H_1)\Le D,\qquad
- q(D_1')=\mathcal P(L_1)\Ge\mathcal P(L).
+ D^{\circ}=\mathcal P(H_1)\Le D,\qquad
+ q(D^{\circ})=\mathcal P(L_1)\Ge\mathcal P(L).
 \]
-In particular $D_1'\ne1$. The map $q$ induces an isomorphism
+In particular $D^{\circ}\ne1$. The map $q$ induces an isomorphism
 \[
- H_1/C_{H_1}(D_1')\ \simeq\ L_1/C_{L_1}(\mathcal P(L_1)).
+ H_1/C_{H_1}(D^{\circ})\ \simeq\ L_1/C_{L_1}(\mathcal P(L_1)).
 \]
-Indeed, centralization of $D_1'$ implies centralization of its image and the converse for a lift follows by Lemma~\ref{lem:11-1-centralizers} since $D_1'$ is perfect. The left side is an admissible quotient with the generating subgroup taken to be $H_1$ itself. On the right the image of $z$ is nontrivial.
+Indeed, centralization of $D^{\circ}$ implies centralization of its image and the converse for a lift follows by Lemma~\ref{lem:11-1-centralizers} since $D^{\circ}$ is perfect. The left side is an admissible quotient with the generating subgroup taken to be $H_1$ itself. On the right the image of $z$ is nontrivial.
 
 Apply Proposition~\ref{prop:11-4-sparse} to this quotient and the image of the lifted alphabet. Every image has length at most $P^6$ there. We obtain $O(W^4\log(2W))$ words $g$ of length $O(W^4)$ in $A\cup\{z,z^{-1}\}$ such that the images of the elements $z^g$ generate a subgroup outside $\mathcal C$.
 
@@ -272,7 +304,10 @@ Take $D_z$ to consist of these conjugators for all the words, together with $1$.
 \end{proof}
 
 \medskip
-By subadditivity, replacing $A$ by $A^t$ for an integer $t>1$ gives a state of radius $tr$ with the same $p$ in \eqref{eq:state-data}. When $b<\log R$ we shall use $t=R$ to reach this threshold. Once $b\Ge\log R$ we seek growth of $b$ in exchange for the increased radius.
+If \eqref{eq:slow-growth} fails at $t$, we can replace $A$ by $D_t$ and $r$ by $rt$ without changing $p$ or the quotient. This remains true at $t=1$. The new table contains $A$ and its logarithmic size $b'$ satisfies
+\[
+ 1+\log t\Le L_{\mathrm{gr}}\log(b'/b).
+\]
 
 If growth is slow, we try to halve the width or pass to a subgroup. Lemma~\ref{lem:12-2-strict} bounds the number of steps with strict witnesses. To estimate the sum of the losses in $\log b$, we treat separately the steps constructed with a subgroup certificate and those constructed from a centralizer.
 

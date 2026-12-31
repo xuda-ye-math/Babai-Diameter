@@ -27,16 +27,6 @@ theorem avg_le (jp : j ≠ 0) (tn : 0 ≤ t) (bd : corr μ v j ≤ t^j) :
   apply le_trans _ (moment_mean _ jp tn (fun _ _ => norm_nonneg _) bd)
   exact Law.ex_mono _ fun _ => Complex.re_le_norm _
 
-theorem corr_mix [Fintype β] (ρ : Law β) (w : β → α → Matrix I J ℂ)
-    (bd : ∀ b ∈ ρ.support, corr μ (w b) j ≤ t ^ j) :
-    corr μ (fun a => mix ρ (fun b => w b a)) j ≤ t^j := by
-  rw [corr_eq]
-  simp only [pair_mix]
-  apply le_trans ((μ.prod μ).ex_mono
-    (fun p => cx_pow ρ j (fun b => pair (w b p.1) (w b p.2))))
-  rw [Law.ex_comm]
-  exact ρ.ex_le_const_support fun b hb => (corr_eq μ (w b)).symm.trans_le (bd b hb)
-
 theorem corr_low {ρ : Law β} (q : β → Law α)
     (jp : j ≠ 0) (tn : 0 ≤ t) (bd : ρ.ex (fun b => corr (q b) v j) ≤ t^j) :
     ρ.ex (fun b => (avg (q b) v).frobeniusNorm^2) ≤ t := by

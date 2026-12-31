@@ -10,16 +10,6 @@ variable {I J : Type*} [Fintype I] [Fintype J]
 def states (I : Type*) [Fintype I] : Set (Matrix I I ℂ) :=
   {ρ | ρ.PosSemidef ∧ ρ.trace = 1}
 
-theorem states_nonempty [Nonempty I] : (states I).Nonempty := by
-  classical
-  let i := Classical.arbitrary I
-  let d := fun j => if j = i then (1:ℂ) else 0
-  refine ⟨diagonal d, posSemidef_diagonal_iff.mpr ?_, ?_⟩
-  · intro j
-    unfold d
-    split <;> simp
-  · simp [d, trace_diagonal]
-
 theorem states_closed : IsClosed (states I) := by
   have herm : IsClosed {ρ : Matrix I I ℂ | ρ.IsHermitian} := by
     change IsClosed {ρ : Matrix I I ℂ | star ρ = ρ}
@@ -55,11 +45,6 @@ theorem state_trace_bound (h : ρ ∈ states I) (A : Matrix I I ℂ) :
   rw [trace_mul_comm]
   exact (norm_trace_mul_le_opNorm_mul_traceNorm _ _).trans_eq
     (by rw [state_trace_norm h, mul_one])
-
-theorem state_trace_lipschitz (h : ρ ∈ states I) (A B : Matrix I I ℂ) :
-    ‖(ρ * A).trace - (ρ * B).trace‖ ≤ (A - B).opNorm := by
-  rw [← Matrix.trace_sub, ← Matrix.mul_sub]
-  exact state_trace_bound h _
 
 theorem state_factor (h : ρ ∈ states I) : ∃ γ : Matrix I I ℂ, ρ = γ * γᴴ := by
   classical

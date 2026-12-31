@@ -46,5 +46,4 @@ theorem regular [Finite G] [D.Normal] (gen : H ⊔ D = ⊤) (ab : ⁅D,D⁆ ≤ 
     (D.mul_mem (D.inv_mem (hd x)) (hd y)) ha)
   exact Subtype.ext ((eq x).symm.trans ((QuotientGroup.eq.mpr out).trans (eq y)))
 
-
 end BabaiDiameter.Primitive

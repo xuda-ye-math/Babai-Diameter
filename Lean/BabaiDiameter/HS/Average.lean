@@ -33,9 +33,6 @@ theorem avg_norm [Fintype I] [Fintype J] : (avg μ f).frobeniusNorm ≤ μ.ex (f
   apply (frobeniusNorm_sum_le _ _).trans_eq
   simp only [frobeniusNorm_real_smul,abs_of_nonneg (μ.mass_nonneg _),Law.ex_eq_sum_support]
 
-theorem avg_sq [Fintype I] [Fintype J] : (avg μ f).frobeniusNorm^2 ≤ μ.ex (fun a => (f a).frobeniusNorm^2) :=
-  (pow_le_pow_left₀ (frobeniusNorm_nonneg _) (avg_norm μ f) 2).trans (μ.ex_sq_le _)
-
 theorem avg_mul [Fintype J] (A : Matrix J K ℂ) : avg μ f * A = avg μ (fun a => f a * A) := by
   simp only [avg,Matrix.sum_mul,Matrix.smul_mul]
 
@@ -47,11 +44,5 @@ theorem avg_adj : (avg μ f)ᴴ = avg μ (fun a => (f a)ᴴ) := by
 
 theorem avg_sub : avg μ (fun a => f a - g a) = avg μ f - avg μ g := by
   simp only [avg,smul_sub,sum_sub_distrib]
-
-theorem avg_bind [Fintype I] [Fintype J] (ρ : α → Law β) (v : β → Matrix I J ℂ) :
-    avg (μ.bind ρ) v = avg μ (fun a => avg (ρ a) v) := by
-  apply dot_ext
-  intro X
-  simp only [avg_dot,Law.ex_bind]
 
 end BabaiDiameter.HS

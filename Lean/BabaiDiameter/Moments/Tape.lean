@@ -25,12 +25,6 @@ theorem ex_append (μ : Law α) (r k : ℕ) (f : Path α (r+k) → ℝ) :
   rw [sample_add,Law.ex_map,Law.ex_prod]
   rfl
 
-theorem cx_append (μ : Law α) (r k : ℕ) (f : Path α (r+k) → ℂ) :
-    cx (sample μ (r+k)) f =
-      cx (sample μ r) (fun x => cx (sample μ k) (fun y => f (Fin.append x y))) := by
-  rw [sample_add,cx_map,cx_prod]
-  rfl
-
 theorem cx_prod_iid (μ : Law α) (f : α → ℂ) (n : ℕ) :
     cx (sample μ n) (fun x => ∏ i, f (x i)) = (cx μ f)^n := by
   induction n with

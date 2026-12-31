@@ -97,7 +97,7 @@ $$
      p_{C'}\ge\nu\{y:F_1(C)y\cap F_1(C')y=\varnothing\}-P^{-80}.
    $$
 
-   Applying part 2 of [binary](../13_charges/1_channels.md#13_charges/1_channels::lem::binary) gives $p_{C'}\le8\chi+4p_C$. Conjugating both permutation families by $\sigma(g)$ preserves the mass of the inputs where the two image sets are disjoint, since $\sigma(g)$ preserves $\nu$. Thus for every $g\in\Sigma^P$,
+   Applying part 2 of [binary](../1_foundations/4_spectral.md#1_foundations/4_spectral::lem::binary) gives $p_{C'}\le8\chi+4p_C$. Conjugating both permutation families by $\sigma(g)$ preserves the mass of the inputs where the two image sets are disjoint, since $\sigma(g)$ preserves $\nu$. Thus for every $g\in\Sigma^P$,
 
    $$
      \nu\{y:F_g(C)y\cap F_g(C')y=\varnothing\}

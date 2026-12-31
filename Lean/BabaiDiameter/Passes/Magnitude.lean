@@ -1,6 +1,5 @@
 import BabaiDiameter.PrimitiveAction.Structure
 import BabaiDiameter.Expenses.Degree
-import BabaiDiameter.Bounds.SmallOrder
 
 /-! The elementary logarithmic estimates for factors seen by a primitive action. -/
 set_option autoImplicit false

@@ -35,5 +35,4 @@ theorem central [Finite G] {B : BallSystem G} {S : Finset G} {s X r t : ℝ}
     rw [show overhead s X + r + overhead s X = r + 2*overhead s X by ring]
     exact fit)
 
-
 end BabaiDiameter.Layers

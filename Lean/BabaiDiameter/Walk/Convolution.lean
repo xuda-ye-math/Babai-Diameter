@@ -126,10 +126,4 @@ theorem steps_succ_right (σ : Law G) (n : ℕ) :
     conv_lhs => rw [ih, ← convolve_assoc]
     rfl
 
-theorem steps_add (σ : Law G) (n m : ℕ) :
-    steps σ (n+m) = convolve (steps σ n) (steps σ m) := by
-  induction n with
-  | zero => rw [zero_add,steps,one_convolve]
-  | succ n ih => rw [Nat.succ_add,steps,ih,← convolve_assoc,← steps]
-
 end BabaiDiameter

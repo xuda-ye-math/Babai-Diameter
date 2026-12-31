@@ -51,9 +51,6 @@ theorem flux_weight (ν : Law (I → ℂ)) (F : (I → ℂ) → ℝ) :
   rw [Law.ex_prod]
   simp only [Law.ex_mul_const,flux_left]
 
-theorem flux_nonneg (s : Draw I) : 0 ≤ flux μ v ρ f s :=
-  ρ.ex_nonneg _ fun _ => sq_nonneg _
-
 namespace Design
 variable {ν : Law (I → ℂ)} (h : Design ν)
 include h

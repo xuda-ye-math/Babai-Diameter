@@ -22,29 +22,6 @@ theorem cost {Y : ℝ} {l : ℕ} (large : 16 ≤ Y) (fit : (4:ℝ)^l ≤ Y) :
       (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) pos
     _ = _ := by ring
 
-theorem trivial [Finite H] {B : BallSystem H} {S : Finset H} {Y : ℝ} {l : ℕ}
-    {p : H →* P} {f : H →* G} (gen : Generating B S 1 (Y^11))
-    (large : 16 ≤ Y) (fit : (4:ℝ)^l ≤ Y) (a : Lift B 1 p)
-    (ker : Layers.term p.ker l ≤ f.ker)
-    (locality : ∀ h ∈ B.sets (Y^40), f h = 1 → h = 1) :
-    Layers.term p.ker l = ⊥ := by
-  have h := gen.bound (by norm_num : (0:ℝ) ≤ 3*1) (a.controlled gen) le_rfl (cost large fit)
-  obtain ⟨T,eq,short⟩ := h
-  apply bot_unique
-  rw [← eq]
-  apply (Subgroup.closure_le _).mpr
-  intro x hx
-  have m : x ∈ Layers.term p.ker l := eq ▸ Subgroup.subset_closure hx
-  exact Subgroup.mem_bot.mpr (locality _ (short hx) (MonoidHom.mem_ker.mp (ker m)))
-
-theorem projection (q : G →* P) (f : H →* G) {l : ℕ} (k : Layers.term q.ker l = ⊥) :
-    Layers.term (q.comp f).ker l ≤ f.ker := by
-  rw [← Subgroup.map_eq_bot_iff,Layers.map]
-  apply bot_unique
-  refine (Layers.mono ?_ l).trans k.le
-  rintro _ ⟨x,hx,rfl⟩
-  exact hx
-
 theorem soluble {A : Subgroup H} {l : ℕ} (h : Layers.term A l = ⊥) : Group.IsSolvable A := by
   rw [← Layers.inside,Subgroup.map_eq_bot_iff,A.subtype.ker_eq_bot_iff.mpr
     A.subtype_injective] at h

@@ -54,22 +54,5 @@ variable (U : UnitaryAction G I) {E : Matrix I I ℂ}
 def Separates (Ω : Finset G) (σ : ℝ) (E : Matrix I I ℂ) : Prop :=
   ∀ x ∈ Ω, x ≠ 1 → ∀ z : ℂ, ‖z‖ = 1 → σ < ‖E * U.shift x z * E‖
 
-theorem from_projection (one : 1 ∈ Ω) (inv : ∀ x ∈ Ω, x⁻¹ ∈ Ω)
-    (proj : IsStarProjection E) (ne : E ≠ 0)
-    (small : δ^2 < 1) (almost : ∀ x ∈ Ω, U.leak E x ≤ δ) (sep : U.Separates Ω σ E) :
-    ∃ M : G → Matrix (Fin E.rank) (Fin E.rank) ℂ,
-      LocalModel Ω (4*δ^2) M ∧ Separated Ω (σ-δ^2) M := by
-  have pos : 0 < E.rank := Nat.pos_of_ne_zero (mt rank_eq_zero_iff.mp ne)
-  let : Nonempty (Fin E.rank) := Fin.pos_iff_nonempty.mp pos
-  obtain ⟨W,iso,range⟩ := proj.exists_isometry
-  have scalar : Separated Ω σ (U.compress W) := by
-    intro x hx nx z hz
-    rw [U.compress_scalar iso range]
-    exact (sep x hx nx z hz).le
-  obtain ⟨M,localModel,separate,_⟩ := polar_model (U.compress W) small (sq_nonneg _) one inv
-    (U.compress_one iso) (U.compress_inv W) (U.compress_norm iso)
-    (fun x hx y hy => U.compress_error iso range (almost x hx) (almost y hy)) scalar
-  exact ⟨M,localModel,separate⟩
-
 end UnitaryAction
 end BabaiDiameter

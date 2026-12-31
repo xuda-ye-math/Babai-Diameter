@@ -4,14 +4,28 @@
 \chapter*{Formal verification}\label{verification}
 \markboth{Formal verification}{}
 
-Two formal results concern the estimates in this paper. The first is the polynomial diameter theorem for alternating groups \citep{ThomasEberhard}. Its bound $C_0 n^{18}$ for words in generators and their inverses gives Proposition~\ref{prop:alternating} on increasing the exponent, as in Section~\ref{sec:61}.
+The accompanying Lean 4.36.0 development proves Proposition~\ref{prop:alternating} and proves Theorem~\ref{thm:uniform} from the classification of finite simple groups. The declarations below belong to the namespace \texttt{BabaiDiameter.LogLog}.
 
-The second is a diameter bound for all nonabelian finite simple groups in the accompanying Lean 4.36.0 development. The statement takes the classification of finite simple groups as an explicit argument. This is its only external mathematical hypothesis. The development uses the formalized alternating group bound.
+\begin{center}
+\begingroup
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Declaration} & \textbf{Statement}\\
+\midrule
+\texttt{proposition\_one} & A single integer exponent $c$ bounds $\Delta(A_n)$ by $n^c$ for every $n\Ge5$.\\
+\texttt{theorem\_one} & One positive constant gives both diameter bounds in Theorem~\ref{thm:uniform} and a word within that bound for every group element.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
 
-For one constant $C>0$, for every nonabelian finite simple group $G$ and every generating set $S$, the formal diameter bound is
+Proposition~\ref{prop:alternating} uses the formal proof of the alternating group bound \citep{ThomasEberhard} and requires no classification hypothesis. The written proof of Theorem~\ref{thm:uniform} invokes the classification in Section~\ref{sec:pp-22-5}. The formal theorem takes \href{https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean\#L54-L56}{\texttt{TauCeti.ClassificationStatement}} as its sole external mathematical premise. This is the \href{https://github.com/AxiomMath/CFSG/blob/b78a4e29973b8eaa19bd9f951f597338d80ff356/CFSG/Statement.lean\#L4923-L4925}{form of the classification used by AxiomMath}. It asserts that every finite simple group is isomorphic to one of the groups indexed by \texttt{TauCeti.CFSGIndex}.
+
+Formally, $S$ is any generating subset. For $X=\lceil\log|G|\rceil$, the same $C$ as in \eqref{eq:target} gives, for every $g\in G$,
 \[
-  \Delta(G,S)\Le\exp\big(C(\log X)^2\big),\qquad X=\lceil\log|G|\rceil.
+  g=s_1\cdots s_m,\qquad s_i\in S\cup S^{-1},\qquad m\Le X^{C\log\log X}.
 \]
-The declaration \texttt{BabaiDiameter.diameter} gives this estimate. The declaration \texttt{BabaiDiameter.words} supplies a word of at most this length for every element of $G$. Adjoining the identity or closing the generating set under inverses leaves the undirected word distance unchanged.
+The maximum in $\Delta(G)$ is attained. The formal proof and the written proof organize some intermediate arguments differently. For example, Definition~\ref{def:22-1-steps} uses one growth test and distinguishes the two constructions of a strict step. The formal estimate treats three growth cases separately. For both strict steps it uses $r'\Le rR^{1201}$ and the cost $1+\log^+(b/b')$.
 
-The proof of Theorem~\ref{thm:uniform} uses the classification as a theorem and replaces $(\log X)^2$ by $\log X\log\log X$. The stronger estimate \eqref{eq:target} has not been formalized in the accompanying development.
+The recorded build compiled $7{,}998$ modules from source, comprising $1{,}777$ project modules, $6{,}220$ dependency modules and the audit module. Only Mathlib itself used a compiled cache, with $8{,}713$ modules. The audit checked the source and import lists against the compiled modules, traced the public proofs to all project modules and computed the transitive axiom dependencies of $40$ named theorems. The only axioms reported for the two declarations above were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The full record is in \texttt{Lean/Build.log}.

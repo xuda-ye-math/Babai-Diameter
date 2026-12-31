@@ -32,26 +32,4 @@ theorem separate (h : Spectra V s Y L M d) (p : x ∈ L) (m : Within V s Y 120 x
     (one_div_le_one_div_of_le (by norm_num) t.large)
   linarith only [l,c]
 
-omit [Fintype I] [DecidableEq I] [Group G] in
-theorem injection_cost {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α]
-    {f : A → α → β × β} (a : A.Nonempty)
-    (inj : Function.Injective f) (size : Fintype.card β = 3000000) :
-    log A.card ≤ 10^14*Fintype.card α := by
-  have b := Fintype.card_le_of_injective f inj
-  rw [Fintype.card_coe,Fintype.card_fun,Fintype.card_prod,size] at b
-  apply (log_le_log (by exact_mod_cast card_pos.mpr a) (Nat.cast_le.mpr b)).trans
-  rw [Nat.cast_pow,log_pow,mul_comm]
-  exact mul_le_mul_of_nonneg_right ((log_le_sub_one_of_pos (by positivity)).trans
-    (by norm_num)) (by positivity)
-
-theorem plain (h : Chart V s Y M) (a : A.Nonempty)
-    (sub : ∀ x ∈ A, x ∈ L) (short : ∀ x ∈ A, Within V s Y 120 x)
-    (comm : ∀ x ∈ L, ∀ y ∈ L, x*y=y*x) : log A.card ≤ 10^14*Fintype.card I := by
-  classical
-  obtain ⟨U,u,d,f⟩ := h.diagonalize L comm
-  let g := fun (x : A) (i : I) => grid (d x i) (f.phase x i)
-  have inj : Function.Injective g := fun x y e => Subtype.ext
-    (separate f (sub _ x.2) (short _ x.2) (sub _ y.2) (short _ y.2) (congrFun e))
-  exact injection_cost a inj (Fintype.card_fin _)
-
 end BabaiDiameter.Commuting

@@ -1,5 +1,4 @@
 import BabaiDiameter.Eigen.Small
-import BabaiDiameter.Layers.Maximum
 
 /-! The scalar case for a self-centralizing normal subgroup. -/
 set_option autoImplicit false

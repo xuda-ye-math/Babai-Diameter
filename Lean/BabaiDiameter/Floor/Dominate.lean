@@ -9,18 +9,6 @@ open Conjugacy Finset
 variable {G α : Type*} [Group G] {μ : Law α} {ρ : Law G}
   {S : Finset α} {B : Finset G} {p c : ℝ} {x : G}
 
-theorem Diffuse.dominated (h : Diffuse μ p) (s : S.Nonempty) (sub : μ.support ⊆ S) :
-    Dominated μ (unifOn S s) (p*S.card) := by
-  classical
-  intro a
-  by_cases ha : a ∈ μ.support
-  · rw [mass_unifOn,ite_eq_left (sub ha)]
-    have cp : 0 < (S.card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr s)
-    apply (h a).trans_eq
-    field_simp
-  rw [Law.mass_eq_zero ha]
-  exact mul_nonneg (mul_nonneg h.nn (Nat.cast_nonneg _)) (Law.mass_nonneg _ _)
-
 theorem Conjugacy.Central.probability (h : Central B x c)
     (sub : ρ.support ⊆ B) (atom : Diffuse ρ p) (E : G → Prop)
     (fiber : ∀ u, E u → ∀ v, E v → u⁻¹*x*u = v⁻¹*x*v) : ρ.pr E ≤ c*p := by

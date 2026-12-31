@@ -2,8 +2,7 @@ import BabaiDiameter.Basic
 
 set_option autoImplicit false
 
-/-! Transport to arbitrary copies of the alternating group.
-The two estimates on its degree are used separately in Lemma 7.2. -/
+/-! Transport of generation, word bounds and diameters across group isomorphisms. -/
 
 namespace BabaiDiameter
 open Real

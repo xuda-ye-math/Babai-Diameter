@@ -1,4 +1,4 @@
-import BabaiDiameter.Detection.Split
+import BabaiDiameter.Detection.Visible
 
 /-! Restriction of the original quotient to the undetected coordinates. -/
 set_option autoImplicit false
@@ -23,12 +23,6 @@ noncomputable def projectTo (f : G →* (∀ i, T i)) (A : Set ι) : above f A �
 theorem project_eq (x : above f A) : extend A (projectTo f A x) = f x :=
   congrArg (block T A).subtype ((identify T A).apply_symm_apply (f.subgroupComap (block T A) x))
 
-theorem project_soluble [Group.IsSolvable f.ker] :
-    Group.IsSolvable (projectTo f A).ker := by
-  apply soluble (q:=f)
-  intro x hx
-  rw [← project_eq x,hx,map_one]
-
 theorem hidden (ok : G → Prop) (a : ∀ z ∈ block T A, ∃ x, ok x ∧ f x = z) [Finite G] :
     ∃ R : Finset (above f A), (∀ z, ∃ x ∈ R, projectTo f A x = z) ∧ ∀ x ∈ R, ok x.val := by
   classical
@@ -40,9 +34,6 @@ theorem hidden (ok : G → Prop) (a : ∀ z ∈ block T A, ∃ x, ok x ∧ f x =
   exact ⟨⟨x,m⟩,(mem _).mpr hx,extend_injective ((project_eq _).trans e)⟩
 
 def nested (B : Set A) : Set ι := Subtype.val '' B
-
-theorem nested_card (B : Set A) : Nat.card (nested B) = Nat.card B :=
-  Nat.card_congr (Equiv.Set.image _ _ Subtype.val_injective).symm
 
 theorem nested_member {z : ∀ i : A, T i} (hz : extend A z ∈ block T (nested B)) :
     z ∈ block (fun i : A => T i) B := by

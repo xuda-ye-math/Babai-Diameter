@@ -49,5 +49,4 @@ theorem Minimal.elementary [Finite G] : ∃ p : ℕ, p.Prime ∧ ∀ x : A, x^p 
   refine ⟨p,pr,fun y => Subtype.ext ?_⟩
   exact (show y.val ∈ L from a.minimal L n (fun _ h => h.1) nz y.property).2
 
-
 end BabaiDiameter.Layers

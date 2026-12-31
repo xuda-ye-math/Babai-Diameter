@@ -15,6 +15,7 @@
 \Estimate{Soluble subgroup}{Local matrix and volume bounds, short $B$, depth at most $a_X$}{$h(B)\ll d$}{lem:7-1-soluble-table}
 \Estimate{Simple factors with short lifts}{Local matrix and volume bounds, $U_S^{(a_X)}=1$, fixed trace gap}{$B(P)\ll_\gamma\log^2(2d)$}{lem:7-2-visible-size}
 \Estimate{Two moments}{Slow growth, vector error bound, initial state with density at most one and a gap, small centralizers on $V_L$}{A state with absolute coefficients at most $2e^{-w}$ on $V_2$ away from $1$}{prop:133-detection}
+\Estimate{Soluble permutations}{Soluble permutation group $D$ on $n$ points}{$\operatorname{dl}D\Le15\log_2 n$}{lem:permutation-depth}
 \Estimate{Linear groups}{Soluble section $L$ of $\operatorname{GL}_d(q)$}{$\operatorname{dl}L\Le40\log_2(2d)$}{lem:9-1-linear-depth}
 \pagebreak
 \EstimateBlock{Quotients and the cost of a subgroup}
@@ -22,6 +23,7 @@
 \Estimate{Quotient model}{Admissible quotient and ambient model}{Dimension within $d^2$ of $d^6$ and absolute trace gap at least $\gamma_*/4$}{prop:11-2-quotient-model}
 \Estimate{Short conjugates}{Admissible quotient, short generators and short $z\ne1$}{$O(W^4\log(2W))$ conjugates of $z$ generate a group outside $\mathcal C$}{prop:11-4-sparse}
 \Estimate{Change of center}{Passages with short lifts and displacement at most $t$ at $w$}{$r'=rt$, $\delta'\Le\delta+r\norm{w-v}$}{lem:12-1-transfer}
+\Estimate{Slow growth}{Growth test fails for $1\Le t\Le U_*$}{$h(D_{W^{300}})\Le(1+1/j)b$}{lem:slow-volumes}
 \Estimate{Width}{Any state}{$1\Le\omega(D)<M$}{lem:12-3-range}
 \Estimate{Disjoint elements}{Pair in $A^a$, $a+2b_0\Le U_*$ and the query bound}{$\omega(D')\Le\omega(D)/2$}{lem:12-3-width-drop}
 \Estimate{Entropy sums}{The two random products}{Each sum of entropy increments is at most $2\log d$}{lem:13-1-increments}
@@ -30,6 +32,7 @@
 \Estimate{Subgroup certificates}{Nested pairs, $K_i\notin\mathcal C$ with short generators, $[K_i,q_i(D_i')]=1$}{At most $O(W/\ell)$ pairs in a list of length $O(W)$}{prop:13-5-commuting}
 \EstimateBlock{Orders, derived length and orbits}
 \Estimate{Random difference}{Ball, centralizer, rank and state bounds, $2\Le t\Le K$}{Probability of order $t$ at most $\exp(-cF/t)$}{prop:14-2-pair}
+\Estimate{A specified element}{$1\ne y\in D_s$, difference of two uniform samples in $D_{4s}$}{Lower bound on the probability of order $\operatorname{ord}(y)$ by conjugacy}{prop:14-3-single}
 \Estimate{Two word balls}{Small table, query and volume bounds, no disjoint pair in $A^L$}{A transition with a loss parameter, $r'=rR$ and $\delta'\Le\delta$}{prop:15-4-low-step}
 \Estimate{Derived length}{Large subset with short differences generating a soluble group, under the growth bound}{A subset retaining a fraction $1-(\log P)^{-6}$ of the log size and giving depth at most $10^7\ell$}{prop:16-5-table-depth}
 \Estimate{Permutations}{Distinct permutations of $D$ points with soluble labels and the short relation bounds}{$h(\mathcal B)\ll D$}{prop:17-1-permutations}
@@ -46,12 +49,12 @@
 \EstimateBlock{Centralizers on a separating segment}
 \Estimate{Compression}{Separating projection of rank $d$}{$\tfrac14 fR^{-180}<d\ll f/(j\ell)$}{lem:21-1-compression}
 \Estimate{Large intersection}{$\Gamma_{.08}\Ge .1f$}{$b'\Ge .05f$, $r'=rR^{.08}$}{prop:21-2-large}
-\Estimate{Intermediate size}{$\Gamma_{.08}<.1f$ and $\Gamma_{.04}\Ge\eta f$}{$b'\Ge f e^{-\beta}/2$ with $\beta=\log(f/\Gamma(u))$}{prop:21-3-medium}
-\Estimate{Small intersections}{$\Gamma_{.08}<.1f$ and $\Gamma_{.04}<\eta f$}{$b'\gg f/k$ with $\beta=\log k$ and $r'=rR^{.003}$}{prop:21-6-small-step}
+\Estimate{Intermediate size}{$\Gamma_{.08}<.1f$ and $\Gamma_{.04}\Ge\eta f$}{$b'\Ge f e^{-\beta}$ with $\beta=\log(2f/\Gamma(u))$}{prop:21-3-medium}
+\Estimate{Small intersections}{Intersection and volume bounds in \eqref{eq:tiny-intersections}}{$b'\gg f/k$ with $\beta=\log k$ and $r'=rR^{.003}$}{prop:21-6-small-step}
 \EstimateBlock{Iteration}
-\Estimate{Number of steps}{Any prefix}{Fewer than $M$ strict steps and at most $\log_2 M$ width reductions}{lem:22-2-counts}
-\Estimate{Total log loss}{Strict steps in any prefix}{$\sum_i\log^+(b_i/b_{i+1})\ll W$ over these steps}{prop:22-2-totals}
-\Estimate{Radius}{Any prefix of length $\nu$}{$\log r_\nu+s_\nu\Lambda\Le C_1 jW\ell$}{lem:22-3-balance}
+\Estimate{Strict steps}{Any prefix}{Fewer than $M$ strict steps}{lem:22-2-counts}
+\Estimate{Total cost}{Strict steps in any prefix}{$\sum_i(1+\log^+(b_i/b_{i+1}))\ll W$ over these steps}{prop:22-2-totals}
+\Estimate{Radius and length}{Any prefix of length $\nu$}{$\log r_\nu+\nu\Le C_1 jW\ell$}{lem:22-3-balance}
 \Estimate{Next query}{Final state of any prefix}{$r_\nu U_*+2\delta_\nu\Le P^{o(1)}$}{prop:22-3-legal}
-\Estimate{Finiteness}{Fixed sufficiently large index of the sequence}{$r_\nu\Ge1/|G|$ and a finite bound on prefix length}{lem:22-4-finite}
+\Estimate{Finiteness}{Fixed sufficiently large index of the sequence}{$r_\nu\Ge1/|G|$ and $\nu\Le C_1jW\ell+\log|G|$}{lem:22-4-finite}
 \end{EstimateList}

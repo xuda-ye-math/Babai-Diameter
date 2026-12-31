@@ -37,5 +37,4 @@ theorem Controlled.sparse [Finite G] {B : BallSystem G} {r X : ℝ} {D : Subgrou
     intro y hy
     exact subset_closure (mem_alphabet.mpr (Or.inr (hw _ hy)))
 
-
 end BabaiDiameter.Layers

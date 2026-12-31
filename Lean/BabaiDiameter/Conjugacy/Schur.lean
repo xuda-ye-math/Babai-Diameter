@@ -1,5 +1,4 @@
 import BabaiDiameter.Conjugacy.Positive
-import BabaiDiameter.Moments.Design
 import BabaiDiameter.Moments.Tape
 
 /-! Test the positive kernel against an exact Gram factor for even correlation powers. -/

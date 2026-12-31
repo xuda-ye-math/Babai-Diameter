@@ -43,9 +43,6 @@ theorem norm_mean : l2Norm (mean μ f) ≤ μ.ex (fun x => l2Norm (f x)) := by
   apply (l2Norm_sum_le _ _).trans_eq
   simp only [l2Norm_real_smul,abs_of_nonneg (μ.mass_nonneg _),Law.ex_eq_sum_mass]
 
-theorem sq_mean : l2Norm (mean μ f)^2 ≤ energy μ f :=
-  (pow_le_pow_left₀ (l2Norm_nonneg _) (norm_mean μ f) 2).trans (μ.ex_sq_le _)
-
 omit [Fintype I] in
 theorem mean_const (v : I → ℂ) : mean μ (fun _ => v) = v := by
   rw [mean,← sum_smul,μ.sum_mass,one_smul]

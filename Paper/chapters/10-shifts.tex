@@ -1,83 +1,22 @@
 \chapter{Characters and translates}\label{ch:shifts}
 \ifoutline\else
-We study the action of a soluble group on a finite abelian group. There are two useful ways to bound the length of an orbit calculation. On a single orbit we can bound the exponent of the permutation group in terms of the orbit size. For a long sequence of translates on which a character stays close to zero, we can lift the values of the character to rational numbers. Translation then acts by matrices, and a polynomial in a translation gives an integral combination of orbit elements.
+For a soluble group acting on a finite abelian group, we use two properties of its linear images. Over a finite field the derived length can be bounded in terms of the dimension alone. Over the rationals we obtain a linear action by lifting the values of a character that stays close to zero on a set of translates. A polynomial in a translation then gives an integral combination of orbit elements.
 \fi
 
 \section{Soluble permutation and linear groups}\label{sec:shifts-1}
 \ifoutline\else
-For a finite group $G$ write $\exp G$ for the least common multiple of its element orders. We first estimate orders in primitive actions. Keeping the scalar subgroup separate gives a bound for derived length independent of the size of the field.
+For irreducible actions we bound the derived length of the permutation group on a system of direct summands. The primitive case uses conjugation on a quotient of a normal subgroup.
 
-% PP Pseudo-Proofs/9_shifts/1_soluble.md#9_shifts/1_soluble::lem::linear_order
-\begin{lemma}\label{lem:17-1-linear-order}
-If $P\Le\operatorname{GL}_n(q)$ is soluble and irreducible over $\mathbb F_q$, then $\log|P|\Le Cn\log q$ with an absolute constant $C$. Suppose in addition that $P$ is linearly primitive, meaning that no direct sum decomposition into two or more nonzero spaces is permuted by $P$. Then some abelian normal subgroup $A$ satisfies
-\begin{equation}\label{eq:linear-scalars}
- \log_2 |P/A|\Le\log_2 n+8(\log_2 n)^2.
-\end{equation}
+% PP Pseudo-Proofs/9_shifts/1_soluble.md#9_shifts/1_soluble::lem::permutation_depth
+\begin{lemma}\label{lem:permutation-depth}
+A soluble permutation group $D$ on $n\Ge1$ points satisfies $\operatorname{dl}D\Le15\log_2 n$.
 \end{lemma}
 \begin{proof}
-\emph{Reduction to primitive groups.} Choose a direct sum decomposition into nonzero spaces permuted by $P$, maximizing the number $r$ of summands. Irreducibility gives transitivity. The stabilizer of one summand acts irreducibly on it, since a proper nonzero invariant subspace could be transported to all summands and their sum would contradict irreducibility. Its induced action is primitive as a linear group, since a further permuted direct sum decomposition could likewise be transported.
-
-The permutation image on the summands has logarithmic order at most $4r$ by Lemma~\ref{lem:44-soluble-permutations}. The kernel embeds in the product of the $r$ induced linear groups. Thus it suffices to prove the assertion for primitive linear groups, adding $4r$ to the sum of those bounds only once.
-
-\noindent\emph{The field of scalars.} Assume linear primitivity and put $V=\mathbb F_q^n$. Let $A$ be a maximal abelian normal subgroup under inclusion and put $C_0=C_P(A)$. No nontrivial normal $p$-subgroup can occur for $p=\operatorname{char}\mathbb F_q$. Any normal $p$-subgroup has a nonzero fixed vector by counting orbits on $V\setminus\{0\}$. Its fixed space is $P$-invariant, hence all of $V$, so the subgroup is trivial by faithfulness.
-
-The Sylow $p$-subgroup of $A$ is characteristic in $A$, so $p\nmid |A|$. The restriction to $A$ is semisimple, since a projection onto an invariant subspace can be averaged over $A$. Its isotypic components are permuted by $P$, so there is just one. A simple module for the commutative algebra $\mathbb F_q[A]$ is cyclic with a maximal ideal as annihilator. The image algebra on this module is therefore a field.
-
-As $V$ is a sum of copies of this simple module, the image algebra on $V$ is the same field $F$, of order $q^e$ with $e\mid n$. Conjugation induces field automorphisms fixing $\mathbb F_q$, with kernel $C_0$. Since these automorphisms are powers of the $q$th power map,
+For the trivial group the length is zero. Otherwise $n\Ge2$ and $|D|\Le n!\Le n^n$. Glasby's estimate in part~1 of Lemma~\ref{lem:41-derived-words} gives
 \[
- |P:C_0|\Le e,\qquad |A|\Le q^e-1,
- \qquad C_0\Le\operatorname{GL}_{n/e}(F).
+ \operatorname{dl}D<9+3\log_2\log_2|D|
+ \Le 9+3\log_2(n\log_2 n)\Le9+6\log_2 n\Le15\log_2 n. \qedhere
 \]
-\noindent\emph{A subgroup of class at most two.} Construct $A\Le E\Le C_0$, normal in $P$, such that
-\[
- E'\Le A=Z(E),\qquad C_{C_0}(E)=A.
-\]
-Start at $E=A$. If $C_{C_0}(E)>A$, choose a minimal nontrivial normal subgroup $B/A$ of $P/A$ inside the normal subgroup $C_{C_0}(E)/A$. It is abelian by solubility. Then $B$ centralizes $E$, and $B\cap E=Z(E)=A$.
-
-Replace $E$ by $EB$. Its derived group is contained in $E'B'\Le A$ and its center is abelian normal in $P$ and contains $A$. Maximality forces this center to equal $A$. Each replacement strictly increases $E$, so the construction terminates.
-
-\noindent\emph{Counting automorphisms.} Under conjugation by $E$ on $\operatorname{End}_F(V)$ each $x\in E$ is a simultaneous eigenvector with eigenvalue $[y,x]\in A\Le F^\times$ at $y$. Two such eigenvalue lists coincide only if the representatives differ by $Z(E)=A$. Representatives of different cosets are linearly independent. Indeed applying an operator minus one of its eigenvalues would shorten any minimal dependence involving two different eigenvalue lists. Thus $m=|E:A|\Le(n/e)^2$.
-
-Conjugation embeds $C_0/A$ into the automorphisms of $E$ fixing $A$ pointwise. There are at most $m^{\log_2 m}$ possibilities for the action on $E/A$, since a generating set of size at most $\log_2 m$ can be chosen by successive doublings. The kernel embeds into $\operatorname{Hom}(E/A,A)$ via $\alpha\mapsto(xA\mapsto\alpha(x)x^{-1})$. Indeed the discrepancy is central, is unchanged on replacing $x$ by $xa$ for $a\in A$, and multiplies under products in $E$ as well as under composition of such automorphisms.
-
-The images of the chosen generators are $m$th roots of unity in $F$, so there are at most $m^{\log_2 m}$ such homomorphisms. Consequently
-\[
- \log_2|P/A|\Le\log_2 e+2(\log_2 m)^2
-                  \Le\log_2 n+8(\log_2 n)^2.
-\]
-Adding $\log|A|\Le e\log q$ gives $\log|P|=O(n\log q)$ in the primitive case and completes the reduction.
-\end{proof}
-
-% PP Pseudo-Proofs/9_shifts/1_soluble.md#9_shifts/1_soluble::lem::primitive_order
-\begin{lemma}\label{lem:17-1-primitive-order}
-A soluble primitive permutation group $G$ of degree $n$ satisfies $|G|\Le n^C$ with an absolute constant $C$.
-\end{lemma}
-\begin{proof}
-For $n=1$ the assertion is immediate. Otherwise a minimal nontrivial normal subgroup $V$ is elementary abelian, by solubility and minimality. Its orbits form an invariant partition. They cannot all be singletons by faithfulness, so primitivity gives transitivity. An abelian transitive permutation group acts regularly, since all point stabilizers coincide and the action is faithful.
-
-Identify the points with $V$ by choosing a basepoint. The basepoint stabilizer acts faithfully on $V$ by conjugation, since a centralizing element fixing the basepoint fixes its entire $V$-orbit. It acts irreducibly over the prime field, since a proper nonzero invariant subspace would give a system of cosets contradicting primitivity. Now $|V|=n$, so Lemma~\ref{lem:17-1-linear-order} bounds the stabilizer's order by a fixed power of $n$.
-\end{proof}
-
-% PP Pseudo-Proofs/9_shifts/1_soluble.md#9_shifts/1_soluble::lem::orbit_exponent
-\begin{lemma}\label{lem:17-1-orbit-exponent}
-Every transitive soluble permutation group $G$ of degree $n$ satisfies
-\begin{equation}\label{eq:orbit-exponent}
- \exp G\Le n^C,\qquad
- \operatorname{dl}G\Le 18\log_2 n,
-\end{equation}
-for an absolute constant $C$, with derived length zero for the trivial group.
-\end{lemma}
-\begin{proof}
-Choose a maximal chain of $G$-invariant partitions from one block to the singleton partition. At the $i$th step each parent block has the same number $r_i$ of children by transitivity, with $\prod_i r_i=n$. The stabilizer of a parent acts transitively and primitively on its children, since any intermediate partition preserved by that stabilizer could be transported to all parents. Denote the induced group by $D_i$. The actions at different parents are isomorphic.
-
-Let $N_i$ be the kernel on the blocks after step $i$, starting with $N_0=G$. Then $N_{i-1}/N_i$ embeds in a direct product of copies of $D_i$. Its exponent divides $\exp D_i$ and its derived length is at most $\operatorname{dl}D_i$. In an extension, raising to the exponent of the quotient takes elements into the kernel. Likewise, taking as many derived subgroups as the derived length of the quotient takes the group into the kernel. The exponent bound follows by multiplying the bounds $|D_i|\Le r_i^{O(1)}$ from Lemma~\ref{lem:17-1-primitive-order}.
-
-Put $t_i=\log_2 r_i\Ge1$. The regular normal subgroup in Lemma~\ref{lem:17-1-primitive-order} has a generating set of size at most $t_i$. The point stabilizer acts faithfully by automorphisms, so recording the images of those generators gives $\log_2|D_i|\Le t_i+t_i^2$. By Glasby's bound as quoted in \citep[p.~9]{EMST},
-\[
- \operatorname{dl}D_i<3\log_2\log_2|D_i|+9
-     \Le12+6\log_2 t_i\Le18t_i.
-\]
-Summing along the chain gives the assertion, including the empty chain for $n=1$.
 \end{proof}
 
 % PP Pseudo-Proofs/9_shifts/1_soluble.md#9_shifts/1_soluble::lem::linear_depth
@@ -92,20 +31,35 @@ In a subgroup mapping onto $L$, choose a subgroup $B$ minimal under inclusion am
 
 Minimality gives $U\triangleleft B$. Thus $C$ is the direct product of its Sylow subgroups. Each is soluble, by induction modulo its nontrivial center when it is nontrivial. Hence $C$ and then $B$ are soluble. It suffices to bound $\operatorname{dl}B$.
 
-For a primitive irreducible soluble group $D$ of dimension $v\Ge2$, set $t=\log_2 v\Ge1$. By \eqref{eq:linear-scalars} the abelian normal subgroup $A$ satisfies $\log_2|D/A|\Le9t^2$. If the quotient is nontrivial, Glasby's bound from \citep[p.~9]{EMST} gives
-\[
- \operatorname{dl}D\Le1+\operatorname{dl}(D/A)
-   <10+3\log_2(9t^2)\Le20+6\log_2 t\Le26t.
-\]
-The same upper bound holds for a trivial quotient. In dimension one the group is abelian.
+Extend scalars to an algebraic closure of $\mathbb F_q$, preserving dimension and faithfulness. Consider a finite irreducible soluble linear group $P$ there of dimension $v\Ge2$ that permutes no decomposition into two or more nonzero direct summands. Such an action is called primitive.
 
-For any irreducible soluble group of dimension $v$, choose a maximal number $r$ of permuted direct summands as in Lemma~\ref{lem:17-1-linear-order}. The action on them is transitive, and the kernel embeds in a product of primitive linear groups of dimension $v/r$. By \eqref{eq:orbit-exponent}, the total derived length is at most
+Every abelian normal subgroup acts by scalars. Its commuting matrices have a common eigenvector, by restricting successively to invariant eigenspaces. The common eigenspaces for distinct characters form a direct sum permuted by $P$. Indeed, in a shortest dependence between nonzero vectors of different characters, applying a group element minus one of its eigenvalues would give a shorter dependence. Irreducibility makes the sum the whole space, and primitivity leaves just one character.
+
+Let $Z$ be the subgroup of scalar matrices in $P$. Choose $E$ maximal among normal subgroups containing $Z$ with $E'\Le Z$. Its center is abelian normal in $P$, so $Z(E)=Z$.
+
+In fact $C_P(E)=Z$. Otherwise $C_P(E)/Z$ contains a minimal nontrivial normal subgroup $D/Z$ of $P/Z$. It is abelian by solubility. Since $D$ centralizes $E$, $D\cap E=Z$ and $(DE)'\Le Z$, contradicting maximality.
+
+For conjugation by $E$ on the space of matrices, each $x\in E$ is a common eigenvector with eigenvalue $yxy^{-1}x^{-1}\in Z$ at $y\in E$. Equal eigenvalue lists force the representatives to differ by an element of $Z(E)$. The same shortest dependence argument gives linearly independent coset representatives, so $|E/Z|\Le v^2$.
+
+Let $K$ be the kernel of the action of $P$ on $E/Z$. We have a homomorphism
 \[
- 18\log_2 r+1+26\log_2(v/r)\Le1+26\log_2 v.
+ K\longrightarrow\operatorname{Hom}(E/Z,Z),\qquad
+ g\longmapsto\bigl(xZ\longmapsto gxg^{-1}x^{-1}\bigr).
 \]
-Choose a composition series of the natural module for $B$. The quotient by the common kernel of the actions on its factors embeds in a product of the irreducible groups just estimated. In a basis adapted to the series, the common kernel lies in $I+\mathfrak n$, with $\mathfrak n$ the algebra of strictly upper triangular matrices. The commutator of two elements of $I+\mathfrak n^s$ is in $I+\mathfrak n^{2s}$, since multiplication modulo $\mathfrak n^{2s}$ there is addition of the strictly upper triangular parts. As $\mathfrak n^d=0$, the kernel has derived length at most $\lceil\log_2 d\rceil$. Thus
+The commutators lie in $Z$, which is fixed pointwise, so they are well defined and multiply in both variables. The kernel is $C_P(E)=Z$. Thus $\operatorname{dl}K\Le2$. Applying Lemma~\ref{lem:permutation-depth} to $P/K$ on the elements of $E/Z$ gives
 \[
- \operatorname{dl}L\Le1+26\log_2 d+\lceil\log_2 d\rceil
+ \operatorname{dl}P\Le2+15\log_2|E/Z|
+                   \Le2+30\log_2 v\Le32\log_2 v.
+\]
+In an arbitrary irreducible soluble group of dimension $v$, choose a permuted decomposition with as many nonzero summands $r$ as possible. They form a single orbit. The stabilizer of one summand acts irreducibly and primitively on it. A proper nonzero invariant subspace would transport to a proper nonzero invariant direct sum over all summands, and a permuted decomposition would transport to a refinement. Both transports are well defined because two choices differ by the stabilizer.
+
+The permutation kernel embeds in the product of the stabilizers' images on the summands. Allowing one layer for a group of dimension one, the preceding bound and Lemma~\ref{lem:permutation-depth} bound the total length by
+\[
+ 15\log_2 r+1+32\log_2(v/r)\Le1+32\log_2 v.
+\]
+Choose a composition series of the natural module for $B$ over the algebraic closure. The quotient by the common kernel on its factors embeds in a product of the irreducible groups just estimated. In a basis adapted to the series, the common kernel lies in $I+\mathfrak n$, with $\mathfrak n$ the algebra of strictly upper triangular matrices. The commutator of two elements of $I+\mathfrak n^s$ is in $I+\mathfrak n^{2s}$, since multiplication modulo $\mathfrak n^{2s}$ there is addition of the strictly upper triangular parts. As $\mathfrak n^d=0$, the kernel has derived length at most $\lceil\log_2 d\rceil$. Thus
+\[
+ \operatorname{dl}L\Le1+32\log_2 d+\lceil\log_2 d\rceil
                   \Le 40\log_2(2d).\qedhere
 \]
 \end{proof}
@@ -127,12 +81,12 @@ A signed sum from $\mathcal B$ allows repetitions and both signs. Its length cou
 
 % PP Pseudo-Proofs/9_shifts/2_fourier.md#9_shifts/2_fourier::lem::short_sums
 \begin{lemma}\label{lem:17-2-short-sums}
-Let $X$ be sufficiently large, let $M$ be finite abelian with $\log |M|\Le X$, and take $\mathcal B\subseteq M$, $y\in M$ and $0<\rho<1/2$. If $\norm{\psi(y)}_{\mathbb T}<1/8$ for all $\psi\in\Psi(\mathcal B,\rho)$, then $y$ is a signed sum from $\mathcal B$ of length at most $\lfloor X^5\rho^{-2}\rfloor$.
+For sufficiently large $X$ let $M$ be finite abelian with $\log |M|\Le X$, and fix $\mathcal B\subseteq M$, $y\in M$ and $0<\rho<1/2$. If $\norm{\psi(y)}_{\mathbb T}<1/8$ for all $\psi\in\Psi(\mathcal B,\rho)$, then $y$ is a signed sum from $\mathcal B$ of length at most $\lfloor X^5\rho^{-2}\rfloor$.
 \end{lemma}
 \begin{proof}
 \textup{(1)}\enspace \emph{A small signed generating set.} Choose a maximal subset $B\subseteq\mathcal B$ with all subset sums distinct. Its size $m$ satisfies $2^m\Le |M|$, so $m\Le2X$. Each member of $\mathcal B$ is a sum of members of $B$ with coefficients in $\{0,1,-1\}$, by comparing two equal subset sums on adjoining that member. If $m=0$ then all characters are tested and $y=0$. Indeed a nonzero element has a character value at distance at least $1/3$ from zero, by decomposition into cyclic groups and taking a suitable character multiple.
 
-\noindent\textup{(2)}\enspace \emph{A lazy random walk.} For $m>0$ take a random step equal to zero with probability $1/2$ and otherwise equal to a uniform member of $B$ with independent uniform sign. The expectation of the exponential of $2\pi i\psi$ on this step is
+\noindent\textup{(2)}\enspace \emph{A lazy random walk.} For $m>0$ take a zero step with probability $1/2$ and otherwise a uniform member of $B$ with independent uniform sign. The expectation of the exponential of $2\pi i\psi$ on this step is
 \[
  \lambda_\psi=\frac12+\frac1{2m}\sum_{b\in B}\cos(2\pi\psi(b))\in[0,1].
 \]
@@ -154,7 +108,7 @@ We next test characters on translates of a subset of $M$. We use a free group to
 
 % PP Pseudo-Proofs/9_shifts/2_fourier.md#9_shifts/2_fourier::as::shift_input
 \leavevmode\phantomsection\label{hyp:17-2-shift-input}%
-Let $X$ tend to infinity. Let $\mathcal F$ be the free group on a finite alphabet, with length $|u|$ allowing inverse letters. Suppose it acts from the right by automorphisms on a finite abelian group $M$ with $\log|M|\Le X$. Read the letters from left to right, writing $xu$ for the action, so $(xu)z=x(uz)$. The translates of a set $\mathcal X\subseteq M$ generate $M$.
+Let $X$ tend to infinity. Take the free group $\mathcal F$ on a finite alphabet, counting inverses in $|u|$. Suppose it acts from the right by automorphisms on a finite abelian group $M$ with $\log|M|\Le X$. Read the letters from left to right, writing $xu$ for the action, so $(xu)z=x(uz)$. The translates of a set $\mathcal X\subseteq M$ generate $M$.
 
 Fix an integer $N\Ge\lfloor X^{20}\rfloor$, put $L=\lfloor N/X^3\rfloor$, and let $\mathcal P\subseteq\widehat M$ satisfy
 \begin{equation}\label{eq:small-translates}
@@ -195,7 +149,7 @@ The ranks are nondecreasing. Starting at $\lceil2X\rceil$, more than $2X$ succes
 
 For a letter or its inverse $s$, the rule $v_{x,u}T_s=v_{x,us}$ for $|u|<r+4L$ respects all linear relations. At the separating coordinates $(z,\chi)$ the values on the right are those of $v_{x,u}$ at $(sz,\chi)$. The rule thus gives an operator, with inverse $T_{s^{-1}}$ as checked on the spanning rows. This defines a representation, and iteration from $v_x$ gives the first coordinate formula. For every row $v$ the identity $(vT_s)_{z,\chi}=v_{sz,\chi}$ holds whenever $|z|<r+4L$, by checking the spanning rows. Iterating this identity gives the second formula.
 
-The subgroups generated by $xu$ up to any given radius stabilize by $\lceil2X\rceil$. Each strict increase at least doubles the order and the first equality gives an invariant subgroup. Hence these translates already generate $M$. If some character in $\mathcal P$ is nontrivial, it has nonzero value on such a translate, giving a nonzero entry at $z=1$.
+The subgroups generated by $xu$ up to a given radius stabilize by $\lceil2X\rceil$. Each strict increase at least doubles the order and the first equality gives an invariant subgroup. Thus these translates generate $M$. If some character in $\mathcal P$ is nontrivial, it has nonzero value on such a translate, giving a nonzero entry at $z=1$.
 
 \noindent\textup{(2)}\enspace \emph{Reading an integral relation.} If $w$ acts trivially on $M$, the rows $v_{x,u}$ with $|u|\Le r$ are unchanged under $T_w$ by the coordinate formula. For the congruence, each $au$ with $c_u\ne0$ has length at most $r+3L$. The two identities in \eqref{eq:shift-entries} give
 \[
@@ -318,10 +272,10 @@ A counting argument gives a common multiple of the required polynomials with coe
 For all sufficiently large $R$, there exists a nonzero $f\in\mathbb Z[T]$ of degree less than $D=\lceil R^4\rceil$, with coefficients in $\{0,1,-1\}$ and leading coefficient one, divisible by every $T^a-1$ for $1\Le a\Le R$.
 \end{lemma}
 \begin{proof}
-Consider the $2^D$ choices of coefficients zero or one at degrees from zero through $D-1$. Each coefficient of the remainder modulo $T^a-1$ is the sum over one residue class of exponents modulo $a$, hence is between zero and $D$. The list of all remainders takes at most $(D+1)^{\sum_{a\Le R}a}<2^D$ values, since its logarithmic bound is $O(R^2\log R)=o(D)$. Subtract two choices with the same list, choosing the sign to make the leading coefficient one.
+Consider the $2^D$ choices of coefficients zero or one in degrees zero through $D-1$. Each coefficient of the remainder modulo $T^a-1$ is the sum over one residue class of exponents modulo $a$, hence is between zero and $D$. The list of all remainders takes at most $(D+1)^{\sum_{a\Le R}a}<2^D$ values, since its logarithmic bound is $O(R^2\log R)=o(D)$. Subtract two choices with the same list, choosing the sign to make the result monic.
 \end{proof}
 
-For commuting shifts we need to realize two maxima by the same word. Its eigenvalue on a chosen joint space must generate the scalar image there, and its nilpotent part must have the longest possible nonzero power.
+For commuting shifts one word must realize two maxima. Its eigenvalue on a chosen joint space must generate the scalar image there, and its nilpotent part must have the longest possible nonzero power.
 
 % PP Pseudo-Proofs/9_shifts/3_frequencies.md#9_shifts/3_frequencies::lem::joint_witness
 \begin{lemma}\label{lem:17-3-joint-witness}
@@ -409,7 +363,7 @@ The Taylor coefficients at $\zeta$ below degree $h-1$ vanish. The coefficient at
 \begin{lemma}\label{lem:17-4-peak-estimate}
 Let $2\Le D\Le X^{1/1000}$, with $D$ an integer and $X$ sufficiently large. Let a complex matrix $A$ have at most $D$ distinct eigenvalues, all roots of unity of orders at most $2D^2$, and Jordan sizes at most $D$.
 
-Choose $n,h$ as in Lemma~\ref{lem:17-4-integral-projection}, and suppose the block sizes at order $n$ are at most $h$. Let a polynomial $P$ vanish on all generalized eigenspaces of other orders when applied to $A$, and have the congruences of that lemma at order $n$ with $1\Le c\Le D^{30h}$. If a row $v$ and column $w$ satisfy $|vA^iw|\Le\delta$ for integers $0\Le i\Le X^6$, then
+Take $n,h$ as in Lemma~\ref{lem:17-4-integral-projection} and suppose the block sizes at order $n$ are at most $h$. Let a polynomial $P$ vanish on all generalized eigenspaces of other orders when applied to $A$ and satisfy the same congruences at order $n$ with $1\Le c\Le D^{30h}$. If a row $v$ and column $w$ satisfy $|vA^iw|\Le\delta$ for integers $0\Le i\Le X^6$, then
 \[
  |vP(A)w|\Le3Dc(h-1)!\delta X^{-5(h-1)}
      \Le

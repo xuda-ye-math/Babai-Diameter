@@ -35,17 +35,4 @@ structure Cover (V : BallSystem G) (q : G →* P) (A : Subgroup P) (r : ℝ)
   central : Central q D
   short : ∀ x ∈ D, x ∈ V.sets r
 
-theorem Witness.cover [Finite A] [Finite G] (w : Witness V q A C r) (rn : 0 ≤ r)
-    (size : log (Nat.card A) ≤ X) (small : log (Nat.card G) ≤ X)
-    (large : 16 ≤ Y) (le : X ≤ Y)
-    (safe : ∀ x ∈ V.sets (3*(r*Y^3)), x ∈ C → q x = 1 → x ∈ centralizer (C : Set G)) :
-    ∃ D : Subgroup G, D ≤ C ∧ Cover V q A (r*Y^6) D := by
-  have yn : 0 ≤ Y := by linarith
-  obtain ⟨W,i,k,h,c⟩ := retain (w.short rn size large le) (by positivity) safe
-  have perf : Group.IsPerfect (W.map q) := k.symm ▸ ‹Group.IsPerfect A›
-  refine ⟨⁅W,W⁆,W.commutator_le_self.trans i,?_,c.tighten perf,c.mono W.commutator_le_self,?_⟩
-  · rw [Subgroup.map_commutator,k,commutator_eq_self]
-  · rw [show r*Y^6 = r*Y^3*Y^3 by ring]
-    exact derived_short c (by rw [k]; exact h) perf (by positivity) small large le
-
 end BabaiDiameter.Sections

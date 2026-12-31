@@ -37,13 +37,4 @@ theorem two_moments (cmp : Comparable μ v n t E)
       (Nat.cast_nonneg _)
   linarith only [bad,rs,small,loss,big,mul_le_mul_of_nonneg_left half (sq_nonneg η)]
 
-theorem cap_exists (μ : Law α) (v : α → I → ℂ)
-    (unit : ∀ i, l2Norm (v i) = 1) (hp : 0 < η) (hs : η ≤ 1)
-    (big : 10000 ≤ η^2*n) (tp : 0 < t)
-    (lower : exp (-(η^3*n/10^7))*t^(2*n) ≤ correlation μ v (2*n))
-    (upper : correlation μ v (4*n) ≤ t^(4*n)) :
-    ∃ w : I → ℂ, l2Norm w = 1 ∧
-      exp (-(2*n)) < μ.pr (fun i => (1-η)*t < ‖ip (v i) w‖^2) :=
-  two_moments ⟨tp,lower,upper⟩ ⟨_,unit μ.nonempty.some⟩ hp hs big le_rfl
-
 end BabaiDiameter.Moments

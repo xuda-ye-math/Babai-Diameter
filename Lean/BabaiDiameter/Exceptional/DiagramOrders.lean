@@ -1,4 +1,3 @@
-import BabaiDiameter.Exceptional.Size
 import BabaiDiameter.Exceptional.OuterTwisted
 import Maroti.Exceptional.AutBound
 

@@ -51,9 +51,6 @@ noncomputable def conjugator : H →* Module.End K (space ρ) where
     change ρ (x*y) * A.val * ρ (x*y)⁻¹ = ρ x * (ρ y * A.val * ρ y⁻¹) * ρ x⁻¹
     simp only [map_mul,_root_.mul_inv_rev,Matrix.mul_assoc]
 
-theorem conjugator_apply (x : H) (A : space ρ) :
-    ((conjugator ρ x) A).val = ρ x * A.val * ρ x⁻¹ := rfl
-
 theorem central (x : H) :
     x ∈ (conjugator ρ).ker ↔ ∀ y, ρ (x*y*x⁻¹) = ρ y := by
   constructor

@@ -310,15 +310,12 @@ $$
 
 <a id="21_separation/1_states::lem::coefficients"></a>`lem::coefficients` << [as::separated](#21_separation/1_states::as::separated), [def::intersections](#21_separation/1_states::def::intersections), [1_foundations/1_notation::def::coefficient](../1_foundations/1_notation.md#1_foundations/1_notation::def::coefficient), [1_foundations/1_notation::def::norms](../1_foundations/1_notation.md#1_foundations/1_notation::def::norms)
 
-**Lemma (Small coefficients on a specified ball).**
-Assume $\Gamma_{.08}<.1 f$. Along a sequence take $w\to\infty$ with $w=o(\log R)$ and $w^2=o(f)$. Suppose $1\le t\le s$, $0<a\le s$ and
+**Lemma (Small coefficients on a fixed ball).**
+Assume $\Gamma_{.08}<.1 f$. Along a sequence take $w\to\infty$ with $w=o(\log R)$ and $w^2=o(f)$. Suppose $t\ge1$ and
 
 $$
- \begin{aligned}
- tw^6&\le R^{.05},\qquad 4s\le R,\\
- h(D_{tw^6})-h(D_t)&=o(f),\qquad w\Gamma(tw^6)=o(f),\\
- h(D_{4s})-h(D_s)+\Gamma(4s)&\le f/4 .
- \end{aligned}
+   tw^6\le R^{.05},\qquad
+   h(D_{tw^6})-h(D_t)=o(f),\qquad w\Gamma(tw^6)=o(f).
 $$
 
 Then for all sufficiently large indices there exists a matrix state $\sigma=\Pi\sigma\Pi$, which can be chosen real, such that
@@ -326,7 +323,7 @@ Then for all sufficiently large indices there exists a matrix state $\sigma=\Pi\
 $$
  \begin{aligned}
     \nu\|\sigma\|&=O(1),\\
-    |\operatorname{tr}(\sigma U_z)|&\le3e^{-w} &&(1\ne z\in D_a),\\
+    |\operatorname{tr}(\sigma U_z)|&\le3e^{-w} &&(1\ne z\in D_{R^{.05}}),\\
     \|(I-\Pi)U_z\sqrt\sigma\|_2&\ll R^{-149} &&(z\in D_R).
  \end{aligned}
 $$
@@ -344,15 +341,17 @@ $$
 
 This suffices since $6R^{-149}=o(e^{-100w})$. The hypothesis on $\Gamma(tw^6)$ gives the full ball bound in [fibers](../8_moments/1_tests.md#8_moments/1_tests::as::fibers). By [strong](#21_separation/1_states::lem::strong) an initial state of density at most one has absolute coefficient gap $1/64$ on every nonidentity element of $V_2\subseteq D_{R^{.05}}$, hence on all the [retained](../8_moments/1_tests.md#8_moments/1_tests::def::retained) tests.
 
-Use the general form of part 1 of [detection](../8_moments/3_detection.md#8_moments/3_detection::thm::detection) with parameters $s/t$ and $a/t$. The required larger ball is $D_{2s+a+t}\subseteq D_{4s}\subseteq\Omega$. The corresponding estimate is
+Put $s=R^{.05}$, so $2t\le s$ eventually. Use part 1 of [detection](../8_moments/3_detection.md#8_moments/3_detection::thm::detection) with both the averaging and the output radius equal to $s/t$. The required larger ball is $D_{3s+t}\subseteq D_{4s}\subseteq\Omega$. Since $4s\le R^{.08}$, [large](../19_paths/5_setting.md#19_paths/5_setting::as::large) and [intersections](#21_separation/1_states::def::intersections) give
 
 $$
- \log\frac{|D_{2s+a+t}|}{|D_s|}
-   +\max_{1\ne z\in D_a}h(C_Q(z)\cap D_{2s})
- \le h(D_{4s})-h(D_s)+\Gamma(4s)\le H_0/4 .
+ \begin{aligned}
+  \log\frac{|D_{3s+t}|}{|D_s|}+\max_{1\ne z\in D_s}h(C_Q(z)\cap D_{2s})
+   &\le h(D_{4s})-h(D_s)+\Gamma(4s)\\
+   &\le(.001+.1)f<H_0/4 .
+ \end{aligned}
 $$
 
-Thus a single state $\sigma$ on $\mathcal E$ has $\nu\|\sigma\|=O(1)$ and $|\operatorname{tr}(\sigma\pi(z))|\le2e^{-w}$ throughout $D_a\setminus\{1\}$. The coefficient error on returning to $U_z$ is at most
+Thus a single state $\sigma$ on $\mathcal E$ has $\nu\|\sigma\|=O(1)$ and $|\operatorname{tr}(\sigma\pi(z))|\le2e^{-w}$ throughout $D_s\setminus\{1\}$. The coefficient error on returning to $U_z$ is at most
 
 $$
        \|\sqrt\sigma\|_2\|(U_z-\pi(z))\sqrt\sigma\|_2

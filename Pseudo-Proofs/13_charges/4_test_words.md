@@ -7,7 +7,6 @@ imports:
   - ../10_scales/2_mother.md
   - ../11_residuals/1_generation.md
   - ../11_residuals/2_quotients.md
-  - 1_channels.md
 ---
 
 # Test words in a residual subgroup
@@ -255,7 +254,7 @@ $$
 
    This uses only $|e|=1$, allowing the sign to depend on $z$.
 
-3. **Summing the entropy loss.** For each fixed $h,z$ the conditional states have mean $\theta_h$. Part 1 of [binary](1_channels.md#13_charges/1_channels::lem::binary), applied to $T_z$, gives
+3. **Summing the entropy loss.** For each fixed $h,z$ the conditional states have mean $\theta_h$. Part 1 of [binary](../1_foundations/4_spectral.md#1_foundations/4_spectral::lem::binary), applied to $T_z$, gives
 
    $$
    \mathbb E_{e\mid h,z}

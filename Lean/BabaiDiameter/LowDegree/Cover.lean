@@ -1,7 +1,12 @@
 import BabaiDiameter.LowDegree.Faithful
 import BabaiDiameter.LowDegree.Index
 import BabaiDiameter.LowDegree.Frequent
-import BabaiDiameter.Escape.Critical
+import BabaiDiameter.Escape.Simultaneous
+import BabaiDiameter.Motion.Phase
+import BabaiDiameter.Motion.Rotation
+import BabaiDiameter.Balance.Sample
+import BabaiDiameter.Motion.Return
+import BabaiDiameter.Conclusion.Rescale
 
 /-! Small matrix covers suffice for both movement and the conjugacy class estimate. -/
 set_option autoImplicit false

@@ -1,4 +1,3 @@
-import BabaiDiameter.Layers.Rotate
 import BabaiDiameter.Length.Small
 
 /-! Two steps suffice for the kernel of the action modulo the scalar center. -/

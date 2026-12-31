@@ -67,13 +67,4 @@ theorem reference_translation (reg : Regime k X) (adm : Admissible A) (small : (
   exact ⟨tr.mono ((le_mul_of_one_le_left (by positivity) reg.twice_walkScale.le).trans cost),
     pt.mono cost⟩
 
-theorem reference_lower (reg : Regime k X) (adm : Admissible A) (small : (A.card:ℝ) ≤ 20*X)
-    {g : G} (hg : g ∈ ball A (⌈2*X⌉₊:ℝ)) :
-    exp (-(X^2)) ≤ (referenceLaw reg adm).mass g := by
-  classical
-  have h := (reference_translation reg adm small hg).2 g
-  rw [Law.mass_pure,ite_eq_left rfl] at h
-  rw [exp_neg,inv_le_iff_one_le_mul₀' (exp_pos _)]
-  exact h
-
 end BabaiDiameter

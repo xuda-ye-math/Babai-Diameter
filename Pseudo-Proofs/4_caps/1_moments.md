@@ -11,8 +11,8 @@ All Hilbert spaces here are finite dimensional, with no bound on dimension. Inne
 
 <a id="4_caps/1_moments::def::slot_projection"></a>`def::slot_projection`
 
-**Definition (Counting tensor slots).**
-Let $E$ be a complex Hilbert space and $m\ge 1$ an integer. A symmetric tensor in $E^{\otimes m}$ is one fixed by all permutations of its slots. For a unit vector $w$, put $P_w=ww^*$. For $0<\delta<1$, let $\Pi_w$ be the projection in $E^{\otimes m}$ obtained by summing the tensor products of $m$ factors, each $P_w$ or $I-P_w$, in which at most $\delta m$ factors are $I-P_w$. The summands are mutually orthogonal.
+**Definition (Swapping corresponding tensor slots).**
+Let $E$ be a complex Hilbert space and $m\ge 1$ an integer. A symmetric tensor in $E^{\otimes m}$ is one fixed by all permutations of its slots. For a unit vector $w$, put $P_w=ww^*$.
 
 On two copies of $E^{\otimes m}$ let $S_i$ exchange their $i$th slots. Put
 
@@ -26,13 +26,12 @@ This is an orthogonal projection because the factors are commuting orthogonal pr
 
 <a id="4_caps/1_moments::lem::symmetric_tensor"></a>`lem::symmetric_tensor` << [def::slot_projection](#4_caps/1_moments::def::slot_projection)
 
-**Lemma (Detecting a common direction).**
-For fixed $0<\delta<1$ and $b>0$, there is no sequence of symmetric unit tensors $\psi\in E^{\otimes m}$, with $m\to\infty$ and possibly varying $E$, satisfying both
+**Lemma (Exponential moments in a common direction).**
+Let $m\to\infty$ and let $\psi\in E^{\otimes m}$ be symmetric unit tensors, with $E$ allowed to vary. Suppose $\|\mathcal S(\psi\otimes\psi)\|^2\ge e^{-o(m)}$. For each fixed $0<z<1/2$ put $B_w=(1-z)I+zP_w$. Then
 
 $$
-\|\mathcal S(\psi\otimes\psi)\|^2\ge e^{-o(m)},
-\qquad
-\sup_{\|w\|=1}\|\Pi_w\psi\|^2\le e^{-bm}.
+  \liminf_{m\to\infty}\frac1m\log\sup_{\|w\|=1}
+          \langle\psi,B_w^{\otimes m}\psi\rangle\ge2z+2\log(1-z).
 $$
 
 **Proof.**
@@ -65,13 +64,7 @@ $$
    $$
 
 2. **An early observation of high purity.**
-   Suppose both estimates of the lemma hold. Put $j=\lceil\sqrt{m(1-\log a_m)}\rceil$. Then $j=o(m)$ and $-\log a_m=o(j)$. Since $\sum_{i<j}\log(a_i/a_{i+1})\le-\log a_m$, there is an $r<j$ for which $a_{r+1}/a_r=1-o(1)$. Under the probability law with density $Q_r^2/\mathbb E Q_r^2$ relative to $\nu^{\otimes r}$, the expectation of $1-\operatorname{tr}D_r^2$ is $2(1-a_{r+1}/a_r)$. Consequently the event
-
-   $$
-   E_r=\{\operatorname{tr}D_r^2\ge1-\delta/8\}
-   $$
-
-   has probability $1-o(1)$ under that law.
+   Put $j=\lceil\sqrt{m(1-\log a_m)}\rceil$. Then $j=o(m)$ and $-\log a_m=o(j)$. Since $\sum_{i<j}\log(a_i/a_{i+1})\le-\log a_m$, there is an $r<j$ for which $a_{r+1}/a_r=1-o(1)$. Under the probability law with density $Q_r^2/\mathbb E Q_r^2$ relative to $\nu^{\otimes r}$, the mean of $1-\operatorname{tr}D_r^2$ is $\tau=2(1-a_{r+1}/a_r)=o(1)$. By Markov's inequality the event $E_r=\{1-\operatorname{tr}D_r^2\le\sqrt\tau+1/m\}$ has probability $1-o(1)$ under that law.
 
    Now use the probability law $\mathbb P$ of density $Q_m$ relative to $\nu^{\otimes m}$. Its first $r$ coordinates have density $Q_r$. By Cauchy–Schwarz,
 
@@ -81,60 +74,57 @@ $$
    \ \ge\ (1-o(1))(2/3)^r a_r^2\ \ge\ e^{-o(m)}.
    $$
 
-3. **A test chosen using the first slots.**
-   Put $n=m-r$ and, for any unit $w$, let
+3. **A direction chosen from the first slots.**
+   Write $n=m-r$ and $T_w=\sum_{i>r}|\langle w,g_i\rangle|^2$. For a fixed unit $w$,
 
    $$
-   T_w=\frac{1}{n}\sum_{i=r+1}^m \mathbf1_{\{|\langle w,g_i\rangle|^2\ge1\}},
-   \qquad b_0=(2-\delta/4)/e .
+       \mathbb E_\nu gg^*e^{z|\langle w,g\rangle|^2}=(1-z)^{-2} B_w .
    $$
 
-   On $E_r$ choose $w$ on the top eigenline of $D_r$. Its eigenvalue is at least $\operatorname{tr}D_r^2\ge1-\delta/8$, so this line is unique. The tests depend only on its projection, a measurable function of $D_r$. Off $E_r$ use any fixed direction. The single-slot integral for passing the test is
+   Indeed the entry along $w$ is $\int_0^\infty x e^{-(1-z)x}\,\mathrm dx=(1-z)^{-2}$, the other diagonal entries are $(1-z)^{-1}$ and the off-diagonal entries vanish. Differentiating at zero gives $\mathbb E_\nu gg^*|\langle w,g\rangle|^2=I+P_w$.
+
+   On $E_r$ choose the top eigenline of $D_r$, with projection $P_w$. Its eigenvalue is at least $\operatorname{tr}D_r^2=1-o(1)$, so the line is unique for large $m$ and its projection is measurable. Elsewhere take a fixed line. Under $\mathbb P$ the conditional density of the tail given $\mathcal F_r$ is $Q_m/Q_r$, the squared contraction of $\psi_r$ against the last $n$ vectors. By symmetry of these slots and $\mathbb E_\nu gg^*=I$, on $E_r$ we have
 
    $$
-   \mathbb E\,gg^*\mathbf1_{\{|\langle w,g\rangle|^2\ge1\}}=(I+P_w)/e .
+     \mathbb E_{\mathbb P}(T_w\mid\mathcal F_r)
+         =n\operatorname{tr}(D_r(I+P_w))\ge n(2-o(1)).
    $$
 
-   Indeed the diagonal entry on $w$ is $\int_1^\infty x e^{-x}\,\mathrm dx=2/e$, the other diagonal entries are $1/e$, and the off-diagonal entries vanish. Conditional on the first $r$ samples under $\mathbb P$, the last $n$ have density $Q_m/Q_r$ relative to $\nu^{\otimes n}$. This is the squared absolute contraction of $\psi_r$ against those samples. The tensor $\psi_r$ is symmetric in its remaining slots almost surely. Integrating the other slots gives $I$ in each of them. Thus on $E_r$
-
-   $$
-   \mathbb E_{\mathbb P}(T_w\mid\mathcal F_r)
-      =\operatorname{tr}\big(D_r(I+P_w)\big)/e
-      \ge (2-\delta/8)/e .
-   $$
-
-   Since $T_w\le b_0+\mathbf1_{\{T_w\ge b_0\}}$, this implies
+   Conditional Jensen and the lower bound on $\mathbb P(E_r)$ give
 
    <a id="4_caps/1_moments::ineq::adaptive_test"></a>`ineq::adaptive_test`
    $$
-   \mathbb P\{T_{w(g_1,\ldots,g_r)}\ge b_0\}
-       \ge \frac{\delta}{8e}\mathbb P(E_r)\ge e^{-o(m)} .
+     \left(\mathbb E_{\mathbb P} e^{zT_w/2}\right)^2
+        \ge \mathbb P(E_r)^2 e^{zn(2-o(1))}\ge e^{2zm-o(m)} .
    $$
 
-4. **A test fixed independently.**
-   Let $\mathbb P_{\rm tail}$ denote the law of the last $n$ coordinates under $\mathbb P$. For fixed $w$, the passing and failing integral matrices are $(I+P_w)/e$ and $I-(I+P_w)/e$. Both are diagonal with respect to $\mathbb Cw\oplus w^\perp$.
-
-   Thus the joint test outcomes can be sampled by first choosing a pattern of the two orthogonal subspaces in all $m$ slots, with probability the squared norm of the corresponding projection of $\psi$. Given the pattern, use independent Bernoulli probabilities $2/e$ on $\mathbb Cw$ and $1/e$ on $w^\perp$ in the last $n$ slots. This follows by expanding the tensor product of the integral matrices for every specified sequence of outcomes, with $I$ on the first $r$ slots.
-
-   Patterns with fewer than $\delta n/2$ slots in $w^\perp$ in the last $n$ have at most $\delta m$ such slots in total for large $m$. Their combined probability is bounded by $\|\Pi_w\psi\|^2$. For all remaining patterns the conditional mean of $T_w$ is at most $(2-\delta/2)/e$. The probability that $T_w$ exceeds this mean by at least $\delta/(4e)$ is at most $\exp(-2n(\delta/(4e))^2)$.
-
-   For any Bernoulli variable the logarithm of the moment generating function after centering has value and derivative zero at zero, and second derivative at most $1/4$ since it is a Bernoulli variance under exponential weighting. Multiplying the resulting bounds $e^{s^2/8}$ and using the exponential Markov inequality at $s=4\delta/(4e)$ gives this estimate. For some $b_1>0$ depending only on $b,\delta$, we have
-
-   $$
-   \sup_w\mathbb P_{\rm tail}\{T_w\ge b_0\}\le e^{-bm}+\exp(-2n(\delta/(4e))^2)
-       \le e^{-b_1m}.
-   $$
-
-5. **The cost of dependence.**
-   Contract $\psi$ against the last $n$ samples to get $u$ in the first $r$ slots. Integrating $Q_m$ over the first $r$ Gaussians gives $\|u\|^2$ since $\mathbb E gg^*=I$. This is the density of $\mathbb P_{\rm tail}$ relative to $\nu^{\otimes n}$. In particular $u\ne0$ almost surely under $\mathbb P_{\rm tail}$. Given such a tail the conditional law of the first $r$ Gaussians has density
+4. **A fixed direction.**
+   Contracting $\psi$ against the tail alone gives a tensor $u$ on the first $r$ slots. The tail law $\mathbb P_{\rm tail}$ has density $\|u\|^2$ relative to $\nu^{\otimes n}$ since each integrated slot gives $I$. Thus relative to $\mu=\nu^{\otimes r}\otimes\mathbb P_{\rm tail}$ the density of $\mathbb P$ is
 
    $$
        Q_m/\|u\|^2=|\langle g_1\otimes\cdots\otimes g_r,u/\|u\|\rangle|^2
+       \quad\text{almost surely}.
    $$
 
-   relative to $\nu^{\otimes r}$. The second moment recursion for unit tensors bounds the integral of the square of this density by $2^r$, including the case of the empty prefix $r=0$.
+   For each nonzero $u$ its second moment over the first $r$ samples is at most $2^r$ by step 1, also for $r=0$. Under $\mu$ the chosen line is independent of the tail. Cauchy–Schwarz gives
 
-   Hence the full density of $\mathbb P$ relative to $\nu^{\otimes r}\otimes\mathbb P_{\rm tail}$ has $L^2$ norm at most $2^{r/2}$. Under this product law the chosen direction is independent of the tail. Cauchy–Schwarz therefore bounds the probability in [adaptive_test](#4_caps/1_moments::ineq::adaptive_test) by $2^{r/2}e^{-b_1m/2}$. Since $r=o(m)$ this is a contradiction. $\blacksquare$
+   $$
+      \left(\mathbb E_{\mathbb P} e^{zT_w/2}\right)^2
+          \le 2^r\mathbb E_\mu e^{zT_w}
+          \le 2^r\sup_{\|v\|=1}\mathbb E_{\mathbb P_{\rm tail}} e^{zT_v}.
+   $$
+
+   For a fixed $v$, integrate the first $r$ slots to $I$ and use the identity in step 3 on each remaining slot. Since $I\preceq (1-z)^{-1}B_v$,
+
+   $$
+     \begin{aligned}
+       \mathbb E_{\mathbb P_{\rm tail}} e^{zT_v}
+          &=(1-z)^{-2n}\langle\psi,(I^{\otimes r}\otimes B_v^{\otimes n})\psi\rangle\\
+          &\le (1-z)^{-2n-r}\langle\psi,B_v^{\otimes m}\psi\rangle .
+     \end{aligned}
+   $$
+
+   Compare with [adaptive_test](#4_caps/1_moments::ineq::adaptive_test), take logarithms and divide by $m$. Since $r=o(m)$, the claimed lower bound follows. $\blacksquare$
 
 ---
 
@@ -174,23 +164,30 @@ $$
    By Cauchy–Schwarz, $\|\mathcal S(\psi\otimes\psi)\|^2\ge p^2/\|\Psi\|^2\ge e^{-o(m)}$, using $\|\Psi\|^2=\mathbb E Z^{2m}\le t^{2m}$.
 
 2. **Bounds in a fixed direction.**
-   Put $\delta=\eta/10$. For any complex unit $w$, write $B=(I+P_w)/2$ and $F=\{|\langle w,v\rangle|^2>(1-\eta)t\}$. If $F$ holds, the real threshold is exceeded for at least one normalized nonzero real or imaginary part of $w$, since the squared modulus is the weighted mean of those real squares. Thus $\Pr(F)\le2e^{-m}$. The eigenvalues of $B$ are one on $w$ and $1/2$ on $w^\perp$, so $\Pi_w\preceq 2^{\delta m}B^{\otimes m}$. For $F'$ the corresponding event for $v'$, we get
+   Put $z=\eta/4$, $B_w=(1-z)I+zP_w$ for a complex unit $w$ and $F=\{|\langle w,v\rangle|^2>(1-\eta)t\}$. The squared modulus is a weighted mean of squared real inner products with the normalized nonzero real and imaginary parts of $w$. Thus $\Pr(F)\le2e^{-m}$.
+
+   Set $A=(B_w^{1/2})^{\otimes m}$ and let $F'$ be the corresponding event for $v'$. Outside $F\cup F'$ we have $|\langle v,P_w v'\rangle|\le(1-\eta)t$. Independence and Minkowski's inequality with $\|Z\|_{L^m}\le t$ give
 
    $$
-   \begin{aligned}
-   \|\Pi_w\mathbb E\mathbf1_{F^c}v^{\otimes m}\|^2
-    &\le 2^{\delta m}\mathbb E\mathbf1_{F^c}\mathbf1_{(F')^c}|\langle v,Bv'\rangle|^m\\
-    &\le 2^{\delta m}\left\|(|Z|+(1-\eta)t)/2\right\|_{L^m}^m\\
-    &\le 2^{\delta m}(1-\eta/2)^m t^m
-     \le e^{-2\eta m/5}t^m .
-   \end{aligned}
+    \begin{aligned}
+     \|A\mathbb E\mathbf1_{F^c}v^{\otimes m}\|^2
+       &\le\mathbb E\mathbf1_{F^c}\mathbf1_{(F')^c}|\langle v,B_w v'\rangle|^m\\
+       &\le\|(1-z)|Z|+z(1-\eta)t\|_{L^m}^m\le (1-z\eta)^m t^m .
+    \end{aligned}
    $$
 
-   Here we used $|\langle v,P_wv'\rangle|\le(1-\eta)t$ on $F^c\cap(F')^c$, Minkowski's inequality with $\|Z\|_{L^m}\le t$ and $\delta\log 2-\eta/2\le-2\eta/5$. Before projection the other piece satisfies, by Cauchy–Schwarz,
+   Since $A$ is a contraction, Cauchy–Schwarz gives
 
    $$
-   \|\mathbb E\mathbf1_F v^{\otimes m}\|^2
-   \le \big(\Pr(F)\Pr(F')\big)^{1/2}\|Z\|_{L^{2m}}^m\le 2e^{-m}t^m .
+      \|A\mathbb E\mathbf1_F v^{\otimes m}\|^2
+       \le\|\mathbb E\mathbf1_F v^{\otimes m}\|^2
+       \le\Pr(F)\|Z\|_{L^{2m}}^m\le2e^{-m}t^m .
    $$
 
-   Adding the norms and dividing by $\sqrt p$ gives $\sup_w\|\Pi_w\psi\|^2\le e^{-\eta m/4}$ for large $m$. This contradicts [symmetric_tensor](#4_caps/1_moments::lem::symmetric_tensor). $\blacksquare$
+   Adding the norms and dividing by $\sqrt p$ gives $\limsup m^{-1}\log\sup_w\|A\psi\|^2\le\log(1-z\eta)$, since $1-z\eta>e^{-1}$. But $\|A\psi\|^2=\langle\psi,B_w^{\otimes m}\psi\rangle$, contradicting [symmetric_tensor](#4_caps/1_moments::lem::symmetric_tensor) because
+
+   $$
+      2z+2\log(1-z)\ge-z^2/(1-z)>-z\eta\ge\log(1-z\eta).
+   $$
+
+   The first inequality follows by summing the logarithmic series from degree two. $\blacksquare$

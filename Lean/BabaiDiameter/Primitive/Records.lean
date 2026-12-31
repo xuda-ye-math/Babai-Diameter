@@ -46,5 +46,4 @@ theorem records [Finite G] :
     exact t
   exact (hr x).symm.trans ((QuotientGroup.eq.mpr h).trans (hr y))
 
-
 end BabaiDiameter.Primitive

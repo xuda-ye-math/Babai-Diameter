@@ -60,7 +60,7 @@ For any initial alphabet apply part~2 of Lemma~\ref{lem:1-1-short-closure} to $B
  L(t+2Lr)=2X(Q^{2000}+4X)<Q^{3000},\qquad
  \log |V_{L(t+2Lr)}|\Le X<L\log2.
 \]
-Thus $\langle x^g:g\in\mathcal A_0^{2X}\rangle=H_x$. If $y$ commuted with every displayed generator, it would centralize $H_x$, contrary to \eqref{eq:3-local}.
+Thus $\langle x^g:g\in\mathcal A_0^{2X}\rangle=H_x$. If $y$ commuted with every generator, it would centralize $H_x$, contrary to \eqref{eq:3-local}.
 \end{proof}
 
 % PP Pseudo-Proofs/2_models/1_window.md#2_models/1_window::def::projections
@@ -106,7 +106,7 @@ one has $\norm{(U_{x_i}-I)E}\Le2Q^{-1}$ throughout the current segment.
 \begin{proof}
 Use $\mathcal A_0$ for all lengths in constructing the first term. For each admissible $E$, a word of length at most $Q^2$ has commutator norm with $E$ at most $Q^{-4}$ by telescoping, since $\mathcal A_0\subseteq S$.
 
-\emph{Choosing a list.} Starting with the empty list, append an admissible $E_j$ if there is a $w_j$ of length at most $Q^2$ satisfying
+\emph{The list.} Start with an empty list. Append admissible $E_j$ if some $w_j$ of length at most $Q^2$ satisfies
 \[
  \norm{(U_{w_j}-I)E_k}\Le Q^{-2}\quad(k<j),
      \qquad \norm{(U_{w_j}-I)E_j}>Q^{-1}.
@@ -123,13 +123,13 @@ All products would be distinct inside $S^{2XQ^2}$, contradicting $2^{2X}>e^X$. A
 \]
 Apply this operation with both inputs equal for $D=\lceil\log_2(4u)\rceil$ rounds to each witness separately. Then combine the results in a binary tree of depth at most $D'=\lceil\log_2(2X)\rceil$, passing any unpaired input unchanged to the next level.
 
-An input length bound $a$ changes to at most $4a+8X$ in one round. Hence all intermediate lengths are at most
+One round changes a length bound $a$ to at most $4a+8X$. Thus all intermediate lengths are at most
 \[
  (4X+3X)4^{D+D'}=O(X^3u^2)<X^6.
 \]
-The same bound covers the conjugated inputs used in each round. In particular the inputs have $S$-length below $Q^{2000}$, so Lemma~\ref{lem:21-covering} supplies each required $g$. This constructs a nonidentity root $x_0$ for a nonempty list.
+The bound also covers the conjugated inputs in each round. Thus the inputs have $S$-length below $Q^{2000}$, so Lemma~\ref{lem:21-covering} supplies each required $g$. This constructs a nonidentity root $x_0$ for a nonempty list.
 
-\emph{Estimates for one operation.} For an admissible $E$ put $a_E(y)=\min_{|\lambda|=1}\norm{(U_y-\lambda I)E}$. For the words just constructed,
+\emph{One operation.} For an admissible $E$ put $a_E(y)=\min_{|\lambda|=1}\norm{(U_y-\lambda I)E}$. For these words,
 \[
  \begin{aligned}
  a_E(q^g)&\Le a_E(q)+2Q^{-4},\\
@@ -161,7 +161,7 @@ for every listed $E$. For an empty list take any nonidentity letter of $\mathcal
  |x_i|_{\mathcal A}\Le 4^{I_0}(X^6+3X)< Q^2,\qquad
  |x_i|_S\Le Q^2 Q^{1902}=Q^{1904}<Q^{2000}.
 \]
-Here $I_0=O(\sqrt u)$, so the bounds hold also for the conjugated inputs. We can thus use Lemma~\ref{lem:21-covering} at every step.
+Here $I_0=O(\sqrt u)$, so the bounds hold also for the conjugated inputs. Thus Lemma~\ref{lem:21-covering} applies at each step.
 
 Fix $E$ satisfying the extra commutator bound on the current alphabet. All preceding alphabets remain in it. Every word of length at most $Q^2$ used in the segment recursions therefore has commutator norm at most $Q^{-4}$ with $E$. Starting with the first root, the equal-input estimate preserves the bound $2Q^{-1}$ on full displacement since $2(2Q^{-1})^2+C Q^{-4}<2Q^{-1}$. The last element of each completed segment is the first of the next one, which gives the assertion throughout.
 \end{proof}
@@ -255,7 +255,7 @@ A drop means $F_{I_0}(b_q^-,2X^{-100})<Q^{-1000}B_q$.
 
 % PP Pseudo-Proofs/2_models/2_selection.md#2_models/2_selection::lem::range
 \begin{lemma}\label{lem:22-range}
-The entry estimates hold at stage zero. At any stage satisfying them, throughout the parameter ranges,
+The entry estimates hold at stage zero. Whenever they hold, for all allowed parameters,
 \[
  e^{-3X}\Le F_j(b,c),\qquad
  F_i(b,c)\Le G_i(b,c,\lambda)
@@ -302,7 +302,7 @@ Work at a stage satisfying the entry estimates. Take $N=X^4$ and grid points
  b(j)=b_q^-+jX^3,\qquad c(j)=2X^{-100}-j\delta,\qquad
  \delta=X^{-106},\qquad 0\Le j\Le N+1.
 \]
-Thus $b(j)+(I_0+1)X^2\Le b_q^+$ and $c(j)\Ge X^{-100}$. Choose $1\Le i\Le I_0$, an index $0\Le j<N$ and $Q^{-1/100}\Le\lambda\Le1$. Write
+Thus $b(j)+(I_0+1)X^2\Le b_q^+$ and $c(j)\Ge X^{-100}$. Take $1\Le i\Le I_0$, $0\Le j<N$ and $Q^{-1/100}\Le\lambda\Le1$. Write
 \[
  b=b(j),\quad c=c(j),\quad b'=b+X^3,\quad
  G=G_i(b,c,\lambda),\quad G'=G_i(b',c-\delta,\lambda).
@@ -327,7 +327,7 @@ At any minimizer $z'$ for $G'$, halving $\lambda$ saves at least $\lambda A_{i-1
 \[
  \frac{\lambda A_{i-1}(b',z')}{2G'}\Le1-G''/G'\Le\log(G'/G'').
 \]
-At fixed $i,j$ the last logarithm telescopes in $\lambda$. Write $F_i[j]=F_i(b(j),c(j))$. By Lemma~\ref{lem:22-range}, the average is at most
+Fix $i,j$ and telescope the last logarithm in $\lambda$. Put $F_i[j]=F_i(b(j),c(j))$. Lemma~\ref{lem:22-range} bounds the mean by
 \[
  \frac{\log 17+\log F_{i-1}[j+2]-\log F_i[j+1]}
     {\lfloor u/100\rfloor}.
@@ -349,7 +349,7 @@ For a successful selection there are $\rho_+,\rho_-\in\mathcal P_b$ such that fo
 \]
 \end{lemma}
 \begin{proof}
-Index the vertices of $\mathcal P_b\times\mathcal P_b$ by $j$ and let $f_j(z)$ be the displayed left side at vertex $j$. We have $\min_z\max_j f_j(z)=G$. Each $f_j$ is a nonnegative linear combination of squared norms of affine maps, hence convex. The set of all vectors $(f_j(z))_j$ for feasible $z$, enlarged by the nonnegative orthant, is therefore convex. It is closed by compactness of the feasible ball. It is disjoint from the open convex box where all coordinates are less than $G$.
+Index the vertices of $\mathcal P_b\times\mathcal P_b$ by $j$ and let $f_j(z)$ be the displayed left side at vertex $j$. We have $\min_z\max_j f_j(z)=G$. Each $f_j$ is convex as a nonnegative combination of squared norms of affine maps. The set of all vectors $(f_j(z))_j$ for feasible $z$, enlarged by the nonnegative orthant, is therefore convex. It is closed by compactness of the ball and misses the open box where every coordinate is below $G$.
 
 Orient a separating hyperplane toward the enlarged set. Its normal has nonnegative entries since the set is closed under addition of the nonnegative orthant. Normalize its entries to sum to one. The supremum on the open box is $G$, so this convex combination of the vertex functions is at least $G$ throughout the ball. Combine the corresponding vertex laws with the same coefficients.
 \end{proof}
@@ -406,7 +406,7 @@ The mean bound makes the remaining coefficient of $\nu$ in $\omega_\tau$ nonnega
 
 % PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::def::step_law
 \leavevmode\phantomsection\label{def:23-step-law}%
-For a law $\rho$ write $\Lambda_j(\rho)$ for the law of $x_j^g$ or its inverse, chosen with equal probability after sampling $g\sim\rho$. Put
+For a law $\rho$ let $\Lambda_j(\rho)$ be the law of $x_j^g$ or its inverse, chosen equiprobably after drawing $g\sim\rho$. Put
 \begin{equation}\label{eq:3-steps}
  \begin{aligned}
  \alpha&=Q^{-1/20},\qquad Z=1+\lambda+4\alpha,\\
@@ -416,7 +416,7 @@ For a law $\rho$ write $\Lambda_j(\rho)$ for the law of $x_j^g$ or its inverse, 
  A(z)&=\mathbb E_{y\sim\mu}\norm{\beta_z(y)}^2.
  \end{aligned}
 \end{equation}
-Call the first term of $Z\mu$ the principal term. Contributions to expectations include each term's coefficient divided by $Z$.
+The first term of $Z\mu$ is the principal term. For expectations divide each coefficient by $Z$.
 
 % PP Pseudo-Proofs/2_models/3_walk.md#2_models/3_walk::lem::domination
 \begin{lemma}\label{lem:23-domination}
@@ -574,7 +574,7 @@ Now $U_db_y-b_{dyd^{-1}}=U_d(U_y-I)(w-U_d^*w)$. Averaging its squared norm over 
 \[
  \norm{pp^*-qq^*}_1\Le(\norm{p}+\norm{q})\norm{p-q}.
 \]
-Put $C'=\mathbb E_{d,y}b_{dyd^{-1}}b_{dyd^{-1}}^*$ and $\kappa=(1-a/n)^{-1}$. By Lemma~\ref{lem:23-domination} we have $C'\preceq\kappa C$. Hence by Cauchy--Schwarz,
+Put $C'=\mathbb E_{d,y}b_{dyd^{-1}}b_{dyd^{-1}}^*$ and $\kappa=(1-a/n)^{-1}$. Lemma~\ref{lem:23-domination} gives $C'\preceq\kappa C$. By Cauchy--Schwarz,
 \[
  \begin{aligned}
    \norm{\mathbb E_d\mathcal T_d C-C'}_1
@@ -583,7 +583,7 @@ Put $C'=\mathbb E_{d,y}b_{dyd^{-1}}b_{dyd^{-1}}^*$ and $\kappa=(1-a/n)^{-1}$. By
          \ll X^{-50}F.
  \end{aligned}
 \]
-In particular $\operatorname{tr}C'=F+O(X^{-50})F$. Since $\kappa C-C'$ is positive semidefinite, its trace norm equals its trace. Thus
+Thus $\operatorname{tr}C'=F+O(X^{-50})F$. Since $\kappa C-C'$ is positive semidefinite, its trace norm equals its trace. Hence
 \[
  \norm{C'-C}_1\Le \kappa F-\operatorname{tr}C'+(\kappa-1)F\ll X^{-50}F.
 \]
@@ -638,7 +638,7 @@ Finally apply Jensen to $V^{(1)}=\mathbb E_d\mathcal T_d V^{(0)}$ and then Lemma
 
 % PP Pseudo-Proofs/2_models/4_smoothing.md#2_models/4_smoothing::def::spectral_cut
 \leavevmode\phantomsection\label{def:24-spectral-cut}%
-Use the rank parameter $r$ in \eqref{eq:3-rank}. Choose $t_0\in[2F/r,3F/r]$ at distance at least $FX^{-6}$ from the spectrum of $V^{(1)}$. This is possible because any eigenvalue within $FX^{-6}$ of that interval is at least $F/r$, so there are at most $r$ such eigenvalues by the trace bound. The forbidden intervals have total length at most $2rFX^{-6}<F/r$. Set
+Use the rank parameter $r$ in \eqref{eq:3-rank}. Choose $t_0\in[2F/r,3F/r]$ at distance at least $FX^{-6}$ from the spectrum of $V^{(1)}$. Indeed, any eigenvalue within $FX^{-6}$ of that interval is at least $F/r$, so there are at most $r$ such eigenvalues by the trace bound. The forbidden intervals have total length at most $2rFX^{-6}<F/r$. Set
 \begin{equation}\label{eq:3-cut}
  E=\mathbf1_{(t_0,\infty)}(V^{(1)}),\qquad
  \widetilde E=\mathbf1_{(t_0,\infty)}(V^{(0)}),\qquad
@@ -669,11 +669,11 @@ Average the squares under $\sigma$ and $\mu$ using Lemma~\ref{lem:24-smoothing}.
  \max_{s\in\mathcal A}\norm{[U_s,E]_{\mathrm{add}}}_2
       \ll X^6\sqrt{22X/a}\ll X^{56.5}Q^{-100}\Le \eta.
 \]
-Each point of $S$ has length at most $\lceil4X\rceil$ in the alphabet, hence operator commutator norm at most $\lceil4X\rceil \eta<Q^{-6}$.
+On $S$ the length bound $\lceil4X\rceil$ in this alphabet gives operator commutator norm at most $\lceil4X\rceil \eta<Q^{-6}$.
 
 The operator norm difference between the two averages is at most $O(X^{-25})F<FX^{-6}/2$. For self-adjoint matrices their ordered eigenvalues differ by at most that amount, by the variational characterization of eigenvalues. Thus the ranks agree.
 
-For an eigenvector $p$ of $V^{(0)}$ and an eigenvector $q$ of $V^{(1)}$, the corresponding entry of the difference of averages is their eigenvalue difference times $\langle p,q\rangle$. The corresponding entry of $\widetilde E-E$ is zero on the same side of $t_0$ and has modulus $|\langle p,q\rangle|$ across the cut. Across the cut the eigenvalues differ by at least $FX^{-6}$ since the eigenvalue of $V^{(1)}$ has this distance from $t_0$. Summing squares over orthonormal eigenbases on the two sides gives
+For an eigenvector $p$ of $V^{(0)}$ and an eigenvector $q$ of $V^{(1)}$, the entry of the difference of averages is their eigenvalue difference times $\langle p,q\rangle$. The corresponding entry of $\widetilde E-E$ is zero on the same side of $t_0$ and has modulus $|\langle p,q\rangle|$ across the cut. Across the cut the eigenvalues differ by at least $FX^{-6}$ since the eigenvalue of $V^{(1)}$ has this distance from $t_0$. Summing squares over both orthonormal eigenbases gives
 \[
  \norm{\widetilde E-E}_2\Le X^6 F^{-1}\norm{V^{(0)}-V^{(1)}}_2\ll X^{-19},
 \]
@@ -832,7 +832,7 @@ The cut $E$ is either zero or an admissible projection with the extra current-al
 \]
 Indeed $\norm{(U_x-I)E}_2^2\Le4rQ^{-2}$ by the rank bound. Trace cyclicity gives $f(g)=\operatorname{tr}(EU_{x^g})$ and Lemma~\ref{lem:25-endpoint} bounds the change from $f(1)$.
 
-For $g\sim\tau_+$ put $p=x^g$ and $p'=x^{gh_{i-1}}$. The law of $gh_{i-1}$ is the other law in $\mathcal L$. By Markov's inequality and $\norm{\cdot}\Le\norm{\cdot}_2$, except on an event of probability $O(Q^{-1/2})$ both $\norm{(U_p-I)E}$ and $\norm{(U_{p'}-I)E}$ are at most $Q^{-1/4}$.
+For $g\sim\tau_+$ put $p=x^g$ and $p'=x^{gh_{i-1}}$. Then $gh_{i-1}$ has the other law in $\mathcal L$. By Markov's inequality and $\norm{\cdot}\Le\norm{\cdot}_2$, except with probability $O(Q^{-1/2})$ both $\norm{(U_p-I)E}$ and $\norm{(U_{p'}-I)E}$ are at most $Q^{-1/4}$.
 
 The principal commutator is $x_i^g=[p,p']$. Expanding the cocycle in \eqref{eq:3-cocycle} and using $b_{p^{-1}}=-U_p^*b_p$ gives
 \[
@@ -850,7 +850,7 @@ On the good event each coefficient after left multiplication by $E$ has norm at 
 \]
 By Lemma~\ref{lem:23-tails} the discarded events and the secondary terms contribute $o(F)$. Hence $\operatorname{tr}(EC)=o(F)$. By Lemma~\ref{lem:24-projection-bounds}, $\norm{\widetilde E-E}=o(1)$. Since $\operatorname{tr}C=F$, also $\operatorname{tr}(\widetilde E C)=o(F)$.
 
-Finally $\widetilde E$ takes the largest eigenvalues of $V^{(0)}$ for its rank. The trace against any orthogonal conjugate of $V^{(0)}$ is no larger, as is seen in the eigenbasis by summing weights in $[0,1]$ of total mass $\operatorname{rank}\widetilde E$. The resolvent equation gives
+Here $\widetilde E$ selects the largest eigenvalues of $V^{(0)}$ for its rank. The trace against any orthogonal conjugate of $V^{(0)}$ is no larger. In the eigenbasis the weights lie in $[0,1]$ and sum to $\operatorname{rank}\widetilde E$. The resolvent equation gives
 \[
  \operatorname{tr}(\widetilde E C)
   =\operatorname{tr}(\widetilde E V^{(0)})
@@ -917,7 +917,7 @@ At a stage with the entry estimates and no drop, fix a successful selection. Kee
  b'_y=b_y\mathbf1_{\{\norm{b_y}\Le10\sqrt F\}},\qquad
                    c_y=b'_y-\mathbb E_\mu b'_y.
 \]
-Take independent right increments $y_j$ of law $\mu$ with $Y_0=1$ and $Y_j=y_1\cdots y_j$. Use the first $N=\lfloor l\rfloor$ steps and write
+Take independent right increments $y_j$ of law $\mu$ with $Y_0=1$ and $Y_j=y_1\cdots y_j$. For the first $N=\lfloor l\rfloor$ steps put
 \begin{equation}\label{eq:3-segment}
  \begin{aligned}
  W&=\sum_{j=1}^N U_{Y_{j-1}}c_{y_j},\\
@@ -951,7 +951,7 @@ The summands of $W$ are martingale differences, since $U_{Y_{j-1}}$ is determine
 \[
  \mathbb E WW^*\preceq\sum_{j=0}^{N-1}\Phi^j(C)\preceq3lV^{(0)}.
 \]
-For the last inequality, $(1-1/l)^j\Ge(1+1/(l-1))^{-(l-1)}\Ge e^{-1}$ for $j\Le l-1$ in the geometric expansion of \eqref{eq:3-resolvents}.
+For the last bound use $(1-1/l)^j\Ge(1+1/(l-1))^{-(l-1)}\Ge e^{-1}$ for $j\Le l-1$ in \eqref{eq:3-resolvents}.
 
 For the fourth moment let $p$ be the sum before step $j$ and $q$ the next increment. We have
 \[
@@ -1004,7 +1004,7 @@ by Lemma~\ref{lem:23-drift}. The cocycle identity in Definition~\ref{def:21-alph
 
 Every conjugating law is dominated by $10e^{b+X^2}\nu$ by Lemma~\ref{lem:23-domination}. By the tail bound for the geometric walk in \eqref{eq:3-geometric} and $b\Le X^{700}$, with probability $1-o(1)$ every conjugator can be written with at most $nX^{705}$ letters. Indeed the union bound costs only $M l$ times $10\exp(b+X^2-X^{705}/2)$. Hence each step has length at most $2nX^{705}+Q^2\Le Q^{205}$ by Lemma~\ref{lem:21-witnesses}.
 
-Since $\mathbb E\norm{Z_l}^2=Ms^2\Le R_l^2$, Markov's inequality and the error estimates give probability at least $1/2$ for the joint event
+Since $\mathbb E\norm{Z_l}^2=Ms^2\Le R_l^2$, Markov's inequality and the error bounds give, with probability at least $1/2$,
 \[
  \begin{gathered}
     |g_M|_{\mathcal A}\Le M l Q^{205},\qquad
@@ -1078,7 +1078,7 @@ By Lemma~\ref{lem:22-walk-bounds}, the point mass at $1$ belongs to $\mathcal P_
 \]
 This proves the length assertion by Lemma~\ref{lem:2-1-initial}. In particular the next segment is allowed by Lemma~\ref{lem:21-witnesses}.
 
-For any probability law $\rho\Le e^{b_{q+1}^+}\nu'_{2n}$, take the new geometric path with right increments, multiplying its probabilities by $\rho(g)/\nu'_{2n}(g)$ at the endpoint $g$. Let $k$ denote its length. For $j\Le k$ let $\bar g_j$ be the product of the first $j$ steps with the two new slots omitted wherever drawn. On an old step this product acquires the corresponding right factor. On a new step use $\bar g_j x^{\pm1}=(x^{\bar g_j})^{\pm1}\bar g_j$. Induction gives, with factors in increasing order of $j$,
+For any probability law $\rho\Le e^{b_{q+1}^+}\nu'_{2n}$, take the new geometric path with right increments, multiplying its probabilities by $\rho(g)/\nu'_{2n}(g)$ at the endpoint $g$. Let $k$ be its length. For $j\Le k$ let $\bar g_j$ be the product of the first $j$ steps omitting both new slots whenever drawn. An old step multiplies this product on the right. On a new step use $\bar g_j x^{\pm1}=(x^{\bar g_j})^{\pm1}\bar g_j$. Induction gives, with factors in increasing order of $j$,
 \[
  g=\Bigl(\prod_{j\,:\,\text{step }j+1\text{ uses a new slot}}
                   (x^{\bar g_j})^{\pm1}\Bigr)\bar g_k.

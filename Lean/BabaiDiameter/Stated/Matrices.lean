@@ -1,5 +1,4 @@
 import BabaiDiameter.Carriers.Projective
-import BabaiDiameter.Linear.Deviation
 
 /-! Faithful natural actions of matrix subgroups and the rank of a displacement. -/
 set_option autoImplicit false

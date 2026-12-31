@@ -48,5 +48,4 @@ theorem cuts_of_sections [Finite G] (J : Subgroup G)
   rw [← Subgroup.map_commutator,Subgroup.map_eq_bot_iff,QuotientGroup.ker_mk'] at h
   exact lt_of_le_of_lt h lt
 
-
 end BabaiDiameter.Layers

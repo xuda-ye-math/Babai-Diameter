@@ -70,7 +70,7 @@ A sufficient condition is $\max_{1\ne x\in V_L}\log |C_G(x)\cap V_L|=o(H/w)$, si
 
 % PP Pseudo-Proofs/8_moments/1_tests.md#8_moments/1_tests::lem::test_probabilities
 \begin{lemma}\label{lem:131-test-probabilities}
-The off-diagonal entries of $N$ lie in $[0,e^{o(p)}]$. For each $x\in\mathcal X$ and each $E\subseteq D$ with $|E|\Ge e^{-4w}|D|$, some right translate $Ak\subseteq C_3$ has the following property. Independent uniform $Y,Y'$ on it satisfy
+The off-diagonal entries of $N$ lie in $[0,e^{o(p)}]$. For each $x\in\mathcal X$ and each $E\subseteq D$ with $|E|\Ge e^{-4w}|D|$, there is a right translate $Ak\subseteq C_3$ on which independent uniform $Y,Y'$ satisfy
 \[
  \Pr\bigl\{Y^{-1}Y'\in\{g^{-1}xg:g\in E\}\bigr\}\Ge e^{-o(p)}.
 \]
@@ -82,7 +82,7 @@ For every such difference, part~3 of Lemma~\ref{lem:52-three-sets} gives a trans
 \[
  \frac{e^{-4w}}{2M_1 M_2 c_B(x)}=e^{-o(p)},
 \]
-since $w=o(p)$. This estimate allows all the conjugate values in the event, irrespective of their own kernel entries.
+since $w=o(p)$. The event includes all these conjugates regardless of their kernel entries.
 \end{proof}
 
 The estimate for a random difference is useful even if the two samples are independent only after conditioning. The diagonal contribution in the kernel calculation is determined by the mean conditional collision probability.
@@ -172,7 +172,7 @@ Conjugate averaging cannot increase the density. It may fail to decrease the lar
 
 % PP Pseudo-Proofs/8_moments/2_mixture.md#8_moments/2_mixture::def::averages
 \leavevmode\phantomsection\label{def:132-averages}%
-Keep the sets in \eqref{eq:test-sets} and the moment order in \eqref{eq:test-maximum}. A subset $E\subseteq C_3$ is admissible if $|E|\Ge e^{H-p}/2$. Put
+Keep the sets in \eqref{eq:test-sets} and the order in \eqref{eq:test-maximum}. A subset $E\subseteq C_3$ is admissible if $|E|\Ge e^{H-p}/2$. Put
 \[
  M_E=|E|^{-1}\sum_{y\in E}\pi(y),\qquad B_E=M_E^*M_E.
 \]
@@ -181,9 +181,9 @@ Each $M_E$ is a contraction and each $B_E$ a positive semidefinite contraction. 
  \mathsf T(v)\mathsf T(v)^*=\mathbb E_{g\in D}\pi(g)vv^*\pi(g)^*,
  \qquad \beta(\mathsf T(v))\Le\beta(v).
 \end{equation}
-The expectation is uniform. The density estimate follows from convexity and unitary invariance of the operator norm.
+The average is uniform. The density bound follows by convexity and unitary invariance of the operator norm.
 
-For a fixed $0<c<1$ put $\delta=c^2/10^8$ and $\theta=\delta/100$. Fix $0<\zeta<\theta$ with $3\zeta<c_\theta$ from Lemma~\ref{lem:51-two-moments}, and put $\eta=\zeta/4$.
+Fix $0<c<1$. Set $\delta=c^2/10^8$ and $\theta=\delta/100$. Take $0<\zeta<\theta$ with $3\zeta<c_\theta$ from Lemma~\ref{lem:51-two-moments}. Set $\eta=\zeta/4$.
 
 % PP Pseudo-Proofs/8_moments/2_mixture.md#8_moments/2_mixture::lem::cap
 \begin{lemma}\label{lem:132-cap}
@@ -203,12 +203,12 @@ Suppose $e^{-2w}\Le t\Le1$ and $v$ is a unit matrix vector of bounded density. I
 \]
 Indeed $x\in V_2$ and $g\in C_1$, so $xg$ and $g^{-1}xg$ lie in $C_4$. Apply \eqref{eq:vector-error} first to $x,g$ and then to $g^{-1},xg$, each time on $v$. Since $\epsilon=o(t)$, the mean modulus of the coefficients is at least $(1-\zeta/3)t$. Each modulus is at most one. Hence a fraction at least $\zeta t/6\Ge e^{-4w}$ of the $g$ have modulus at least $(1-\zeta/2)t$.
 
-Apply Lemma~\ref{lem:131-test-probabilities} to this subset. There is a translate $Ak\subseteq C_3$ on which independent uniform samples $Y,Y'$ give
+Lemma~\ref{lem:131-test-probabilities} applied to this set gives a translate $Ak\subseteq C_3$ where independent uniform samples $Y,Y'$ give
 \[
  Z=|\langle\pi(Y)v,\pi(Y')v\rangle|,\qquad
                \Pr\{Z\Ge (1-2\zeta/3)t\}\Ge e^{-o(p)}.
 \]
-Here $Y^{-1}Y'\in C_6$ and one multiplication on $v$ bounds the difference between $Z$ and $|F_v(Y^{-1}Y')|$ by $O(\epsilon)=o(t)$.
+Here $Y^{-1}Y'\in C_6$ and by one multiplication on $v$, $Z$ differs from $|F_v(Y^{-1}Y')|$ by $O(\epsilon)=o(t)$.
 
 \noindent\emph{Comparing two even moments.} Choose a fixed integer $J$ with $(1-\zeta)^{-J}>100/c$. Put $m_0=2\lfloor p/2^{J+1}\rfloor$, so $m_0\asymp p$ and $2^J m_0\Le p$. The probability bound gives $\norm{Z}_{L^{m_0}}\Ge(1-2\zeta/3)t e^{-o(p)/m_0}\Ge(1-\zeta)t$. Apply Lemma~\ref{lem:131-translated} with identity translation and $u=\max\{t(v),e^{-3w}\}$. The maximum point mass is $e^{-H}$. We obtain
 \[
@@ -284,7 +284,7 @@ Consequently $\mathbb E\norm{W_1-W_2}_2^2\Le12\lambda t$ by the squared triangle
    &\Le14\lambda t.
  \end{aligned}
 \]
-Completing the square gives the claimed sum. Its three terms are nonnegative since $B_E^2\preceq B_E$ and $B_F^2\preceq B_F$.
+Completing the square gives the sum. Each term is nonnegative by $B_E^2\preceq B_E$ and $B_F^2\preceq B_F$.
 \end{proof}
 
 We use this agreement to choose one vector which has small average over every set where the original vector has nearly maximal average. We mix their states with a fixed weight.
@@ -312,7 +312,7 @@ Since $0\preceq B_E\preceq I$, we have $b_0\Le1$ and $\beta(\xi)\Le\beta(\gamma)
  \norm{M_F\xi}_2^2\Le \frac{2}{b_0}(q_F+\norm{B_E\gamma}_2^2)
     \Le10t/c,
 \]
-using $q_F\Le(1+o(1))t$ from Lemma~\ref{lem:132-agreement}. If $q_F\Ge(1-\lambda)t$ for $2\theta\Le\lambda<1$, write $I-B_E=(I-B_F)+(B_F-B_E)$. On the spectrum $0\Le s\Le1$ of $B_F$, the inequality $s(1-s)^2\Le s-s^2$ holds. Since $q_E\Ge(1-\lambda)t$ also, \eqref{eq:agreement} gives
+using $q_F\Le(1+o(1))t$ from Lemma~\ref{lem:132-agreement}. If $q_F\Ge(1-\lambda)t$ for $2\theta\Le\lambda<1$, write $I-B_E=(I-B_F)+(B_F-B_E)$. On the spectrum $0\Le s\Le1$ of $B_F$ we have $s(1-s)^2\Le s-s^2$. Since $q_E\Ge(1-\lambda)t$ also, \eqref{eq:agreement} gives
 \[
  \begin{aligned}
   b_0\norm{M_F\xi}_2^2

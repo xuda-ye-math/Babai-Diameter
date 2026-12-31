@@ -38,5 +38,4 @@ theorem lines [FiniteDimensional K V] [Finite I] (F : T → Module.End K V)
   have d (i : I) : finrank K (U i) = 1 := finrank_span_singleton (nz i)
   simpa only [Nat.card_eq_fintype_card,mul_one] using bound sep d
 
-
 end BabaiDiameter.Eigen

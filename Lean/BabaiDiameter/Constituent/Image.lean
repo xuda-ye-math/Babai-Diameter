@@ -1,5 +1,4 @@
 import BabaiDiameter.LowDegree.Faithful
-import BabaiDiameter.Linear.Cover
 
 /-! Passing a central quotient to the image of a linear action. -/
 set_option autoImplicit false

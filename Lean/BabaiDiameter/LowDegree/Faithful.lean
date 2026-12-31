@@ -1,5 +1,4 @@
 import BabaiDiameter.LowDegree.Spanning
-import BabaiDiameter.Escape.Quotient
 
 /-! A representation nontrivial modulo the center induces a faithful action on a simple central quotient. -/
 set_option autoImplicit false

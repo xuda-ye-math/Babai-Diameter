@@ -13,20 +13,6 @@ theorem alternating_order {n : ℕ} (hn : 5 ≤ n) (e : G ≃* alternatingGroup 
   have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr (by omega)
   rw [Nat.card_congr e.toEquiv, two_mul_nat_card_alternatingGroup, Nat.card_perm, Nat.card_fin]
 
-theorem alternating_min_degree {n m : ℕ} (hn : 5 ≤ n)
-    (e : G ≃* alternatingGroup (Fin n)) (f : G →* Equiv.Perm (Fin m))
-    (inj : Function.Injective f) : n ≤ m := by
-  have size := Nat.card_le_card_of_injective f inj
-  rw [Nat.card_perm, Nat.card_fin] at size
-  by_contra! low
-  obtain _ | n := n
-  · omega
-  have small := size.trans (Nat.factorial_le (Nat.le_of_lt_succ low))
-  have eq := alternating_order hn e
-  rw [Nat.factorial_succ] at eq
-  have lt := Nat.mul_lt_mul_of_pos_right (show 2 < n+1 by omega) (Nat.factorial_pos n)
-  omega
-
 private theorem factorial_lower (j : ℕ) : 2^j ≤ (j+1).factorial := by
   induction j with
   | zero => decide

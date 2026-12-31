@@ -51,5 +51,4 @@ theorem subgroup {x : ℝ} (p : Prior x) {n : ℕ} (fit : (n:ℝ) ≤ 1+2*x)
     rw [eq,add_comm] at r
     exact (Subgroup.derivedSeries_antitone L r).trans (combine i j)
 
-
 end BabaiDiameter.Primitive

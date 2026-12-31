@@ -47,5 +47,4 @@ theorem power (i : ℕ) : term J i ≤ iter J (2^i-1) := by
     rw [succ,pow_succ,mul_two,show 2^i+2^i-1 = (2^i-1)+2^i by omega]
     exact (commutator_mono le_rfl ih).trans (jump J i (2^i-1))
 
-
 end BabaiDiameter.Layers

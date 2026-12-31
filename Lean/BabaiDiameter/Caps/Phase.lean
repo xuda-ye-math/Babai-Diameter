@@ -1,5 +1,4 @@
 import BabaiDiameter.Caps.Two
-import BabaiDiameter.Foundations.States
 
 /-! Selecting one complex phase for a large subfamily of the cap. -/
 set_option autoImplicit false

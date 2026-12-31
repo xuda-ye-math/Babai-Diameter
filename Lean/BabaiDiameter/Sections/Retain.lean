@@ -37,22 +37,4 @@ theorem retain (short : Short V q A C r) (pos : 0 ≤ r)
   · intro x hx m e
     exact centralizer_le (SetLike.coe_subset_coe.mpr le) (safe x hx (le m) e)
 
-theorem derived_short (c : Central q W) (cover : Short V q (W.map q) W r)
-    (perf : Group.IsPerfect (W.map q)) (rn : 0 ≤ r) (small : log (Nat.card G) ≤ X)
-    (large : 16 ≤ Y) (le : X ≤ Y) :
-    ∀ x ∈ ⁅W,W⁆, x ∈ V.sets (r*Y^3) := by
-  let D := ⁅W,W⁆
-  have : Group.IsPerfect D := c.tighten perf
-  have s : log (Nat.card D) ≤ X :=
-    (log_le_log (Nat.cast_pos.mpr Nat.card_pos) (Nat.cast_le.mpr D.card_le_card_group)).trans small
-  have sub : D ≤ W := W.commutator_le_self
-  have k (x y : D) : D.subtype ⁅x,y⁆ ∈ V.sets (2*r+2*r) := by
-    obtain ⟨u,hu,m,f⟩ := cover _ ⟨x.val,sub x.property,rfl⟩
-    obtain ⟨v,hv,n,g⟩ := cover _ ⟨y.val,sub y.property,rfl⟩
-    change ⁅x.val,y.val⁆ ∈ V.sets (2*r+2*r)
-    rw [c.replace (sub x.property) (sub y.property) m n f g]
-    exact V.commutator rn rn hu hv
-  exact fun x hx => V.mono (Width.central_cost rn large le)
-    (Width.bounded D.subtype (by positivity) s k ⟨x,hx⟩)
-
 end BabaiDiameter.Sections

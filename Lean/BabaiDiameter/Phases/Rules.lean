@@ -29,15 +29,6 @@ theorem left (p : Pair V s Y L π x z) (q : Pair V s Y L π y z)
   rw [a,mul_comm (χ j ⁅x,z⁆)]
   exact h.mul q.valid p.valid (by rw [← a]; exact b.valid) j
 
-theorem right (p : Pair V s Y L π x y) (q : Pair V s Y L π x z)
-    (r : Fixed V s Y π 80 (y*z)) (j : J) :
-    χ j ⁅x,y*z⁆ = χ j ⁅x,y⁆ * χ j ⁅x,z⁆ := by
-  have a := p.mul_right h.toAction q
-  have b : Pair V s Y L π x (y*z) :=
-    ⟨p.left,r,by rw [a]; exact L.mul_mem p.mem q.mem⟩
-  rw [a]
-  exact h.mul p.valid q.valid (by rw [← a]; exact b.valid) j
-
 theorem difference (p : Pair V s Y L π x z) (q : Pair V s Y L π y z)
     (r : Fixed V s Y π 80 (x*y⁻¹)) (j : J) :
     χ j ⁅x*y⁻¹,z⁆ = χ j ⁅x,z⁆ * (χ j ⁅y,z⁆)⁻¹ := by

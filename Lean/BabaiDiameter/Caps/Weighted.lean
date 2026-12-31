@@ -13,9 +13,6 @@ variable {α I : Type*} [Fintype I] {ν : Law (I → ℂ)}
 noncomputable def tests (w : I → ℂ) (τ : ℝ) (x : Tape I k) :=
   ∏ i, weight w τ (x i)
 
-theorem tests_nn (tp : 0 ≤ τ) (w : I → ℂ) (x : Tape I k) : 0 ≤ tests w τ x :=
-  prod_nonneg fun _ _ => (weight_pos _ tp _).le
-
 theorem tests_last (w : I → ℂ) (τ : ℝ) (x : Tape I k) (s : Draw I) :
     tests w τ (Radial.append x s) = tests w τ x * weight w τ s := by
   simp only [tests,Fin.prod_univ_castSucc,Radial.append,Fin.snoc_castSucc,Fin.snoc_last]

@@ -1,4 +1,5 @@
-import BabaiDiameter.Commuting.Gram
+import Shared.LinearAlgebra.Binomial
+import BabaiDiameter.Tensor.Gram
 
 /-! Diagonal phase differences approximate short quotients in operator norm. -/
 set_option autoImplicit false
@@ -32,13 +33,5 @@ theorem difference :
   apply ((opNorm_sub_le_add_sub _ _ _).trans (add_le_add a v)).trans
   exact Diagonal.budget c.one c.two (tiny_le c.one (by decide))
     (Diagonal.budget c.one c.two (tiny_le c.one (by decide)) (tiny_le c.one (by decide)))
-
-theorem off (state : ρ ∈ states I)
-    (pay : ∀ u, Within V s Y 200 u → u ≠ 1 → ‖coefficient M ρ u‖ ≤ τ) (ne : x ≠ y) :
-    ‖gram ρ d x y‖ ≤ τ + tiny Y 300 := by
-  have lo := pay (x⁻¹*y) (h.toChart.mul (V.inv m) n (by decide) (by decide))
-    (fun e => ne (inv_mul_eq_one.mp e))
-  have hi := (state_trace_lipschitz state _ _).trans (difference h p m q n)
-  exact (norm_le_norm_sub_add _ _).trans ((add_le_add hi lo).trans_eq (add_comm _ _))
 
 end BabaiDiameter.Commuting

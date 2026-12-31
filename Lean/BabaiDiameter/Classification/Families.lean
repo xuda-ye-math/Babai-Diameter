@@ -4,7 +4,6 @@ import BabaiDiameter.Classification.Reduction
 set_option autoImplicit false
 namespace BabaiDiameter
 open TauCeti
-universe u
 
 inductive ClassicalFamily where
   | linear
@@ -13,11 +12,6 @@ inductive ClassicalFamily where
   | symplectic
   | evenPlus
   | evenMinus
-  deriving DecidableEq
-
-instance : Fintype ClassicalFamily where
-  elems := {.linear,.unitary,.oddOrthogonal,.symplectic,.evenPlus,.evenMinus}
-  complete x := by cases x <;> simp
 
 def ClassicalFamily.index (f : ClassicalFamily) (r : ℕ) (q : PrimePower) : LieTypeIndex :=
   match f with

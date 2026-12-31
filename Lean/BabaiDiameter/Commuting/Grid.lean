@@ -1,4 +1,4 @@
-import BabaiDiameter.Commuting.Small
+import BabaiDiameter.Blocks.Spectra
 
 /-! A finite grid for entries on the unit circle. -/
 set_option autoImplicit false

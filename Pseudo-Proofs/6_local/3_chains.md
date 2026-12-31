@@ -2,6 +2,7 @@
 namespace: 6_local/3_chains
 imports:
   - ../1_foundations/1_notation.md
+  - ../1_foundations/4_spectral.md
   - 2_trace.md
 ---
 
@@ -24,42 +25,20 @@ $$
 Then $m\le2\delta^{-2}\log D$.
 
 **Proof.**
-
-First let $A$ be Hermitian and $T$ a Hermitian contraction. Write $F(t)=\operatorname{tr}\exp(A+tT)$ and $B=A+tT$. Differentiation gives
-
-$$
-  F'(t)=\operatorname{tr}(T e^B),\qquad
-  F''(t)=\int_0^1\operatorname{tr}
-                   \big(T e^{(1-u)B} T e^{uB}\big)\,du .
-$$
-
-For the first formula differentiate the power series and use cyclicity. For the second, differentiating $e^B$ gives the sum of all insertions of $T$ in its series. It equals $\int_0^1 e^{(1-u)B}T e^{uB}\,du$, since the coefficient of $B^a T B^b$ is $\int_0^1(1-u)^a u^b\,du/(a!b!)=1/(a+b+1)!$. The finite dimensional series converge absolutely and locally uniformly, including their derivatives.
-
-In an eigenbasis of $B$ with eigenvalues $\beta_i$, convexity bounds the integrand by
+For each prefix $a$ of length $i$ let $A_a$ be the uniform average of the states $v_bv_b^*$ over the leaves extending $a$. The two child states at an internal node satisfy
 
 $$
- \sum_{i,j}|T_{ij}|^2 e^{u\beta_i+(1-u)\beta_j}
-    \le\sum_{i,j}|T_{ij}|^2 \big(u e^{\beta_i}+(1-u)e^{\beta_j}\big)
-    \le F(t).
+ A_a=(A_{a+}+A_{a-})/2,\qquad
+ \operatorname{tr}(T_a A_{a+})-\operatorname{tr}(T_a A_{a-})\ge2\delta .
 $$
 
-The last inequality uses that each row and each column of a contraction has squared norm at most one. Thus $G(t)=(F(t)+F(-t))/2$ satisfies $G''\le G$, $G(0)=F(0)$ and $G'(0)=0$. For $t\ge0$,
+Thus both test values differ from the parent value by at least $\delta$. Apply part 1 of [binary](../1_foundations/4_spectral.md#1_foundations/4_spectral::lem::binary) to these two states with the test at this node. It gives
 
 $$
-         G(t)=G(0)\cosh t+
-             \int_0^t\sinh(t-s)(G''(s)-G(s))\,ds
-                   \le F(0)e^{t^2/2}.
+ S(A_a)-\tfrac12\big(S(A_{a+})+S(A_{a-})\big)\ge\delta^2/2 .
 $$
 
-The identity follows by integration by parts twice, and $\cosh t\le e^{t^2/2}$ follows termwise from $(2j)!\ge 2^j j!$.
-
-Now let the signs be independent and uniform, and put $S_i=\sum_{j=1}^i b_j T_{b_{<j}}$. Conditional on $b_{<i}$, use the preceding estimate with $A=\theta S_{i-1}$, $T=T_{b_{<i}}$ and $t=\theta>0$. Iteration from $S_0=0$ yields
-
-$$
-       \mathbb E\operatorname{tr}e^{\theta S_m}\le D e^{m\theta^2/2}.
-$$
-
-Every realized $S_m$ has largest eigenvalue at least $\delta m$ by testing on $v_b$. Thus $e^{\theta\delta m}\le D e^{m\theta^2/2}$. Take $\theta=\delta$ and take logarithms. $\blacksquare$
+Average uniformly over the prefixes at each depth and sum from depth $0$ through $m-1$. The intermediate entropies cancel, the leaf states are pure and the root entropy is at most $\log D$ by [measurement](../1_foundations/4_spectral.md#1_foundations/4_spectral::lem::measurement). Hence $m\delta^2/2\le\log D$. $\blacksquare$
 
 ---
 

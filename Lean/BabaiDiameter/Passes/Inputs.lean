@@ -1,6 +1,5 @@
 import BabaiDiameter.PrimitiveAction.Structure
 import BabaiDiameter.Expenses.Degree
-import BabaiDiameter.Bounds.SmallOrder
 
 /-! Uniform bounds needed for a single passage to larger permutation degrees. -/
 set_option autoImplicit false

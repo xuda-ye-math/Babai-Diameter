@@ -1,6 +1,5 @@
 import BabaiDiameter.FactorAction.Reduction
 import BabaiDiameter.Coordinates.Diameter
-import BabaiDiameter.Sections.Quotient
 
 /-! Identifying a normal image consisting of inner automorphisms. -/
 set_option autoImplicit false

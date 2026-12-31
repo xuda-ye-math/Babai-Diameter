@@ -12,23 +12,6 @@ open scoped commutatorElement
 
 attribute [local irreducible] Length.stretch
 
-theorem ofModelAt [Fintype G] {k X R : ℝ} {v : G → ℝ} {d : ℕ}
-    {N : G → Matrix (Fin d) (Fin d) ℂ} (reg : Regime k X)
-    (p : ModelAt v k X R N) (sn : 0 ≤ s) (fit : s*Length.stretch X^300 ≤ R) :
-    Chart (displacementBalls v) s (Length.stretch X) N := by
-  have h : 10^10 ≤ Length.stretch X := by linarith only [reg.large,Length.scale_le reg]
-  have size : (d:ℝ) ≤ Length.stretch X := by
-    rw [Length.stretch]
-    exact p.small.trans (pow_le_pow_right₀ reg.xpos (show 2 ≤ 10^7 by decide))
-  have pos : 0 < Length.stretch X := lt_of_lt_of_le (by norm_num) h
-  let V := displacementBalls v
-  refine ⟨h,sn,by simpa only [Fintype.card_fin] using size,
-    p.model.restrict (V.mono fit) (V.one (by positivity)) (fun _ => V.inv) ?_,?_⟩
-  · rw [tiny]
-    exact Length.precision reg (by decide)
-  · intro x hx
-    exact p.separated x (V.mono fit hx)
-
 theorem frob_coord {U : Matrix I I ℂ} (u : U ∈ unitaryGroup I ℂ) (A : Matrix I I ℂ) :
     (coord U A - 1).frobeniusNorm = (A-1).frobeniusNorm := by
   have b : Uᴴ * U = 1 := u.1

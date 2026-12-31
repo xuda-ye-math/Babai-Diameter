@@ -1,7 +1,7 @@
 import BabaiDiameter.Basic
 import Improved.Main
 
-/-! Assumption 1 and the input to the alternating case of Lemma 7.2. -/
+/-! Proposition 1. The polynomial alternating-group bound. -/
 
 set_option autoImplicit false
 namespace BabaiDiameter
@@ -16,7 +16,7 @@ theorem absorb_prefactor (K n : ℕ) (hn : 5 ≤ n) : K * n ^ 18 ≤ n ^ (K + 18
   rw [Nat.pow_add]
   exact Nat.mul_le_mul_right _ h
 
-/-- Assumption 1 with explicit word witnesses, for all generating sets at once. -/
+/-- Proposition 1 with explicit word witnesses, for all generating sets at once. -/
 theorem alternating_words :
     ∃ c : ℕ, ∀ n : ℕ, 5 ≤ n → ∀ S : Set (alternatingGroup (Fin n)),
       Subgroup.closure S = ⊤ →

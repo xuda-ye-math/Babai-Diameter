@@ -41,12 +41,4 @@ theorem occupation_le (w : G → ℝ) (nw : ∀ g, 0 ≤ w g) :
   exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right
     (mul_nonneg (sub_nonneg.mpr budget) (T.base.mass_nonneg _))) (nw _)
 
-theorem transfer (symm : SymmetricLaw σ) (hB : 0 ≤ B) (f w : G → ℝ)
-    (h : ∀ g s, 0 < σ.mass s → (f (s*g) - f g)^2 ≤ w g) (nw : ∀ g, 0 ≤ w g) :
-    (τ.ex f - f 1)^2 ≤ (2*B + log (Fintype.card G)) * (M * (T.padded p budget).ex w) := by
-  have pos : 0 ≤ log (Fintype.card G) :=
-    log_nonneg (by exact_mod_cast Fintype.card_pos (α:=G))
-  exact (T.endpoint_envelope symm hB f w h nw).trans
-    (mul_le_mul_of_nonneg_left (T.occupation_le p budget w nw) (by positivity))
-
 end BabaiDiameter.Tilt

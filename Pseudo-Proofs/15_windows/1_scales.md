@@ -21,11 +21,11 @@ In a state with a small table we use a second, wider word ball to bound the leng
 
 <a id="15_windows/1_scales::as::low"></a>`as::low` << [12_states/1_state::def::state](../12_states/1_state.md#12_states/1_state::def::state), [12_states/1_state::as::ready](../12_states/1_state.md#12_states/1_state::as::ready), [10_scales/1_parameters::as::scales](../10_scales/1_parameters.md#10_scales/1_parameters::as::scales)
 
-**Assumption (The first growth test).**
+**Assumption (Volume bounds for a small table).**
 Assume a state satisfying the query bound with
 
 $$
-              \log R\le b<b_*,\qquad h(A^R)\le2b .
+              \log R\le b<b_*,\qquad h(A^R)\le2b,\qquad h(A^{W^{300}})\le(1+1/j)b .
 $$
 
 For word balls in this chapter use $V_s=A^{\lfloor s\rfloor}$, with $A^0=\{1\}$. They are increasing balls since the sum of floors is at most the floor of the sum. The length in $A$ is distinct from original length in the state.
@@ -73,7 +73,7 @@ $$
                h(A^L)\le b L^{1/\ell}
 $$
 
-and that no two elements of $A^L$ are disjoint in $Q$.
+and that no pair $x,y\in A^L$, including $x=y$, is disjoint in $Q$.
 
 ---
 

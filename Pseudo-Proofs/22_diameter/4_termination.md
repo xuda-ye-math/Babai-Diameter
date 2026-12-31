@@ -20,16 +20,16 @@ The lower bound on the radius in this section depends on the individual finite g
 
 ---
 
-<a id="22_diameter/4_termination::lem::finite"></a>`lem::finite` << [22_diameter/2_totals::def::prefix](2_totals.md#22_diameter/2_totals::def::prefix), [22_diameter/3_prefix::def::potential](3_prefix.md#22_diameter/3_prefix::def::potential), [12_states/1_state::def::state](../12_states/1_state.md#12_states/1_state::def::state)
+<a id="22_diameter/4_termination::lem::finite"></a>`lem::finite` << [22_diameter/2_totals::def::prefix](2_totals.md#22_diameter/2_totals::def::prefix), [12_states/1_state::def::state](../12_states/1_state.md#12_states/1_state::def::state), [10_scales/1_parameters::as::scales](../10_scales/1_parameters.md#10_scales/1_parameters::as::scales)
 
 **Lemma (A bound for the length of a prefix).**
-Fix a sufficiently large index of the sequence. Every prefix ending at a state of radius $r_n$ has $r_n\ge1/|G|$. In particular the number of contractions satisfies
+Fix a sufficiently large index of the sequence. For every prefix of length $n$,
 
 $$
-            s_n\le\frac{C_1 j W\ell+\log |G|}{\Lambda}.
+          r_n\ge |G|^{-1},\qquad n\le C_1jW\ell+\log|G|
 $$
 
-All prefixes at this index have bounded length.
+with $C_1$ from [balance](3_prefix.md#22_diameter/3_prefix::lem::balance).
 
 **Proof.**
 Suppose $r_n<1/|G|$. In the final state write $Q,p,A,\delta$ for the quotient, vector, generating table and distance to the projected cutoff. Every element of $Q$ is represented by a word of length at most $|Q|-1$ in $A$, since a shortest path has no repeated vertices. As each letter moves $p$ by at most $r_n$, subadditivity in [displacement](../1_foundations/2_displacement.md#1_foundations/2_displacement::def::displacement) gives
@@ -38,15 +38,7 @@ $$
            \ell_p(x)\le(|Q|-1)r_n<1\qquad(x\in Q).
 $$
 
-By [legal](3_prefix.md#22_diameter/3_prefix::prop::legal), $1+2\delta<P^2$. Hence [representatives](../12_states/1_state.md#12_states/1_state::lem::representatives) supplies a lift of original length at most $2P^5$ for every $x\in Q$. This contradicts [exclusion](../11_residuals/3_normal.md#11_residuals/3_normal::thm::exclusion) applied to the nontrivial group $Q$ as a normal subgroup of itself. The radius bound and [balance](3_prefix.md#22_diameter/3_prefix::lem::balance) give the stated contraction bound.
-
-By [counts](2_totals.md#22_diameter/2_totals::lem::counts), all steps other than growth and contractions have bounded total count. There are thus boundedly many consecutive runs of growth. On a growth step, [steps](1_steps.md#22_diameter/1_steps::def::steps) gives $b_{i+1}\ge1.001 b_i$, since in the second case $R^{1/\ell}\to\infty$. Every state satisfies $\log 2\le b_i\le\log|G|$. Each run therefore has length at most
-
-$$
-                    \frac{\log(\log|G|/\log2)}{\log(1.001)} .
-$$
-
-This bounds the length of the whole prefix. $\blacksquare$
+By [legal](3_prefix.md#22_diameter/3_prefix::prop::legal), $1+2\delta<P^2$. Hence [representatives](../12_states/1_state.md#12_states/1_state::lem::representatives) supplies a lift of original length at most $2P^5$ for every $x\in Q$. This contradicts [exclusion](../11_residuals/3_normal.md#11_residuals/3_normal::thm::exclusion) applied to the nontrivial group $Q$ as a normal subgroup of itself. Hence $\log r_n\ge-\log|G|$. Substitution in [balance](3_prefix.md#22_diameter/3_prefix::lem::balance) proves the bound on $n$. $\blacksquare$
 
 ---
 
@@ -68,4 +60,4 @@ $$
 
 We may include inverses and the identity by [diameter](../1_foundations/1_notation.md#1_foundations/1_notation::def::diameter). The order bound in [classical](../1_foundations/3_classical.md#1_foundations/3_classical::def::classical) gives $X\to\infty$. Then $W=\lceil\log_2(2X)\rceil\asymp\log X$ and $\ell=\log W\sim\log\log X$, giving precisely the sequence of [scales](../10_scales/1_parameters.md#10_scales/1_parameters::as::scales).
 
-Choose the fixed data of [ambient](../11_residuals/2_quotients.md#11_residuals/2_quotients::as::ambient) by [prepayment](../10_scales/2_mother.md#10_scales/2_mother::prop::prepayment). Fix one index sufficiently large for the uniform prefix estimates and the step constructions. A prefix of length zero exists by [first](1_steps.md#22_diameter/1_steps::lem::first). By [finite](#22_diameter/4_termination::lem::finite) there is a prefix of maximum length. Its last state satisfies the query bound by [legal](3_prefix.md#22_diameter/3_prefix::prop::legal), so [successor](1_steps.md#22_diameter/1_steps::prop::successor) extends the prefix by one step. This contradiction proves the theorem. $\blacksquare$
+Choose the common model by [prepayment](../10_scales/2_mother.md#10_scales/2_mother::prop::prepayment) as in [ambient](../11_residuals/2_quotients.md#11_residuals/2_quotients::as::ambient). Fix one index sufficiently large for all step constructions and prefix estimates. A prefix of length zero exists by [first](1_steps.md#22_diameter/1_steps::lem::first). Every such finite prefix ends at a state satisfying the query bound by [legal](3_prefix.md#22_diameter/3_prefix::prop::legal), so [successor](1_steps.md#22_diameter/1_steps::prop::successor) extends it by one step. Induction gives a prefix of any prescribed finite length, contradicting [finite](#22_diameter/4_termination::lem::finite). $\blacksquare$

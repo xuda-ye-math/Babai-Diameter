@@ -39,14 +39,6 @@ theorem faithful (h : Subgroup.center G = ⊥) : Function.Injective (MulAut.conj
   have p : x*y*x⁻¹ = y := DFunLike.congr_fun (MonoidHom.mem_ker.mp m) y
   exact (mul_inv_eq_iff_eq_mul.mp p).symm
 
-theorem Inner.unique (h : Subgroup.center G = ⊥) (onto : Function.Surjective f)
-    (p : Inner q f a x) (r : Inner q f a y) : x = y := by
-  apply faithful h
-  apply MulEquiv.ext
-  intro z
-  obtain ⟨w,rfl⟩ := onto z
-  exact (p w).symm.trans (r w)
-
 theorem base_id [Finite P] (h : Subgroup.center P = ⊥) (B : BallSystem P) :
     (base B MulAut.conj).sets s = B.sets s := by
   ext x

@@ -48,5 +48,4 @@ theorem bound [Fintype I] [FiniteDimensional K V] {U : I → Submodule K V}
   have h := LinearMap.finrank_le_finrank_of_injective inj
   simpa only [Module.finrank_pi_fintype,finsum_eq_sum_of_fintype,degree,Finset.sum_const,Finset.card_univ,smul_eq_mul] using h
 
-
 end BabaiDiameter.Eigen

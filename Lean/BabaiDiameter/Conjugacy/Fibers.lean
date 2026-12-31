@@ -16,10 +16,6 @@ theorem comm_of_conj {u v : G} (e : u⁻¹*x*u = v⁻¹*x*v) :
     _ = u*(v⁻¹*x*v)*v⁻¹ := by group
     _ = _ := by rw [← e]; group
 
-theorem Central.nn (h : Central B x c) : 0 ≤ c := by
-  obtain ⟨C,hc,_⟩ := h
-  exact (Nat.cast_nonneg _).trans hc
-
 theorem Central.card (h : Central B x c) (sub : T ⊆ B)
     (one : ∀ u ∈ T, ∀ v ∈ T, u⁻¹*x*u = v⁻¹*x*v) : (T.card:ℝ) ≤ c := by
   obtain ⟨C,hc,range⟩ := h

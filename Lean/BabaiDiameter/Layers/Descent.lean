@@ -36,5 +36,4 @@ theorem cut_end {n l : ℕ} (cuts : Cuts (Subgroup.derivedSeries G n))
   rw [← top,add,top]
   exact end_of_cuts cuts long
 
-
 end BabaiDiameter.Layers

@@ -12,7 +12,6 @@ noncomputable def mass := μ.ex (fun a => l2Norm (u a)^2)
 noncomputable def row (g : I → ℂ) := μ.ex (fun a => ‖g ⬝ᵥ u a‖^2)
 noncomputable def capture (w : I → ℂ) := μ.ex (fun a => ‖ip (u a) w‖^2)
 
-theorem mass_nonneg : 0 ≤ mass μ u := μ.ex_nonneg _ fun _ => sq_nonneg _
 theorem row_nonneg (g : I → ℂ) : 0 ≤ row μ u g := μ.ex_nonneg _ fun _ => sq_nonneg _
 
 theorem capture_le (w : I → ℂ) : capture μ u w ≤ mass μ u*l2Norm w^2 := by
@@ -57,7 +56,7 @@ theorem row_cube : (ν.ex fun g => row μ u g ^ 3) ≤ 6 * (mass μ u)^3 := by
   simp only [← pow_mul]
   exact h.radial_six _
 
-theorem observe {δ : ℝ} 
+theorem observe {δ : ℝ}
     (large : (2-δ)*mass μ u^2 < ν.ex (fun g => row μ u g^2)) :
     ∃ w, l2Norm w = 1 ∧ (1-δ)*mass μ u < capture μ u w := by
   by_contra! no

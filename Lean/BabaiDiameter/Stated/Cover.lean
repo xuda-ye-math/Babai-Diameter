@@ -41,12 +41,4 @@ theorem of_model [Fintype G] [IsSimpleGroup G] [Finite K] (na : ¬ IsMulCommutat
   · rw [Module.finrank_pi,← Nat.card_eq_fintype_card (α:=K)]
     exact order
 
-theorem covered [Fintype G] [IsSimpleGroup G] [Finite K] [Nonempty I]
-    (na : ¬ IsMulCommutative G) (e : G ≃* StatedProj H)
-    (large : LowDegree.limit < Fintype.card I →
-      HasRoot H ∧ Dense G (Fintype.card I) (Nat.card K)) : Covered G := by
-  rcases le_or_gt (Fintype.card I) LowDegree.limit with lo|hi
-  · exact Or.inr (LowDegree.Bounded.transfer e.symm (projective H lo))
-  exact of_model na e (large hi).1 (large hi).2
-
 end BabaiDiameter.Stated

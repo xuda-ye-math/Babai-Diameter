@@ -31,11 +31,6 @@ theorem Fixed.mul (p : Fixed V s Y π n x) (q : Fixed V s Y π m y)
   exact ⟨u,by rw [h.mul (t.mono p.1 (a.le.trans c)) (t.mono q.1 (b.le.trans c))
     (t.mono u c),p.2,q.2,mul_one]⟩
 
-theorem Fixed.conj (p : Fixed V s Y π n x) (q : Fixed V s Y π m y)
-    (a : n+1 < l) (b : m+1 < l) (c : l ≤ 90) : Fixed V s Y π l (x*y*x⁻¹) :=
-  Fixed.mul h (l:=l) (Fixed.mul h (l:=l-1) p q (by omega) (by omega) (by omega))
-    (Fixed.inv h p (by omega)) (by omega) (by omega) c
-
 theorem Fixed.follows (p : Fixed V s Y π n x) (le : n ≤ 90) :
     Follows e 1 (M x) (tiny Y 90) :=
   p.2 ▸ h.pattern x (h.toChart.mono p.1 le)

@@ -16,7 +16,7 @@ Let $R\to\infty$ and let $1\Le m\Le R^{.001}$ be an integer. Let $Q$ be a finite
  L_g=U_g-I,\qquad \ell_w(g)=\norm{L_gw},\qquad
  D_t=\{g\in Q:\ell_v(g)\Le t\},\qquad f=h(D_1).
 \end{equation}
-Thus for a center $p$ and a physical radius $r>0$ we can take $v=p/r$, in which case $D_t$ is defined by $\ell_p(g)\Le rt$. Write
+For a center $p$ and physical radius $r>0$ take $v=p/r$. Then $D_t$ is defined by $\ell_p(g)\Le rt$. Write
 \begin{equation}\label{eq:increment}
  S_0=D_{R^{1134}},\quad n_0=|S_0|,\quad D_+=D_{R^{1154}},\qquad
  J=h(D_+)-h(S_0).
@@ -95,7 +95,7 @@ Consider Gaussians whose centers are the points of a rescaled orbit. If the dens
 
 % PP Pseudo-Proofs/19_paths/1_increments.md#19_paths/1_increments::lem::likelihood
 \begin{lemma}\label{lem:19-1-likelihood}
-Let $Z$ be a standard Gaussian in $E$. At every eligible center and for every $\tau$ in the indicated interval,
+Let $Z$ be a standard Gaussian in $E$. At each eligible center, for all $\tau$ in this interval,
 \begin{equation}\label{eq:region-mass}
  \Pr(Z\in\mathcal D_\tau)\Ge e^{-2J}.
 \end{equation}
@@ -178,7 +178,7 @@ Here the distance expectation uses the unconditioned Gaussian. For every $t>0$ t
 \begin{proof}
 \textup{(1)}\enspace \emph{Conditional means.} Write $p_t(x)=\Pr(x+\sqrt t Z\in B)$. To prove log concavity, replace the indicator of $B$ by $\exp(-b\operatorname{dist}(z,B)^2)$ for $b>0$ and multiply by the density of $\mathcal N(x,tI)$ at $z$. The product is jointly log-concave in $x,z$. Indeed the distance to $B$ is convex by taking convex combinations of approximating nearest points, and its square is convex because distance is nonnegative.
 
-Integrate out one coordinate of $z$ at a time. To justify each integration, let $f_0,f_1$ be the positive continuous slices in that coordinate at two values of all remaining variables, and $f_\alpha$ the slice at their convex combination with weights $1-\alpha,\alpha$. Put $I_j=\int_\mathbb R f_j$ for $j=0,1$. The normalized cumulative distribution functions are strictly increasing with positive derivatives. Equating them gives a differentiable increasing bijection $T_0$ of the line with
+Integrate one coordinate of $z$ at a time. At each step let $f_0,f_1$ be the positive continuous slices in that coordinate at two values of the remaining variables, and $f_\alpha$ the slice at their convex combination with weights $1-\alpha,\alpha$. Put $I_j=\int_\mathbb R f_j$ for $j=0,1$. The normalized cumulative distribution functions are strictly increasing with positive derivatives. Equating them gives a differentiable increasing bijection $T_0$ of the line with
 \[
  T_0'(s)=\frac{f_0(s)I_1}{f_1(T_0(s))I_0}.
 \]
@@ -199,7 +199,7 @@ Denote the mean and covariance of $\mathcal N(x,tI)$ conditioned on $B$ by $m_t(
  \nabla\log p_t(x)=\frac{m_t(x)-x}{t},\qquad
  Dm_t(x)=\frac{V_t(x)}t=I+t\nabla^2\log p_t(x).
 \]
-In fact, the density derivative in coordinate $j$ multiplies it by $(z_j-x_j)/t$ and differentiating a conditional expectation subtracts the mean of this multiplier. All integrals with these polynomial factors converge locally uniformly. Thus $0\preceq Dm_t\preceq I$ by log concavity, proving the covariance bound at $t=1$, $x=0$. For any $x,y$ we obtain
+Differentiating the density in coordinate $j$ multiplies it by $(z_j-x_j)/t$ and differentiating a conditional expectation subtracts the mean of this multiplier. All integrals with these polynomial factors converge locally uniformly. Thus $0\preceq Dm_t\preceq I$ by log concavity, proving the covariance bound at $t=1$, $x=0$. For $x,y$,
 \begin{equation}\label{eq:mean-contraction}
  \norm{m_t(x)-m_t(y)}^2\Le\langle m_t(x)-m_t(y),x-y\rangle.
 \end{equation}
@@ -214,9 +214,9 @@ Given the sum of $k$ free Gaussian increments, the first increment has mean that
 \[
  M_i=m_{1-i/n}(P_i)=\mathbb E(P_n\mid\mathcal H_i).
 \]
-In particular $(M_i)$ is a martingale. Here the conditional endpoint law for $i<n$ is obtained by starting the same conditioned transition rule from $P_i$ with $n-i$ increments left. We have $M_0=\mu$ and $M_n=P_n$ of covariance $V$.
+Thus $(M_i)$ is a martingale. For the conditional endpoint law at $i<n$, start the same conditioned rule from $P_i$ with $n-i$ increments left. We have $M_0=\mu$ and $M_n=P_n$ of covariance $V$.
 
-\noindent\textup{(3)}\enspace \emph{The distance estimate.} Condition on $\mathcal H_{i-1}$ and $X_i$, and write $\mathbb E_*$ for this conditional expectation. Use a second independent $Z_i'$ to define $M_i'$ with the same conditional law. The inequality \eqref{eq:mean-contraction} at the two inputs yields
+\noindent\textup{(3)}\enspace \emph{The distance estimate.} Condition on $\mathcal H_{i-1}$ and $X_i$, writing $\mathbb E_*$ for conditional expectation. Use an independent $Z_i'$ to define $M_i'$ with the same conditional law. The inequality \eqref{eq:mean-contraction} at the two inputs yields
 \[
  \begin{aligned}
  \mathbb E_*\norm{M_i-\mathbb E_*M_i}^2
@@ -233,7 +233,7 @@ Conditional variance decomposition, obtained by adding and subtracting $\mathbb 
  \mathbb E\norm{M_i-M_{i-1}}^2
    \Le n^{-1/2}\mathbb E\langle M_i,Z_i\rangle+d/(nk),
 \]
-using $\kappa_i\Le1$. The martingale differences are orthogonal because each has conditional mean zero given all earlier draws. Since $Z_i$ is $\mathcal H_i$-measurable, $\mathbb E\langle M_i,Z_i\rangle=\mathbb E\langle P_n,Z_i\rangle$. For the standard Gaussian $Z'=n^{-1/2}\sum_i Z_i$ this gives
+using $\kappa_i\Le1$. Martingale differences are orthogonal since each has mean zero given all earlier draws. Since $Z_i$ is $\mathcal H_i$-measurable, $\mathbb E\langle M_i,Z_i\rangle=\mathbb E\langle P_n,Z_i\rangle$. For the standard Gaussian $Z'=n^{-1/2}\sum_i Z_i$ this gives
 \[
  \operatorname{tr}V=\sum_i\mathbb E\norm{M_i-M_{i-1}}^2
    \Le\mathbb E\langle P_n,Z'\rangle+\frac{d(1+\log n)}n.
@@ -250,7 +250,7 @@ As $P_n\in B$, we have
 Let $n\to\infty$ at each fixed $d$ to obtain the bound.
 \end{proof}
 
-We apply \eqref{eq:conditioned-distance} to a translate of the region \eqref{eq:comparison-region}. A quadratic penalty controls the translation. Differentiation in the dilation and penalty parameters recovers the trace and mean terms in the distance bound.
+We apply \eqref{eq:conditioned-distance} to a translate of the region \eqref{eq:comparison-region}. A quadratic penalty controls the translation. Differentiating in the dilation and penalty parameters recovers the trace and mean terms in that bound.
 
 % PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::parameters
 \begin{lemma}\label{lem:19-2-parameters}
@@ -273,7 +273,7 @@ By Lemma~\ref{lem:19-2-truncation} the first term is convex. The objective is co
 \]
 by Definition~\ref{def:19-1-comparison}. On compact parameter sets all derivatives are dominated by integrable Gaussian bounds times polynomials. The minimum depends smoothly on the parameters by the implicit function theorem for the first-order condition. In differentiating the minimum value, the derivative through the minimizing point vanishes by stationarity.
 
-Let $\mu,V$ be the mean and covariance of $Z$ conditioned on $Z+u\in\mathcal D_\tau$ at that point. The logarithmic integrand derivatives with respect to $u$ and $\tau$ are $e^\tau z-u$ and $d-\langle e^\tau z-u,e^\tau z\rangle$. Stationarity and differentiation therefore give
+Let $\mu,V$ be the mean and covariance of $Z$ conditioned on $Z+u\in\mathcal D_\tau$ at that point. The log derivatives of the integrand in $u$ and $\tau$ are $e^\tau z-u$ and $d-\langle e^\tau z-u,e^\tau z\rangle$. Stationarity and differentiation give
 \[
  \mu=\epsilon u,\qquad
  -\partial_\tau\Phi=d-\operatorname{tr}V-\norm{\mu}^2-\langle\mu,u\rangle,
@@ -365,7 +365,7 @@ For a square-integrable vector $H(Z)$ we have
 \]
 by Bessel's inequality for the orthonormal coordinates $Z_j$ in scalar $L^2$. Use $H(Z)=V_0(z+\sqrt t Z)-V_0(z'+\sqrt t Z)$ to get the Hilbert--Schmidt bound.
 
-\noindent\textup{(3)}\enspace \emph{Inverse equation.} Minimize $\phi_t(y)+\epsilon\norm{y}^2/2-(1+\epsilon)\langle x,y\rangle$. This is coercive and has Hessian $DG_t(y)+\epsilon I\succeq\epsilon I$. Its unique minimum solves \eqref{eq:inverse-map}, and the implicit function theorem gives smoothness and the two derivative formulas. Put
+\noindent\textup{(3)}\enspace \emph{Inverse equation.} Minimize $\phi_t(y)+\epsilon\norm{y}^2/2-(1+\epsilon)\langle x,y\rangle$. It is coercive with Hessian $DG_t(y)+\epsilon I\succeq\epsilon I$. Its unique minimizer solves \eqref{eq:inverse-map}. The implicit function theorem gives smoothness and both formulas. Put
 \[
  a_\epsilon(\lambda)=\frac{(1+\epsilon)\lambda}{\lambda+\epsilon}.
 \]
@@ -398,7 +398,7 @@ For such a choice call $B$ the local map. It is defined on all of $E$, and takes
 
 % PP Pseudo-Proofs/19_paths/2_bridge.md#19_paths/2_bridge::lem::selection
 \begin{lemma}\label{lem:19-2-selection}
-Every eligible center admits a choice of parameters as in Definition~\ref{def:19-2-local}. For every such choice,
+Every eligible center admits parameters as in Definition~\ref{def:19-2-local}. For every such choice,
 \begin{equation}\label{eq:centre-motion}
  \norm{y(w)-w^\circ}\Le R^{1152},\qquad
  \norm{B(w)-w}=\epsilon\norm{y(w)-w}\Le R^{1152}/2.
@@ -450,7 +450,7 @@ If $z_0$ is nearest to $Z+u$ in $\mathcal D_\tau$, then $\langle z_0,h\rangle\Le
                     +\sigma a\Lambda.
  \end{aligned}
 \]
-Take the maximum and the expectation. The expected payoff at $w^\circ$ cancels the target terms in $P_{\sigma^2}^{w^\circ}(z)$. For the change of target in step~1 use $\langle z-w,d_0\rangle\Le\epsilon\norm{z-w}^2/2+\rho^2/(2\epsilon)$. Including the penalty, the cost is at most
+Maximize, then take expectations. The expected payoff at $w^\circ$ cancels the target terms in $P_{\sigma^2}^{w^\circ}(z)$. For the target change in step~1 use $\langle z-w,d_0\rangle\Le\epsilon\norm{z-w}^2/2+\rho^2/(2\epsilon)$. Including the penalty, the cost is at most
 \[
  \epsilon\norm{z-w}^2+\frac{\rho^2}{2\epsilon}
  \Le 2\epsilon\sigma^2\norm{u}^2+\frac{3\rho^2}{\epsilon}.
@@ -548,7 +548,7 @@ For a local map and labels $g,h\in Q$, suppose $\norm{x-U_gw},\norm{x-U_hw}\Le T
 \]
 Subadditivity at $w^\circ$ gives $A_{L/2}\subseteq lA_L\subseteq A_{L+3T}$ since $L/2+3T\Le L$. In particular both polytopes contain $w^\circ$. Orthogonal invariance of the Gaussian and uniqueness of projection identify the smoothed map for the second polytope as $G'_t(z)=U_lG_t(U_l^*z)$. The inverse equation \eqref{eq:inverse-map} then gives $y'(x)=U_l y(U_l^*x)$ and $G'_t(y'(x))=B_l(x)$.
 
-\noindent\emph{A common sample point for the projections.} Fix $y=y(x)$ from the first inverse equation. By Lemmas~\ref{lem:19-2-selection} and~\ref{lem:19-2-calculus},
+\noindent\emph{One sample for both projections.} Use $y=y(x)$ from the first inverse equation. By Lemmas~\ref{lem:19-2-selection} and~\ref{lem:19-2-calculus},
 \[
  \norm{y-w^\circ}\Le R^{1152}+2T/\epsilon\Le R^{1153.02}.
 \]
@@ -638,7 +638,7 @@ By the chain rule $\norm{D\chi_g}\ll 1/T$ and $\norm{D^2\chi_g}\ll1/T^2$, with t
  \qquad
  \norm{B^\#-B_j}+\norm{DB^\#-DB_j}_2\Le e^{-JR/100},
 \]
-by step~1, absorbing the factor $1+O(e^J/T)$ for large $R$. For a unit vector $a$ the derivative in direction $a$ of $DB^\#$ is
+by step~1, absorbing the factor $1+O(e^J/T)$ for large $R$. For unit $a$ the derivative along $a$ of $DB^\#$ is
 \[
  D^2B^\#[a,\cdot]
     =\sum_g\bigl(
@@ -748,11 +748,11 @@ The initial center $v$ is eligible. The prefix estimates give $\norm{u_n-v}\Le T
  \ell_{u_n}(h)\Le R^{.001}\ell_v(h)
               \Le R^{1134.001}\Le\rho.
 \]
-Thus the next center satisfies Definition~\ref{def:19-1-comparison}, and Lemma~\ref{lem:19-3-extension} supplies another step whenever needed. Each segment must end by the lower bound on $\epsilon_k$. This proves existence up to all $2m$ segments and the uniform estimates.
+Thus the next center satisfies Definition~\ref{def:19-1-comparison}, and Lemma~\ref{lem:19-3-extension} supplies each further step. Each segment must end by the lower bound on $\epsilon_k$. This proves existence of all $2m$ segments and the uniform estimates.
 
 If $\norm{x-u_l}<2R^4$, set $x_j=F_{l,j}(x)$ for $l\Le j\Le n$. Each $x_j$ is within $2R^{4.001}<R^{1152}$ of $u_j$. Hence every derivative used in the chain rule is on the smooth part of Definition~\ref{def:19-3-step}. The first derivative bound follows from the Lipschitz bound.
 
-For a fixed unit vector $a$, the second derivative in the remaining variable is the sum over $l<k\Le n$ of the operators
+For fixed unit $a$, the second derivative in the other variable is the sum over $l<k\Le n$ of
 \[
  DF_{k,n}(x_k)\,
   D^2\widehat B_k(x_{k-1})
@@ -818,7 +818,7 @@ On the orthogonal complement of the leading $p$ right singular vectors of $C_b^0
 
 % PP Pseudo-Proofs/19_paths/3_rank.md#19_paths/3_rank::prop::paths
 \begin{proposition}\label{prop:19-3-paths}
-For the balls in \eqref{eq:path-balls} assume $\log 2\Le J\Le .001f$ and $1\Le m\Le R^{.001}$. Then the following hold.
+For the balls of \eqref{eq:path-balls} assume $\log 2\Le J\Le .001f$ and $1\Le m\Le R^{.001}$.
 \begin{enumerate}
 \item There is a path with $2m$ segments. Every path has $w_0=v$, total motion at most $R^{1153}$ and exactly equivariant compositions with Lipschitz constant at most $R^{.001}$ on all consecutive intervals.
 \item For every path, its segment projections satisfy
@@ -856,7 +856,7 @@ For $\Pi=\Pi_b$ this gives $\operatorname{rank}\Pi\Le p$ by the location of the 
 \]
 This uses the trace norm only for the comparison product. For the specified global scales, Lemma~\ref{lem:10-1-slack} gives $\log R\sim j\ell$ and $m=o(\log R)$, so $m\Le R^{.001}$ eventually. Now $J\Le .001 f$ gives the asserted rank estimate in those parameters.
 
-\noindent\textup{(3)}\enspace \emph{Commutators and the derivative bound.} By Lemma~\ref{lem:19-3-intervals}, $\ell_{w_{b-1}}(g)\Le R^{1.001}$, so the whole segment of the line from $w_{b-1}$ to $U_g w_{b-1}$ lies in the smooth ball there. Differentiate the exact equivariance identity for $F_b$ at $w_{b-1}$. With $C,\Pi,D$ as in step~2, integrate the second derivative bound from Lemma~\ref{lem:19-3-intervals} along that line to obtain
+\noindent\textup{(3)}\enspace \emph{Commutators and the derivative bound.} By Lemma~\ref{lem:19-3-intervals}, $\ell_{w_{b-1}}(g)\Le R^{1.001}$, so the segment from $w_{b-1}$ to $U_g w_{b-1}$ lies in the smooth ball there. Differentiate the exact equivariance identity for $F_b$ at $w_{b-1}$. With $C,\Pi,D$ as in step~2, integrate the second derivative bound from Lemma~\ref{lem:19-3-intervals} along this segment to get
 \[
  \begin{aligned}
   \norm{[C,U_g]_{\mathrm{add}}}_2
@@ -1048,7 +1048,7 @@ The logarithms add for products. Thus \eqref{eq:reference-law} gives
 \]
 Here we used the bound on $Dy$ from Lemma~\ref{lem:19-2-calculus} and $t^{-1}\Le2JR^{-2300}$ from Definition~\ref{def:19-2-local}.
 
-\noindent\textup{(3)}\enspace \emph{Second moment of an empirical derivative.} With $V_0$ the unsmoothed map of Definition~\ref{def:19-2-heat} for this local map, put
+\noindent\textup{(3)}\enspace \emph{Second moment of an empirical derivative.} For the associated unsmoothed map $V_0$ of Definition~\ref{def:19-2-heat}, put
 \[
  H(Y)=\frac1{n_s}\sum_{l=1}^{n_s} DV_0(Y_l)-T_w.
 \]
@@ -1142,7 +1142,7 @@ Use $v=p/r$ for the vector in the action.
 
 % PP Pseudo-Proofs/19_paths/5_setting.md#19_paths/5_setting::lem::unsaturated
 \begin{lemma}\label{lem:19-5-unsaturated}
-Under the large table assumptions the increment hypotheses hold for the action of the state, with
+Under the large table assumptions the state's action satisfies the increment hypotheses with
 \[
  J=h(D_{R^{1154}})-h(D_{R^{1134}}).
 \]

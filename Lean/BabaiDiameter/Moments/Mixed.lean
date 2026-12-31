@@ -21,8 +21,6 @@ theorem ip_smul (c : ℝ) (u v : I → ℂ) : ip u (c • v) = c • ip u v :=
 theorem norm_ip_smul (c : ℝ) (u v : I → ℂ) : ‖ip u (c • v)‖ = |c| * ‖ip u v‖ := by
   rw [ip_smul,norm_smul,Real.norm_eq_abs]
 
-theorem ip_pairing (u v : I → ℂ) : pairing univ u v = ip u v := rfl
-
 namespace Design
 variable (h : Design ν)
 include h
@@ -44,10 +42,6 @@ theorem repeated (u v w : I → ℂ) :
 theorem second (u : I → ℂ) : (ν.ex fun g => ‖g ⬝ᵥ u‖^2) = l2Norm u^2 := by
   rw [h.sq,l2Norm_sq]
   rfl
-
-theorem radial_four (u : I → ℂ) : (ν.ex fun g => ‖g ⬝ᵥ u‖^4) = 2*l2Norm u^4 := by
-  rw [h.fourth,show size univ u = l2Norm u^2 from (l2Norm_sq u).symm]
-  ring
 
 theorem radial_six (u : I → ℂ) : (ν.ex fun g => ‖g ⬝ᵥ u‖^6) ≤ 6*l2Norm u^6 := by
   apply (h.six u).trans_eq

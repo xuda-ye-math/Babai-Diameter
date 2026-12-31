@@ -24,9 +24,9 @@ There is an absolute $C_1$ with the following property. If a permutation group $
 Here $K_{(A)}$ fixes $A$ pointwise in the action on $Y$.
 \end{lemma}
 \begin{proof}
-The group embeds into the product of its images on its orbits. We bound the order of a transitive image on $n$ points when no such partition exists. The case $n<100$ costs at most $\log(n!)=O(n)$ in logarithmic order.
+The group embeds in the product of its orbit images. We bound the order of a transitive image on $n$ points when no such partition exists. The case $n<100$ costs at most $\log(n!)=O(n)$ in logarithmic order.
 
-Take $n\Ge100$. Let $r$ be the least size of an orbit of a point stabilizer on points other than the fixed point. The orbit of an ordered pair attaining this minimum gives an invariant directed graph of outdegree $r$. Its indegree is constant by transitivity and hence is also $r$. The undirected graph obtained by forgetting directions has degree between $r$ and $2r$. Its connected components form a system of blocks, each of size at least $r+1$.
+Take $n\Ge100$. Let $r$ be the smallest orbit size of a point stabilizer on the remaining points. The orbit of an ordered pair attaining this minimum gives an invariant directed graph of outdegree $r$. Transitivity makes the indegree constant, hence also $r$. The undirected graph obtained by forgetting directions has degree between $r$ and $2r$. Its connected components form a system of blocks, each of size at least $r+1$.
 
 We bound the logarithmic order of the kernel on the component set by $O(n)$ with an absolute constant. For $r<100$, choose a rooted spanning tree per component. Given the image of the parent, the child has at most $2r$ possible images. The root image has at most $|C|$ choices in its component $C$. This gives the bound.
 
@@ -50,7 +50,7 @@ If the point set is a union of small invariant sets, a short random word can tes
 
 % PP Pseudo-Proofs/17_packing/1_clusters.md#17_packing/1_clusters::lem::small_blocks
 \begin{lemma}\label{lem:17-1-small-blocks}
-Take labelled permutations with $B\Ge\max(10,\log(2D),2^t)$. Suppose every relation of length at most $\Xi=B^{500}$ moves at most $\Xi^{-2}D$ points. Let $C$ run through disjoint nonempty sets, each preserved by every permutation and of size $m_C\Le B^3$. Write $p_x|_C$ for the restriction of $p_x$ to $C$. For any law of the index $x$ we have
+Take labelled permutations with $B\Ge\max(10,\log(2D),2^t)$. Suppose every relation of length at most $\Xi=B^{500}$ moves at most $\Xi^{-2}D$ points. Let $C$ run through disjoint nonempty sets, each preserved by every permutation and of size $m_C\Le B^3$. Write $p_x|_C$ for $p_x$ restricted to $C$. For any law of $x$,
 \begin{equation}\label{eq:small-permutations}
  \sum_C\mathsf H(p_x|_C)
    \Le C_0\Bigl(\sum_C m_C+D/B\Bigr),
@@ -72,11 +72,11 @@ In particular the output law of $g$ on one point of $Y$ differs from uniform in 
 \[
  (c_1,c_2,sc_1,sc_2)\quad\text{to}\quad(a_1,a_2,b_1,b_2).
 \]
-Unreachable tuples have zero probability under both laws. Multiplying the coordinate error by $|Y|^4\Le B^{12}$ covers the sum over both inverse images and outputs. One input can be repeated to obtain the one-point assertion.
+Unreachable tuples have zero probability under both laws. Multiplying the coordinate error by $|Y|^4\Le B^{12}$ covers the sum over both inverse images and outputs. Repeating an input gives the one-point case.
 
 \noindent\textup{(2)}\enspace \emph{A word in successive derived groups.} Write $w(s)$ for the fraction of $Y$ moved by $s$. For $w(s)\Ge .9$ and $v_1=gsg^{-1}$ we have $\mathbb E w([s,v_1])\Ge .7$. Indeed, $w([s,v_1])$ is the proportion of $a$ with $sv_1a\ne v_1sa$.
 
-Use first an exactly uniform conjugate. With $a$ uniform, discard $sa=a$ at cost at most $.1$. For $b=sa\ne a$, the probability of $v_1b=b$ is at most $.1$ by transitivity. That of $v_1b=a$ is at most $.01$ by invariance under the stabilizer of $b$.
+For a uniform conjugate and uniform $a$, discard $sa=a$ at cost at most $.1$. For $b=sa\ne a$, transitivity bounds the probability of $v_1b=b$ by $.1$. That of $v_1b=a$ is at most $.01$ by invariance under the stabilizer of $b$.
 
 Given $v_1a$, the point $v_1b$ differs from it. At any prescribed point outside $\{a,b,v_1a\}$ the conditional probability is at most $.01$, by conjugation invariance under the pointwise stabilizer of those at most three points and \eqref{eq:point-stabilizers}. This covers the remaining possibilities for $v_1b=sv_1a$. The two-point error of step~1 leaves the claimed lower bound.
 
@@ -88,7 +88,7 @@ Thus $w(s')\Ge .9$ with probability at least $.7$ by Markov's inequality for the
 
 Start with a random word $g$ and repeat the operation $s\mapsto s'$ exactly $t$ times, always carrying out all ten conjugations. The initial probability of $w(g)\Ge.9$ is at least $.8$, since the expected fixed fraction is at most $1/100+B^{-20}$. Each operation preserves success with conditional probability at least $.4\cdot .7=.28$. These estimates are for the given $C$ but the word law uses no choices from $C$ or $Y$.
 
-\noindent\textup{(3)}\enspace \emph{Counting moved points.} Each operation sends a label in the $i$-th derived group to one in the next, since derived groups are normal. Word length $l$ increases to at most $40l+60H$ by expanding the commutator and conjugations. Starting from length at most $H$, the last length is at most $3H\cdot 40^t\Le\Xi$ since $2^t\Le B$. Its label is $1$.
+\noindent\textup{(3)}\enspace \emph{Counting moved points.} Each operation sends labels in the $i$-th derived group into the next by normality. Word length $l$ increases to at most $40l+60H$ by expanding the commutator and conjugations. Starting from length at most $H$, the final length is at most $3H\cdot 40^t\Le\Xi$ since $2^t\Le B$. Its label is $1$.
 
 Each set $C$ with $h(K)>C_1m_C$ has conditional probability at least $.8\cdot .28^t$ of a nontrivial action on its $Y$, which moves at least one point of $C$. Disjointness and the relation hypothesis give, for every list,
 \[
@@ -140,7 +140,7 @@ The record $\mathcal L=(S,y|_S,G|_{S'})$ already determines $F$ and $P_{j+1}$. G
    \mathsf H(y\mid\mathcal L)&\Ge\log|E|-3\theta n\log D.
  \end{aligned}
 \end{equation}
-The last inequality for entropy follows since the images on $S$ cost at most $|S|\log D$ given $S$ and $\mathbb E|S|=\zeta n\Le3\theta n$.
+The entropy bound holds since the images on $S$ cost at most $|S|\log D$ given $S$ and $\mathbb E|S|=\zeta n\Le3\theta n$.
 
 \noindent\textup{(2)}\enspace \emph{Components of large columns.} Write $c_i=Fe_i$, $r=B^{400}$. The matrix $F$ is doubly stochastic. Choose $u\in[1/(2r),1/r]$ depending only on $F$ such that at most $20rB^{-900}n$ points have $|\norm{c_i}^2-u|\Le3B^{-900}$. Uniform averaging over this interval gives such a threshold. In
 \[
@@ -186,7 +186,7 @@ For bounded $B$ use $h(\mathcal B)\Le D\log D$. We take $B$ sufficiently large a
 
 Multiply the permutations of this subfamily on the left by the inverse of a fixed member, and do the same in the labels. The resulting $E$ fixes the complement of $\Omega$. Prescribing $l$ distinct active images removes at least $l$ active points, so maximality gives the fibre bound in Lemma~\ref{lem:17-1-spread}. Replacing each letter by two original letters gives its relation hypothesis. Take $G$ from that lemma and retain its random word in the original labelled permutations. It has length at most $2B^{4000}$.
 
-\noindent\textup{(2)}\enspace \emph{A commutator of random permutations.} Put $\alpha=B^{-100}$, $\theta=B^{-10}$, $\beta=B^{-200}$. For a random permutation $V$ of $\Omega$, write
+\noindent\textup{(2)}\enspace \emph{A random commutator.} Put $\alpha=B^{-100}$, $\theta=B^{-10}$, $\beta=B^{-200}$. For a random permutation $V$ of $\Omega$ set
 \begin{equation}\label{eq:heavy-transitions}
  \Delta(V)=\frac1n
        \sum_{a,b:\ \Pr(Va=b)>\alpha}\Pr(Va=b).
@@ -199,7 +199,7 @@ Let $b,s$ be independent copies of $V$, independent of $G$. For $U=[G^{-1}bG,s]$
 \begin{equation}\label{eq:transition}
  \Delta(U)\Le 2\Delta(V)+O(B^{-9}).
 \end{equation}
-For an independent uniform $q\in\Omega$, fix arbitrary lists $A(q)$ of at most $1/\alpha$ targets. Follow the inverse word in order,
+For an independent uniform $q\in\Omega$, fix any lists $A(q)$ of at most $1/\alpha$ targets. Follow the inverse word,
 \begin{equation}\label{eq:permutation-path}
  z=G^{-1}b^{-1}Gq,\qquad r_1=s^{-1}z,\qquad
  t_1=G^{-1}bG r_1,\qquad p=s t_1=U^{-1}q.
@@ -219,7 +219,7 @@ To handle the exceptional event, fix $G,q$ and let $Z$ be the probability over $
 \[
  \mathbb E Z\Le\theta^3,\qquad \operatorname{Var} Z\Le3\alpha.
 \]
-For the variance, expand the square with two independent draws of $b,s$. For two light trajectories the hits are independent unless the two values in some one of the three positions agree. At each position the total probability of agreement with both trajectories light is at most $\alpha$, by the atom estimate of step~2. This proves the bound.
+For the variance, expand the square with two independent draws of $b,s$. For two light trajectories the hits are independent unless the values agree in some position. At each position the total probability of agreement with both trajectories light is at most $\alpha$, by the atom estimate of step~2. This proves the bound.
 
 The exceptional event depends only on $G,q$ and the sets. Its contribution to light hits is at most $\theta^3 O(B^{-9})+\sqrt{3\alpha}$, by subtracting the conditional mean of $Z$ over the sets and using Cauchy--Schwarz. Divide the light hit bound by $\theta^3$ and add the heavy transitions. This gives
 \[
@@ -252,7 +252,7 @@ For each $g\in\mathcal H$ take a relation $R_g$ on the indices. Within each rela
  |\rho(i,i')-\rho(j,j')|\Le L^{-1}
          \quad((i,j),(i',j')\in R_g).
 \]
-A coupling of $p$ with itself is admissible for $g$ if it gives $R_g$ probability at least $1-L^{-1}$. Assume such a coupling exists for each $g$. Whenever $g,h,hg\in\mathcal H$, assume there is also a coupling $(i,j,l)$ of three copies of $p$ with
+A coupling of $p$ with itself is admissible for $g$ if it gives $R_g$ probability at least $1-L^{-1}$. Assume one exists for each $g$. For $g,h,hg\in\mathcal H$, also assume a coupling $(i,j,l)$ of three copies of $p$ with
 \begin{equation}\label{eq:triple}
  \Pr\{(i,j)\in R_g,\ (j,l)\in R_h,\ (i,l)\in R_{hg}\}
                  \Ge1-L^{-1}.
@@ -270,18 +270,18 @@ Choose weights $b_i>0$ and define $m_i$ by
 \begin{equation}\label{eq:kernel-weights}
  b_i\sum_j Q_{ij}p_jb_j=1,\qquad m_i=b_i^{-2}.
 \end{equation}
-For existence, minimize $\frac12\sum_{i,j}p_ip_j Q_{ij}e^{t_i+t_j}-\sum_i p_i t_i$. The diagonal terms together with the linear terms already tend to infinity as $\max_i|t_i|\to\infty$. At a minimum the derivative equations give the required equalities with $b_i=e^{t_i}$. The diagonal contribution in \eqref{eq:kernel-weights} gives $m_i\Ge p_i$, so $\sum_i p_i b_i\Le\sqrt d$.
+For existence, minimize $\frac12\sum_{i,j}p_ip_j Q_{ij}e^{t_i+t_j}-\sum_i p_i t_i$. The diagonal terms together with the linear terms already tend to infinity as $\max_i|t_i|\to\infty$. At a minimum the derivative equations give the required equalities with $b_i=e^{t_i}$. The diagonal contribution gives $m_i\Ge p_i$, so $\sum_i p_i b_i\Le\sqrt d$.
 
 For any index set $F$, the sum $\sum_{j,l\in F}p_jp_l b_jb_l Q_{jl}$ is at most $p(F)$ by normalization. Use Cauchy--Schwarz for $Q$ between the $i$-th coordinate and $(p_jb_j1_F(j))_j$, taking $F=B_{ka}(i)$. Estimating the other terms by the Gaussian tail gives
 \[
  \sqrt{m_i}=\sum_j Q_{ij}p_jb_j
             \Le\sqrt{p(B_{ka}(i))}+e^{-k^2}\sqrt d.
 \]
-If $\rho(i,j)\Le a^2/k$, their kernel rows have entrywise ratios in $[e^{-4/k},e^{4/k}]$ since all distances are at most two. The same bounds hold for $b_i/b_j$ by normalization. In particular on this ball $b_j\Ge b_i/2$ and $Q_{ij}\Ge1/2$ for large $k$. Therefore
+If $\rho(i,j)\Le a^2/k$, the kernel rows have entrywise ratios in $[e^{-4/k},e^{4/k}]$ since all distances are at most two. Normalization gives the same bounds for $b_i/b_j$. On this ball $b_j\Ge b_i/2$ and $Q_{ij}\Ge1/2$ for large $k$. Hence
 \[
  p(B_{a^2/k}(i))\Le4m_i.
 \]
-\noindent\textup{(2)}\enspace \emph{Stability under any admissible coupling.} Fix such a coupling $\nu$ and let $G_0$ be the set of pairs satisfying its relation. Pull $Q$ back by the first and second coordinates to kernels $Q_1,Q_2$ acting by integration against $\nu$. On a pair $(i,j)$ write $u=b_i$, $v=b_j$. We have $u(Q_1u)=v(Q_2v)=1$ pointwise. On $G_0\times G_0$ the kernel ratios lie in $[e^{-\epsilon},e^\epsilon]$ with $\epsilon=4 L^{-1}a^{-2}\Le L^{-.9}$ by the distortion bound.
+\noindent\textup{(2)}\enspace \emph{Stability under any admissible coupling.} Fix such a coupling $\nu$ and let $G_0$ be the set of pairs satisfying its relation. Pull $Q$ back by the first and second coordinates to kernels $Q_1,Q_2$ acting by integration against $\nu$. On a pair $(i,j)$ write $u=b_i$, $v=b_j$. By \eqref{eq:kernel-weights} we have $u(Q_1u)=v(Q_2v)=1$ pointwise. On $G_0\times G_0$ the kernel ratios lie in $[e^{-\epsilon},e^\epsilon]$ with $\epsilon=4 L^{-1}a^{-2}\Le L^{-.9}$ by the distortion bound.
 
 With inner products for $\nu$, positivity of $Q_1$ gives
 \[
@@ -298,20 +298,20 @@ For the last inequality replace $Q_1$ by $Q_2$ in the second term with factor $e
  (1-L^{-1/2})e^{-\epsilon}
  \int_F (u/v+v/u)\,\D\nu \Le1+e^\epsilon.
 \]
-Since $e^x+e^{-x}-2\Ge x^2$, the integral of $\log^2(u/v)$ over $F$ is $O(L^{-1/2})$. Using $\log(m_i/m_j)=-2\log(u/v)$ we obtain
+Since $e^x+e^{-x}-2\Ge x^2$, the integral of $\log^2(u/v)$ over $F$ is $O(L^{-1/2})$. As $\log(m_i/m_j)=-2\log(u/v)$, we get
 \[
  \Pr_\nu\{|\log(m_i/m_j)|>L^{-.1}\}\ll L^{-.3}.
 \]
-\noindent\textup{(3)}\enspace \emph{A single threshold.} Choose $\tau\in[k^4/d,2k^4/d]$ such that the mass with $|\log(m_i/\tau)|\Le2L^{-.1}$ is $O(L^{-.1})$, by averaging uniformly in $\log\tau$. Declare $i$ high if $m_i\Ge\tau$ and low otherwise. A change of designation away from the threshold entails the exception of step~2, so its probability together with failure of the relation is at most $L^{-.08}$.
+\noindent\textup{(3)}\enspace \emph{A single threshold.} Choose $\tau\in[k^4/d,2k^4/d]$ such that the mass with $|\log(m_i/\tau)|\Le2L^{-.1}$ is $O(L^{-.1})$, by averaging uniformly in $\log\tau$. Call $i$ high if $m_i\Ge\tau$ and low otherwise. Away from the threshold a change requires the exception in step~2. Thus a change or failure of the relation has probability at most $L^{-.08}$.
 
 The bound for low indices follows from $a^2/k=k^{-81}$. For each high index, $p(B_{ka}(i))\Ge k^4/(4d)$ by step~1, since $\log(2d)=O(k)$. Take a maximal set of high indices at pairwise distances greater than $2ka$. Their $ka$ balls are disjoint, and their $2ka$ balls cover the high set. Assign every high index to one covering ball. This gives at most $4d/k^4$ classes of diameter at most $4ka\Le k^{-30}$.
 \end{proof}
 
-Each low index has a $k^{-81}$ ball of small mass. We group them into sets with a lower mass bound as well. Both bounds are needed to pass from an error in probability to a proportion of sets on which a permutation identity fails.
+Each low index has a $k^{-81}$ ball of small mass. We group these indices into sets with a lower mass bound. Both bounds let us pass from error probabilities to fractions of sets violating a permutation identity.
 
 % PP Pseudo-Proofs/17_packing/1_clusters.md#17_packing/1_clusters::prop::clusters
 \begin{proposition}\label{prop:17-1-clusters}
-Under the weighted relation assumptions we can discard mass $O(k^{-40})$ and divide the remaining indices into a high set and a light set. The high set is partitioned into $O(d/k^4)$ classes of diameter at most $k^{-30}$. The elements of $\Gamma\cap V_2$ can be partitioned into at most $\exp(O(d))$ classes with the property below.
+Under the weighted relation assumptions we can discard mass $O(k^{-40})$ and divide the remaining indices into a high set and a light set. The high set is partitioned into $O(d/k^4)$ classes of diameter at most $k^{-30}$. We can partition $\Gamma\cap V_2$ into at most $\exp(O(d))$ classes with the property below.
 
 For each pair $g,h$ in the same class there is a subset of the light set of mass $O(k^{-30})$ such that for every light index $i$ outside this subset, each of $R_g,R_h$ has an image of $i$ and
 \[
@@ -349,7 +349,7 @@ The lower bound follows from $r^+<\xi^-$. For the diameter bound, suppose a path
 \[
  F(r,\lambda,\xi)=2|D|-\#\{\text{blocks of }D\}.
 \]
-This quantity is nondecreasing under relaxation and lies in $[0,2d]$. Each new point, first added as a singleton, increases it by one, and each merger of two components increases it again by one. Writing $F^\pm=F(r^\pm,\lambda^\pm,\xi^\pm)$, we see that $F^+-F^-$ is at least the number of blocks of $D^+$ that are not also blocks of $D^-$ with exactly the same members.
+This quantity is nondecreasing under relaxation and lies in $[0,2d]$. Adding a point as a singleton or merging two components increases it by one. Writing $F^\pm=F(r^\pm,\lambda^\pm,\xi^\pm)$, we find that $F^+-F^-$ is at least the number of blocks of $D^+$ that are not also blocks of $D^-$ with exactly the same members.
 
 Average the parameters independently and uniformly over their intervals. For a monotone function of range at most $2d$, the mean difference of two translates over an interval is at most $2d$ times the shift between them divided by the interval length, by cancellation of overlapping integrals. Changing the three parameters successively gives
 \[
@@ -392,7 +392,7 @@ Write $\epsilon=L^{-.0009}$. Taking both group elements equal to $1$ in this bou
 \[
  B^{C_*}\Le L,\qquad 4B^{C_*}L^{-.0009}\Le B^{-C_*}.
 \]
-Label $\pi_g$ by $g$ for $g\in\Gamma\cap V_2$, choosing one representative for each distinct permutation. Each prefix of a relation of length $l\Le B^{C_*}$ lies in $\Gamma\cap V_{2L}$ by the ball product rule. By bi-invariance of Hamming distance, using \eqref{eq:light-product} and the inverse estimate costs at most $2l\epsilon$ to replace inverse letters, $(l-1)\epsilon$ to multiply, and $\epsilon$ to compare with the identity for $l\Ge1$. Hence Proposition~\ref{prop:17-1-permutations} bounds the number of distinct permutations by $\exp(O(n))$.
+Label $\pi_g$ by $g$ for $g\in\Gamma\cap V_2$, choosing one representative per permutation. Each prefix of a relation of length $l\Le B^{C_*}$ lies in $\Gamma\cap V_{2L}$ by the ball product rule. By bi-invariance of Hamming distance, using \eqref{eq:light-product} and the inverse estimate costs at most $2l\epsilon$ to replace inverse letters, $(l-1)\epsilon$ to multiply, and $\epsilon$ to compare with the identity for $l\Ge1$. Hence Proposition~\ref{prop:17-1-permutations} bounds the number of permutations by $\exp(O(n))$.
 
 Group by these permutations. For $g,h$ with the same permutation, remove the two sets of exceptional sources in step~4. For each remaining light source we can choose one image under each relation so that both lie in the same block. By the distortion bound, all possible images for the two relations are then within $k^{-120}+2/L\Le k^{-30}$ of one another. The discarded low mass was at most $2k^{-50}$ before the optional removal of all light blocks. This proves every assertion.
 \end{proof}

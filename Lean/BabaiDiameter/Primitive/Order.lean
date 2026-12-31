@@ -38,5 +38,4 @@ theorem maximal {x : ℝ} (p : Prior x) (h : H ≠ ⊤) (fit : (H.index:ℝ) ≤
     Subgroup.map_eq_bot_iff,QuotientGroup.ker_mk'] at k
   exact k.trans H.normalCore_le
 
-
 end BabaiDiameter.Primitive

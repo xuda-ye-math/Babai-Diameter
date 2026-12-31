@@ -13,10 +13,6 @@ set_option autoImplicit false
 namespace BabaiDiameter
 universe u
 
-/-- The classification proposition is the sole hypothesis of the diameter bound. -/
-def Target : Prop :=
-  TauCeti.ClassificationStatement.{0} → QuasipolynomialDiameter.{u}
-
 /-- Types of arbitrary universes are allowed on the diameter side. -/
 theorem classified (cfsg : TauCeti.ClassificationStatement.{0})
     (G : Type u) [Group G] [Finite G] [IsSimpleGroup G] :

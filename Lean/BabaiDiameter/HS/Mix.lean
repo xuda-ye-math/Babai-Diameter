@@ -16,18 +16,6 @@ theorem mul_mix [Fintype I] (A : Matrix K I ℂ) :
   simp only [mix,Matrix.mul_apply,Matrix.of_apply,mul_sum]
   exact sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
-theorem mix_add : mix μ (fun a => f a + g a) = mix μ f + mix μ g := by
-  ext i p
-  simp only [mix,Matrix.add_apply,Matrix.of_apply,mul_add]
-
-theorem mix_sub : mix μ (fun a => f a - g a) = mix μ f - mix μ g := by
-  ext i p
-  simp only [mix,Matrix.sub_apply,Matrix.of_apply,mul_sub]
-
-theorem mix_smul (t : ℝ) : mix μ (fun a => t • f a) = t • mix μ f := by
-  ext i p
-  simp only [mix,Matrix.smul_apply,Matrix.of_apply,Complex.real_smul,mul_left_comm (t:ℂ)]
-
 variable [Fintype α] [Fintype I] [Fintype J]
 
 theorem cx_all (u : α → ℂ) : cx μ u = ∑ a, (μ.mass a:ℂ)*u a := by

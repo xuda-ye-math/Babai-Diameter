@@ -55,30 +55,5 @@ theorem pairing_bound (symm : SymmetricLaw σ) (d : G → G → ℝ)
   change (∑ g, ∑ s, e g s * d g s)^2 ≤ _ * ∑ g, ∑ s, e g s * d g s ^ 2
   linarith only [cs]
 
-theorem endpoint (symm : SymmetricLaw σ) (f : G → ℝ) :
-    (τ.ex f - f 1)^2 ≤ (2*B + log (Fintype.card G)) *
-      ∑ g, ∑ s, T.edge g s * (f (s*g) - f g)^2 := by
-  have h := T.pairing_bound symm (fun g s => f (s*g) - f g) (by intros; simp)
-  rw [T.balance] at h
-  exact h.trans (mul_le_mul_of_nonneg_right T.score_change
-    (sum_nonneg fun g _ => sum_nonneg fun s _ => mul_nonneg (T.edge_nonneg _ _) (sq_nonneg _)))
-
-theorem endpoint_envelope (symm : SymmetricLaw σ) (hB : 0 ≤ B) (f w : G → ℝ)
-    (h : ∀ g s, 0 < σ.mass s → (f (s*g) - f g)^2 ≤ w g) (nw : ∀ g, 0 ≤ w g) :
-    (τ.ex f - f 1)^2 ≤ (2*B + log (Fintype.card G)) * ∑ g, T.occupation g * w g := by
-  have p : 0 ≤ log (Fintype.card G) :=
-    log_nonneg (by exact_mod_cast Fintype.card_pos (α:=G))
-  apply (T.endpoint symm f).trans
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
-  apply sum_le_sum
-  intro g _
-  apply le_trans _ (mul_le_mul_of_nonneg_right (T.row_le g) (nw g))
-  rw [sum_mul]
-  apply sum_le_sum
-  intro s _
-  rcases (T.edge_nonneg g s).eq_or_lt with z|hp
-  · rw [← z,zero_mul,zero_mul]
-  exact mul_le_mul_of_nonneg_left (h g s (T.letter hp)) hp.le
-
 end Tilt
 end BabaiDiameter

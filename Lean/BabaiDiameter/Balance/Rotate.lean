@@ -16,10 +16,6 @@ theorem rot_sum (H : Matrix I I ℂ) (A : J → Matrix I I ℂ) :
     rot H (∑ j, A j) = ∑ j, rot H (A j) := by
   simp only [rot,Matrix.mul_sum,Matrix.sum_mul]
 
-theorem sum_dot (A : J → Matrix I I ℂ) (B : Matrix I I ℂ) :
-    dot (∑ j, A j) B = ∑ j, dot (A j) B := by
-  simp only [dot,pair,conjTranspose_sum,Matrix.sum_mul,trace_sum,Complex.re_sum]
-
 theorem dot_sum (B : Matrix I I ℂ) (A : J → Matrix I I ℂ) :
     dot B (∑ j, A j) = ∑ j, dot B (A j) := by
   simp only [dot,pair,Matrix.mul_sum,trace_sum,Complex.re_sum]

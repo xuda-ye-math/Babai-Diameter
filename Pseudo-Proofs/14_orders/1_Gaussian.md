@@ -172,84 +172,57 @@ $$
 with an absolute constant $C$, independent of the dimension.
 
 **Proof.**
+Take $N$ with law $\nu$, independent of $(\Lambda,Z)$. For $0\le\theta\le\pi/2$ write $s=\sin\theta$, $c=\cos\theta$ and rotate the pair by setting
 
-1. **Two integration identities.**
-   Set $T(Z)=\mathbb E(\Sigma_\Lambda\mid Z)$ and $s_0(z)=\nabla\log L(z)$. Differentiating the finite sum defining $L$ gives
+$$
+ X=sZ+cN,\qquad V=\frac{dX}{d\theta}=cZ-sN,\qquad
+ A_\lambda=\operatorname{Cov}(X\mid\Lambda=\lambda)=I+s^2 B_\lambda .
+$$
 
-   $$
-   s_0(Z)=\mathbb E\big((I-\Sigma_\Lambda^{-1})Z\mid Z\big).
-   $$
+Let $R_\theta$ be the density of $X$ relative to $\nu$. Put $g=\nabla\log R_\theta$, $I_\theta=\mathbb E\|g(X)\|^2$ and $D_\theta=\mathbb E\log R_\theta(X)$. Differentiating along this rotation gives
 
-   Since the mean squared norm of $(I-\Sigma_\lambda^{-1})Z$ under $\gamma_\lambda$ is $\operatorname{tr}(B_\lambda^2\Sigma_\lambda^{-1})$, Jensen gives $\mathbb E\|s_0(Z)\|^2\le\mathcal F$. For any smooth compactly supported vector field $\phi$, write $(\nabla\phi)_{ij}=\partial_j\phi_i$. Integration by parts in the mixture density and in its individual Gaussian densities gives, respectively,
+$$
+ D'_\theta=\mathbb E\langle g(X),V\rangle ,
+$$
 
-   $$
-   \begin{aligned}
-    \mathbb E\langle s_0(Z),\phi(Z)\rangle
-       &=\mathbb E\left[\langle Z,\phi(Z)\rangle-\operatorname{div}\phi(Z)\right],\\
-    \mathbb E\langle Z,\phi(Z)\rangle
-       &=\mathbb E\langle T(Z),\nabla\phi(Z)\rangle_2.
-   \end{aligned}
-   $$
+because the term from differentiating at fixed $x$ integrates to $\int\partial_\theta R_\theta\,d\nu=0$. To justify these differentiations, the spectra of all $A_\lambda$ stay in a compact subinterval of $(0,\infty)$ for this finite mixture. The component Lebesgue densities and their angle derivatives are bounded by a polynomial times a decaying Gaussian. The angle and space derivatives of the log density ratio are posterior averages of the component derivatives, of at most quadratic and linear growth respectively. Along the rotation the derivative is thus bounded by a constant times $1+\|Z\|^2+\|N\|^2$.
 
-   Indeed the Lebesgue density of the mixture has logarithmic gradient $s_0(z)-z$, and for each component that gradient is $-\Sigma_\lambda^{-1}z$.
+**Regression on the observation.** For $sc>0$, given $\lambda$ the spatial gradient of the component log density ratio at $X$ equals $s^2B_\lambda A_\lambda^{-1}X$. Also $V$ has conditional cross covariance $scB_\lambda$ with $X$. Subtracting $scB_\lambda A_\lambda^{-1}X$ from $V$ leaves a centered Gaussian independent of $X$ given $\lambda$. Averaging over the posterior gives
 
-2. **Bounds along the flow.**
-   For $t>0$ let $a=e^{-t}$, $b=\sqrt{1-a^2}$ and $Z_t=aZ+bN$ with $N$ an independent standard normal. Denote its density relative to $\nu$ by $L_t$ and put $s_t=\nabla\log L_t$. Applying the first integration identity to $Z_t$ and integrating the $N$ term by parts gives
+$$
+  \mathbb E(V\mid X)=(c/s)g(X),\qquad D'_\theta=(c/s)I_\theta .
+$$
 
-   $$
-    \mathbb E\langle s_t(Z_t),\phi(Z_t)\rangle
-      =a\mathbb E\langle Z,\phi(Z_t)\rangle-a^2\mathbb E\operatorname{div}\phi(Z_t).
-   $$
+By Jensen's inequality and $A_\lambda\succeq s^2\Sigma_\lambda$,
 
-   Apply the first identity to $Z$ with test field $z\mapsto\phi(az+bN)$ for fixed $N$. The right side becomes $a\mathbb E\langle s_0(Z),\phi(Z_t)\rangle$. Applying the second identity to $Z$ instead gives
+$$
+  I_\theta\le s^4\mathbb E\operatorname{tr}(B_\Lambda^2 A_\Lambda^{-1})
+      \le s^2\mathcal F,\qquad D'_\theta\le sc\mathcal F .
+$$
 
-   $$
-       a^2\mathbb E\langle T(Z)-I,\nabla\phi(Z_t)\rangle_2
-          =\frac{a^2}{b}\mathbb E\langle (T(Z)-I)N,\phi(Z_t)\rangle,
-   $$
+**Using the original posterior.** Given $\lambda$, the vector $V-sB_\lambda N=cZ-s\Sigma_\lambda N$ is centered and jointly Gaussian with $X$, with cross covariance zero. Hence
 
-   by another integration by parts in $N$ with $Z$ fixed. Since this holds for all such fields, testing each coordinate identifies the conditional expectations
+$$
+ \begin{aligned}
+  D'_\theta
+   &=s\mathbb E\langle g(X),B_\Lambda N\rangle\\
+   &=s\mathbb E\langle g(X),\mathbb E(B_\Lambda\mid Z)N\rangle
+     \le s\sqrt{I_\theta}\,\mathcal S .
+ \end{aligned}
+$$
 
-   $$
-    s_t(Z_t)=a\mathbb E(s_0(Z)\mid Z_t)
-       =\frac{a^2}{b}\mathbb E((T(Z)-I)N\mid Z_t).
-   $$
+The second equality conditions on $(Z,N)$. The inequality uses Cauchy–Schwarz and the identity covariance of the independent $N$. Combining this with $D'_\theta=(c/s)I_\theta$ yields $D'_\theta\le s^3\mathcal S^2/c$, also when $I_\theta=0$.
 
-   Independence gives $\mathbb E(\|(T(Z)-I)N\|^2\mid Z)=\|T(Z)-I\|_2^2$. Thus the relative Fisher information satisfies
+Integrate this last bound where $c^2\ge u$ and $sc\mathcal F$ where $c^2\le u$. Since $D_0=0$, the substitution $v=c^2$ gives
 
-   $$
-     \mathcal F_t=\mathbb E\|s_t(Z_t)\|^2
-       \le\min\{a^2\mathcal F,\ a^4\mathcal S^2/(1-a^2)\}.
-   $$
-
-3. **Entropy dissipation.**
-   Each component at time $t$ has covariance $A=I+e^{-2t}B_\lambda$ and $A'=-2(A-I)$. Its density ratio is
-
-   $$
-        l(z)=(\det A)^{-1/2}\exp\left(\tfrac12 z^\top(I-A^{-1})z\right).
-   $$
-
-   With $G=I-A^{-1}$ we have $G'=A^{-1}A'A^{-1}=2(G^2-G)$. Since $A$ is diagonal in a fixed eigenbasis of $B_\lambda$, $(\log\det A)'=\operatorname{tr}(A^{-1}A')=-2\operatorname{tr}G$. Consequently
-
-   $$
-   \partial_t\log l
-      =\operatorname{tr}G+z^\top(G^2-G)z,\qquad
-   \nabla l=lGz,\qquad
-   \Delta l=l(\operatorname{tr}G+z^\top G^2z).
-   $$
-
-   Summing over the components yields $\partial_t L_t=\Delta L_t-z\cdot\nabla L_t$. Integration by parts against $\nu$ now gives
-
-   $$
-    \frac{d}{dt}\int L_t\log L_t\,d\nu
-       =\int (1+\log L_t)(\Delta L_t-z\cdot\nabla L_t)\,d\nu
-       =-\int\frac{\|\nabla L_t\|^2}{L_t}\,d\nu
-       =-\mathcal F_t.
-   $$
-
-   For each fixed finite mixture all covariance eigenvalues stay in a compact subinterval of $(0,\infty)$ for $t\ge0$. The absolute value of $\log L_t$ grows at most quadratically and the logarithmic gradient at most linearly, the latter by the posterior formula from the first step. Each density ratio and its derivatives used here, after multiplication by the standard Gaussian density, are bounded by a polynomial times a decaying Gaussian. These bounds justify differentiation under the integral and integration by parts by truncating to large balls. They also give continuity at $t=0$.
-
-   As $t\to\infty$ each component entropy relative to $\nu$ tends to zero by [normal](#14_orders/1_Gaussian::lem::normal). Convexity gives the same conclusion for the mixture. Hence $D(\mu\Vert\nu)=\int_0^\infty\mathcal F_t\,dt$. Integrate the first bound up to $u$ and the second beyond $u$. On $[u,1]$ the factor $a^4/(1-a^2)$ is $O(1/t)$ and on $[1,\infty)$ it is $O(e^{-4t})$. This proves the stated inequality. $\blacksquare$
+$$
+ \begin{aligned}
+   D(\mu\Vert\nu)=D_{\pi/2}
+     &\le \frac{\mathcal S^2}{2}\int_u^1\frac{1-v}{v}\,dv+\frac{u\mathcal F}2\\
+     &=\frac{\mathcal S^2}{2}\big(\log(1/u)-1+u\big)+\frac{u\mathcal F}2 .
+     \qquad\blacksquare
+ \end{aligned}
+$$
 
 ---
 

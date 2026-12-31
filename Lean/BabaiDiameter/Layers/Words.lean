@@ -38,5 +38,4 @@ theorem Generating.bound (hr : 0 ≤ r) (c : Controlled B r W) {i l : ℕ} (le :
     (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 4) le) (add_nonneg hr p))
   linarith only [p,mul_nonneg (pow_nonneg (by norm_num : (0:ℝ) ≤ 4) i) p]
 
-
 end BabaiDiameter.Layers

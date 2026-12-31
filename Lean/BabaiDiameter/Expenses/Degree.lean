@@ -1,4 +1,6 @@
-import BabaiDiameter.Detection.Simple
+import BabaiDiameter.Detection.Second
+import BabaiDiameter.Detection.Residual
+import BabaiDiameter.Detection.Restriction
 import BabaiDiameter.Reduction.Nonalternating
 
 /-! Uniform degree estimate needed for the nonalternating factors. -/

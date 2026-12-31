@@ -1,4 +1,3 @@
-import BabaiDiameter.OrbitSize.Spanning
 import BabaiDiameter.ClassSize.Cover
 
 /-! Selecting a set of conjugates that detects every failure to commute upstairs. -/

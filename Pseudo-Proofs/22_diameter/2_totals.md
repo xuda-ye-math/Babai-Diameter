@@ -1,11 +1,9 @@
 ---
 namespace: 22_diameter/2_totals
 imports:
-  - ../10_scales/1_parameters.md
   - ../11_residuals/2_quotients.md
   - ../12_states/1_state.md
   - ../12_states/2_fibres.md
-  - ../12_states/3_disjoint.md
   - ../13_charges/3_powers.md
   - ../13_charges/5_commuting.md
   - ../13_charges/6_decreases.md
@@ -23,63 +21,65 @@ Start at the state of [first](1_steps.md#22_diameter/1_steps::lem::first). A pre
 
 ---
 
-<a id="22_diameter/2_totals::lem::counts"></a>`lem::counts` << [def::prefix](#22_diameter/2_totals::def::prefix), [12_states/2_fibres::def::certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate), [12_states/3_disjoint::def::width](../12_states/3_disjoint.md#12_states/3_disjoint::def::width), [11_residuals/2_quotients::def::limit](../11_residuals/2_quotients.md#11_residuals/2_quotients::def::limit)
+<a id="22_diameter/2_totals::lem::counts"></a>`lem::counts` << [def::prefix](#22_diameter/2_totals::def::prefix), [12_states/2_fibres::def::certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate), [13_charges/6_decreases::def::cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost), [11_residuals/2_quotients::def::limit](../11_residuals/2_quotients.md#11_residuals/2_quotients::def::limit)
 
-**Lemma (Strict steps, width reductions and enlargements).**
-There are fewer than $M$ strict steps and at most $\log_2 M$ width reductions in any prefix. The number of enlargements is at most one plus the sum of these two counts.
+**Lemma (Number of strict steps).**
+Every prefix has fewer than $M$ strict steps.
 
 **Proof.**
-At each strict step there is a strict witness by [certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate) and [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost). Since the $H_i$ are nested, [strict](../12_states/2_fibres.md#12_states/2_fibres::lem::strict) gives the first bound. The width never increases and stays in $[1,M)$ by [range](../12_states/3_disjoint.md#12_states/3_disjoint::lem::range), so each halving contributes to the second bound.
-
-By [steps](1_steps.md#22_diameter/1_steps::def::steps), an enlargement outputs $b'\ge\log R$ and growth cannot reduce $b$. A contraction outputs $b'\ge b_* /(2M)>\log R$ by [slack](../10_scales/1_parameters.md#10_scales/1_parameters::lem::slack). Thus an enlargement must occur initially or immediately after a strict step or width reduction. $\blacksquare$
+Each has a strict witness by [certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate) and [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost). The subgroups $H_i$ are nested by [steps](1_steps.md#22_diameter/1_steps::def::steps), so [strict](../12_states/2_fibres.md#12_states/2_fibres::lem::strict) applies. $\blacksquare$
 
 ---
 
-<a id="22_diameter/2_totals::lem::uniform"></a>`lem::uniform` << [def::prefix](#22_diameter/2_totals::def::prefix), [13_charges/6_decreases::def::cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost), [13_charges/3_powers::def::family](../13_charges/3_powers.md#13_charges/3_powers::def::family)
+<a id="22_diameter/2_totals::lem::uniform"></a>`lem::uniform` << [def::prefix](#22_diameter/2_totals::def::prefix), [13_charges/6_decreases::def::cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost), [13_charges/3_powers::def::family](../13_charges/3_powers.md#13_charges/3_powers::def::family), [11_residuals/2_quotients::def::limit](../11_residuals/2_quotients.md#11_residuals/2_quotients::def::limit)
 
-**Lemma (Uniform families on a selection of large losses).**
-For one fixed collection of centralizer steps from [successor](1_steps.md#22_diameter/1_steps::prop::successor), the sum of the parameters $\beta$ over the steps in this collection in any prefix is $O(W)$, uniformly over all such prefixes.
+**Lemma (Total loss parameter in one collection).**
+Fix one collection of centralizer steps from [successor](1_steps.md#22_diameter/1_steps::prop::successor). Uniformly over all prefixes, the sum of the parameters $\beta$ for its steps is $O(W)$.
 
 **Proof.**
-Suppose on a subsequence we can choose prefixes with
+For a [family](../13_charges/3_powers.md#13_charges/3_powers::def::family) with $w=10\log k$ and $F=h(V_1)>0$ define the nonnegative error
 
 $$
-                      E=\frac1W\sum\beta\longrightarrow\infty .
-$$
-
-There are $O(W)$ selected steps by [counts](#22_diameter/2_totals::lem::counts). Drop those with $\beta<\sqrt E$. Their sum is $O(W\sqrt E)$, leaving a nonempty list of total at least $EW/2$ eventually.
-
-Choose an absolute $c>0$ for the lower bound $\log k\ge c\beta$ in [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost) for this collection. For each remaining step consider all families for its actual table satisfying this bound. With the notation of [family](../13_charges/3_powers.md#13_charges/3_powers::def::family) measure each by
-
-$$
-     \frac{\log k}{\log P}
+ \epsilon=\frac{\log k}{\log P}
        +\frac{w^2+w\Gamma+h(V_{w^6})-F}{F}.
 $$
 
-These numbers are nonnegative, with $F>0$ by the family conditions. The maximum, over the remaining steps, of the infimum for that step tends to zero. Indeed take the infimum to be infinity if the set is empty. If the assertion failed, a further subsequence with one step chosen at each index would have its infimum bounded below by a positive constant. Since $\beta\ge\sqrt E$ this would contradict the existence assertion in [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost).
-
-Choose a family within $1/W$ of the infimum at each remaining step. This gives uniform little-oh estimates for the list, including $\max k=P^{o(1)}$, and $\min\log k\ge c\sqrt E\to\infty$. As the subgroups are nested, the input to each later chosen step lies in the full inverse image of the subgroup generated by the preceding chosen table. The original model is fixed. Thus [powers](../13_charges/3_powers.md#13_charges/3_powers::prop::powers) applies to this ordered list and gives
+First fix an integer $A_0\ge2$ so that eventually every list of fewer than $M$ families, nested as in [powers](../13_charges/3_powers.md#13_charges/3_powers::prop::powers) and using our common original model, satisfies
 
 $$
-                  c EW/2\le\sum\log k\ll W ,
+ \left(\log k_i\ge A_0,\ \epsilon_i\le1/A_0\ \text{for every }i\right)
+          \quad\Longrightarrow\quad \sum_i\log k_i\le A_0W .
 $$
 
-a contradiction. $\blacksquare$
+Such an $A_0$ exists. Otherwise for successive integers $a\to\infty$ choose strictly increasing indices with lists violating the implication for $A_0=a$. Their lengths are $O(W)$ by [limit](../11_residuals/2_quotients.md#11_residuals/2_quotients::def::limit). The lower bound on $\log k_i$ and the upper bound on $\epsilon_i$ give all the uniform limits in [powers](../13_charges/3_powers.md#13_charges/3_powers::prop::powers), contradicting $\sum_i\log k_i>aW$.
+
+Now take the uniform constant $c>0$ in $\log k\ge c\beta$ from [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost). For some fixed $B_0$, eventually every step of the collection with $\beta\ge B_0$ admits a family for its actual table $T$ with
+
+$$
+             \log k\ge\max\{A_0,c\beta\},\qquad \epsilon\le1/A_0 .
+$$
+
+Failure would supply a subsequence with one counterexample at each index and $\beta\to\infty$, contrary to [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost).
+
+In a prefix choose such a family for each of these steps, keeping their order. The input group of the next selected step lies in the preceding output group $q^{-1}(\langle T\rangle)$, even when we skip steps. There are fewer than $M$ entries by [counts](#22_diameter/2_totals::lem::counts). The remaining steps of this collection have $\beta<B_0$. Thus
+
+$$
+             \sum\beta\le B_0 M+c^{-1}A_0W=O(W).
+             \qquad\blacksquare
+$$
 
 ---
 
-<a id="22_diameter/2_totals::prop::totals"></a>`prop::totals` << [def::prefix](#22_diameter/2_totals::def::prefix), [22_diameter/1_steps::def::steps](1_steps.md#22_diameter/1_steps::def::steps), [13_charges/6_decreases::def::cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost)
+<a id="22_diameter/2_totals::prop::totals"></a>`prop::totals` << [def::prefix](#22_diameter/2_totals::def::prefix), [22_diameter/1_steps::def::steps](1_steps.md#22_diameter/1_steps::def::steps), [12_states/2_fibres::def::certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate), [13_charges/6_decreases::def::cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost)
 
-**Proposition (Logarithmic losses in a prefix).**
-Uniformly over all prefixes, the number of steps with a subgroup certificate is $O(W/\ell)$ and
+**Proposition (Total cost of strict steps).**
+Uniformly over all prefixes there are $O(W/\ell)$ subgroup certificate steps, and
 
 $$
-               \sum_{i\ \mathrm{strict}}\log^+(b_i/b_{i+1})\ll W .
+          \sum_{i\ \mathrm{strict}}\left(1+\log^+(b_i/b_{i+1})\right)\ll W .
 $$
-
-Here the count refers to steps of type 4.
 
 **Proof.**
-Take the steps of type 4 in order. For each of them use the pair consisting of the group at the layer of its certificate and the output group. These pairs are nested in the required order because each intermediate group is contained in the input group and contains the output group. There are $O(W)$ pairs by [counts](#22_diameter/2_totals::lem::counts). By [certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate), the conditions on the subgroup and its generators in [commuting](../13_charges/5_commuting.md#13_charges/5_commuting::prop::commuting) hold, including for certificates in an intermediate quotient. By [steps](1_steps.md#22_diameter/1_steps::def::steps) the ratio of output to input log size is at least $1/(4M^3)$. Thus [commuting](../13_charges/5_commuting.md#13_charges/5_commuting::prop::commuting) gives both the count and a sum $O(W)$ on this part.
+The unit terms total $O(W)$ by [counts](#22_diameter/2_totals::lem::counts) and [limit](../11_residuals/2_quotients.md#11_residuals/2_quotients::def::limit). Take the subgroup certificates in order, pairing the group at the layer of each certificate with the output group. Even at an intermediate layer the first group lies between the input and output groups, so the pairs are nested. The subgroup, its generators and the centralization condition are exactly those of [certificate](../12_states/2_fibres.md#12_states/2_fibres::def::certificate). By [steps](1_steps.md#22_diameter/1_steps::def::steps) the size bound is $b_{i+1}\ge b_i/(4M^3)$ across the entire step. Thus [commuting](../13_charges/5_commuting.md#13_charges/5_commuting::prop::commuting) gives both the certificate count and a sum of logarithmic losses $O(W)$ for these steps.
 
-For steps of type 5, use the bound $\log^+(b_i/b_{i+1})\ll1+\beta_i$ from [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost). Sum over the fixed finite list of collections using [uniform](#22_diameter/2_totals::lem::uniform) and [counts](#22_diameter/2_totals::lem::counts). This gives the same bound for the second part. $\blacksquare$
+For centralizer steps we have $\log^+(b_i/b_{i+1})=O(1+\beta_i)$ by [cost](../13_charges/6_decreases.md#13_charges/6_decreases::def::cost). Apply [uniform](#22_diameter/2_totals::lem::uniform) to each of the fixed finite number of collections. $\blacksquare$

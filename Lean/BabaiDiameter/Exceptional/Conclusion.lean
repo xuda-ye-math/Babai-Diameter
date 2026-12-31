@@ -31,7 +31,4 @@ theorem Families.lie (h : Families) : Lie constant exponent := by
   | reeF4 m => exact enlarge (h.reeF4 m v na)
   | tits => exact tits_case (@Finite.of_fintype _ ft)
 
-theorem Families.diameter (h : Families) : Target.{u} :=
-  fun cfsg => complete cfsg h.lie
-
 end BabaiDiameter.Exceptional

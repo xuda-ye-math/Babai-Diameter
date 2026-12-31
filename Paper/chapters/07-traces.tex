@@ -34,7 +34,7 @@ This positive trace-preserving map satisfies
 It is a contraction in the operator and unnormalized Hilbert--Schmidt norms.
 \end{lemma}
 \begin{proof}
-Put $L=\lfloor X^{1500}\rfloor$. Since $(L+1)l\Le R$, if every ratio $|V_{(i+1)l}|/|V_{il}|$ for $1\Le i\Le L$ exceeded $1+X^{-1000}$, then
+Put $L=\lfloor X^{1500}\rfloor$. As $(L+1)l\Le R$, if all ratios $|V_{(i+1)l}|/|V_{il}|$ for $1\Le i\Le L$ exceeded $1+X^{-1000}$, then
 \[
  \log|V_R|\Ge\log|V_{(L+1)l}|>
        L\log(1+X^{-1000})\Ge \tfrac12 L X^{-1000}>X.
@@ -94,7 +94,7 @@ There is a spectral projection $P$ of $M$ such that, with $F=I-P$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-In an eigenbasis of $M$ write $\alpha_i$ for the eigenvalues and $P_u$ for the projection onto those greater than $u$. For $\eta\Le u\Le2\eta$ the rank and complementary spectrum bounds hold. The squared difference of the two diagonal entries of $P_u$ at $i,j$ integrates to at most $|\alpha_i-\alpha_j|$, and vanishes when both eigenvalues are below $\eta$. Therefore
+In an eigenbasis of $M$ write $\alpha_i$ for the eigenvalues and $P_u$ for the projection onto those greater than $u$. For $\eta\Le u\Le2\eta$ the rank and complementary spectrum bounds hold. The squared difference of the diagonal entries of $P_u$ at $i,j$ integrates to at most $|\alpha_i-\alpha_j|$, and vanishes when both eigenvalues are below $\eta$. Thus
 \[
  \begin{aligned}
   \int_{\eta}^{2\eta}\norm{P_u W-WP_u}_2^2\,\D u
@@ -154,7 +154,7 @@ Then $r\Ge10^{-12}$. Suppose that $P$ is an orthogonal projection with
  \norm{PW-WP}_2^2\Le10^{-20}r,\qquad
  \max_{g\in V_l}\norm{\pi(g)P-P\pi(g)}\Le X^{-980}.
 \]
-If $p=0$ or some $1\ne y_0\in V_s$ has $|\operatorname{tr}(P\pi(y_0))|>(1-10^{-36})p$, then there exists $1\ne z\in V_{2t+2l}$ such that, for every $h\in V_l$,
+If $p=0$ or some $1\ne y_0\in V_s$ has $|\operatorname{tr}(P\pi(y_0))|>(1-10^{-36})p$, some $1\ne z\in V_{2t+2l}$ satisfies, for all $h\in V_l$,
 \[
  \begin{gathered}
      U=\pi(h)(\pi(z)-I)\pi(h)^*,\qquad
@@ -276,7 +276,7 @@ Here $30\log(40J)<6400$ and $v\Le l X^{1500}\Le2sX^{4k+1510}$. If all $m$ steps 
 \]
 Apply Lemma~\ref{lem:1-1-polar} on $V_s$ with commutator bound $X^{-980}$. The model $\sigma$ has error at most $X^{-1000}+4X^{-1960}$ and absolute trace gap at least $10^{-36}-X^{-1960}\Ge10^{-36}/2$, since the normalized trace changes by at most the operator norm error.
 
-Take the direct sum of $\pi$ restricted to $V_s$ and $\lceil d/p\rceil$ copies of $\sigma$. The first summand preserves the scalar separation. The compressed summands occupy at least half the dimension, giving the stated absolute gap by the triangle inequality. The total dimension is at most $3d$, and the product error is bounded by the largest summand error.
+Take the direct sum of $\pi$ restricted to $V_s$ and $\lceil d/p\rceil$ copies of $\sigma$. The first summand preserves scalar separation. The compressed summands occupy at least half the dimension, so the triangle inequality gives the gap. The total dimension is at most $3d$, and the product error is bounded by the largest summand error.
 \end{proof}
 
 % PP Pseudo-Proofs/6_local/2_trace.md#6_local/2_trace::cor::realization
@@ -309,33 +309,16 @@ In a complex space of dimension $D$, let $T_{b_{<i}}$ be a Hermitian contraction
 Then $m\Le2\delta^{-2}\log D$.
 \end{lemma}
 \begin{proof}
-First let $A$ be Hermitian and $T$ a Hermitian contraction. Write $F(t)=\operatorname{tr}\exp(A+tT)$ and $B=A+tT$. Differentiation gives
+For each prefix $a$ let $A_a$ be the average of $v_bv_b^*$ over all sign sequences $b$ extending $a$. Give these extensions equal weights. At any internal node, \eqref{eq:binary-tests} gives
 \[
- F'(t)=\operatorname{tr}(T e^B),\qquad
- F''(t)=\int_0^1\operatorname{tr}
-                  \bigl(T e^{(1-u)B} T e^{uB}\bigr)\,\D u.
+ A_a=\tfrac12(A_{a+}+A_{a-}),\qquad
+ \operatorname{tr}(T_a A_{a+})-\operatorname{tr}(T_a A_{a-})\Ge 2\delta.
 \]
-For the first formula differentiate the power series and use cyclicity. For the second, differentiating $e^B$ gives the sum of all insertions of $T$ in its series. It equals $\int_0^1 e^{(1-u)B}T e^{uB}\,\D u$, since the coefficient of $B^a T B^b$ is $\int_0^1(1-u)^a u^b\,\D u/(a!b!)=1/(a+b+1)!$. The finite dimensional series converge absolutely and locally uniformly, including their derivatives.
-
-In an eigenbasis of $B$ with eigenvalues $\beta_i$, convexity bounds the integrand by
+The test at this node is the same for both children, and each test value differs from the parent value by at least $\delta$. Part~1 of Lemma~\ref{lem:13-1-binary} gives
 \[
- \sum_{i,j}|T_{ij}|^2 e^{u\beta_i+(1-u)\beta_j}
-    \Le\sum_{i,j}|T_{ij}|^2 \bigl(u e^{\beta_i}+(1-u)e^{\beta_j}\bigr)
-    \Le F(t).
+ S(A_a)-\tfrac12\bigl(S(A_{a+})+S(A_{a-})\bigr)\Ge\delta^2/2.
 \]
-The last inequality uses that each row and each column of a contraction has squared norm at most one. Thus $G(t)=(F(t)+F(-t))/2$ satisfies $G''\Le G$, $G(0)=F(0)$ and $G'(0)=0$. For $t\Ge0$,
-\[
- G(t)=G(0)\cosh t+
-     \int_0^t\sinh(t-s)(G''(s)-G(s))\,\D s
-           \Le F(0)e^{t^2/2}.
-\]
-The identity follows by integration by parts twice, and $\cosh t\Le e^{t^2/2}$ follows termwise from $(2j)!\Ge 2^j j!$.
-
-Now let the signs be independent and uniform, and put $S_i=\sum_{j=1}^i b_j T_{b_{<j}}$. Conditional on $b_{<i}$, use the preceding estimate with $A=\theta S_{i-1}$, $T=T_{b_{<i}}$ and $t=\theta>0$. Iteration from $S_0=0$ yields
-\[
- \mathbb E\operatorname{tr}e^{\theta S_m}\Le D e^{m\theta^2/2}.
-\]
-Every realized $S_m$ has largest eigenvalue at least $\delta m$ by testing on $v_b$ and summing \eqref{eq:binary-tests}. Thus $e^{\theta\delta m}\Le D e^{m\theta^2/2}$. Take $\theta=\delta$ and take logarithms.
+Average over the prefixes at each depth and sum over the $m$ levels. The intermediate entropies cancel. Each leaf is a pure state and the root entropy is at most $\log D$ by Lemma~\ref{lem:20-1-measurement}. Hence $m\delta^2/2\Le\log D$.
 \end{proof}
 
 % PP Pseudo-Proofs/6_local/3_chains.md#6_local/3_chains::lem::short_chain
@@ -349,7 +332,7 @@ Suppose $m$ successive strict drops are witnessed. If $R\Ge 2u+4mv$, then
 \begin{equation}\label{eq:short-chain}
  m\Le256\gamma^{-2}\log d.
 \end{equation}
-In particular, if $m_0=\lceil10^4\gamma^{-2}\log(2d)\rceil$ and $R\Ge10(u+m_0v)$, there are fewer than $m_0$ strict drops. This also holds when the candidate set $V_v$ is replaced by a subset.
+In particular, if $m_0=\lceil10^4\gamma^{-2}\log(2d)\rceil$ and $R\Ge10(u+m_0v)$, there are fewer than $m_0$ strict drops. Both conclusions hold when the candidate set $V_v$ is replaced by a subset.
 \end{lemma}
 \begin{proof}
 Keep only the $m$ tests giving strict drops and renumber them. We can choose $y_i\in V_v$ with $[x_i,y_i]\ne1$ and $[x_j,y_i]=1$ for $j<i$. Deleting tests preserves these witnesses.
@@ -398,7 +381,7 @@ then every such $y$ commutes with $A^{\langle S\rangle}$, even when $A$ is not c
 \begin{proof}
 Put $E_j=C\cap C_G(A^{S^j})$, with $C_G$ denoting the pointwise centralizer. The $m$ transitions from $E_0$ through $E_m$ cannot all be strict, since each strict transition would supply a new test and a witness passing all earlier tests. Choose $j<m$ with $E_j=E_{j+1}$. Test the members of $A^{S^j}$ one at a time on $C$, keeping only those causing a strict drop. This gives the required list for membership in $E_j$ within $C$.
 
-If $z\in E_j$ and $s\in S$ with $z^s\in C$, then $z^s\in E_j$. Indeed $z\in E_{j+1}$ and $[z^s,a^g]=[z,a^{s^{-1}g}]^s$ for $a\in A$, $g\in S^j$. Thus every $y$ as above passing the list satisfies $y^{S^L}\subseteq E_j$. Moving the conjugations back proves the first assertion.
+If $z\in E_j$ and $s\in S$ with $z^s\in C$, then $z^s\in E_j$. Indeed $z\in E_{j+1}$ and $[z^s,a^g]=[z,a^{s^{-1}g}]^s$ for $a\in A$, $g\in S^j$. Thus each such $y$ passing the list has $y^{S^L}\subseteq E_j$. Conjugating back proves the first assertion.
 
 If the subgroups $\langle A^{S^i}\rangle$ strictly increase through all $L$ steps, choose at each step one new generator outside the preceding subgroup. As in Lemma~\ref{lem:1-1-short-closure}, taking or omitting each in turn gives $2^L$ distinct products in the displayed set. Thus under the extra condition two consecutive subgroups agree. The common subgroup is invariant under $S$ and contains the full orbit.
 \end{proof}

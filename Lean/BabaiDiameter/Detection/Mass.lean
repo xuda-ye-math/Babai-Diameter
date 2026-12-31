@@ -1,5 +1,4 @@
 import BabaiDiameter.Detection.Residual
-import BabaiDiameter.Blocks.Witness
 
 /-! Minimum displacement forces large moved weight in both finite actions. -/
 set_option autoImplicit false

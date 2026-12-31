@@ -1,5 +1,4 @@
 import BabaiDiameter.Columns.Automorphism
-import BabaiDiameter.Layers.Order
 
 /-! Order and permutation degree of the product of the column automorphism groups. -/
 set_option autoImplicit false

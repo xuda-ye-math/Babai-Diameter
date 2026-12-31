@@ -1,4 +1,4 @@
-import BabaiDiameter.Length.Layers
+import BabaiDiameter.Length.Scale
 import Mathlib.GroupTheory.IsPerfect
 
 /-! Centerlessness and perfectness of nonabelian simple groups. -/

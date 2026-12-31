@@ -38,12 +38,6 @@ theorem stepWeight_upper (hm : m ≤ halvings k X) : stepWeight k X m ≤ 21/10 
   unfold stepWeight normalizer
   linarith only [least,le,weight_le m]
 
-theorem excluded_mass : exp (-(X^12)) ≤ selectionError k := by
-  apply le_trans _ reg.inverse_le_error
-  rw [exp_neg,one_div,inv_le_inv₀ (exp_pos _) reg.positive]
-  exact (le_self_pow₀ reg.xpos (by decide : 12 ≠ 0)).trans
-    ((le_add_of_nonneg_right zero_le_one).trans (add_one_le_exp _))
-
 theorem exp_error (small : selectionError k ≤ 1/2) :
     exp (selectionError k) ≤ 1 + 2 * selectionError k := by
   have le : selectionError k < 1 := by linarith

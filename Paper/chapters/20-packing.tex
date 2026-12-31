@@ -21,7 +21,7 @@ Assume \eqref{eq:invariant-state}, let $1\in\mathcal A=\mathcal A^{-1}\subseteq 
  \bigcup_{g\in\mathcal H^N}\mathcal A^g
              \quad\text{is pairwise commuting}.
 \end{equation}
-Use the joint spectral decomposition for the conjugates with $g\in\mathcal H^{N-4}$. Write $P_\chi$ for its projections, with mass $p_\chi=\operatorname{tr}(\rho P_\chi)$. For any product $x$ of elements in this commuting family, $\chi(x)$ denotes the eigenvalue of $U_x$ on $P_\chi$. Set
+Use the joint spectral decomposition for the conjugates with $g\in\mathcal H^{N-4}$. Its projections $P_\chi$ have mass $p_\chi=\operatorname{tr}(\rho P_\chi)$. For a product $x$ in this commuting family, $\chi(x)$ is the eigenvalue of $U_x$ on $P_\chi$. Set
 \begin{equation}\label{eq:conjugate-products}
  \mathcal C_j=\Bigl\{\prod_{i=1}^j a_i^{g_i}:
                  a_i\in\mathcal A,\ g_i\in\mathcal H^j\Bigr\}
@@ -231,12 +231,12 @@ Choose $I_0$ inclusion-maximal subject to the condition that the functions index
 \]
 The last equality uses centralization by $y$. These commutators commute with all factors. Thus $[x_F,z_j^{y^{-1}}]$ is their product, by moving $z_j^{y^{-1}}$ successively through the factors.
 
-Under conjugation by $U_{z_j^{y^{-1}}}$ the vector $w_{x_F}$ has approximate eigenvalue $\prod_{i\in F}\overline{c_{ij}(y)}$. The residual is at most $(3+|F|)k^{-100}$, from commuting $S$ past a three-letter word and replacing the inverse commutator factors on $S$ successively by their phases. Indeed, replacing the factors from right to left for unitaries $V_u$ and phases $\alpha_u$ gives
+Under conjugation by $U_{z_j^{y^{-1}}}$ $w_{x_F}$ has approximate eigenvalue $\prod_{i\in F}\overline{c_{ij}(y)}$. The residual is at most $(3+|F|)k^{-100}$, from commuting $S$ past a three-letter word and replacing the inverse commutator factors on $S$ successively by their phases. Indeed, right-to-left replacement for unitaries $V_u$ and phases $\alpha_u$ gives
 \begin{equation}\label{eq:phase-product}
  \Bigl\lVert \bigl(V_1\cdots V_l-\alpha_1\cdots\alpha_l I\bigr)S\Bigr\rVert _2
     \Le\sum_{u=1}^l\norm{(V_u-\alpha_u I)S}_2.
 \end{equation}
-Since $|F|\Le M_0\Le c_0k$, the compression error and residual are below $k^{-70}$. Applying Lemma~\ref{lem:17-2-near-vectors} proves the row bound.
+Since $|F|\Le M_0\Le c_0k$, the compression error and residual are below $k^{-70}$. Lemma~\ref{lem:17-2-near-vectors} gives the row bound.
 
 Choose a column set $J_0$ maximal for the corresponding products of columns as functions of $(i,y)$. For a subset $F$ of these columns use $z_F=\prod_{j\in F}z_j$ and $w_{z_F}$. Conjugating $z_F$ by $x_i^y$ gives $\Bigl(\prod_{j\in F}[x_i^y,z_j]\Bigr)z_F$. The resulting approximate eigenvalue is $\prod_{j\in F}c_{ij}(y)$, with the same bound $(3+|F|)k^{-100}$ by \eqref{eq:phase-product} and expansion of the three-letter conjugating word. Hence $2^{|J_0|}\Le r^2$ as well.
 
@@ -310,7 +310,7 @@ With the parameters and centralizer bound above, suppose $t\Ge1$. There are nest
 with the following properties. For $0\Le l<16$ and $g\in\Gamma\cap V_{v/2}$, $B_l^g\subseteq B_{l+1}$. Every commutator of two members of $B_{16}$ is central in $\langle B_{16}\rangle$. Moreover $\Gamma\cap V_2\cap C(B_0)$ is pairwise commuting.
 \end{lemma}
 \begin{proof}
-\textup{(1)}\enspace \emph{Choosing short leaves.} Set $\mathcal T_0(A)=A$ and define $\mathcal T_{j+1}(A)$ to be the set of single commutators of pairs in $\mathcal T_j(A)$. On symmetric sets containing $1$ the resulting sets also have these properties, since $[x,y]^{-1}=[y,x]$. If $A\subseteq\Gamma\cap V_b$, then $\mathcal T_j(A)\subseteq\Gamma^{(j)}\cap V_{4^j b}$ by the commutator formula and the ball product rule.
+\textup{(1)}\enspace \emph{Choosing short leaves.} Set $\mathcal T_0(A)=A$ and let $\mathcal T_{j+1}(A)$ consist of the single commutators of pairs in $\mathcal T_j(A)$. On symmetric sets containing $1$ the resulting sets also have these properties, since $[x,y]^{-1}=[y,x]$. If $A\subseteq\Gamma\cap V_b$, then $\mathcal T_j(A)\subseteq\Gamma^{(j)}\cap V_{4^j b}$ by the commutator formula and the ball product rule.
 
 For $i=0,\ldots,t-1$, in that order, define a subgroup $H_i$, sets $E_i(b)$ and then a radius $a_i$ using
 \[
@@ -372,7 +372,7 @@ All log size losses at a selection are at most the log number of classes.
 
 Thus \eqref{eq:commuting-family} holds with $q=4r_0$ by the radius inequalities in \eqref{eq:short-room}. Apply Lemma~\ref{lem:17-2-conjugation} to partition $Y$ according to the full list of conjugates of $\mathcal Z$. The loss is $O(d)$. After selection and translation $Y$ centralizes $\mathcal Z$ since elements giving the same conjugates have left difference in its centralizer.
 
-\noindent\textup{(2)}\enspace \emph{Comparing the conjugates of tests.} By the centralizer bound select $x_i\in B_0$ and $z_j\in B_4$, at most $M_0$ each, testing centralization of $B_0$ and $B_4$ respectively on $V_{10r_0}$. We have $x_i^y\in B_1$ for $y\in Y$, so $[x_i^y,z_j]\in\mathcal Z$. All tests centralize $\mathcal Z$ by Lemma~\ref{lem:17-2-layers}. Use Lemma~\ref{lem:17-2-commutators} in the matrix case with $u=r_0$, selecting a largest class $Y_*$ at loss $O(d)$.
+\noindent\textup{(2)}\enspace \emph{Comparing the conjugates of tests.} The centralizer bound gives $x_i\in B_0$ and $z_j\in B_4$, at most $M_0$ each, testing centralization of $B_0$ and $B_4$ respectively on $V_{10r_0}$. Since $x_i^y\in B_1$ for $y\in Y$, $[x_i^y,z_j]\in\mathcal Z$. All tests centralize $\mathcal Z$ by Lemma~\ref{lem:17-2-layers}. Lemma~\ref{lem:17-2-commutators} (matrix case, $u=r_0$) gives a largest class $Y_*$ at loss $O(d)$.
 
 For $y,y'\in Y_*$ put $a=x_i^y$, $b=x_i^{y'}$. Equality of the commutators with $z_j$ gives $az_ja^{-1}=bz_jb^{-1}$, so $a^{-1}b$ centralizes every $z_j$. It has radius at most $2r_0$, hence centralizes $B_4$. In particular it commutes with $a$, so $ba^{-1}=a^{-1}b$. Since $B_3^y\subseteq B_4$, conjugating by $y^{-1}$ gives
 \[
@@ -398,7 +398,7 @@ A change of quotient may identify entries in a short table. We estimate a larges
 
 % PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::as::window
 \leavevmode\phantomsection\label{hyp:17-3-window}%
-For this section and the next take the data of Definition~\ref{def:12-1-state} with the query bound \eqref{eq:query}. With $f=h(D_1)$ assume
+In this and the next section use Definition~\ref{def:12-1-state} with query bound \eqref{eq:query}. With $f=h(D_1)$ assume
 \begin{equation}\label{eq:large-growth}
  f\Ge b_*,\qquad
  h(D_v)\Le f v^{1/\ell}\qquad(R^{1200}\Le v\Le U_*).
@@ -423,7 +423,7 @@ Summing the fibre sizes gives $0\Le h(T)-h(\rho_L(T))\Le\kappa(T)$. This include
 
 % PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::lem::reduction
 \begin{lemma}\label{lem:17-3-reduction}
-Assume \eqref{eq:large-growth} and \eqref{eq:large-rank}. Uniformly for nonempty $T\subseteq D_{R^{.08}}$ there is a nonempty $E\subseteq T$ with
+Under \eqref{eq:large-growth} and \eqref{eq:large-rank}, uniformly for nonempty $T\subseteq D_{R^{.08}}$, some nonempty $E\subseteq T$ has
 \begin{equation}\label{eq:fibre-reduction}
  \operatorname{dl}\langle E^{-1}E\rangle\Le10^7\ell,
  \qquad \kappa(T)\Le 2h(E)+o(f/W).
@@ -482,7 +482,7 @@ This also verifies the centralizer chain hypothesis by Lemma~\ref{lem:17-3-reduc
 so the leakage is at most $\mathcal R^{-1}$ for all sufficiently large indices. Hence Proposition~\ref{prop:17-2-packing} applies with its gap equal to $\varepsilon$. By \eqref{eq:soluble-packing} we have $h(E)\ll d(1+\log(1/\varepsilon))$. Substitution into \eqref{eq:fibre-reduction} proves the claim.
 \end{proof}
 
-In \eqref{eq:separation-cost} a fixed separation saves a factor of order $\ell$ compared with separation $W^{-2}$. We record the two consequences with the radii on which we will use them.
+In the term involving $d$ in \eqref{eq:separation-cost}, a fixed separation saves a factor of order $\ell$ compared with separation $W^{-2}$. We record the two consequences with the radii on which we will use them.
 
 % PP Pseudo-Proofs/17_packing/3_bounds.md#17_packing/3_bounds::prop::separated_loss
 \begin{proposition}\label{prop:17-3-separated-loss}
@@ -562,13 +562,13 @@ Project orthogonally in $L^2(q)$ onto the image of $F$ and normalize. Each of th
  D_l=\binom{2d+l-1}{l}\Le\biggl(\frac{e(2d+l)}l\biggr)^l,
  \qquad D_l\zeta^{2l}\Le(1/10+e\zeta^2)^l<1/2.
 \end{equation}
-Indeed, each coefficient of a symmetric tensor depends only on the multiplicities of the $2d$ basis indices, which sum to $l$. Inserting $2d-1$ separators into a row of $l$ marks gives the binomial count. The estimate uses $l!\Ge(l/e)^l$, obtained by comparing $\sum_{i=1}^l\log i$ to $\int_1^l\log x\,\D x$. Write $N=|Y_0|$ and let $A$ be the Gram matrix of the tensors. Since $\operatorname{rank}A\Le D_l$ by \eqref{eq:power-dimension}, Cauchy--Schwarz on the nonzero eigenvalues gives
+Indeed, each coefficient of a symmetric tensor depends only on the multiplicities of the $2d$ basis indices, which sum to $l$. Inserting $2d-1$ separators into a row of $l$ marks gives the binomial count. The estimate uses $l!\Ge(l/e)^l$, obtained by comparing $\sum_{i=1}^l\log i$ to $\int_1^l\log x\,\D x$. Write $N=|Y_0|$ and let $A$ be the Gram matrix of the tensors. Since $\operatorname{rank}A\Le D_l$, Cauchy--Schwarz on the nonzero eigenvalues gives
 \[
  N^2=(\operatorname{tr} A)^2
       \Le D_l\operatorname{tr}(A^2)
       \Le D_l(N+N^2\zeta^{2l}).
 \]
-Hence $N\Le2D_l$. Since $d/l\Le1/(20e\zeta^2)$, including when $l=1$, we have $\log D_l=O(l\ell)$. This proves the lemma.
+By \eqref{eq:power-dimension} we obtain $N\Le2D_l$. Since $d/l\Le1/(20e\zeta^2)$, including when $l=1$, we have $\log D_l=O(l\ell)$. This proves the lemma.
 \end{proof}
 
 For this stronger estimate on commuting sets we can afford to treat the derived groups separately. At each level we first identify central commutators, then determine the conjugates of a short list of tests.
@@ -628,6 +628,6 @@ eventually. Thus the chain bound holds with $M_0=M=O(W)$ by Lemma~\ref{lem:17-3-
 \[
  h(E)\ll(1+W^2\ell)\ell(1+dW^{-78})=o(f/W).
 \]
-Indeed $d\ll f$ by \eqref{eq:large-rank}, and after division by $f/W$ the right-hand bound is $O(W^3\ell^2/f+W^{-75}\ell^2)=o(1)$ since $f\Ge b_*$ and Lemma~\ref{lem:10-1-slack} holds. Substituting into Lemma~\ref{lem:17-3-reduction} and using Definition~\ref{def:17-3-loss} proves the claim.
+Indeed $d\ll f$ by \eqref{eq:large-rank}, and dividing by $f/W$ gives $O(W^3\ell^2/f+W^{-75}\ell^2)=o(1)$ by $f\Ge b_*$ and Lemma~\ref{lem:10-1-slack}. Substituting into Lemma~\ref{lem:17-3-reduction} and using Definition~\ref{def:17-3-loss} proves the claim.
 \end{proof}
 \fi

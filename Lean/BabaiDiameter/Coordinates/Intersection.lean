@@ -1,5 +1,4 @@
 import BabaiDiameter.Coordinates.Fill
-import BabaiDiameter.Foundations.Conjugates
 
 /-! Combining two short elements by a commutator without losing the chosen coordinate. -/
 set_option autoImplicit false

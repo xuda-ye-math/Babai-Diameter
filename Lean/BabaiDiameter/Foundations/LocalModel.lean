@@ -35,11 +35,6 @@ theorem norm_le (hx : x ∈ Ω) : (M x).opNorm ≤ 1 :=
 theorem coeff_le (hρ : ρ ∈ states I) (hx : x ∈ Ω) : ‖coefficient M ρ x‖ ≤ 1 :=
   (state_trace_bound hρ _).trans (h.norm_le hx)
 
-theorem min_le_one (sub : C ⊆ Ω) : minCoeff M C ≤ 1 := by
-  let : Nonempty I := h.dimension
-  obtain ⟨ρ,hρ⟩ := states_nonempty (I := I)
-  exact (minCoeff_le_max hρ).trans (maxCoeff_le zero_le_one (fun _ hx _ => h.coeff_le hρ (sub hx)))
-
 theorem diff_approx (hx : x ∈ Ω) (hy : y ∈ Ω) (hd : x⁻¹ * y ∈ Ω) :
     ((M x)ᴴ * M y - M (x⁻¹ * y)).opNorm ≤ ε := by
   rw [opNorm_sub_comm, ← h.adjoint _ hx]

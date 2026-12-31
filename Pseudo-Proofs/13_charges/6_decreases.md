@@ -2,6 +2,7 @@
 namespace: 13_charges/6_decreases
 imports:
   - ../1_foundations/1_notation.md
+  - ../10_scales/1_parameters.md
   - ../11_residuals/2_quotients.md
   - ../12_states/1_state.md
   - ../12_states/2_fibres.md
@@ -70,3 +71,61 @@ Then $V_s=B_{10kas}'$ gives a family for $T$ with $k$ labels and with $w^2+w\Gam
 
 **Proof.**
 Use $1,x,\ldots,x^{k-1}$, all distinct and contained in $V_{1/10}$, and apply [family](3_powers.md#13_charges/3_powers::def::family). Indeed $h(V_{1/10})\ge F_0$, $\Gamma=o(F_0)$ and $\log k=o(F_0)$. Moreover $F_0\le F\le h(V_{w^6})\le h(B_c')$, giving the two estimates. $\blacksquare$
+
+---
+
+<a id="13_charges/6_decreases::lem::centralizer_interval"></a>`lem::centralizer_interval` << [1_foundations/1_notation::def::balls](../1_foundations/1_notation.md#1_foundations/1_notation::def::balls), [1_foundations/1_notation::def::scale](../1_foundations/1_notation.md#1_foundations/1_notation::def::scale), [11_residuals/2_quotients::def::quotient](../11_residuals/2_quotients.md#11_residuals/2_quotients::def::quotient), [10_scales/1_parameters::as::scales](../10_scales/1_parameters.md#10_scales/1_parameters::as::scales), [13_charges/3_powers::def::family](3_powers.md#13_charges/3_powers::def::family), [def::cost](#13_charges/6_decreases::def::cost)
+
+**Lemma (One interval for the table, the order test and the powers).**
+In an admissible quotient let $(V_t)$ be increasing balls. Put
+
+$$
+ \Gamma_V(t)=\max_{1\ne y\in V_t}h(C_Q(y)\cap V_t),
+ \qquad u_i=a z^{100i},\qquad N=\lceil2\sqrt z\rceil ,
+$$
+
+with empty maximum zero. Suppose $a>0$, $z\to\infty$, $z^2=o(h_0)$, $\log z=o(\log P)$ and
+
+$$
+        h_0\le h(V_a)\le h(V_{u_N})\le2h_0,\qquad
+        \Gamma_V(a)\gg h_0/z>0 .
+$$
+
+1. For all sufficiently large indices there are consecutive endpoints $u,u_+=z^{100}u$ on this grid with
+
+   $$
+      g=\Gamma_V(u)\gg h_0/z,\qquad
+      \Gamma_V(u_+)\le2g,\qquad
+      h(V_{u_+})-h(V_u)\le h_0/\sqrt z .
+   $$
+
+   Fix any $1\ne y\in V_u$ attaining $g$, put $T=C_Q(y)\cap V_u$ and let $\beta=\log(2h_0/g)$. Then $0\le\beta\le\log z+O(1)$.
+
+2. Along any subsequence with $\beta\to\infty$, take $k=\lfloor e^{\beta/10^5}\rfloor$ and $w_0=2000\log k$. We have $\log k\gg\beta$, $k\ll z^{1/10^5}$ and
+
+   $$
+      4uk^{300}w_0^6\le u_+,\qquad k^{12}=o(h_0),\qquad
+      h(V_{u_+})-h(V_u)+\Gamma_V(u_+)=o(h_0/k).
+   $$
+
+3. On this subsequence, if $\operatorname{ord}(y)\ge k$ and $V_{u_+}\subseteq q(\Omega_{P^{100}})$, the powers of $y$ give a family for this $T$ with the bounds on families in [cost](#13_charges/6_decreases::def::cost).
+
+**Proof.**
+
+1. **Two monotone quantities.** At most $\sqrt z$ intervals have increment of $h(V_t)$ greater than $h_0/\sqrt z$. Both the tests and the intersections defining $\Gamma_V$ increase with the radius. Its ratio between the last and first endpoints is $O(z)$, so at most $O(\log z)$ intervals have ratio greater than two. Together these exceptions number less than $N$. On any remaining interval, $\Gamma_V(a)\le g\le2h_0$ also gives the bounds on $\beta$.
+
+2. **Room for the order test.** We have $\beta/10^5-\log2\le\log k\le\beta/10^5$. Thus $k^{300}w_0^6\ll z^{.003}(\log z)^6=o(z^{100})$ and $k^{12}=o(h_0)$. The last estimate in the statement of part 2 follows from part 1 since
+
+   $$
+      k/\sqrt z=o(1),\qquad kg/h_0=2k e^{-\beta}=o(1).
+   $$
+
+3. **Powers of the selected element.** Here $k=P^{o(1)}$ and $w=10\log k\le w_0$. By part 2,
+
+   $$
+     10kuw^6\le u_+,\qquad
+     w^2+w\Gamma_V(u_+)=o(h_0),\qquad
+     h(V_{u_+})=h(V_u)+o(h_0).
+   $$
+
+   Apply [rescale](#13_charges/6_decreases::lem::rescale) with endpoints $u,u_+$ to the actual table $T\subseteq C_Q(y)$. $\blacksquare$

@@ -41,5 +41,4 @@ theorem stop (F : ℕ → Subgroup G) (small : ∀ i, F i ≠ ⊥ → F (i+1) < 
   have p := log_nonneg (show (1:ℝ) ≤ Nat.card (F (n+1)) by exact_mod_cast Nat.card_pos)
   linarith only [step n ne,le,p,half (small n ne)]
 
-
 end BabaiDiameter.Layers

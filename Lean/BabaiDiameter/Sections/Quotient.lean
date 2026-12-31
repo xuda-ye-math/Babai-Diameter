@@ -16,9 +16,6 @@ noncomputable def identify (T : I → Type*) [∀ i, Group (T i)] (J : Set I) :
     (∀ i : J, T i) ≃* block T J :=
   (MonoidHom.ofInjective extend_injective).trans (MulEquiv.subgroupCongr range)
 
-theorem identify_apply (x : ∀ i : J, T i) :
-    (identify T J x).val = extend J x := rfl
-
 noncomputable def quotient {N : Subgroup (∀ i, T i)} [N.Normal] (h : N = block T J) :
     ((∀ i, T i) ⧸ N) ≃* (∀ i : (Jᶜ : Set I), T i) :=
   (QuotientGroup.quotientMulEquivOfEq

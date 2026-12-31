@@ -33,43 +33,4 @@ theorem projected_le (p : IsStarProjection P) (v : G → ℝ) (g : G) :
   exact pow_le_pow_left₀ (l2Norm_nonneg _)
     ((opNorm_le_one_iff.mp p.opNorm_le_one) _) 2
 
-namespace CutData
-variable [DecidableEq G] [IsSimpleGroup G] {k X R l : ℝ} {S A : Finset G} {v : G → ℝ} {r i j m : ℕ}
-  {h : FailedWindow k X S v R A r} {s : h.Selected i j m} (c : CutData s l)
-
-omit [IsSimpleGroup G] in
-include s in
-theorem conjugated_commutator (g : G) :
-    g*h.witness (i+1)*g⁻¹ = ⁅input h i g,input h i (g*h.conjugator i)⁆ := by
-  rw [(h.recurrence s.depth).2]
-  exact (map_commutatorElement (MulAut.conj g) _ _).trans (by
-    simp [input,MulAut.conj_apply,_root_.mul_assoc])
-
-noncomputable def cost (h : FailedWindow k X S v R A r) (s : h.Selected i j m) (g : G) :=
-  displacement s.vector (input h i g)^2 + displacement s.vector (input h i (g*h.conjugator i))^2
-
-theorem good_energy {g : G} (good : ¬ c.bad g) :
-    let y := g*h.witness (i+1)*g⁻¹
-    (projected c.E s.vector y + projected c.E s.vector y⁻¹)/2 ≤
-      50 * minorWeight k X ^ 2 * cost h s g := by
-  have p := not_or.mp good
-  have a := le_of_not_gt p.1
-  have b := le_of_not_gt p.2
-  dsimp only
-  rw [conjugated_commutator (s:=s),commutatorElement_inv]
-  unfold cost projected
-  linarith only [projected_square s.vector c.projection a b,
-    projected_square s.vector c.projection b a]
-
-theorem exceptional_energy (g : G) :
-    let y := g*h.witness (i+1)*g⁻¹
-    (projected c.E s.vector y + projected c.E s.vector y⁻¹)/2 ≤
-      quadratic v (h.witness (i+1)) s.center g := by
-  let y := g*h.witness (i+1)*g⁻¹
-  have le := projected_le c.projection s.vector y⁻¹
-  rw [displacement_inv] at le
-  change (projected c.E s.vector y + projected c.E s.vector y⁻¹)/2 ≤ displacement s.vector y^2
-  linarith only [projected_le c.projection s.vector y,le]
-
-end CutData
 end BabaiDiameter

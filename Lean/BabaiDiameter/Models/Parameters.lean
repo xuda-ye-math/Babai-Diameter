@@ -12,9 +12,6 @@ structure Regime (k X : ℝ) : Prop where
   big : k < log X
   xpos : 1 ≤ X
 
-theorem Critical.regime {G : Type*} [Group G] [Fintype G] {k X : ℝ} {S : Finset G}
-    {v : G → ℝ} (h : Critical k X S v) : Regime k X := ⟨h.lower,h.big,h.xpos⟩
-
 noncomputable def witnessDepth (X : ℝ) : ℕ := ⌈6 * log X⌉₊ + 1
 
 noncomputable def commutatorDepth (k X : ℝ) : ℕ := ⌈√((k * log X) * log X)⌉₊

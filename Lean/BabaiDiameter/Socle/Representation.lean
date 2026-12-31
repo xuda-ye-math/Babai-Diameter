@@ -1,5 +1,5 @@
 import BabaiDiameter.Socle.Action
-import BabaiDiameter.InnerKernel.Base
+import BabaiDiameter.InnerKernel.Kill
 
 /-! Every finite group acts on a semisimple product with soluble kernel and full inner image. -/
 set_option autoImplicit false

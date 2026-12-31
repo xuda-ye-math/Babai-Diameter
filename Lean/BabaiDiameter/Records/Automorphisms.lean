@@ -1,5 +1,4 @@
-import BabaiDiameter.Records.Detection
-import BabaiDiameter.Passes.Generation
+import BabaiDiameter.Passes.Polynomial
 
 /-! The logarithmic cost of an automorphism or a coset of inner automorphisms. -/
 set_option autoImplicit false
@@ -34,15 +33,5 @@ theorem log_aut (outer : Passes.OuterIndex.{u} b)
   rw [← (inn L).card_mul_index,Nat.cast_mul,Real.log_mul
     (Nat.cast_ne_zero.mpr Nat.card_pos.ne') (Nat.cast_ne_zero.mpr index_pos.ne')]
   linarith only [log_index outer na,a,mul_le_mul_of_nonneg_left v (Nat.cast_nonneg (α:=ℝ) b)]
-
-theorem index_cost (outer : Passes.OuterIndex.{u} b)
-    {L : Type u} [Group L] [Finite L] [IsSimpleGroup L] (na : ¬ IsMulCommutative L)
-    (big : 2 ≤ X) (sz : log (Nat.card L) ≤ X) :
-    log (inn L).index ≤ 2*(b:ℝ)*log X := by
-  have p := log_le_log (by linarith only [Layers.card_log L] : 0 < 2+log (Nat.card L))
-    (by nlinarith only [big,sz] : 2+log (Nat.card L) ≤ X^2)
-  rw [log_pow,Nat.cast_ofNat] at p
-  linarith only [log_index outer na,mul_le_mul_of_nonneg_left p (Nat.cast_nonneg (α:=ℝ) b)]
-
 
 end BabaiDiameter.Records
