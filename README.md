@@ -4,7 +4,7 @@
 
 **Xuda Ye** · Department of Mathematics, Purdue University
 
-[247-page manuscript](Paper/main.pdf) · [Lean formalization](#lean-formalization)
+[Paper (PDF)](Paper/main.pdf)
 
 ## English
 
