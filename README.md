@@ -1,5 +1,7 @@
 # A Quasipolynomial Diameter Bound for Finite Simple Groups
 
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.10296-006f73.svg)](https://hexagonmath.org/2612.10296v3)
+
 **Xuda Ye** · Department of Mathematics, Purdue University
 
 [247-page manuscript](Paper/main.pdf) · [Lean formalization](#lean-formalization)
